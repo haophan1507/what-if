@@ -3,12 +3,10 @@
 import type {ReactNode} from 'react';
 import {Nhom} from '../hinh/co-so';
 import {DAU_DEN_DAT} from '../hinh/nguoi/Nguoi';
-import {YOUTUBE} from '../types';
+import {GIUA_X, GIUA_Y, type May} from '../hoat-hinh/may';
 
-const GIUA_X = YOUTUBE.width / 2;
-const GIUA_Y = YOUTUBE.height / 2;
-
-export const MayQuay: React.FC<{phong: number; x: number; y: number; children: ReactNode}> = ({phong, x, y, children}) => (
+// Cùng phép biến hình với khopKhung() của may.ts, giữ dạng hai nhóm lồng nhau để ảnh so mẫu không lệch điểm nào.
+export const MayQuay: React.FC<{phong: May['s']; x: May['x']; y: May['y']; children: ReactNode}> = ({phong, x, y, children}) => (
   <Nhom x={GIUA_X} y={GIUA_Y} s={phong}>
     <Nhom x={-GIUA_X - x} y={-GIUA_Y - y}>{children}</Nhom>
   </Nhom>
