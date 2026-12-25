@@ -48,7 +48,7 @@ const NHIP1: Nhip[] = [
           <BienBao x={1130} y={870} s={1.2} bongNguoi={n.gt([[0.3, 0], [1.6, 1]])} />
         </>
       )},
-      {loai: 'vat', tu: 0.7, C: (n) => <BongThoai x={610} y={310} dx={170} dy={-80} w={330} chu={['CHÀO ANH!']} co={54} t={n.khung / n.fps - 0.7} />},
+      {loai: 'vat', tu: 0.7, C: (n) => <BongThoai x={610} y={310} dx={150} dy={-80} w={300} chu={['CHÀO ANH!']} co={48} t={n.khung / n.fps - 0.7} />},
     ]}),
   canMat({neo: 'Cậu chẳng bị ai', ten: 'mắt thâm quầng', ai: 'randy', nguoi: {randy: {ngaDau: 0.1}},
     them: [
@@ -76,16 +76,16 @@ const NHIP2: Nhip[] = [
     them: [
       {loai: 'vat', lop: 'sau', C: <BienBao x={1130} y={870} s={1.2} />},
       {loai: 'vat', C: (n) => {
-        const randy = n.gt([[0.6, 866], [1.35, -420]]);
-        const ban = n.gt([[1.45, -420], [2.3, 866]]);
-        const dau = n.khung < 1.4 * n.fps;
-        const vai = dau ? n.gt([[0, -300], [0.45, 392]]) + randy - 866 : ban - 474 + n.gt([[2.6, 0], [3.2, -900]]);
-        const dua = 0.07 * Math.sin(n.khung / 5) * (dau ? n.gt([[0.6, 0], [0.8, 1]]) : n.gt([[2.1, 1], [2.3, 0]]));
+        const randy = n.gt([[0.55, 866], [1.1, -420]]);
+        const ban = n.gt([[1.1, -420], [1.75, 866]]);
+        const dau = n.khung < 1.1 * n.fps;
+        const vai = dau ? n.gt([[0, -300], [0.45, 392]]) + randy - 866 : ban - 474 + n.gt([[2.15, 0], [2.75, -900]]);
+        const dua = 0.07 * Math.sin(n.khung / 5) * (dau ? n.gt([[0.6, 0], [0.8, 1]]) : n.gt([[1.6, 1], [1.75, 0]]));
         return (
           <>
             {dau ? <Dv {...RANDY} x={560} y={randy} s={1.2} t={n.tCanh} nhin={1} may="lo" nghieng={dua} tham mi={0.3} />
               : <Dv {...BAN} x={560} y={ban} s={1.2} t={n.tCanh} nhin={1} may="lo" nghieng={dua} />}
-            <BanTayLon x={560} y={vai} s={1.2} mo={dau ? n.gt([[0.4, 1], [0.6, 0]]) : n.gt([[2.35, 0], [2.6, 1]])} />
+            <BanTayLon x={560} y={vai} s={1.2} mo={dau ? n.gt([[0.4, 1], [0.6, 0]]) : n.gt([[1.85, 0], [2.1, 1]])} />
           </>
         );
       }},
@@ -112,11 +112,11 @@ const NHIP2: Nhip[] = [
         <Hop x={600} y={880} w={720} h={400} mau={MAU.go} r={10} />
         <Hop x={560} y={860} w={800} h={36} mau="#BF8862" r={8} />
         <SoKyLuc x={960} y={862} s={2.05} khoa={n.gt([[0.1, 0], [0.8, 1]])} />
+        <The x={960} y={970} w={760} h={110} chu="VÌ QUÁ NGUY HIỂM" co={72} s={spring(n.khung / n.fps - 1.1)} />
       </>
     ),
     them: [
       {loai: 'chu', chu: 'NGỪNG THEO DÕI', tu: 0.6, x: 960, y: 140, co: 130, mau: MAU.do},
-      {loai: 'chu', chu: 'VÌ QUÁ NGUY HIỂM', tu: 1.3, x: 960, y: 955, co: 76, mau: MAU.trang},
     ]}),
 ];
 export const Canh2: React.FC = () => <CanhNhip dan={DAN2} nhip={NHIP2} />;
@@ -133,9 +133,9 @@ const DAN3: DanCanh = {
 const NHIP3: Nhip[] = [
   canMat({neo: 'Cậu học sinh ấy', ten: 'Randy Gardner', ai: 'randy', nguoi: {randy: {cuoi: [[0.3, 2.6]], tayP: 'gio'}},
     them: [{loai: 'C', lop: 'man', C: () => <The x={960} y={905} w={900} h={130} chu="RANDY GARDNER" co={92} />}]}),
-  canVat({neo: 'Cậu học sinh ấy', lech: 2.2, ten: 'San Diego', nen: MAU.xanhReu, phong: [1, 1.15], tam: [800, 580],
-    vat: (n) => <BanDoMy x={960} y={540} s={2.35} ghim={n.gt([[0.2, 0], [1.1, 1]])} />}),
-  dungNoi({neo: 'Cuối năm một nghìn', ten: 'hội thi khoa học', phong: [1, 1.05], tam: [960, 540],
+  canVat({neo: 'Cậu học sinh ấy', lech: 2.2, ten: 'San Diego', nen: MAU.xanhReu, phong: [1, 1.05],
+    vat: (n) => <BanDoMy x={960} y={540} s={2} ghim={n.gt([[0.2, 0], [1.1, 1]])} />}),
+  dungNoi({neo: 'Cuối năm một nghìn', ten: 'hội thi khoa học', phong: [1, 1.02], tam: [960, 540],
     doi: {a: {an: false}, b: {an: false}, randy: {cuoi: true}},
     nguoi: {a: {cuoi: true, tayT: 'gio', tayP: 'chong-hong'}, randy: {tayT: [[0, -118, 98]], tayP: [[0, 118, 98]]}, b: {cuoi: true, tay: 'chong-hong'}},
     them: [{loai: 'vat', lop: 'sau', C: (n) => (
@@ -164,21 +164,21 @@ const NHIP3: Nhip[] = [
         </>
       )},
     ]}),
-  canVat({neo: 'Còn bạn thì', ten: 'đèn rọi trúng bạn', nen: DEM, phong: [1, 1.12], tam: [960, 500],
+  canVat({neo: 'Còn bạn thì', ten: 'đèn rọi trúng bạn', nen: DEM, phong: [1, 1.05], tam: [960, 540],
     vat: (n) => {
       const mo = n.gt([[1.1, 0], [1.4, 1]]);
       const tay = n.khung > 1.4 * n.fps ? 'om-dau' : 'buong';
       return (
         <>
           <Hop x={-200} y={930} w={2320} h={400} mau="#161A44" />
-          <DenRoi x={960} y={1005} cao={900} rong={620} mo={mo} />
-          <Dv {...BAN} x={960} y={1010} t={n.tCanh} nhin={1} may="lo" trai={tay} phai={tay} />
+          <DenRoi x={960} y={965} cao={880} rong={620} mo={mo} />
+          <Dv {...BAN} x={960} y={970} t={n.tCanh} nhin={1} may="lo" trai={tay} phai={tay} />
         </>
       );
     },
     them: [
       {loai: 'chu', chu: 'BẠN', tu: 1.4, x: 430, y: 420, co: 150, mau: MAU.vang},
-      {loai: 'chu', chu: 'ĐƯỢC CHỌN!', tu: 1.6, x: 1500, y: 420, co: 96, mau: MAU.vang},
+      {loai: 'chu', chu: 'ĐƯỢC CHỌN!', tu: 1.6, x: 1520, y: 420, co: 84, mau: MAU.vang},
     ]}),
 ];
 export const Canh3: React.FC = () => <CanhNhip dan={DAN3} nhip={NHIP3} />;
@@ -305,7 +305,7 @@ const NHIP5: Nhip[] = [
   canVat({neo: 'Con số kia', ten: 'gấp đôi 0,1%', nen: '#F2B27A', phong: [1, 1.1],
     vat: (n) => <KimDo x={840} y={600} s={2.4} muc={n.gt([[0.3, 0.4], [1.5, 0.8]]) + 0.008 * Math.sin(n.tCanh * 13)} giaTri={n.khung < 1.1 * n.fps ? '0,05%' : '0,1%'} />,
     them: [
-      {loai: 'chu', chu: 'THỨC 24 GIỜ', tu: 0.1, x: 840, y: 110, co: 100, mau: MAU.muc},
+      {loai: 'chu', chu: 'THỨC 24 GIỜ', tu: 1.1, x: 840, y: 110, co: 100, mau: MAU.muc},
       {loai: 'chu', chu: 'GẤP ĐÔI', tu: 1.1, x: 1560, y: 560, co: 110, mau: MAU.do},
     ]}),
   canVat({neo: 'Tệ hơn, não bạn', ten: 'não tự tắt', nen: DEM,
@@ -390,9 +390,9 @@ const NHIP6: Nhip[] = [
         {Array.from({length: 8}, (_, i) => (
           <Nhom key={i} x={960} y={560} xoay={(i * Math.PI) / 4 + n.tCanh * 0.1}><path d="M0 0L-190 -1500H190Z" fill="#F9B92C" /></Nhom>
         ))}
-        <AoChoang x={960} y={975} s={1.5} t={n.tCanh} phan="sau" bay={1} />
-        <Dv {...BAN} x={960} y={975} s={1.5} t={n.tCanh} nhin={1} cuoi trai="chong-hong" phai="chong-hong" ngaDau={-0.06} />
-        <AoChoang x={960} y={975} s={1.5} t={n.tCanh} phan="truoc" bay={1} />
+        <AoChoang x={960} y={940} s={1.45} t={n.tCanh} phan="sau" bay={1} />
+        <Dv {...BAN} x={960} y={940} s={1.45} t={n.tCanh} nhin={1} cuoi trai="chong-hong" phai="chong-hong" ngaDau={-0.06} />
+        <AoChoang x={960} y={940} s={1.45} t={n.tCanh} phan="truoc" bay={1} />
       </>
     ),
     them: [{loai: 'chu', chu: 'SIÊU NHÂN?', tu: 0.8, x: 1500, y: 330, co: 100, mau: MAU.do}]}),
@@ -555,7 +555,7 @@ const NHIP7: Nhip[] = [
     ]}),
   canMat({neo: 'Bạn dụi mắt', ten: 'dụi mắt', ai: 'ban',
     nguoi: {ban: {nhin: -1, may: 'lo', dangTay: 'nam',
-      tayT: [[0, -36, 6], [0.2, -26, 12], [0.4, -38, 2], [0.6, -26, 12], [0.8, -38, 2], [1, -28, 10]], tayP: 'buong'}}}),
+      tayT: [[0, -36, 6, -112, 128], [0.2, -26, 12, -112, 128], [0.4, -38, 2, -112, 128], [0.6, -26, 12, -112, 128], [0.8, -38, 2, -112, 128], [1, -28, 10, -112, 128]], tayP: 'buong'}}}),
   canVat({neo: 'Bạn dụi mắt', lech: 1.1, ten: 'ghế huýt sáo', nen: '#97CED1', phong: [1, 1.08],
     vat: (n) => <><Phang tuong="#97CED1" san="#DDBB92" /><Ghe x={960} y={1010} s={2.4} t={n.tCanh} huytSao /></>}),
   canVat({neo: 'Tin vui là', ten: '2/11 ngày', nen: MAU.ngoc, phong: [1, 1.05],
