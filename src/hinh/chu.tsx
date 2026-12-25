@@ -69,9 +69,10 @@ const VeChu: React.FC<Omit<ThuocTinhChu, 'rongToiDa'>> = ({chu, x, y, co, mau = 
 };
 
 // Tách riêng để Chu không có rongToiDa thì không giữ khung hình và không đo.
-const ChuVua: React.FC<ThuocTinhChu & {rongToiDa: number}> = ({rongToiDa, ...p}) => {
+// giuaDong: chữ bị thu vẫn nằm giữa dòng cũ (dời đường chân chữ lên 0,35 phần cỡ đã giảm).
+const ChuVua: React.FC<ThuocTinhChu & {rongToiDa: number; giuaDong?: boolean}> = ({rongToiDa, giuaDong, ...p}) => {
   const vua = useVuaKhung()(p.chu, p.co, p.net ?? 800, rongToiDa);
-  return <VeChu {...p} co={vua.co} />;
+  return <VeChu {...p} y={giuaDong ? p.y - (p.co - vua.co) * 0.35 : p.y} co={vua.co} />;
 };
 
 export const Chu: React.FC<ThuocTinhChu> = ({rongToiDa, ...p}) =>
@@ -89,8 +90,8 @@ export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nh
       <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
     ))}
     {/* y là đường chân chữ; mẫu canh giữa ở 35 và 75. */}
-    <Chu chu={nhan} x={90} y={43} co={23} mau={MAU.muc} rongToiDa={196} />
-    <Chu chu={giaTri} x={90} y={92} co={48} mau={MAU.muc} net={900} rongToiDa={196} />
+    <ChuVua chu={nhan} x={90} y={43} co={23} mau={MAU.muc} rongToiDa={196} giuaDong />
+    <ChuVua chu={giaTri} x={90} y={92} co={48} mau={MAU.muc} net={900} rongToiDa={196} giuaDong />
   </Nhom>
 );
 
