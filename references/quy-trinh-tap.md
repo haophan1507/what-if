@@ -7,7 +7,8 @@ Luật chung cho cả bốn bước:
 
 - Một trợ lý làm hết, ngay trong phiên. Không gọi trợ lý con, không nhờ trợ lý khác soát: `npm run kiem` là lượt soát.
 - Không mở mã bộ máy (`src/hoat-hinh/`, `src/hinh/`) và không mở mã cảnh của tập cũ để "tham khảo". Thiếu thông tin thì thiếu ở
-  `references/viet-canh.md` hoặc `references/danh-muc.md`: bổ sung vào đó, đừng đi đọc nguồn mỗi lần.
+  `references/viet-canh.md` hoặc danh mục (`references/danh-muc.md`, `references/danh-muc/`): bổ sung vào đó (danh mục sinh từ mã,
+  nên bổ sung ở chú thích trong mã rồi chạy `npm run danh-muc`), đừng đi đọc nguồn mỗi lần.
 - Không gọi GenMax khi người dùng chưa đồng ý tiền giọng cho đúng lần gọi đó. Không đẩy, không gộp nhánh khi chưa được bảo.
 - Người dùng chỉ dừng ở hai chỗ: duyệt kịch bản (cuối bước 1) và xem video (cuối bước 4).
 
@@ -16,7 +17,7 @@ Tập mới: `node scripts/new-episode.mjs <mã> <slug> "<tên tập>"`. Chươn
 
 ## Bước 1: kịch bản và bảng cảnh, rồi người dùng duyệt
 
-Đọc: `references/danh-muc.md`, `references/soat-truoc-giong.md`, và `bang-canh.md` của tập (có ví dụ ở đầu).
+Đọc: `references/danh-muc.md` (mục lục, không mở trang chi tiết), `references/soat-truoc-giong.md`, và `bang-canh.md` của tập (có ví dụ ở đầu).
 Danh mục có hai lớp: chọn nơi diễn ra cảnh trong "Gói địa điểm" trước, rồi lấy đồ của gói ấy và của lớp "Dùng chung".
 
 1. Viết lời vào `episodes/<tập>/script/chNN.tts.txt`: số viết bằng chữ, mỗi đoạn cách nhau một dòng trống. Câu có con số phải có
@@ -31,7 +32,8 @@ Không làm ở bước này: không viết mã cảnh, không vẽ đạo cụ.
 
 ## Bước 2: dựng cảnh
 
-Đọc: `references/viet-canh.md`, `references/danh-muc.md`, và tệp khung vừa sinh. Không đọc gì khác.
+Đọc: `references/viet-canh.md`, `references/danh-muc.md`, trang `references/danh-muc/<gói hoặc nhóm>.md` của các gói và nhóm mà chương
+dùng (mục lục cho biết tên nào thuộc đâu), và tệp khung vừa sinh. Không đọc gì khác.
 
 1. `node scripts/moc-cau.mjs <mã> --giong-tam` (mốc câu bằng giọng máy, không tốn tiền), rồi `npm run khung-canh -- <mã> <chương>`.
    Lệnh in ra dòng cần thêm vào `src/tap/<mã>/index.ts`; thêm nó.

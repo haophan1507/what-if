@@ -5,7 +5,7 @@ Kho dựng video kênh What If: video giải thích bằng hình phẳng, vẽ b
 Kho gồm hai phần dùng chung cho mọi tập, và chưa chứa tập nào:
 
 - **Luồng làm tập**: các lệnh trong `scripts/` đưa một tập đi qua bốn bước, từ kịch bản tới video.
-- **Kho hình**: người, bối cảnh, đạo cụ và bộ máy dựng cảnh trong `src/`, liệt kê ở `references/danh-muc.md`. Kho chia hai lớp: lớp chung dùng ở mọi cảnh, và các gói địa điểm (nhà, văn phòng, trường học…), mỗi gói thuộc một thời đại; danh sách gói ở `src/hinh/goi.ts`.
+- **Kho hình**: người, bối cảnh, đạo cụ và bộ máy dựng cảnh trong `src/`, liệt kê ở mục lục `references/danh-muc.md`, chi tiết từng nhóm và gói ở `references/danh-muc/`. Kho chia hai lớp: lớp chung dùng ở mọi cảnh, và các gói địa điểm (nhà, văn phòng, trường học…), mỗi gói thuộc một thời đại; danh sách gói ở `src/hinh/goi.ts`.
 
 ## Cần có
 
@@ -30,7 +30,7 @@ npm run typecheck
 | `src/hoat-hinh/` | Bộ máy dựng cảnh: nhịp, khuôn nhịp, máy quay, mốc câu. |
 | `src/bang/` | Các bảng duyệt hình, xem trong Studio. |
 | `scripts/` | Lệnh của luồng; phần dùng chung ở `scripts/lib/`, test ở `scripts/test/`. |
-| `references/` | Sổ tay: `quy-trinh-tap.md`, `viet-canh.md`, `soat-truoc-giong.md`, `danh-muc.md` (sinh tự động). |
+| `references/` | Sổ tay: `quy-trinh-tap.md`, `viet-canh.md`, `soat-truoc-giong.md`, `danh-muc.md` và `danh-muc/` (sinh tự động). |
 | `channel/` | Thiết lập của kênh: luật soát kịch bản, giọng đã chọn. |
 | `tham-khao/explainer-video/` | Mã mẫu về phong cách hình, chỉ để đối chiếu (xem `NGUON.md`). |
 | `public/<mã>/`, `out/<mã>/` | Tệp sinh ra: mốc câu, tiếng đã trộn, clip, video. Không vào git. |
@@ -54,7 +54,7 @@ Chi tiết cho người (và trợ lý) làm tập nằm ở `references/quy-tri
 - `npm run xem-nhip -- <mã> <cảnh>` chụp mỗi nhịp một ảnh, ghép thành bảng trong `out/<mã>/nhip/` và nhắc những chỗ hiện quá ngắn.
 - `node scripts/soat-kich-ban.mjs <mã> --ghi` soát kịch bản bằng máy và ghi vào `soat.md`; `--chot` để chốt bản đã soát.
 - `node scripts/gen-voice.mjs <mã> --dry-run` liệt kê chương sẽ gen giọng và số ký tự, không gọi dịch vụ. Lệnh cần `VOICE_ID` trong `.env` (xem `.env.example`) hoặc `voice.voiceId` trong `episode.json`.
-- `npm run danh-muc` sinh lại `references/danh-muc.md` sau khi thêm vai, bối cảnh hoặc đạo cụ.
+- `npm run danh-muc` sinh lại `references/danh-muc.md` và `references/danh-muc/` sau khi thêm vai, bối cảnh hoặc đạo cụ.
 - `npm run duyet-hinh` xuất mọi trang bảng duyệt vào `out/duyet-hinh/`; `-- BangCanh` chỉ xuất các bảng có tên bắt đầu như vậy. Xem riêng một nơi: `npx remotion still src/index.ts XemCanh out/duyet-hinh/x.png --props='{"ten":"pho","gio":"dem"}'`.
 - `npm run studio` mở Remotion Studio: các bảng duyệt hình, và tập khai sau cùng nếu kho đã có tập.
 
