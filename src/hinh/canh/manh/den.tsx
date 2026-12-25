@@ -4,8 +4,8 @@ import {BONG, MAU, SANG} from '../../mau';
 import {bangTheoGio, type Gio} from '../gio.ts';
 
 const BANG = {than: MAU.thep, thanSang: '#6A6B82', chup: MAU.kem};
-// Đêm: thân đèn sáng hơn màu suy ra, để không chìm vào trời chàm.
-const DE = {'hoang-hon': {chup: '#FFE39A'}, dem: {than: '#4E5684', thanSang: '#6A74A6', chup: MAU.vang}} as const;
+// Đêm: thân đèn sáng hơn màu suy ra, để không chìm vào trời chàm và tường đêm.
+const DE = {'hoang-hon': {chup: '#FFE39A'}, dem: {than: '#8790C0', thanSang: '#A9B2DC', chup: MAU.vang}} as const;
 // Màu bóng đèn chọn tay: theoGio kéo màu vàng về xám.
 const BONG_DEN: Record<Gio, string> = {ngay: '#EDF4F2', 'hoang-hon': '#FFE39A', dem: MAU.vang};
 
@@ -22,16 +22,15 @@ function VetSang({gio, x = 0, y1, y2, r1, r2}: {gio: Gio; x?: number; y1: number
 const Quang = ({gio, x = 0, y, r}: {gio: Gio; x?: number; y: number; r: number}) =>
   gio === 'dem' ? <Oval x={x} y={y} rx={r} ry={r} mau={SANG} /> : null;
 
-const SAN = 1000;   // mặt sàn chung của các phòng, nơi vệt đèn trần dừng lại
-
 // Đèn thả từ trần tại x. dai: y của miệng chụp đèn, tính từ mép trên khung hình; dây kéo dài lên hết phần vẽ dư. mau: màu chụp.
-export const DenTran: React.FC<{x: number; gio: Gio; dai?: number; mau?: string}> = ({x, gio, dai = 150, mau}) => {
+// san: độ cao vệt sáng dừng lại, mặc định là mặt sàn chung của các phòng; đèn trên quầy, bàn thì truyền mặt quầy, mặt bàn.
+export const DenTran: React.FC<{x: number; gio: Gio; dai?: number; mau?: string; san?: number}> = ({x, gio, dai = 150, mau, san = 1000}) => {
   const {than, thanSang} = bangTheoGio(BANG, gio, DE);
   const chup = mau ?? than;
   return (
     <Nhom x={x} y={dai}>
-      <VetSang gio={gio} y1={0} y2={SAN - dai} r1={54} r2={54 + (SAN - dai) * 0.24} />
-      <Quang gio={gio} y={0} r={92} />
+      <VetSang gio={gio} y1={0} y2={san - dai} r1={54} r2={54 + (san - dai) * 0.24} />
+      <Quang gio={gio} y={22} r={62} />
       <Hop x={-3} y={-dai - 200} w={6} h={dai + 140} mau={thanSang} />
       <Hop x={-13} y={-84} w={26} h={24} mau={than} r={5} />
       <Oval x={0} y={0} rx={38} ry={16} mau={BONG_DEN[gio]} />
@@ -44,7 +43,8 @@ export const DenTran: React.FC<{x: number; gio: Gio; dai?: number; mau?: string}
 
 // Đèn cây trong nhà, cao 640. (x, y): điểm giữa đế trên mặt sàn. mau: màu chụp; bỏ trống thì kem, tối trời thì vàng.
 export const DenCay: React.FC<{x: number; y: number; gio: Gio; mau?: string}> = ({x, y, gio, mau}) => {
-  const {than, chup} = bangTheoGio(BANG, gio, DE);
+  const {than: thanGoc, thanSang, chup} = bangTheoGio(BANG, gio, DE);
+  const than = gio === 'dem' ? thanSang : thanGoc;   // đêm thân nằm giữa vệt sáng nên phải sáng hơn vệt
   return (
     <Nhom x={x} y={y}>
       <VetSang gio={gio} y1={-500} y2={0} r1={84} r2={240} />

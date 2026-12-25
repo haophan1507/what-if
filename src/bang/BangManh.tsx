@@ -12,7 +12,7 @@ const TEN_GIO: Record<Gio, string> = {ngay: 'Ngày', 'hoang-hon': 'Hoàng hôn',
 
 const NEN = {tuong: '#F1C8A6', op: MAU.xanhReu, nep: '#86A09B', chan: '#536964', san: '#C99668', ke: MAU.go,
   tham: '#5B8A9A', beTong: '#C6C7C2', dat: '#C08A5C',
-  co: MAU.co, vanCo: '#AFCB58', cat: '#F0DDAE', vanCat: '#DCC48C', duong: MAU.xanhReu, vach: MAU.trang, gach: '#E9DCC3', vanGach: '#D3C2A2',
+  co: MAU.co, cat: '#F0DDAE', duong: MAU.xanhReu, vach: MAU.trang, gach: '#E9DCC3', vanGach: '#D3C2A2',
   chup: MAU.do, rem: '#5B86A6', do: [MAU.do, MAU.ngoc, MAU.vangDat, MAU.trang, '#5B7FA6']};
 // Vài màu đêm chọn tay, như cách một địa điểm thật ghi đè.
 const DE = {dem: {ke: '#6B5160', do: ['#7A3A4A', '#3F8F8B', '#8F7A48', '#B9BDD6', '#46618A'], chup: '#8A3A4E', rem: '#46618A', vach: '#C9CDE4', vanGach: '#46507E'}};
@@ -27,7 +27,7 @@ const trongPhong = (ten: string, nhin: O['nhin'], ve: O['ve']): O => ({
   ten, nhin, ve: (gio, mau) => <><Tuong den={957} mau={mau.tuong} /><San tu={957} mau={mau.san} kieu="go" />{ve(gio, mau)}</>,
 });
 const ngoaiTroi = (ten: string, nhin: O['nhin'], ve: O['ve']): O => ({
-  ten, nhin, ve: (gio, mau) => <><Troi gio={gio} den={820} may={0} maTroi={false} /><San tu={820} mau={mau.co} kieu="co" van={mau.vanCo} />{ve(gio, mau)}</>,
+  ten, nhin, ve: (gio, mau) => <><Troi gio={gio} den={820} may={0} maTroi={false} /><San tu={820} mau={mau.co} kieu="co" />{ve(gio, mau)}</>,
 });
 const san = (ten: string, kieu: Parameters<typeof San>[0]['kieu'], nen: keyof Mau, van?: keyof Mau): O => ({
   ten: `Sàn: ${ten}`, nhin: [360, 480, 1200],
@@ -35,7 +35,7 @@ const san = (ten: string, kieu: Parameters<typeof San>[0]['kieu'], nen: keyof Ma
 });
 const chanTroi = (ten: string, kieu: Parameters<typeof ChanTroi>[0]['kieu']): O => ({
   ten: `Chân trời: ${ten}`, nhin: CA_KHUNG,
-  ve: (gio, mau) => <><Troi gio={gio} den={760} /><ChanTroi gio={gio} y={760} kieu={kieu} /><San tu={760} mau={kieu === 'bien' ? mau.cat : mau.co} kieu={kieu === 'bien' ? 'cat' : 'co'} van={kieu === 'bien' ? mau.vanCat : mau.vanCo} /></>,
+  ve: (gio, mau) => <><Troi gio={gio} den={760} /><ChanTroi gio={gio} y={760} kieu={kieu} /><San tu={760} mau={kieu === 'bien' ? mau.cat : mau.co} kieu={kieu === 'bien' ? 'cat' : 'co'} /></>,
 });
 // Mỗi kiểu cửa sổ hiện ở cỡ thường và cỡ nhỏ 110 × 120.
 const cuaSo = (ten: string, kieu: Parameters<typeof CuaSo>[0]['kieu'], ngoai: Parameters<typeof CuaSo>[0]['ngoai']): O =>
@@ -51,10 +51,10 @@ const DS: O[] = [
     <><Tuong den={700} mau={mau.tuong} /><OpChan tu={700} den={957} mau={mau.op} nep={mau.nep} chan={mau.chan} /><San tu={957} mau={mau.san} /></>
   )},
   san('trơn', 'tron', 'san'), san('gỗ', 'go', 'san'), san('gạch', 'gach', 'gach', 'vanGach'), san('thảm', 'tham', 'tham'),
-  san('bê tông', 'be-tong', 'beTong'), san('đất', 'dat', 'dat'), san('cỏ', 'co', 'co', 'vanCo'),
-  san('cát', 'cat', 'cat', 'vanCat'), san('đường', 'duong', 'duong', 'vach'),
+  san('bê tông', 'be-tong', 'beTong'), san('đất', 'dat', 'dat'), san('cỏ', 'co', 'co'),
+  san('cát', 'cat', 'cat'), san('đường', 'duong', 'duong', 'vach'),
   {ten: 'Trời, ba cụm mây', nhin: CA_KHUNG, ve: (gio) => <Troi gio={gio} den={1080} />},
-  {ten: 'Trời thấp, tám cụm mây', nhin: CA_KHUNG, ve: (gio, mau) => <><Troi gio={gio} den={500} may={8} /><San tu={500} mau={mau.co} /></>},
+  {ten: 'Trời thấp, tám cụm mây trôi 60 giây', nhin: CA_KHUNG, ve: (gio, mau) => <><Troi gio={gio} den={500} may={8} t={60} /><San tu={500} mau={mau.co} /></>},
   chanTroi('nhà', 'nha'), chanTroi('cây', 'cay'), chanTroi('đồi', 'doi'), chanTroi('núi', 'nui'), chanTroi('biển', 'bien'), chanTroi('đồng', 'dong'),
   cuaSo('chữ thập, trời', 'chu-thap', 'troi'), cuaSo('kính lớn, nhà', 'kinh-lon', 'nha'), cuaSo('rèm vải, cây', 'rem-vai', 'cay'),
   cuaSo('rèm lá, nhà', 'rem-la', 'nha'), cuaSo('tròn, biển', 'tron', 'bien'),
@@ -65,12 +65,12 @@ const DS: O[] = [
   trongPhong('Cửa kính, cỡ thường và nhỏ', [300, 160, 1300], (gio) => (
     <><CuaRaVao x={740} y={957} w={440} gio={gio} kieu="kinh" /><CuaRaVao x={1220} y={957} w={150} h={320} gio={gio} kieu="kinh" /></>
   )),
-  trongPhong('Đèn trần, ngắn và dài', CA_KHUNG, (gio, mau) => (
-    <><DenTran x={480} gio={gio} dai={90} /><DenTran x={960} gio={gio} /><DenTran x={1420} gio={gio} dai={420} mau={mau.chup} /></>
+  trongPhong('Đèn trần, ngắn và dài; đèn đỏ dừng ở 800', CA_KHUNG, (gio, mau) => (
+    <><DenTran x={480} gio={gio} dai={90} /><DenTran x={960} gio={gio} /><DenTran x={1420} gio={gio} dai={420} mau={mau.chup} san={800} /></>
   )),
   trongPhong('Đèn cây', [400, 260, 1150], (gio, mau) => <><DenCay x={720} y={985} gio={gio} /><DenCay x={1260} y={985} gio={gio} mau={gio === 'ngay' ? mau.rem : undefined} /></>),
   ngoaiTroi('Đèn đường 840, đèn vườn 540', [250, 60, 1500], (gio) => <><CotDen x={800} y={960} gio={gio} /><CotDen x={1350} y={960} gio={gio} cao={540} /></>),
-  ngoaiTroi('Đèn vườn 300, đèn đường 1000', [250, -30, 1650], (gio) => <><CotDen x={620} y={960} gio={gio} cao={300} /><CotDen x={1350} y={960} gio={gio} cao={1000} /></>),
+  ngoaiTroi('Đèn vườn 300, đèn đường 1000', [200, -80, 1720], (gio) => <><CotDen x={620} y={960} gio={gio} cao={300} /><CotDen x={1350} y={960} gio={gio} cao={1000} /></>),
   ...([['sách', 'sach'], ['hộp', 'hop'], ['ly', 'ly']] as const).map(([ten, kieu]) =>
     trongPhong(`Kệ ${ten}: một, hai, năm tầng`, [300, 200, 1290], (gio, mau) => (
       <>

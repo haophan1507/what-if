@@ -85,18 +85,31 @@ function SanBeTong({tu, van}: {tu: number; van: string}) {
   );
 }
 
+// Thảm: các hàng sợi ngắn so le, đều nhau nên khác hẳn đất và cát.
+function SanTham({tu, van}: {tu: number; van: string}) {
+  const mep = mepHang(tu, 26, 1.14);
+  return (
+    <>
+      {mep.slice(1).flatMap((y, hang) => day(RONG / 62 + 1).map((c) => {
+        const s = 1 + (y - tu) / 420;
+        const x = xoe(TRAI + (c + (hang % 2) / 2) * 62, y, tu);
+        return <Duong key={`${hang}-${c}`} mau={van} day={5 * s} d={`M${x - 10 * s} ${y - 5 * s}l${10 * s} ${5 * s}l${10 * s} ${-5 * s}`} />;
+      }))}
+    </>
+  );
+}
+
 // Vệt, sỏi, bụi cỏ rải khắp mặt đất; hàng dưới to hơn hàng trên cho có xa gần.
-function Rac({tu, van, kieu}: {tu: number; van: string; kieu: 'tham' | 'dat' | 'co' | 'cat'}) {
+function Rac({tu, van, kieu}: {tu: number; van: string; kieu: 'dat' | 'co' | 'cat'}) {
   const cao = DAY - tu;
-  const so = {tham: 90, dat: 34, co: 40, cat: 30}[kieu] * Math.sqrt(cao / 320);
+  const so = {dat: 40, co: 46, cat: 36}[kieu] * Math.sqrt(cao / 320);
   return (
     <>
       {day(so).map((i) => {
         const [a, b] = rai(i);
         const x = TRAI + a * RONG;
         const y = tu + 22 + b * (cao - 22);
-        const s = 0.7 + 0.6 * b;
-        if (kieu === 'tham') return <Hop key={i} x={x} y={y} w={22 * s} h={6 * s} mau={van} r={3} />;
+        const s = 0.9 + 0.7 * b;
         if (kieu === 'dat') {
           return i % 3
             ? <Oval key={i} x={x} y={y} rx={(9 + (i % 4) * 4) * s} ry={(5 + (i % 4) * 1.5) * s} mau={van} />
@@ -125,14 +138,22 @@ function SanDuong({tu, van}: {tu: number; van: string}) {
   );
 }
 
-// Mặt sàn hoặc mặt đất từ y = tu xuống hết phần vẽ dư. van: màu vân, mạch gạch, cỏ, vạch đường; bỏ trống thì là lớp bóng mờ.
+// Vân mặc định của thảm, đất, cỏ, cát: nền sáng thì vân tối, nền tối (ban đêm) thì vân sáng, vì bóng mờ gần như mất trên nền tối.
+function vanTheoNen(mau: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(mau.slice(i, i + 2), 16)) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 105 ? SANG : BONG;
+}
+
+// Mặt sàn hoặc mặt đất từ y = tu xuống hết phần vẽ dư. van: màu vân, mạch gạch, cỏ, vạch đường; bỏ trống thì là lớp mờ.
+// Với tham, dat, co, cat nên bỏ trống van: vân tự chọn sáng hay tối theo nền nên rõ ở cả ba giờ.
 export const San: React.FC<{tu: number; mau: string; kieu?: KieuSan; van?: string}> = ({tu, mau, kieu = 'tron', van}) => (
   <>
     <Dai y={tu} den={DAY} mau={mau} />
     {kieu === 'go' ? <SanGo tu={tu} van={van ?? BONG} /> : null}
     {kieu === 'gach' ? <SanGach tu={tu} van={van ?? BONG} /> : null}
     {kieu === 'be-tong' ? <SanBeTong tu={tu} van={van ?? BONG} /> : null}
-    {kieu === 'tham' || kieu === 'dat' || kieu === 'co' || kieu === 'cat' ? <Rac tu={tu} van={van ?? BONG} kieu={kieu} /> : null}
+    {kieu === 'tham' ? <SanTham tu={tu} van={van ?? vanTheoNen(mau)} /> : null}
+    {kieu === 'dat' || kieu === 'co' || kieu === 'cat' ? <Rac tu={tu} van={van ?? vanTheoNen(mau)} kieu={kieu} /> : null}
     {kieu === 'duong' ? <SanDuong tu={tu} van={van ?? SANG} /> : null}
   </>
 );

@@ -1,5 +1,5 @@
 // Trời và chân trời: hai mảnh có bảng màu riêng cho từng giờ, chọn tay vì theoGio suy trời hoàng hôn ra hồng xám.
-// Hình vẽ tĩnh, không trôi theo thời gian.
+// Chỉ mây trôi, và chỉ khi địa điểm truyền t; còn lại vẽ tĩnh.
 import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../../co-so';
 import {DU} from '../../khung-hinh';
@@ -7,7 +7,7 @@ import {BONG, MAU, SANG} from '../../mau';
 import {PHAI, TRAI} from '../dai';
 import type {Gio} from '../gio.ts';
 import {YOUTUBE} from '../../../types';
-import {day, rai} from './rai.ts';
+import {day, rai, trai} from './rai.ts';
 import {CHONG} from './vo-phong';
 
 type BangTroi = {bac: readonly string[]; may: string; bongMay: string; tron: string};
@@ -53,10 +53,10 @@ function MatTroi({x, y, s, gio, mau}: {x: number; y: number; s: number; gio: Gio
 }
 
 // Bầu trời trong khung nhìn w × h, gốc ở góc trái trên; du là phần vẽ thêm ba phía trái, phải, trên.
-// Dùng cho Troi và cho cảnh sau ô cửa; s là cỡ mây, sao, trăng.
+// Dùng cho Troi và cho cảnh sau ô cửa; s là cỡ mây, sao, trăng; t (giây) làm mây trôi.
 export const BauTroi: React.FC<{
-  gio: Gio; w: number; h: number; du?: number; s?: number; may: number; maTroi: readonly [number, number] | false;
-}> = ({gio, w, h, du = 0, s = 1, may, maTroi}) => {
+  gio: Gio; w: number; h: number; du?: number; s?: number; may: number; maTroi: readonly [number, number] | false; t?: number;
+}> = ({gio, w, h, du = 0, s = 1, may, maTroi, t = 0}) => {
   const mau = TROI[gio];
   const buoc = h / mau.bac.length;
   const cong = buoc * 0.16;
@@ -79,16 +79,17 @@ export const BauTroi: React.FC<{
       {day(may).map((i) => {
         const [a, b] = rai(i + 3);
         const [mx, my, ms] = CHO_MAY[i] ?? [a, 0.1 + b * 0.5, 0.6];
-        return <May key={i} x={mx * w} y={my * h} s={ms * s} mau={mau} />;
+        const le = du + 150 * ms * s;   // mây khuất hẳn sau phần vẽ dư rồi mới quấn vòng
+        return <May key={i} x={trai(mx * w, t, 9 * ms * s, -le, w + le)} y={my * h} s={ms * s} mau={mau} />;
       })}
     </>
   );
 };
 
-// Trời phủ từ mép trên tới y = den. may: số cụm mây.
+// Trời phủ từ mép trên tới y = den. may: số cụm mây. t (giây): có thì mây trôi chậm sang phải và quấn vòng, bỏ trống thì đứng yên.
 // maTroi: tâm mặt trời hay trăng, đúng chỗ đó ở mọi giờ; bỏ trống thì cao bên phải, riêng hoàng hôn hạ xuống gần chân trời; false thì không vẽ.
-export const Troi: React.FC<{gio: Gio; den: number; may?: number; maTroi?: [number, number] | false}> = ({gio, den, may = 3, maTroi}) => (
-  <BauTroi gio={gio} w={YOUTUBE.width} h={den} du={DU} may={may}
+export const Troi: React.FC<{gio: Gio; den: number; may?: number; maTroi?: [number, number] | false; t?: number}> = ({gio, den, may = 3, maTroi, t}) => (
+  <BauTroi gio={gio} w={YOUTUBE.width} h={den} du={DU} may={may} t={t}
     maTroi={maTroi ?? (gio === 'hoang-hon' ? [1500, den - 210] : [1640, Math.min(150, den * 0.4)])} />
 );
 

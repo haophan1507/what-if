@@ -69,11 +69,13 @@ const HANG = {sach: HangSach, hop: HangHop, ly: HangLy};
 
 // Kệ rộng w, tang tầng. (x, y): điểm giữa mép dưới; sach và hop là tủ đứng trên sàn (cao tang × 126 + 32),
 // ly là ván treo tường, y là mép dưới tấm ván thấp nhất (mỗi tầng 112). do: màu của đồ trên kệ, xoay vòng.
-// mau và do phải là màu đã đổi theo giờ; kệ không tự đổi màu.
+// mau và do phải là màu đã đổi theo giờ; kệ chỉ tự phủ lớp sáng lên khung ban đêm.
 export const KeDo: React.FC<{
   x: number; y: number; w: number; tang?: number; gio: Gio; mau: string; do: readonly string[]; kieu?: 'sach' | 'hop' | 'ly';
-}> = ({x, y, w, tang = 2, mau, do: mauDo, kieu = 'sach'}) => {
+}> = ({x, y, w, tang = 2, gio, mau, do: mauDo, kieu = 'sach'}) => {
   const Do = HANG[kieu];
+  // Đêm phủ thêm lớp sáng lên ván và khung, để kệ tách khỏi tường tối.
+  const Sang = (p: {x: number; y: number; w: number; h: number}) => (gio === 'dem' ? <><Hop {...p} mau={SANG} r={5} /><Hop {...p} mau={SANG} r={5} /></> : null);
   const mauCua = (k: number) => (i: number) => mauDo[(i * 3 + Math.floor(i / mauDo.length) + k * 2) % mauDo.length] ?? mau;
   if (kieu === 'ly') {
     return (
@@ -83,6 +85,7 @@ export const KeDo: React.FC<{
             {[0.12, 0.88].map((c) => <Duong key={c} d={`M${w * c - 6} 16h12v20l-12 -8Z`} mau={mau} />)}
             <Nhom x={10} y={0}><Do rong={w - 20} tang={k} mau={mauCua(k)} /></Nhom>
             <Hop x={0} y={0} w={w} h={VAN + 4} mau={mau} r={5} />
+            {Sang({x: 0, y: 0, w, h: VAN + 4})}
             <Hop x={6} y={VAN + 4} w={w - 12} h={8} mau={BONG} />
           </Nhom>
         ))}
@@ -95,8 +98,10 @@ export const KeDo: React.FC<{
     <Nhom x={x - w / 2} y={y}>
       <Hop x={-6} y={-6} w={w + 12} h={14} mau={BONG} r={7} />
       <Hop x={0} y={-cao + 8} w={w} h={cao - 8} mau={mau} r={5} />
+      {Sang({x: 0, y: -cao + 18, w, h: cao - 18})}
       {day(tang).map((k) => (
         <Nhom key={k} x={16} y={-18 - k * buoc}>
+          {/* Hai lớp bóng chồng nhau cho lòng kệ tối hẳn hơn khung. */}
           <Hop x={0} y={-O_KE} w={w - 32} h={O_KE} mau={BONG} />
           <Hop x={0} y={-O_KE} w={w - 32} h={O_KE} mau={BONG} />
           <Nhom x={5} y={0}><Do rong={w - 42} tang={k} mau={mauCua(k)} /></Nhom>
@@ -104,6 +109,7 @@ export const KeDo: React.FC<{
         </Nhom>
       ))}
       <Hop x={-9} y={-cao} w={w + 18} h={18} mau={mau} r={5} />
+      {Sang({x: -9, y: -cao, w: w + 18, h: 18})}
       <Hop x={-9} y={-cao} w={w + 18} h={6} mau={SANG} r={3} />
       <Hop x={0} y={-cao + 18} w={w} h={6} mau={BONG} />
     </Nhom>
