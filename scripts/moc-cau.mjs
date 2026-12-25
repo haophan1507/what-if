@@ -1,6 +1,6 @@
 // node scripts/moc-cau.mjs <mã> [--chuong=1-2] [--giong-tam | --giong-that] [--toc=260]
 // Ghi mốc từng câu kể vào public/<mã>/cau.json: [{ch, i, text, start, end}], giây tính từ đầu tập (hoặc đầu chương đầu tiên được chọn).
-// Cảnh hoạt hình neo vào câu bằng mấy chữ đầu câu (src/tap/<mã>/canh.ts), nên đổi giọng chỉ cần chạy lại lệnh này.
+// Cảnh hoạt hình neo vào câu bằng mấy chữ đầu câu (src/tap/<mã>/), nên đổi giọng chỉ cần chạy lại lệnh này.
 //   mặc định     ước theo số chữ: WORDS_PER_MIN (normalize-vi.mjs) cộng khoảng nghỉ (chạy được mọi máy)
 //   --giong-tam  đọc từng câu bằng giọng macOS "Linh" (say), ghép thành public/<mã>/giong-tam.wav, lấy mốc thật của giọng tạm
 //   --giong-that chương có audio/chNN.mp3 (gen-voice) thì dùng giọng thật, tăng tempo theo episode.json, dò khoảng lặng

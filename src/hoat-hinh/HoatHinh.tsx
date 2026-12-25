@@ -12,6 +12,8 @@ export type HoatHinhProps = {
   giong: string; // audio nghe thử trong Studio (giọng tạm hoặc giọng thật), trong public/
   amThanh: boolean; // false khi render từng cảnh (audio ghép sau)
   cau: Cau[]; // rỗng thì calculateMetadata đọc public/<mã>/cau.json
+  // calculateMetadata điền: các cảnh được chọn, ch là chương, tu và den là khung tính từ đầu audio. Lệnh xuất đọc danh sách này.
+  khoang?: {id: number; ten: string; ch: number; tu: number; den: number}[];
 };
 
 const chon = (p: HoatHinhProps, fps: number) => {
@@ -31,7 +33,8 @@ export const tinhHoatHinh: CalculateMetadataFunction<HoatHinhProps> = async ({pr
   }
   const ds = chon({...props, cau}, FPS);
   const dai = ds.reduce((a, k) => a + k.den - k.tu, 0);
-  return {props: {...props, cau}, durationInFrames: Math.max(1, dai)};
+  const khoang = ds.map((k) => ({id: k.id, ten: k.def.ten, ch: cau[k.i0].ch, tu: k.tu, den: k.den}));
+  return {props: {...props, cau, khoang}, durationInFrames: Math.max(1, dai)};
 };
 
 export const HoatHinh: React.FC<HoatHinhProps> = (p) => {
