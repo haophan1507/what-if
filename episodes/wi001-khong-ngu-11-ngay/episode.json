@@ -1,0 +1,7 @@
+{
+  "ma": "wi001",
+  "ten": "Nếu bạn không ngủ 11 ngày",
+  "voice": {"provider": "genmax", "model": "speech-2.8-hd", "voiceId": null, "language": "Vietnamese", "speed": 1.0, "tempo": 1.0},
+  "chapters": [{"n": 1, "ten": "Hai ngày đầu"}],
+  "soat": "mien"
+}

@@ -1,0 +1,155 @@
+#!/usr/bin/env node
+// Gen giọng hàng loạt qua API GenMax (https://genmax.io/docs).
+// Dùng: node scripts/gen-voice.mjs wi001 [--only 1,3] [--force] [--dry-run]
+//        [--speed 1.2] [--voice <voice_id>] [--provider minimax|elevenlabs|capcut] [--model <model_id>] [--lang Vietnamese]
+//        [--bo-qua-soat]
+// Chốt chặn: chỉ gen khi episode.json có "soat": "mien" hoặc thêm --bo-qua-soat. --dry-run chỉ cảnh báo rồi liệt kê tiếp.
+// Cài đặt giọng lấy theo thứ tự: tham số dòng lệnh > "voice" trong episode.json
+//   > VOICE_ID trong .env và mặc định (minimax, speech-2.8-hd, tốc độ 1.0).
+// Đọc episodes/<tập>/script/chNN.tts.txt, ghi episodes/<tập>/audio/chNN.mp3.
+// Ghi nhớ chữ + cài đặt của từng file trong voice-meta.json: chạy lại chỉ gen chương đã đổi (--force: gen lại hết,
+// --dry-run: chỉ liệt kê việc sẽ làm). File đã có mà chưa có meta (gen từ bản cũ) thì giữ nguyên.
+// Lỗi mạng/429/5xx được thử lại có chờ; file ghi dở không bị coi là đã xong.
+import {readdir, readFile, writeFile, mkdir, access, rename} from "node:fs/promises";
+import path from "node:path";
+import {duongTap, ROOT} from "./lib/paths.mjs";
+import {voiceHash, readVoiceMeta, writeVoiceMeta} from "./lib/voice.mjs";
+import {boMoc} from "./lib/moc-am.mjs";
+
+const API = "https://api.genmax.io";
+const POLL_EVERY_MS = 4000;
+const POLL_TIMEOUT_MS = 15 * 60 * 1000; // một chương quá lâu thì dừng, tránh treo vô hạn
+
+try { process.loadEnvFile(path.join(ROOT, ".env")); } catch {} // không có .env thì dùng biến môi trường
+
+const args = process.argv.slice(2);
+const tap = args[0]?.startsWith("--") ? undefined : args[0];
+const opt = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
+const force = args.includes("--force");
+const dryRun = args.includes("--dry-run");
+const only = opt("only")?.split(",").map(Number);
+if (!tap) { console.error("Dùng: node scripts/gen-voice.mjs <mã tập> [--speed 1.2] [--only 1,3] [--force] [--dry-run] [--bo-qua-soat]"); process.exit(1); }
+
+const E = duongTap(tap);
+const savedJson = JSON.parse(await readFile(path.join(E.goc, "episode.json"), "utf8"));
+// Chốt chặn phải đứng trước mọi lời gọi API.
+if (savedJson.soat !== "mien" && !args.includes("--bo-qua-soat")) {
+  console.error("Chưa gen giọng: kịch bản chưa soát. Thêm --bo-qua-soat nếu vẫn muốn gen.");
+  if (!dryRun) process.exit(1);
+}
+const saved = savedJson.voice ?? {};
+
+// "genmax" trong episode.json là tên dịch vụ; trường provider của API cần tên hãng giọng.
+const hang = opt("provider") ?? saved.provider ?? "minimax";
+const provider = hang === "genmax" ? "minimax" : hang;
+const model = opt("model") ?? saved.model ?? (provider === "minimax" ? "speech-2.8-hd" : undefined);
+const lang = opt("lang") ?? saved.language ?? (provider === "minimax" ? "Vietnamese" : "vi");
+const voice = opt("voice") || saved.voiceId || process.env.VOICE_ID;
+const speedGiven = opt("speed") ?? saved.speed;
+const speed = Number(speedGiven ?? 1.0);
+if (!Number.isFinite(speed) || speed <= 0) { console.error(`Tốc độ không hợp lệ: ${speedGiven}`); process.exit(1); }
+if (!voice) { console.error("Thiếu giọng: đặt VOICE_ID trong .env, hoặc voice.voiceId trong episode.json, hoặc --voice <id>"); process.exit(1); }
+const key = process.env.GENMAX_API_KEY;
+if (!key && !dryRun) { console.error("Thiếu GENMAX_API_KEY (đặt trong .env hoặc biến môi trường)"); process.exit(1); }
+if (speedGiven === undefined) console.warn("Chưa đặt tốc độ (voice.speed trong episode.json hoặc --speed): dùng 1.0");
+console.log(`Giọng: ${provider}${model ? ` / ${model}` : ""} / ${voice} / ${lang} / tốc độ ${speed}`);
+
+const settings = {provider, model, voice, speed, lang};
+const headers = {"xi-api-key": key, "Content-Type": "application/json"};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const exists = (p) => access(p).then(() => true, () => false);
+
+class HttpError extends Error {
+  constructor(what, status, body) { super(`${what} ${status}: ${body}`); this.status = status; }
+}
+const okJson = async (res, what) => {
+  if (!res.ok) throw new HttpError(what, res.status, await res.text());
+  return res.json();
+};
+// Thử lại có chờ gấp đôi (2s, 4s, 8s). retryable quyết định lỗi nào đáng thử lại.
+async function retry(what, fn, retryable, tries = 4) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i >= tries || !retryable(e)) throw e;
+      const wait = Math.min(2000 * 2 ** (i - 1), 30000);
+      console.log(`\n  ${what} lỗi (${String(e.message).slice(0, 120)}), thử lại sau ${wait / 1000}s (${i}/${tries - 1})`);
+      await sleep(wait);
+    }
+  }
+}
+// Đọc/tải: lỗi mạng, 429, 5xx thì thử lại. Lỗi 4xx khác là lỗi thật.
+const transient = (e) => !(e instanceof HttpError) || e.status === 429 || e.status >= 500;
+// Tạo tác vụ gen (tốn credit): chỉ thử lại khi chắc chưa tạo (429, 503, hoặc không kết nối được), tránh gen trùng và bị tính hai lần.
+const safeToRepost = (e) => (e instanceof HttpError ? e.status === 429 || e.status === 503 : e instanceof TypeError);
+
+async function genOne(text) {
+  const body = {text, provider, language_code: lang, voice_settings: {speed}};
+  if (model) body.model_id = model;
+  const {id} = await retry("POST", async () => okJson(
+    await fetch(`${API}/v1/text-to-speech/${encodeURIComponent(voice)}`, {method: "POST", headers, body: JSON.stringify(body)}), "POST"), safeToRepost);
+  const t0 = Date.now();
+  for (;;) {
+    if (Date.now() - t0 > POLL_TIMEOUT_MS) throw new Error(`Task ${id} chưa xong sau ${POLL_TIMEOUT_MS / 60000} phút. Kiểm tra lịch sử trên GenMax trước khi gen lại (tránh bị tính hai lần).`);
+    await sleep(POLL_EVERY_MS);
+    // GET /v1/history/{id} trả 401 (2026-11-20, khóa đúng); tra qua danh sách gần nhất thay thế.
+    const d = await retry("GET history", async () => {
+      const list = await okJson(await fetch(`${API}/v1/history?page_size=20`, {headers}), "GET history");
+      const t = list.tasks?.find((x) => x.id === id);
+      if (!t) throw new Error(`Task ${id} không có trong 20 tác vụ gần nhất`);
+      return t;
+    }, transient);
+    process.stdout.write(`  ${d.status} ${d.progress ?? ""}\r`);
+    if (d.status === "failed") throw new Error(`Task ${id} lỗi: ${d.error}`);
+    if (d.status === "completed") return {url: d.result.audio_url, credits: d.credits_deducted};
+  }
+}
+
+async function download(url) {
+  return retry("Tải audio", async () => {
+    const res = await fetch(url);
+    if (!res.ok) throw new HttpError("Tải audio", res.status, "");
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (!buf.length) throw new Error("Tải audio: file rỗng");
+    return buf;
+  }, transient);
+}
+
+const dir = path.dirname(E.script(1));
+const outDir = path.dirname(E.audio(1));
+await mkdir(outDir, {recursive: true});
+const files = (await readdir(dir)).filter((f) => /^ch\d+\.tts\.txt$/.test(f)).sort();
+if (!files.length) { console.error(`Không có file .tts.txt trong ${dir}`); process.exit(1); }
+
+const meta = readVoiceMeta(outDir);
+let todoChars = 0, todoFiles = 0;
+const jobs = [];
+for (const f of files) {
+  const n = Number(f.match(/\d+/)?.[0]);
+  if (only && !only.includes(n)) continue;
+  // mốc hiệu ứng [tên giây] không đọc (scripts/lib/moc-am.mjs)
+  jobs.push({name: f.replace(".tts.txt", ".mp3"), text: boMoc(await readFile(path.join(dir, f), "utf8"))});
+}
+for (const {name, text} of jobs) {
+  const out = path.join(outDir, name);
+  const hash = voiceHash(text, settings);
+
+  let why;
+  if (force) why = "--force";
+  else if (!(await exists(out))) why = "chưa có file";
+  else if (!meta[name]) { console.log(`${name}: đã có, chưa có meta (gen từ bản cũ), giữ nguyên; --force để gen lại`); continue; }
+  else if (meta[name].hash !== hash) why = "chữ hoặc cài đặt đã đổi";
+  else { console.log(`${name}: không đổi, bỏ qua`); continue; }
+
+  console.log(`${name}: ${text.length} ký tự, gen vì ${why}`);
+  todoChars += text.length; todoFiles++;
+  if (dryRun) continue;
+
+  const {url, credits} = await genOne(text);
+  const audio = await download(url);
+  await writeFile(`${out}.part`, audio); // ghi ra file tạm rồi đổi tên: file hỏng không bao giờ mang tên .mp3
+  await rename(`${out}.part`, out);
+  meta[name] = {hash, chars: text.length, ...settings, credits, at: new Date().toISOString()};
+  writeVoiceMeta(outDir, meta); // lưu sau từng chương: lỗi giữa chừng không mất tiến độ
+  console.log(`  -> ${out} (${credits} credit)`);
+}
+if (dryRun) console.log(`\n[dry-run] sẽ gen ${todoFiles} file, ${todoChars} ký tự. Không gọi API.`);
