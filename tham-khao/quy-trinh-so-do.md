@@ -10,7 +10,7 @@ một trợ lý, làm trong phiên, không trợ lý con, không lượt soát r
 | Độ dài | 196 giây, 45 câu, 65 nhịp, 7 cảnh | 149 giây, 38 câu, 38 nhịp, 7 cảnh |
 | Đạo cụ vẽ mới | 34 món (cả kho) | 2 món (tủ lạnh, bóng bầu dục) |
 | Mã cảnh | 673 dòng | 322 dòng |
-| Lượt trợ lý | 8 trợ lý con cho đạo cụ và cảnh, cộng các lượt soát | 1 (chính phiên làm việc) |
+| Lượt trợ lý | 8 trợ lý con cho đạo cụ và cảnh, cộng các lượt soát | 1 (chính phiên làm việc), cộng 1 lượt soát cuối cho cả nhánh quy trình (khoảng 231 nghìn token, 22 lượt gọi công cụ) |
 | Lệnh đã chạy để dựng | không ghi riêng; cả phần lặp lại khoảng 150 lượt gọi công cụ | 12 lệnh |
 | Ảnh phải xem | 3 bảng đo cộng ảnh khung lẻ (không ghi số) | 11 ảnh (7 bảng nhịp ở vòng đầu, 4 ở vòng hai) |
 | Vòng sửa hình | 1 vòng sửa và soát lại cho mỗi việc, rồi 2 đợt sửa theo góp ý người xem | 2 vòng (10 chỗ, rồi 2 chỗ) |
@@ -31,7 +31,7 @@ Hai cột cũng không cùng cách đếm (cột trái là tổng các trợ lý
 ## Quy trình còn hở ở đâu (đã vá trong lần này)
 
 - Sổ tay chưa nói cách vẽ đạo cụ mới và chưa có chữ ký của `The`, `BongThoai`, `Phang`, `GanDau`: phải mở mã ba lần. Đã thêm mục 8b vào `references/viet-canh.md`.
-- Bảng cảnh ghi sai vai cho "bạn" (`ban-toc-dung` thay vì `ban`), lệnh soát không bắt được vì cả hai tên đều hợp lệ. Trợ lý phát hiện khi đọc mã chương 1. Chưa vá bằng máy: cần một bảng "người trong truyện là vai nào" của từng tập.
+- Vai của "bạn" đổi giữa tập (từ 07:00 thứ Ba là `ban-toc-dung`), và điều này chỉ nằm trong một dòng chú thích của mã chương 1. Trợ lý dựng đã đổi nhầm sang `ban`; lượt soát cuối mới bắt được. Chưa vá bằng máy: cần một bảng "người trong truyện là vai nào, từ lúc nào" của từng tập.
 - Mười chỗ sửa ở vòng đầu đều là chữ hoặc đồ đè lên mặt, tay, mặt trăng. Sổ tay giờ có toạ độ chữ cho cận mặt, vị trí đèn và trăng của phố, và hai lỗi mới ở mục 9.
 - Lệnh `so-khung` lấy mẫu theo tỉ lệ độ dài phim nên báo oan khi phim dài thêm 0,13 giây. Đã sửa: bản lưu ghi lại mốc giây.
 - Bài thử danh mục đếm cứng 34 đạo cụ nên vỡ khi thêm món mới. Đã nới.
