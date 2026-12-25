@@ -1,6 +1,6 @@
 // Khuôn hình của một nhịp. Mỗi khuôn là một hàm ngắn để khai nhịp (dungNoi) và một component vẽ nó (DungNoi).
 import {Fragment, type FC, type ReactNode} from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, interpolate} from 'remotion';
 import {Chu, ConSo, NhanGoc, ThuocDo} from '../hinh/chu';
 import {Nhom} from '../hinh/co-so';
 import {clamp, ramp} from '../hinh/dong';
@@ -11,7 +11,7 @@ import {
   SanKhau, useNhip, veHinh, type ChiTiet, type DanCanh, type Hinh, type Nhip, type NhipNay, type NhipProps, type Them,
 } from './nhip';
 import {
-  dangAn, dauCuoiMay, huongChi, mocGiua, nhinTai, rongChu, tamMay, trongKhoang, tuTheTai, xTai, type NhipDaXep,
+  dangAn, dauCuoiMay, huongChi, mauChuTren, mocGiua, nhinTai, rongChu, tamMay, trongKhoang, tuTheTai, xTai, yChu, type NhipDaXep,
 } from './dien';
 import type {MocMay} from './may';
 
@@ -54,19 +54,22 @@ const THUOC = {x: 1404, y: 76, cach: 160};   // góc phải trên; thẻ thứ h
 const lopCua = (t: Them): LopVe =>
   t.loai === 'vat' ? t.lop ?? 'truoc' : t.loai === 'C' && t.lop !== 'man' ? 'truoc' : 'man';
 
-const veThem = (t: Them, thu: number, n: NhipNay) => {
+// Màu chữ khi người viết không khai. Bậc thềm và lớp học chỉ có ban ngày.
+const mauChuCua = ({nen, mau, gio}: DanCanh): string => {
+  if (nen === 'tron') return mauChuTren(mau ?? MAU.kem);
+  return gio === 'dem' && nen !== 'bac-them' && nen !== 'lop-hoc' ? MAU.trang : MAU.muc;
+};
+
+const veThem = (t: Them, thu: number, n: NhipNay, mauChu: string) => {
   const tu = 'tu' in t && t.tu !== undefined ? n.at(t.tu) : 0;
   if (n.khung < tu || ('den' in t && t.den !== undefined && n.khung >= n.at(t.den))) return null;
   const giay = (n.khung - tu) / n.fps;
   switch (t.loai) {
-    case 'chu': {
-      const mau = t.mau ?? (n.ds[n.k].dan.gio === 'dem' ? MAU.trang : MAU.muc);
-      return (
-        <Nhom x={t.x} y={t.y} s={ramp(giay, 0, 0.2)}>
-          <Chu chu={t.chu} x={0} y={0} co={t.co} mau={mau} net={900} can="middle" giua rongToiDa={rongChu(t.x, t.rong)} />
-        </Nhom>
-      );
-    }
+    case 'chu': return (
+      <Nhom x={t.x} y={yChu(t.y, t.co)} s={ramp(giay, 0, 0.2)}>
+        <Chu chu={t.chu} x={0} y={0} co={t.co} mau={t.mau ?? mauChu} net={900} can="middle" giua rongToiDa={rongChu(t.x, t.rong)} />
+      </Nhom>
+    );
     case 'nhan': return <NhanGoc nhan={t.nhan} giaTri={t.giaTri} t={giay} />;
     case 'thuoc': return <ThuocDo x={t.x ?? THUOC.x} y={t.y ?? THUOC.y + thu * THUOC.cach} ten={t.nhan} phanTram={n.gt(t.phanTram)} />;
     case 'vat': return veHinh(t.C, n);
@@ -74,11 +77,13 @@ const veThem = (t: Them, thu: number, n: NhipNay) => {
   }
 };
 
-export const LopThem: FC<{them?: Them[]; lop: LopVe}> = ({them = [], lop}) => {
+// mauChu: màu mặc định của 'chu'; bỏ trống thì theo bối cảnh của dàn cảnh.
+export const LopThem: FC<{them?: Them[]; lop: LopVe; mauChu?: string}> = ({them = [], lop, mauChu}) => {
   const n = useNhip();
+  const mau = mauChu ?? mauChuCua(n.ds[n.k].dan);
   const thuoc = them.filter((t) => t.loai === 'thuoc');
   return them.map((t, i) => (lopCua(t) === lop
-    ? <Fragment key={i}>{veThem(t, t.loai === 'thuoc' ? thuoc.indexOf(t) : 0, n)}</Fragment> : null));
+    ? <Fragment key={i}>{veThem(t, t.loai === 'thuoc' ? thuoc.indexOf(t) : 0, n, mau)}</Fragment> : null));
 };
 
 // ---------------------------------------------------------------- máy quay
@@ -126,9 +131,18 @@ const mayCua = (n: NhipNay): MocMay[] => {
 };
 
 // ---------------------------------------------------------------- khuôn
-const LopMan: FC<{them?: Them[]}> = ({them}) => (
-  <AbsoluteFill><KhungHinh><LopThem them={them} lop="man" /></KhungHinh></AbsoluteFill>
-);
+// Lớp đứng yên trên màn hình, mờ vào 10 khung và mờ ra 12 khung cùng lúc với Canh.
+const LopMan: FC<{them?: Them[]; mo: [boolean, boolean]; mauChu?: string}> = ({them, mo, mauChu}) => {
+  const {khung, dur} = useNhip();
+  const kep = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+  const vao = mo[0] ? interpolate(khung, [0, 10], [0, 1], kep) : 1;
+  const ra = mo[1] ? interpolate(khung, [dur - 12, dur], [1, 0], kep) : 1;
+  return (
+    <AbsoluteFill style={{opacity: Math.min(vao, ra)}}>
+      <KhungHinh><LopThem them={them} lop="man" mauChu={mauChu} /></KhungHinh>
+    </AbsoluteFill>
+  );
+};
 
 const CoNguoi: FC<NhipProps> = ({dan, nhip, mo}) => {
   const n = useNhip();
@@ -141,7 +155,7 @@ const CoNguoi: FC<NhipProps> = ({dan, nhip, mo}) => {
         {veHinh(dan.che, n)}
         <LopThem them={nhip.them} lop="truoc" />
       </SanKhau>
-      <LopMan them={nhip.them} />
+      <LopMan them={nhip.them} mo={mo} />
     </>
   );
 };
@@ -154,14 +168,14 @@ const NenTron: FC<Pick<NhipProps, 'nhip' | 'mo'> & {mau: string; children: React
       {children}
       <LopThem them={nhip.them} lop="truoc" />
     </SanKhau>
-    <LopMan them={nhip.them} />
+    <LopMan them={nhip.them} mo={mo} mauChu={mauChuTren(mau)} />
   </>
 );
 
 type Khai = Omit<Nhip, 'may' | 'C' | 'vang'>;
 type KhaiVat = Omit<Khai, 'nguoi'>;
 
-// Người đứng trong khung rộng. Không khai phong, tam thì máy trôi chậm 1 → 1,06 rồi 1,06 → 1, nối liền qua các nhịp.
+// Người đứng trong khung rộng. Không khai phong, tam thì máy nối tiếp khung của nhịp trước và trôi chậm 0,06; nhịp mở đầu 1 → 1,06.
 export const dungNoi = ({phong, tam, ...o}: Khai & {phong?: [number, number]; tam?: [number, number]}): Nhip =>
   ({...o, may: {phong, tam}, C: CoNguoi});
 
@@ -180,13 +194,14 @@ export const canVat = (
   C: ({nhip, mo}) => <NenTron nhip={nhip} mo={mo} mau={nen}><VatNay vat={vat} /></NenTron>,
 });
 
-const SoNay: FC<{so: string; nhan?: string; mau: string}> = (p) => {
+// ConSo tự phủ một nền kín khung; để trong suốt, vì sân khấu đã tô nền và `them` lớp 'sau' nằm giữa nền và con số.
+const SoNay: FC<{so: string; nhan?: string}> = (p) => {
   const {khung, fps} = useNhip();
-  return <ConSo so={p.so} ghiChu={p.nhan} mau={p.mau} t={khung / fps} />;
+  return <ConSo so={p.so} ghiChu={p.nhan} mau="none" t={khung / fps} />;
 };
 
 // Màn con số lớn; chữ màu trắng nên mau phải đậm.
 export const conSo = ({so, nhan, mau = MAU.do, ...o}: KhaiVat & {so: string; nhan?: string; mau?: string}): Nhip => ({
   ...o, vang: true, may: [[0, 1, 960, 540]],
-  C: ({nhip, mo}) => <NenTron nhip={nhip} mo={mo} mau={mau}><SoNay so={so} nhan={nhan} mau={mau} /></NenTron>,
+  C: ({nhip, mo}) => <NenTron nhip={nhip} mo={mo} mau={mau}><SoNay so={so} nhan={nhan} /></NenTron>,
 });

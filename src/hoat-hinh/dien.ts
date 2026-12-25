@@ -2,6 +2,7 @@
 // File này không có JSX để `node --test` nhập thẳng được. Kiểu của dàn cảnh và nhịp nằm ở nhip.tsx.
 import {tinhKhuyu, type Diem} from '../hinh/nguoi/khuyu.ts';
 import type {DangTay, Tay} from '../hinh/nguoi/kieu.ts';
+import {MAU} from '../hinh/mau.ts';
 import {DU, YOUTUBE} from '../types.ts';
 import {timCau, type Ctx} from './cau.ts';
 import {GIUA_X, GIUA_Y, lopTai, mayTai, type May, type MocMay} from './may.ts';
@@ -21,11 +22,16 @@ const loiNhip = (id: number, n: Nhip, loi: string): never => {
 };
 
 const timTrongNhip = (c: Ctx, n: Nhip, neo: string, tu: number): number => {
+  let i: number;
   try {
-    return timCau(c.cau, neo, tu);
+    i = timCau(c.cau, neo, tu);
   } catch (loi) {
     return loiNhip(c.id, n, (loi as Error).message);
   }
+  if (Math.round(c.cau[i].start * c.fps) >= c.tu + c.dur) {
+    loiNhip(c.id, n, `"${neo}" khớp câu "${c.cau[i].text}", bắt đầu khi đã hết cảnh. Muốn tới hết câu trước thì dùng {e: '…'}`);
+  }
+  return i;
 };
 
 // Khung hình tính từ đầu nhịp
@@ -86,9 +92,17 @@ const ketNhip = (c: Ctx, d: NhipDaXep): DanCanh => {
   return {...d.dan, nguoi};
 };
 
-// Tính thử mọi Tg khai trong nhịp, để neo sai lộ ra ngay từ khung đầu của cảnh.
+// Soát người được cận mặt, chỗ đặt chữ, và tính thử mọi Tg khai trong nhịp, để lỗi lộ ra ngay từ khung đầu của cảnh.
 // Tg nằm trong hàm vẽ (Hinh, C) thì không thấy được ở đây, chỉ báo lỗi khi vẽ tới.
-const soatNeo = (c: Ctx, d: NhipDaXep) => {
+const soatNhip = (c: Ctx, d: NhipDaXep) => {
+  const {may} = d.nhip;
+  // scripts/ cũng gọi xepNhip với nhịp đọc từ chữ, không có may.
+  if (may && !Array.isArray(may) && 'mat' in may) {
+    if (!(may.mat in d.dan.nguoi)) {
+      loiNhip(c.id, d.nhip, `cận mặt "${may.mat}" nhưng dàn cảnh chỉ có ${Object.keys(d.dan.nguoi).join(', ')}`);
+    }
+    if (dangAn(d, may.mat)) loiNhip(c.id, d.nhip, `cận mặt "${may.mat}" nhưng người này đang ẩn`);
+  }
   const tgs: Tg[] = [];
   for (const [ten, st] of Object.entries(d.dan.nguoi)) {
     const ct: ChiTiet = d.nhip.nguoi?.[ten] ?? {};
@@ -102,6 +116,13 @@ const soatNeo = (c: Ctx, d: NhipDaXep) => {
   for (const t of d.nhip.them ?? []) {
     if ('tu' in t && t.tu !== undefined) tgs.push(t.tu);
     if ('den' in t && t.den !== undefined) tgs.push(t.den);
+    if (t.loai === 'chu') {
+      try {
+        rongChu(t.x, t.rong);
+      } catch (loi) {
+        loiNhip(c.id, d.nhip, `"${t.chu}": ${(loi as Error).message}`);
+      }
+    }
     if (t.loai === 'thuoc') tgs.push(...t.phanTram.map((m) => m[0]));
   }
   for (const tg of tgs) khungTai(c, d, tg);
@@ -122,7 +143,7 @@ export const xepNhip = (c: Ctx, dan: DanCanh, nhip: Nhip[]): NhipDaXep[] => {
     const dur = (k + 1 < nhip.length ? tu[k + 1] : c.dur) - tu[k];
     if (dur <= 0) loiNhip(c.id, n, `dài ${dur} khung. Neo của nhịp sau phải muộn hơn, và mọi nhịp phải bắt đầu trước khi hết cảnh`);
     const d: NhipDaXep = {nhip: n, dan: apDoi(hienTai, n), i0: i0[k], tu: tu[k], dur};
-    soatNeo(c, d);
+    soatNhip(c, d);
     ds.push(d);
     hienTai = ketNhip(c, d);
   });
@@ -242,15 +263,19 @@ const DU_PHONG = 0.5;   // chừa nửa đơn vị cho sai số làm tròn
 const doiToiDa = (s: number, giua: number) =>
   Math.max(0, Math.min(...LOP.map((d) => (giua + DU - giua / lopTai({s, x: 0, y: 0}, d).s) / d)) - DU_PHONG);
 
+const kepMay = ({s, x, y}: May): May => {
+  const kep = (v: number, giua: number) => {
+    const xa = doiToiDa(s, giua);
+    return Math.max(-xa, Math.min(xa, v));
+  };
+  return {s, x: kep(x, GIUA_X), y: kep(y, GIUA_Y)};
+};
+
 // Máy ở độ phóng s nhắm vào một điểm của cảnh, kẹp trong giới hạn bối cảnh.
 // ro: tâm do người viết đặt, đưa hẳn vào giữa khung; không thì chỉ kéo nhẹ, phóng càng lớn kéo càng nhiều, từ 1,3 là hẳn giữa.
 const nhamMay = (s: number, [x, y]: Diem, ro: boolean): May => {
   const keo = ro ? 1 : Math.min(1, Math.max(0, s - 1) / 0.3);
-  const doi = (lech: number, giua: number) => {
-    const xa = doiToiDa(s, giua);
-    return Math.max(-xa, Math.min(xa, lech * keo));
-  };
-  return {s, x: doi(x - GIUA_X, GIUA_X), y: doi(y - GIUA_Y, GIUA_Y)};
+  return kepMay({s, x: (x - GIUA_X) * keo, y: (y - GIUA_Y) * keo});
 };
 
 // Mốc máy ở tiến độ p (0..1) trên đường từ a tới b. Trả về một mốc cho đúng khung đang vẽ, vì nội suy tâm của MocMay
@@ -267,10 +292,11 @@ export const mocGiua = (a: May, b: May, p: number): MocMay => {
 export const tamMay = (phong: [number, number], diem0: Diem, diem1: Diem, p: number, ro: boolean): MocMay =>
   mocGiua(nhamMay(phong[0], diem0, ro), nhamMay(phong[1], diem1, ro), p);
 
-const PHONG: [number, number] = [1, 1.06];
+const TROI = 0.06;   // độ phóng thay đổi trong một nhịp mặc định
 
 // Máy ở đầu và cuối một nhịp khung rộng. Nhịp không khai phong, tam thì đi tiếp từ khung cuối của nhịp khung rộng liền trước
-// rồi trôi theo chiều ngược lại; khai một trong hai, hoặc đứng sau cận mặt, cận vật, màn con số, thì mở khung mới.
+// giữ nguyên độ phóng và chỗ nhắm, chỉ trôi thêm TROI: ra nếu đang phóng từ 1,06 trở lên, vào nếu chưa tới.
+// Khai một trong hai, hoặc đứng sau cận mặt, cận vật, màn con số, thì mở khung mới.
 // diemNhin: điểm nhìn mặc định của một nhịp ở khung f, độ phóng s.
 export const dauCuoiMay = (
   ds: NhipDaXep[], k: number, diemNhin: (d: NhipDaXep, f: number, s: number) => Diem,
@@ -284,9 +310,10 @@ export const dauCuoiMay = (
   const truoc = ds[k - 1]?.nhip;
   if (!phong && !tam && truoc && !truoc.vang && !('mat' in truoc.may)) {
     const dau = dauCuoiMay(ds, k - 1, diemNhin)[1];
-    return [dau, nham(dau.s > (PHONG[0] + PHONG[1]) / 2 ? PHONG[0] : PHONG[1], d.dur)];
+    const s = dau.s >= 1 + TROI - 1e-6 ? Math.max(1, dau.s - TROI) : dau.s + TROI;
+    return [dau, kepMay({...dau, s})];
   }
-  const [s0, s1] = phong ?? PHONG;
+  const [s0, s1] = phong ?? [1, 1 + TROI];
   return [nham(s0, 0), nham(s1, d.dur)];
 };
 
@@ -298,4 +325,17 @@ export const rongChu = (x: number, rong = Infinity): number => {
   const vua = 2 * Math.min(x - LE, YOUTUBE.width - LE - x);
   if (vua <= 0) throw new Error(`Chữ đặt ở x = ${x}, ngoài lề an toàn (${LE} đến ${YOUTUBE.width - LE})`);
   return Math.min(rong, vua);
+};
+
+// Tâm dọc của dòng chữ cỡ co, kẹp để dấu trên chữ hoa và chân chữ không ra khỏi khung.
+export const yChu = (y: number, co: number): number =>
+  Math.max(co * 0.8, Math.min(YOUTUBE.height - co * 0.6, y));
+
+// Mực trên nền sáng, trắng trên nền đậm. nen: #RGB hoặc #RRGGBB; dạng khác thì dùng mực.
+export const mauChuTren = (nen: string): string => {
+  const hex = /^#[\da-f]{3}$/i.test(nen) ? nen.replace(/[\da-f]/gi, '$&$&') : nen;
+  const so = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})/i.exec(hex);
+  if (!so) return MAU.muc;
+  const [r, g, b] = so.slice(1).map((v) => (parseInt(v, 16) / 255) ** 2.2);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? MAU.muc : MAU.trang;
 };

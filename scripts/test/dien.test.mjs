@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, nhinTai, rongChu, tamMay, tuTheTai, xepNhip, xTai,
+  DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, mauChuTren, mocGiua, nhinTai, rongChu, tamMay, tuTheTai, xepNhip, xTai, yChu,
 } from '../../src/hoat-hinh/dien.ts';
 import {kiemMay, mayTai} from '../../src/hoat-hinh/may.ts';
 
@@ -161,4 +161,45 @@ test('máy mặc định nối liền qua chỗ cắt và đổi chiều; khai p
   const cat = xepNhip(C, DAN, [N('Câu một', md), N('Câu hai', {may: {phong: [1.2, 1.3]}}), N('Câu ba', {vang: true}), N('Câu ba', {lech: 1, ...md})]);
   assert.equal(dauCuoiMay(cat, 1, giua)[0].s, 1.2);
   assert.equal(dauCuoiMay(cat, 3, giua)[0].s, 1);   // sau nhịp không người thì mở khung mới
+});
+
+test('nhịp mặc định sau khung chặt: giữ độ phóng và chỗ nhắm, chỉ trôi 0,06', () => {
+  const giua = () => [700, 600];
+  const sau = (may) => dauCuoiMay(xepNhip(C, DAN, [N('Câu một', {may}), N('Câu hai', {may: {}})]), 1, giua);
+  for (const [may, s] of [[{phong: [1, 1.4]}, 1.4], [{phong: [1.4, 1.4]}, 1.4], [{phong: [2, 2.2], tam: [1200, 400]}, 2.2]]) {
+    const [a, b] = sau(may);
+    gan(a.s, s); gan(b.s, s - 0.06); gan(b.x, a.x); gan(b.y, a.y);
+  }
+  gan(sau({phong: [1, 1.03]})[1].s, 1.09);
+  gan(sau({phong: [1, 1.06]})[1].s, 1);
+});
+test('trôi về phóng nhỏ hơn mà chỗ nhắm vượt giới hạn thì kẹp', () => {
+  const ds = xepNhip(C, DAN, [N('Câu một', {may: {phong: [1.1, 1.1], tam: [0, 0]}}), N('Câu hai', {may: {}})]);
+  const [a, b] = dauCuoiMay(ds, 1, () => [960, 540]);
+  assert.ok(Math.abs(b.x) < Math.abs(a.x));
+  for (let p = 0; p <= 1; p += 0.05) kiemMay([mocGiua(a, b, p)], [0.75, 0.9, 1, 1.25]);
+});
+test('chữ không chạm mép trên, dưới; ở giữa thì giữ nguyên', () => {
+  assert.equal(yChu(540, 100), 540);
+  assert.ok(yChu(10, 100) >= 60 && yChu(1075, 100) <= 1030);
+});
+test('chữ đặt ngoài lề ngang bị báo khi xếp, nêu cảnh và nhịp', () => {
+  assert.throws(() => xepNhip(C, DAN, [N('Câu một', {them: [{loai: 'chu', chu: 'A', tu: 0, x: 40, y: 200, co: 50}]})]),
+    /Cảnh 4, nhịp "nhip Câu một".*lề/);
+});
+test('cận mặt người lạ hoặc đang ẩn thì báo khi xếp', () => {
+  assert.throws(() => xepNhip(C, DAN, [N('Câu một', {may: {mat: 'z'}})]), /Cảnh 4, nhịp "nhip Câu một".*"z"/);
+  assert.throws(() => xepNhip(C, DAN, [N('Câu một', {may: {mat: 'a'}, doi: {a: {an: true}}})]), /Cảnh 4.*"a".*ẩn/);
+});
+test('neo vào câu bắt đầu từ lúc hết cảnh trở đi thì báo lỗi', () => {
+  const ngan = {...C, dur: 180};   // cảnh hết đúng lúc câu ba bắt đầu
+  assert.throws(() => xepNhip(ngan, DAN, [N('Câu một', {nguoi: {a: {noi: [[0, 'Câu ba']]}}})]), /Cảnh 4.*"Câu ba".*hết cảnh/);
+  assert.throws(() => xepNhip(ngan, DAN, [N('Câu một'), N('Câu ba')]), /Cảnh 4, nhịp "nhip Câu ba".*hết cảnh/);
+  assert.doesNotThrow(() => xepNhip(ngan, DAN, [N('Câu một', {nguoi: {a: {noi: [[0, {e: 'Câu hai'}]]}}})]));
+});
+test('màu chữ theo độ sáng của nền', () => {
+  assert.equal(mauChuTren('#FFFAE3'), mauChuTren('#2DC9B3'));
+  assert.equal(mauChuTren('#fff'), mauChuTren('#FFFFFF'));
+  assert.equal(mauChuTren('#AD3131'), '#FFFFFF');
+  assert.equal(mauChuTren('#0D0C2B'), '#FFFFFF');
 });
