@@ -16,8 +16,8 @@ const BANG = `## Chương 2
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 1 | dungNoi | pho dem | randy, ban-than | bien-bao | 03:00 | Randy vẫy tay chào tấm biển báo trên phố |
-| 2 | canMat | pho dem | randy | - | | Mắt thâm quầng |
+| 1 | dungNoi | pho dem | hoc-sinh-1, ban-than | bien-bao | 03:00 | Cậu học sinh vẫy tay chào tấm biển báo trên phố |
+| 2 | canMat | pho dem | hoc-sinh-1 | - | | Mắt thâm quầng |
 | 3 | canVat | - | - | to-lich, +may-dem | NGÀY 11 | Lịch lật |
 | 3 | conSo | - | - | - | 264 GIỜ; = 11 NGÀY | Con số |
 
@@ -40,12 +40,12 @@ test('khung cảnh: mỗi dòng bảng thành một nhịp, neo khớp đúng m�
 
 test('khung cảnh: nhịp thứ hai của cùng một câu có lech, tên nhịp tối đa bốn từ', () => {
   assert.match(ma, /conSo\(\{neo: 'Và cậu sẽ còn', lech: \d+(\.\d)?, ten: 'con số', so: '264 GIỜ', nhan: '= 11 NGÀY'/);
-  assert.match(ma, /ten: 'randy vẫy tay chào'/);
+  assert.match(ma, /ten: 'cậu học sinh vẫy'/);
 });
 
 test('khung cảnh: có dấu cảnh, dàn cảnh, dấu CHUA_DIEN, danh sách cảnh và nhập sẵn đạo cụ', () => {
   assert.match(ma, /\/\/ @@canh 8\nconst DAN8: DanCanh = \{nen: 'pho', gio: 'dem', y: 866, s: 1\.2,/);
-  assert.match(ma, /randy: \{vai: 'randy', x: \d+, nhin: 1\}, banThan: \{vai: 'ban-than', x: \d+, nhin: -1\}/);
+  assert.match(ma, /hocSinh1: \{vai: 'hoc-sinh-1', x: \d+, nhin: 1\}, banThan: \{vai: 'ban-than', x: \d+, nhin: -1\}/);
   assert.match(ma, /const DAN9: DanCanh = \{nen: 'phong-ngu', y: 1010,/);
   assert.equal(ma.match(/\/\* CHUA_DIEN \*\//g).length, 4);
   assert.match(ma, /import \{BienBao\} from '..\/..\/hinh\/do\/do-pho';/);

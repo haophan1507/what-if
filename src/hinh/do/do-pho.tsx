@@ -53,7 +53,7 @@ const batGiac = (r: number) => `M${Array.from({length: 8}, (_, i) => {
 }).join('L')}Z`;
 
 // Gốc: chỗ nắm trên cán. Biển rộng 222, tâm biển ở y = -196; cán thò xuống dưới tay 44.
-export const BienCam: React.FC<DoProps & {chu1?: string; chu2?: string}> = ({x, y, s, xoay, chu1 = 'ĐỪNG', chu2 = 'LÀM THỬ'}) => (
+export const BienCam: React.FC<DoProps & {chu1?: string; chu2?: string}> = ({x, y, s, xoay, chu1 = 'CẤM', chu2 = ''}) => (
   <Nhom x={x} y={y} s={s} xoay={xoay}>
     <Hop x={-9} y={-120} w={18} h={164} mau={MAU.go} r={7} />
     <Hop x={1} y={-120} w={8} h={164} mau={BONG} r={4} />
@@ -62,8 +62,8 @@ export const BienCam: React.FC<DoProps & {chu1?: string; chu2?: string}> = ({x, 
       <Duong d={batGiac(120)} mau={MAU.trang} />
       <Duong d={batGiac(109)} mau="#D62A40" />
       <Duong d="M-100.7 -41.7L-41.7 -100.7H41.7L-100.7 41.7Z" mau={SANG} />
-      <Chu chu={chu1} x={0} y={-26} co={56} net={900} mau={MAU.trang} can="middle" rongToiDa={176} giua />
-      <Chu chu={chu2} x={0} y={34} co={56} net={900} mau={MAU.trang} can="middle" rongToiDa={184} giua />
+      <Chu chu={chu1} x={0} y={chu2 ? -26 : 4} co={chu2 ? 56 : 72} net={900} mau={MAU.trang} can="middle" rongToiDa={176} giua />
+      {chu2 ? <Chu chu={chu2} x={0} y={34} co={56} net={900} mau={MAU.trang} can="middle" rongToiDa={184} giua /> : null}
     </Nhom>
   </Nhom>
 );
@@ -72,9 +72,9 @@ const BANH = 48;
 const DUOI_XE = -312;
 
 // Gốc: giữa hai bánh, trên mặt đường. Dài 630, cao 258, đầu xe quay sang phải.
-// quang: quãng xe đã đi (đơn vị hình), chỉ để quay bánh. thuoc: chiều dài thước dây kéo ra sau đuôi xe (đơn vị hình), từ 240 trở lên thì hiện chữ.
+// quang: quãng xe đã đi (đơn vị hình), chỉ để quay bánh. thuoc: chiều dài thước dây kéo ra sau đuôi xe (đơn vị hình), từ 240 trở lên thì hiện chu (số đo ghi trên thước), nếu có.
 export const XeHoi: React.FC<DoProps & {quang?: number; thuoc?: number; chu?: string; mau?: string}> = ({
-  x, y, s, xoay, quang = 0, thuoc = 0, chu = '50 M', mau = MAU.doTuoi,
+  x, y, s, xoay, quang = 0, thuoc = 0, chu = '', mau = MAU.doTuoi,
 }) => (
   <Nhom x={x} y={y} s={s} xoay={xoay}>
     {thuoc > 0 ? (
@@ -85,7 +85,7 @@ export const XeHoi: React.FC<DoProps & {quang?: number; thuoc?: number; chu?: st
           <Hop key={i} x={-(i + 1) * 30} y={0} w={5} h={i % 5 === 4 ? 30 : 17} mau={MAU.nauToi} />
         ))}
         <Hop x={-thuoc - 12} y={-14} w={14} h={76} mau={COT} r={4} />
-        {thuoc >= 240 ? (
+        {thuoc >= 240 && chu ? (
           <Nhom x={-thuoc / 2} y={24}>
             <Hop x={-86} y={-37} w={172} h={74} mau={MAU.trang} r={12} />
             <Chu chu={chu} x={0} y={0} co={52} net={900} mau={MAU.do} can="middle" rongToiDa={148} giua />

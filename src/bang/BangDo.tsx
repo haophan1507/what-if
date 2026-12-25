@@ -3,7 +3,7 @@ import type {ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Hop, Nhom} from '../hinh/co-so';
 import {CocCaPhe, Khoai, LyNuoc} from '../hinh/do/do-an-uong';
-import {BanTayLon, BongLa, CanhCua, SongBuonNgu} from '../hinh/do/do-canh-lon';
+import {BanTayLon, BongLa, CanhCua, SongDang} from '../hinh/do/do-canh-lon';
 import {DongHoBamGio, DongHoCat} from '../hinh/do/do-dong-ho';
 import {AoChoang} from '../hinh/do/do-gia-dung';
 import {CHO_CAT, DauCat, LuoiThatNut} from '../hinh/do/do-minh-hoa';
@@ -26,8 +26,8 @@ const TRANG: O[][] = [
     {ten: 'Biển báo', do: 'bien-bao', s: 0.4, mon: [{x: -20, y: 78}, {x: 142, y: 78, bongNguoi: 1}]},
     {ten: 'Tờ lịch lật', do: 'to-lich', s: 0.6, mon: [{x: -90, y: 10, ngay: 4}, {x: 90, y: 10, ngay: 10.3}]},
     {ten: 'Biển cấm', do: 'bien-cam', s: 0.74, mon: [{x: 0, y: 100}]},
-    {ten: 'Sổ kỷ lục có khóa', do: 'so-ky-luc', s: 0.43, mon: [{x: -14, y: 66, mo: 1}, {x: 114, y: 66, khoa: 1}]},
-    {ten: 'Bản đồ nước Mỹ', do: 'ban-do-my', s: 0.36, mon: [{x: -56, y: -68, ghim: 0.4}, {x: 56, y: 68, ghim: 1}]},
+    {ten: 'Cuốn sổ có khóa', do: 'so-ky-luc', s: 0.43, mon: [{x: -14, y: 66, mo: 1}, {x: 114, y: 66, khoa: 1}]},
+    {ten: 'Bản đồ thế giới', do: 'ban-do', s: 0.36, mon: [{x: -56, y: -68}, {x: 56, y: 68, ghim: 1, kinh: 106, vi: 16, chu: 'VIỆT NAM'}]},
     {ten: 'Núi lửa phun bọt', do: 'nui-lua', s: 0.56, mon: [{x: -90, y: 104, phun: 0.3}, {x: 90, y: 104, phun: 1}]},
     {ten: 'Gối', do: 'goi', s: 0.52, mon: [{x: -88, y: -32, gach: 1}, {x: 88, y: -30, mat: 'buon', nhin: -1}, {x: 0, y: 128, mat: 'doNo'}]},
     {ten: 'Đèn rọi', do: 'den-roi', s: 0.3, nen: TOI, mon: [{x: -90, y: 116, mo: 0.4}, {x: 90, y: 116, mo: 1}]},
@@ -37,18 +37,18 @@ const TRANG: O[][] = [
     {ten: 'Cốc cà phê', do: 'coc-ca-phe', s: 0.9, mon: [{x: -160, y: 50, hoi: 0.3}, {x: 24, y: 50, hoi: 1}]},
     {ten: 'Chuông, hạt cà phê bịt', do: 'chuong', s: 0.66, mon: [{x: -84, y: 90, rung: 1}, {x: 92, y: 90, rung: 1, bit: 1}]},
     {ten: 'Ly nước', do: 'ly-nuoc', s: 1.1, mon: [{x: -70, y: 6, muc: 0.3}, {x: 70, y: 6, muc: 0.9}]},
-    {ten: 'Kim đo', do: 'kim-do', s: 0.53, mon: [{x: -89, y: 0, muc: 0.4}, {x: 89, y: 0, muc: 0.8, giaTri: '0,1%'}]},
+    {ten: 'Kim đo', do: 'kim-do', s: 0.53, mon: [{x: -89, y: 0}, {x: 89, y: 0, muc: 0.8, giaTri: '80%', nhan1: 'MỨC', nhan2: 'ĐÃ ĐẦY'}]},
   ],
   [
     {ten: 'Bộ não', do: 'nao', s: 0.5, mon: [{x: -92, y: -64, bat: 0}, {x: 92, y: -64, camXuc: 1}, {x: -14, y: 74, daoDien: true}]},
     {ten: 'Công tắc', do: 'cong-tac', s: 0.95, mon: [{x: -88, y: 0, bat: 0}, {x: 88, y: 0, bat: 1}]},
-    {ten: 'Xe hơi, thước dây', do: 'xe-hoi', s: 0.3, mon: [{x: 0, y: -28}, {x: 72, y: 104, thuoc: 420}]},
-    {ten: 'Biểu đồ buồn ngủ', do: 'bieu-do', s: 0.28, mon: [{x: 0, y: -8, muc: 0.4}, {x: 0, y: 134, muc: 1}]},
+    {ten: 'Xe hơi, thước dây', do: 'xe-hoi', s: 0.3, mon: [{x: 0, y: -28}, {x: 72, y: 104, thuoc: 420, chu: '50 M'}]},
+    {ten: 'Biểu đồ', do: 'bieu-do', s: 0.28, mon: [{x: 0, y: -8}, {x: 0, y: 134, muc: 1, nhan: 'NHIỆT ĐỘ', chu: 'ĐỈNH', diem: [[0, 0.2], [0.4, 0.9], [0.7, 0.3], [1, 0.6]]}]},
     {ten: 'Khoai tây', do: 'khoai', s: 0.8, mon: [{x: -78, y: 112}, {x: 82, y: -20, kieu: 'mieng'}, {x: 82, y: 104, kieu: 'mieng', can: 1}]},
     {ten: 'Tivi cũ', do: 'tivi', s: 0.47, mon: [{x: -90, y: 90, bat: 1, nhieu: 0.8}, {x: 90, y: 90, bat: 0}]},
     {ten: 'Ghế', do: 'ghe', s: 0.5, mon: [{x: -112, y: 118, buoc: 0.4}, {x: -14, y: 118, huytSao: true}, {x: 112, y: 118, kieu: 'daoDien'}]},
     {ten: 'Chậu cây', do: 'chau-cay', s: 0.66, mon: [{x: -92, y: 112}, {x: 60, y: 112, lac: 1}]},
-    {ten: 'Thanh tiến độ', do: 'thanh-tien-do', s: 0.38, mon: [{x: 0, y: -56, so: 2}, {x: 0, y: 56, so: 7.5}]},
+    {ten: 'Thanh tiến độ', do: 'thanh-tien-do', s: 0.38, mon: [{x: 0, y: -56}, {x: 0, y: 56, so: 4.5, tong: 7, nhan: 'ĐÃ ĐI', donVi: 'NGÀY'}]},
   ],
   [
     {ten: 'Bàn tay lớn', do: 'ban-tay-lon', s: 0.36, mon: [{x: -98, y: 96, mo: 0}, {x: 78, y: 96, mo: 1}]},
@@ -112,10 +112,10 @@ export const BangDo: React.FC<{trang: 1 | 2 | 3}> = ({trang}) => {
         <>
           {/* Khung con giữ tỉ lệ khung hình, chỉ cắt bớt hai bên cho vừa ô. */}
           {[0.43, 0.6].map((muc, k) => (
-            <OBang key={muc} i={8 + k} ten={k ? 'Sóng ngập đầu' : 'Sóng buồn ngủ'}>
+            <OBang key={muc} i={8 + k} ten={k ? 'Sóng ngập đầu' : 'Sóng dâng'}>
               <Nhom x={0} y={-CAO / 2} s={CAO / 1080}>
                 <Nguoi vai="ban" ao="doNgu" x={0} y={1010} s={1.4} t={t} may="lo" />
-                <SongBuonNgu x={-960} y={0} t={t} muc={muc} />
+                <SongDang x={-960} y={0} t={t} muc={muc} />
               </Nhom>
             </OBang>
           ))}

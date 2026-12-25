@@ -7,7 +7,7 @@ import {BONG, MAU, SANG} from '../mau';
 import type {DoProps} from './chung';
 
 // Gốc: giữa mép dưới. Rộng 260, cao 172; kiểu 'doNo' đội mũ nên cao 244.
-// mat: 'khong' là gối thường; 'buon' rơm rớm; 'doNo' là người thu nợ. nhin: hướng mắt. gach: 0 đến 1, dấu gạch chéo đỏ.
+// mat: 'khong' là gối thường; 'buon' rơm rớm; 'doNo' là gối đội mũ, vẻ nghiêm. nhin: hướng mắt. gach: 0 đến 1, dấu gạch chéo đỏ.
 export const Goi: React.FC<DoProps & {mat?: 'khong' | 'buon' | 'doNo'; nhin?: -1 | 1; gach?: number}> = ({
   x, y, s, xoay, t = 0, mat = 'khong', nhin = 1, gach = 0,
 }) => {

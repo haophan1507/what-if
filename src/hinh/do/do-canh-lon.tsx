@@ -1,4 +1,4 @@
-// Đồ cỡ lớn của cảnh: bàn tay từ trên khung, sóng buồn ngủ, mặt trời mọc, cửa, bóng người lạ.
+// Đồ cỡ lớn của cảnh: bàn tay từ trên khung, sóng dâng, mặt trời mọc, cửa, bóng người lạ.
 import {useId, type ReactNode} from 'react';
 import {DU, YOUTUBE} from '../../types';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
@@ -45,16 +45,17 @@ const LAN_SONG = [
 
 // Gốc: góc trái trên của khung hình (x = 0, y = 0). Vẽ dư DU mỗi phía.
 // muc: 0 (sóng nằm dưới cả phần vẽ dư) đến 1 (phủ kín cả phần vẽ dư); mặt sóng ở khoảng y = 1400 - 1700 × muc.
-export const SongBuonNgu: React.FC<DoProps & {muc?: number}> = ({x, y, s, xoay, t = 0, muc = 0.5}) => {
+// mau: một màu cho cả ba lớp sóng (lớp sau nhạt hơn); bỏ trống thì sóng tím xanh.
+export const SongDang: React.FC<DoProps & {muc?: number; mau?: string}> = ({x, y, s, xoay, t = 0, muc = 0.5, mau: mauRieng}) => {
   const mat = 1400 - 1700 * clamp(muc);
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
-      {LAN_SONG.map(({lech, bien, dai, toc, mau}) => {
+      {LAN_SONG.map(({lech, bien, dai, toc, mau}, i) => {
         const troi = ((t * toc) % dai) - dai - DU;
         const nhip = Math.ceil((YOUTUBE.width + 2 * DU) / dai) + 2;
         return (
-          <Duong key={mau} mau={mau}
-            d={`M${troi} ${mat + lech}q${dai / 4} ${-bien} ${dai / 2} 0${`t${dai / 2} 0`.repeat(nhip * 2 - 1)}V${YOUTUBE.height + 2 * DU}H${troi}Z`} />
+          <g key={mau} opacity={mauRieng ? [0.5, 0.75, 1][i] : 1}><Duong mau={mauRieng ?? mau}
+            d={`M${troi} ${mat + lech}q${dai / 4} ${-bien} ${dai / 2} 0${`t${dai / 2} 0`.repeat(nhip * 2 - 1)}V${YOUTUBE.height + 2 * DU}H${troi}Z`} /></g>
         );
       })}
     </Nhom>

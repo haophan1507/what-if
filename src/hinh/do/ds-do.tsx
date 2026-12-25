@@ -1,20 +1,20 @@
-// Danh mục đạo cụ chương 1. Thêm một món là thêm một dòng vào DS.
+// Danh mục đạo cụ. Thêm một món là thêm một dòng vào DS.
 import type {FC} from 'react';
 import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-an-uong';
-import {BanTayLon, BongLa, CanhCua, MatTroi, SongBuonNgu} from './do-canh-lon';
+import {BanTayLon, BongLa, CanhCua, MatTroi, SongDang} from './do-canh-lon';
 import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-dong-ho';
 import {AoChoang, BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-gia-dung';
 import {Nao, NuiLua} from './do-khoa-hoc';
 import {AnhKhoChiu, DauCat, LuoiThatNut} from './do-minh-hoa';
 import {BienBao, BienCam, DenRoi, XeHoi} from './do-pho';
-import {BanDoMy, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
+import {BanDo, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
 
 const DS = {
   'bien-bao': BienBao,
   'to-lich': ToLich,
   'bien-cam': BienCam,
   'so-ky-luc': SoKyLuc,
-  'ban-do-my': BanDoMy,
+  'ban-do': BanDo,
   'nui-lua': NuiLua,
   'goi': Goi,
   'den-roi': DenRoi,
@@ -38,7 +38,7 @@ const DS = {
   'chau-cay': ChauCay,
   'thanh-tien-do': ThanhTienDo,
   'ban-tay-lon': BanTayLon,
-  'song-buon-ngu': SongBuonNgu,
+  'song-dang': SongDang,
   'mat-troi': MatTroi,
   'canh-cua': CanhCua,
   'anh-kho-chiu': AnhKhoChiu,

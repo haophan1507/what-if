@@ -52,7 +52,7 @@ export const ToLich: React.FC<DoProps & {ngay?: number; chu?: string}> = ({x, y,
 // Gốc: giữa mép dưới của sổ khi đóng. Rộng 250, cao 300; mở ra thì bìa lật sang trái, tới x = -368.
 // mo: 0 (đóng) đến 1 (mở hết). khoa: 0 đến 1, đai và ổ khóa trượt vào rồi càng khóa sập xuống; chỉ dùng khi mo = 0.
 export const SoKyLuc: React.FC<DoProps & {mo?: number; khoa?: number; chu1?: string; chu2?: string}> = ({
-  x, y, s, xoay, mo = 0, khoa = 0, chu1 = 'SỔ', chu2 = 'KỶ LỤC',
+  x, y, s, xoay, mo = 0, khoa = 0, chu1 = 'SỔ', chu2 = 'GHI CHÉP',
 }) => {
   const co = Math.cos(Math.PI * clamp(mo));
   const vao = smoothstep(0, 0.6, khoa), sap = smoothstep(0.6, 1, khoa);
@@ -99,55 +99,72 @@ export const SoKyLuc: React.FC<DoProps & {mo?: number; khoa?: number; chu1?: str
   );
 };
 
-// Đường bao nước Mỹ lục địa (kinh độ, vĩ độ), giản lược.
-const NUOC_MY: readonly (readonly [number, number])[] = [
-  [-124.7, 48.4], [-122.8, 48.3], [-122.8, 49], [-95.2, 49], [-94.6, 48.7], [-91.4, 48.1], [-89.6, 48], [-92, 46.7],
-  [-88.2, 47.4], [-87.4, 46.5], [-84.6, 46.4], [-84.8, 45.9], [-87, 45.7], [-87.9, 44.6], [-87.8, 43], [-87.5, 41.7],
-  [-86.5, 41.9], [-86.3, 43.6], [-85.4, 45.2], [-84.7, 45.7], [-83.4, 45.1], [-83.8, 43.8], [-82.9, 44], [-82.5, 43],
-  [-83.4, 41.7], [-81.3, 41.8], [-79, 42.7], [-78.9, 43.3], [-76.4, 43.5], [-75, 45], [-71.4, 45], [-69.3, 47.4],
-  [-68.2, 47.2], [-67.8, 45.7], [-67, 44.8], [-70.3, 43.6], [-70.8, 42.4], [-70, 41.8], [-73.8, 40.8], [-74.8, 39],
-  [-75.6, 39.3], [-76, 37], [-75.6, 35.4], [-77.8, 34], [-81, 32], [-81.4, 30.6], [-80.1, 27], [-80.5, 25.2],
-  [-81.8, 26.1], [-82.8, 27.9], [-83.9, 30], [-85.3, 29.7], [-86.6, 30.4], [-89.4, 30.3], [-89.4, 29.1], [-91.5, 29.4],
-  [-94.6, 29.5], [-97.1, 27.8], [-97.2, 25.9], [-99.2, 26.5], [-101.3, 29.7], [-103.1, 29], [-104.6, 29.7], [-106.5, 31.8],
-  [-111.1, 31.4], [-114.8, 32.5], [-117.1, 32.5], [-118.4, 33.9], [-120.6, 34.6], [-122.5, 37.4], [-124.3, 40.3], [-124.3, 43], [-124, 46.3],
+// Đường bao các châu lục (kinh độ, vĩ độ), tự giản lược cho hình phẳng; chỉ đủ để nhận ra dáng thế giới.
+type Diem = readonly [number, number];
+const CHAU_LUC: readonly (readonly Diem[])[] = [
+  // Bắc Mỹ
+  [[-168, 66], [-156, 71], [-125, 70], [-95, 72], [-80, 73], [-62, 60], [-55, 52], [-66, 44], [-75, 35], [-81, 25], [-90, 30],
+    [-97, 22], [-87, 16], [-83, 9], [-78, 8], [-95, 16], [-105, 20], [-110, 24], [-117, 33], [-124, 42], [-125, 49], [-135, 58],
+    [-152, 58], [-165, 55]],
+  // Nam Mỹ
+  [[-78, 8], [-72, 12], [-60, 9], [-50, 0], [-35, -6], [-39, -15], [-48, -25], [-58, -38], [-66, -46], [-68, -55], [-74, -50],
+    [-72, -35], [-70, -18], [-81, -5]],
+  // Greenland
+  [[-52, 60], [-42, 60], [-20, 70], [-20, 80], [-45, 83], [-60, 78], [-55, 68]],
+  // Châu Phi
+  [[-17, 15], [-16, 24], [-6, 35], [10, 37], [20, 32], [32, 31], [43, 12], [51, 12], [42, -2], [40, -15], [35, -24], [28, -33],
+    [19, -34], [13, -18], [9, 0], [5, 5], [-8, 5], [-15, 10]],
+  // Âu Á
+  [[-9, 37], [-9, 43], [-1, 44], [-4, 48], [3, 51], [8, 54], [8, 57], [5, 60], [12, 65], [25, 71], [40, 67], [60, 69], [75, 73],
+    [105, 77], [140, 73], [170, 70], [180, 66], [172, 60], [160, 52], [156, 58], [142, 54], [135, 44], [128, 35], [122, 40],
+    [122, 30], [110, 21], [108, 12], [104, 9], [100, 13], [98, 8], [103, 1], [98, 16], [92, 22], [80, 15], [77, 8], [72, 20],
+    [66, 25], [57, 25], [59, 22], [52, 16], [44, 12], [34, 28], [36, 36], [28, 36], [24, 38], [19, 41], [14, 45], [18, 40],
+    [16, 38], [12, 44], [8, 44], [3, 43], [0, 39], [-5, 36]],
+  // Châu Úc
+  [[114, -22], [122, -18], [131, -12], [137, -16], [142, -11], [146, -19], [153, -27], [150, -37], [144, -38], [135, -34],
+    [125, -33], [115, -34]],
 ];
-const chieu = (kinh: number, vi: number) => [(kinh + 95.9) * 9.3, (37.2 - vi) * 11.8] as const;
-const DUONG_MY = `M${NUOC_MY.map(([k, v]) => chieu(k, v).map((n) => n.toFixed(1)).join(' ')).join('L')}Z`;
+// Đảo lớn: tâm (kinh, vĩ) và bán kính ngang, dọc theo đơn vị hình.
+const DAO: readonly (readonly [number, number, number, number])[] = [
+  [-3, 54, 7, 12], [138, 37, 6, 13], [47, -19, 6, 13], [173, -41, 5, 11], [114, -1, 14, 7], [102, -1, 5, 12], [-19, 65, 7, 4],
+];
+// Kinh độ -180…180 trải theo chiều rộng, vĩ độ 85…-60 theo chiều cao của lòng bản đồ (608 × 368).
+const chieu = (kinh: number, vi: number) => [kinh * 1.64, (12.5 - vi) * 2.538] as const;
+const DUONG_DAT = CHAU_LUC.map((c) => `M${c.map(([k, v]) => chieu(k, v).map((n) => n.toFixed(1)).join(' ')).join('L')}Z`).join('');
 
-// Chỗ mũi ghim chạm bản đồ, tính từ gốc của BanDoMy.
-const [GHIM_X, GHIM_Y] = chieu(-117.1, 32.9);
-
-// Gốc: tâm tấm bản đồ. Rộng 640, cao 400. ghim: 0 đến 1, ghim rơi xuống San Diego; nhãn hiện khi ghim đã cắm.
-export const BanDoMy: React.FC<DoProps & {ghim?: number; chu?: string}> = ({x, y, s, xoay, ghim = 1, chu = 'SAN DIEGO'}) => {
+// Gốc: tâm tấm bản đồ thế giới. Rộng 640, cao 400. kinh, vi: kinh độ (-180 đến 180) và vĩ độ (-60 đến 85) của chỗ cắm ghim.
+// ghim: 0 (không có ghim) đến 1 (ghim đã rơi xuống và cắm); chu: nhãn hiện cạnh ghim khi đã cắm, bỏ trống thì không có nhãn.
+// Chỉ có mức cả thế giới: hai nơi gần nhau sẽ trùng một chỗ.
+export const BanDo: React.FC<DoProps & {ghim?: number; kinh?: number; vi?: number; chu?: string}> = ({
+  x, y, s, xoay, ghim = 0, kinh = 0, vi = 0, chu = '',
+}) => {
   const roi = smoothstep(0, 0.6, ghim);
-  const nhan = spring(clamp(ghim * 2.5 - 1.5));
+  const nhan = chu ? spring(clamp(ghim * 2.5 - 1.5)) : 0;
+  const [gx, gy] = chieu(clamp(kinh, -180, 180), clamp(vi, -60, 85));
+  const trai = gx > 120;   // ghim ở nửa phải thì nhãn quay sang trái cho khỏi tràn mép
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       <Hop x={-314} y={-190} w={640} h={400} mau={BONG} r={14} />
       <Hop x={-320} y={-200} w={640} h={400} mau={MAU.kem} r={14} />
       <Hop x={-304} y={-184} w={608} h={368} mau="#6DB9CF" r={6} />
-      <g strokeLinejoin="round" strokeWidth={8}>
-        <path d={DUONG_MY} transform="translate(5 10)" fill="#4E9DB5" stroke="#4E9DB5" />
-        <path d={DUONG_MY} fill={MAU.co} stroke={MAU.co} />
+      <g strokeLinejoin="round" strokeWidth={7}>
+        <path d={DUONG_DAT} transform="translate(4 7)" fill="#4E9DB5" stroke="#4E9DB5" />
+        <path d={DUONG_DAT} fill={MAU.co} stroke={MAU.co} />
       </g>
-      {/* Dãy núi phía tây và sông Mississippi, vừa đủ để ra dáng bản đồ. */}
-      {[[-176, -66], [-140, -36], [-150, 6]].map(([nx, ny]) => (
-        <Fragment key={nx}>
-          <Duong d={`M${nx! - 26} ${ny! + 22}L${nx} ${ny! - 22}L${nx! + 26} ${ny! + 22}Z`} mau="#9DB04C" />
-          <Duong d={`M${nx! - 9} ${ny! - 7}L${nx} ${ny! - 22}L${nx! + 9} ${ny! - 7}Z`} mau={MAU.trang} />
-        </Fragment>
-      ))}
-      <Duong d="M24 -112Q30 -70 46 -46Q58 -10 44 24Q36 56 52 80" mau="#6DB9CF" day={7} />
+      {DAO.map(([k, v, rx, ry]) => {
+        const [dx, dy] = chieu(k, v);
+        return <Oval key={`${k}-${v}`} x={dx} y={dy} rx={rx} ry={ry} mau={MAU.co} />;
+      })}
       {ghim > 0 ? (
         <>
-          <Oval x={GHIM_X} y={GHIM_Y} rx={17 * roi} ry={7 * roi} mau={BONG} />
-          <Nhom x={GHIM_X} y={GHIM_Y - 170 * (1 - roi)}>
+          <Oval x={gx} y={gy} rx={17 * roi} ry={7 * roi} mau={BONG} />
+          <Nhom x={gx} y={gy - 170 * (1 - roi)}>
             <Duong d="M0 0Q-36 -44 -36 -72A36 36 0 0 1 36 -72Q36 -44 0 0Z" mau={MAU.doTuoi} />
             <Duong d="M0 0Q18 -50 8 -107A36 36 0 0 1 36 -72Q36 -44 0 0Z" mau={BONG} />
             <Oval x={0} y={-72} rx={14} ry={14} mau={MAU.trang} />
           </Nhom>
           {nhan > 0 ? (
-            <Nhom x={GHIM_X + 14} y={GHIM_Y + 38} s={nhan}>
+            <Nhom x={gx + (trai ? -110 : 14)} y={gy + 38} s={nhan}>
               <Hop x={-60} y={-22} w={220} h={52} mau={BONG} r={8} />
               <Hop x={-64} y={-28} w={220} h={52} mau={MAU.trang} r={8} />
               <Chu chu={chu} x={46} y={-2} co={32} net={900} mau={MAU.muc} can="middle" rongToiDa={196} giua />
@@ -159,10 +176,10 @@ export const BanDoMy: React.FC<DoProps & {ghim?: number; chu?: string}> = ({x, y
   );
 };
 
-// Mức ngà ngà tương đương, không phải cồn thật trong máu, nên nhãn phải giữ chữ "tương đương".
-// Gốc: tâm mặt đồng hồ đo. Đường kính 320. muc: 0 đến 1, kim quay nửa vòng từ trái sang phải.
+// Gốc: tâm mặt đồng hồ đo. Đường kính 320. muc: 0 đến 1, kim quay nửa vòng từ trái sang phải, qua vùng xanh, vàng rồi đỏ.
+// giaTri: con số lớn dưới kim; nhan1, nhan2: dòng chữ nhỏ trên và dưới con số. Bỏ trống thì không hiện.
 export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan1?: string; nhan2?: string}> = ({
-  x, y, s, xoay, muc = 0, giaTri = '0,05%', nhan1 = 'TƯƠNG ĐƯƠNG', nhan2 = 'NỒNG ĐỘ CỒN',
+  x, y, s, xoay, muc = 0, giaTri = '', nhan1 = '', nhan2 = '',
 }) => (
   <Nhom x={x} y={y} s={s} xoay={xoay}>
     <Oval x={5} y={10} rx={160} ry={160} mau={BONG} />
@@ -179,55 +196,59 @@ export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan1?: s
     </Nhom>
     <Oval x={0} y={0} rx={17} ry={17} mau={MAU.muc} />
     <Oval x={0} y={0} rx={8} ry={8} mau={MAU.vang} />
-    <Chu chu={nhan1} x={0} y={34} co={27} mau={MAU.muc} can="middle" rongToiDa={236} giua />
-    <Chu chu={giaTri} x={0} y={68} co={46} net={900} mau={MAU.do} can="middle" rongToiDa={200} giua />
-    <Chu chu={nhan2} x={0} y={114} co={22} mau={MAU.muc} can="middle" rongToiDa={142} giua />
+    {nhan1 ? <Chu chu={nhan1} x={0} y={34} co={27} mau={MAU.muc} can="middle" rongToiDa={236} giua /> : null}
+    {giaTri ? <Chu chu={giaTri} x={0} y={68} co={46} net={900} mau={MAU.do} can="middle" rongToiDa={200} giua /> : null}
+    {nhan2 ? <Chu chu={nhan2} x={0} y={114} co={22} mau={MAU.muc} can="middle" rongToiDa={142} giua /> : null}
   </Nhom>
 );
 
-// Độ cao đường buồn ngủ theo u (0 đến 1); đỉnh ở u = 0,72.
-const MOC_BUON_NGU = [[0, 40], [0.16, 82], [0.3, 66], [0.5, 214], [0.58, 200], [0.72, 366], [1, 150]] as const;
-function caoBuonNgu(u: number): number {
-  const i = Math.max(1, MOC_BUON_NGU.findIndex(([m]) => m >= u));
-  const [u0, h0] = MOC_BUON_NGU[i - 1]!, [u1, h1] = MOC_BUON_NGU[i]!;
-  return h0 + (h1 - h0) * smoothstep(u0, u1, u);
+// Đường mặc định: đi lên, có một đỉnh ở u = 0,72. Mỗi điểm là (u, cao), cả hai từ 0 đến 1.
+const DIEM_MAC_DINH: readonly Diem[] = [[0, 0.11], [0.16, 0.22], [0.3, 0.18], [0.5, 0.58], [0.58, 0.55], [0.72, 1], [1, 0.41]];
+const CAO_DINH = 366;
+function caoTai(diem: readonly Diem[], u: number): number {
+  const i = Math.max(1, diem.findIndex(([m]) => m >= u));
+  const [u0, h0] = diem[i - 1]!, [u1, h1] = diem[Math.min(i, diem.length - 1)]!;
+  return CAO_DINH * (h0 + (h1 - h0) * smoothstep(u0, u1, u));
 }
 const NUA = 420;
 
-// Đỉnh núi tính từ gốc của BieuDo, để đặt người nằm lên.
-export const DINH_BIEU_DO = {x: -NUA + 2 * NUA * 0.72, y: -366};
+// Đỉnh của đường mặc định tính từ gốc của BieuDo, để đặt người hoặc vật lên.
+export const DINH_BIEU_DO = {x: -NUA + 2 * NUA * 0.72, y: -CAO_DINH};
 
-// Gốc: giữa trục ngang. Rộng 900, cao 470. muc: 0 đến 1, đường biểu đồ chạy từ trái sang phải; cờ mọc lên khi đường qua đỉnh.
-// co: false thì bỏ cờ ở đỉnh, chừa chỗ cho người.
-export const BieuDo: React.FC<DoProps & {muc?: number; chu?: string; nhan?: string; co?: boolean}> = ({
-  x, y, s, xoay, muc = 1, chu = 'GIỜ THỨ 26', nhan = 'CƠN BUỒN NGỦ', co = true,
+// Gốc: giữa trục ngang. Rộng 900, cao 470. muc: 0 đến 1, đường biểu đồ chạy từ trái sang phải; cờ mọc lên khi đường qua đỉnh cao nhất.
+// diem: các điểm (u, cao) của đường, cả hai từ 0 đến 1, u tăng dần, điểm đầu u = 0 và điểm cuối u = 1; bỏ trống thì dùng đường đi lên có một đỉnh.
+// nhan: tên trục ở góc trái trên; chu: chữ trên cờ. co: false, hoặc chu trống, thì không có cờ.
+export const BieuDo: React.FC<DoProps & {muc?: number; diem?: readonly Diem[]; chu?: string; nhan?: string; co?: boolean}> = ({
+  x, y, s, xoay, muc = 1, diem: moc0 = DIEM_MAC_DINH, chu = '', nhan = '', co = true,
 }) => {
   const id = useId();
   const m = clamp(muc);
+  const uDinh = moc0.reduce((a, d) => (d[1] > a[1] ? d : a))[0];
+  const dinh = {x: -NUA + 2 * NUA * uDinh, y: -caoTai(moc0, uDinh)};
   const diem = Array.from({length: 101}, (_, i) => {
     const u = i / 100;
-    return `${(-NUA + 2 * NUA * u).toFixed(1)} ${(-caoBuonNgu(u)).toFixed(1)}`;
+    return `${(-NUA + 2 * NUA * u).toFixed(1)} ${(-caoTai(moc0, u)).toFixed(1)}`;
   });
   const duong = `M${diem.join('L')}`;
-  const moc = spring(clamp((m - 0.72) * 8));
-  const dauX = -NUA + 2 * NUA * m, dauY = -caoBuonNgu(m);
+  const moc = spring(clamp((m - uDinh) * 8));
+  const dauX = -NUA + 2 * NUA * m, dauY = -caoTai(moc0, m);
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       <clipPath id={id}><rect x={-NUA - 20} y={-460} width={2 * NUA * m + 20} height={460} /></clipPath>
       {[110, 220, 330].map((h) => <Hop key={h} x={-NUA} y={-h} w={2 * NUA} h={6} mau={BONG} r={3} />)}
       <g clipPath={`url(#${id})`}>
         <Duong d={`${duong}L${NUA} 0H${-NUA}Z`} mau="#5B5F9E" />
-        {/* Mặt núi khuất sáng. */}
-        <Duong d={`M${diem.slice(72).join('L')}V0H${DINH_BIEU_DO.x - 60}L${DINH_BIEU_DO.x + 24} -190Z`} mau={BONG} />
+        {/* Mặt khuất sáng, sau đỉnh. */}
+        <Duong d={`M${diem.slice(Math.round(uDinh * 100)).join('L')}V0H${dinh.x - 60}L${dinh.x + 24} ${dinh.y * 0.52}Z`} mau={BONG} />
         <Duong d={duong} mau={MAU.doTuoi} day={18} />
       </g>
       {m < 1 ? <Oval x={dauX} y={dauY} rx={19} ry={19} mau={MAU.doTuoi} /> : null}
       <Net x1={-NUA - 10} y1={0} x2={-NUA - 10} y2={-430} mau={MAU.thanToi} day={14} />
       <Duong d={`M${-NUA - 34} -424L${-NUA - 10} -462L${-NUA + 14} -424Z`} mau={MAU.thanToi} />
       <Net x1={-NUA - 10} y1={0} x2={NUA + 10} y2={0} mau={MAU.thanToi} day={14} />
-      <Chu chu={nhan} x={-NUA + 28} y={-426} co={40} net={900} mau={MAU.thanToi} rongToiDa={400} giua />
-      {co && moc > 0 ? (
-        <Nhom x={DINH_BIEU_DO.x} y={DINH_BIEU_DO.y} s={moc}>
+      {nhan ? <Chu chu={nhan} x={-NUA + 28} y={-426} co={40} net={900} mau={MAU.thanToi} rongToiDa={400} giua /> : null}
+      {co && chu && moc > 0 ? (
+        <Nhom x={dinh.x} y={dinh.y} s={moc}>
           <Net x1={0} y1={0} x2={0} y2={-116} mau={MAU.thanToi} day={11} />
           <Duong d="M0 -120H214L194 -88L214 -56H0Z" mau={MAU.vang} />
           <Chu chu={chu} x={98} y={-88} co={32} net={900} mau={MAU.muc} can="middle" rongToiDa={172} giua />
@@ -237,24 +258,27 @@ export const BieuDo: React.FC<DoProps & {muc?: number; chu?: string; nhan?: stri
   );
 };
 
-const O_NGAY = 11;
-
-// Gốc: tâm thẻ. Rộng 900, cao 190. so: 0 đến 11, có phần lẻ thì ô đang tô mới đầy một phần.
-export const ThanhTienDo: React.FC<DoProps & {so?: number}> = ({x, y, s, xoay, so = 0}) => {
-  const m = clamp(so, 0, O_NGAY);
+// Gốc: tâm thẻ. Rộng 900, cao 190. tong: số ô (1 đến 20). so: 0 đến tong, có phần lẻ thì ô đang tô mới đầy một phần.
+// nhan: chữ bên trái; donVi: chữ sau con số bên phải ("3/10 NGÀY"). Bỏ trống thì không hiện.
+export const ThanhTienDo: React.FC<DoProps & {so?: number; tong?: number; nhan?: string; donVi?: string}> = ({
+  x, y, s, xoay, so = 0, tong = 10, nhan = '', donVi = '',
+}) => {
+  const n = Math.round(clamp(tong, 1, 20));
+  const m = clamp(so, 0, n);
+  const buoc = 842 / n, w = buoc - 6.6;
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       <Hop x={-450} y={-87} w={900} h={190} mau={BONG} r={18} />
       <Hop x={-450} y={-95} w={900} h={190} mau={MAU.trang} r={18} />
-      <Chu chu="KHÔNG NGỦ" x={-418} y={-48} co={42} mau={MAU.muc} giua />
-      <Chu chu={`${Math.floor(m)}/${O_NGAY} NGÀY`} x={418} y={-48} co={54} net={900} mau={MAU.do} can="end" giua />
-      {Array.from({length: O_NGAY}, (_, i) => {
+      {nhan ? <Chu chu={nhan} x={-418} y={-48} co={42} mau={MAU.muc} rongToiDa={520} giua /> : null}
+      <Chu chu={`${Math.floor(m)}/${n}${donVi ? ` ${donVi}` : ''}`} x={418} y={-48} co={54} net={900} mau={MAU.do} can="end" giua />
+      {Array.from({length: n}, (_, i) => {
         const day = clamp(m - i);
         return (
           <Fragment key={i}>
-            <Hop x={-418 + i * 76.6} y={2} w={70} h={64} mau="#E6E5DE" r={10} />
-            {day > 0 ? <Hop x={-418 + i * 76.6} y={2} w={70 * day} h={64} mau={MAU.doTuoi} r={10} /> : null}
-            {day > 0.5 ? <Hop x={-410 + i * 76.6} y={10} w={Math.max(0, 70 * day - 16)} h={9} mau="#F7788A" r={4} /> : null}
+            <Hop x={-418 + i * buoc} y={2} w={w} h={64} mau="#E6E5DE" r={10} />
+            {day > 0 ? <Hop x={-418 + i * buoc} y={2} w={w * day} h={64} mau={MAU.doTuoi} r={10} /> : null}
+            {day > 0.5 ? <Hop x={-410 + i * buoc} y={10} w={Math.max(0, w * day - 16)} h={9} mau="#F7788A" r={4} /> : null}
           </Fragment>
         );
       })}

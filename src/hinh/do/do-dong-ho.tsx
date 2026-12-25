@@ -134,7 +134,8 @@ export const DongHoCat: React.FC<DoProps & {day?: number}> = ({x, y, s, xoay, t 
 
 // Gốc: tâm mặt đồng hồ. Đường kính 320, núm bấm nhô tới y = -222.
 // gio: số giờ đã trôi, hiện phần nguyên thành chữ ("17 GIỜ"); kim và cung đỏ quay một vòng mỗi 24 giờ. bam: 0 đến 1, núm đang bị ấn.
-export const DongHoBamGio: React.FC<DoProps & {gio?: number; bam?: number}> = ({x, y, s, xoay, gio = 0, bam = 0}) => {
+// donVi: chữ dưới con số, mặc định "GIỜ".
+export const DongHoBamGio: React.FC<DoProps & {gio?: number; bam?: number; donVi?: string}> = ({x, y, s, xoay, gio = 0, bam = 0, donVi = 'GIỜ'}) => {
   const gioDuong = Math.max(0, gio);
   const du = gioDuong % 24;
   const goc = ((gioDuong > 0 && du === 0 ? 24 : du) / 24) * TAU;   // tròn ngày thì cung đầy vòng
@@ -156,7 +157,7 @@ export const DongHoBamGio: React.FC<DoProps & {gio?: number; bam?: number}> = ({
       <Oval x={0} y={0} rx={111} ry={111} mau="#FFFDF6" />
       <Oval x={cx} y={cy} rx={18} ry={18} mau={MAU.muc} />
       <Chu chu={String(Math.floor(gioDuong))} x={0} y={-20} co={104} net={900} mau={MAU.muc} can="middle" rongToiDa={176} giua />
-      <Chu chu="GIỜ" x={0} y={56} co={46} net={900} mau={MAU.do} can="middle" giua />
+      <Chu chu={donVi} x={0} y={56} co={46} net={900} mau={MAU.do} can="middle" giua />
     </Nhom>
   );
 };

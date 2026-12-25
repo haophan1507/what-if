@@ -27,15 +27,15 @@ export const DOAN = {
     kieuToc: 'duoiNgua', kieuAo: 'aoThun', nu: true, pha: 6},
   'nguoi-la': {da: '#D6966C', ma: '#AF6A48', toc: '#4B4A54', ao: '#3E4A78', vien: '#56639A', nhan: '#0D0C2B',
     kieuToc: 'hoaRam', kieuAo: 'vest', phuKien: 'kinhDen', pha: 7},
-  // "Bạn" sau một đêm trắng: tóc dựng.
+  // "Bạn" lúc bơ phờ: tóc dựng, đồ ngủ.
   'ban-toc-dung': {da: '#F8C39C', ma: '#DF8A68', toc: '#4A2A1E', ao: '#E4633A', vien: '#B9472A', nhan: '#FFE0A3',
     kieuToc: 'dung', kieuAo: 'doNgu', pha: 0},
-  // Ba cậu học sinh năm 1963.
-  'randy': {da: '#FAD0B0', ma: '#E09A7C', toc: '#7B4B2C', ao: '#6FA3C4', vien: '#94BDD6', nhan: '#EDF3F6',
+  // Ba học sinh.
+  'hoc-sinh-1': {da: '#FAD0B0', ma: '#E09A7C', toc: '#7B4B2C', ao: '#6FA3C4', vien: '#94BDD6', nhan: '#EDF3F6',
     kieuToc: 'maiNgang', kieuAo: 'soMi', pha: 8},
-  'ban-hoc-1': {da: '#F6C6A4', ma: '#D98B6C', toc: '#D9A24A', ao: '#4F8A5B', vien: '#77AB7F', nhan: '#F4EBC8',
+  'hoc-sinh-2': {da: '#F6C6A4', ma: '#D98B6C', toc: '#D9A24A', ao: '#4F8A5B', vien: '#77AB7F', nhan: '#F4EBC8',
     kieuToc: 'reNgoi', kieuAo: 'aoThun', pha: 9},
-  'ban-hoc-2': {da: '#E8B48C', ma: '#C07F5C', toc: '#1E1A22', ao: '#A8483C', vien: '#C97264', nhan: '#F4EBC8',
+  'hoc-sinh-3': {da: '#E8B48C', ma: '#C07F5C', toc: '#1E1A22', ao: '#A8483C', vien: '#C97264', nhan: '#F4EBC8',
     kieuToc: 'vuot', kieuAo: 'soMi', phuKien: 'kinh', pha: 10},
 } as const satisfies Record<string, Vai>;
 
