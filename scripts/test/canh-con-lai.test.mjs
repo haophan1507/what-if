@@ -47,3 +47,10 @@ for (const [ten, cu] of Object.entries(NOI)) {
 test('pho: mây vẫn trôi theo t', () => {
   assert.match(fs.readFileSync(path.join(ROOT, 'src/hinh/canh/Pho.tsx'), 'utf8'), /<Troi [^>]*\bt=\{t\}/);
 });
+
+test('mỗi tệp bối cảnh, kể cả tệp đồ tách riêng, không quá 140 dòng', () => {
+  for (const tep of [...Object.values(NOI).map((n) => n.tep), 'phong-kham-do.tsx']) {
+    const dong = fs.readFileSync(path.join(ROOT, 'src/hinh/canh', tep), 'utf8').trimEnd().split('\n').length;
+    assert.ok(dong <= 140, `${tep}: ${dong} dòng`);
+  }
+});
