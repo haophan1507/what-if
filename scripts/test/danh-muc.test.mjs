@@ -9,7 +9,9 @@ import {tiengCoSan} from '../lib/tieng.mjs';
 const dm = docDanhMuc(ROOT, tiengCoSan(ROOT));
 
 test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
-  assert.equal(dm.vai.length, 12);
+  assert.equal(dm.vai.length, 14);
+  for (const v of ['phuc-vu', 'ba-lao']) assert.ok(dm.vai.includes(v), v);
+  assert.ok(dm.ao.includes('tapDe'));
   assert.ok(dm.vai.includes('hoc-sinh-1') && !dm.vai.includes('randy'));
   assert.deepEqual(dm.boiCanh.map((b) => [b.ten, b.goi]), [['tron', 'chung'], ['phong-ngu', 'nha'], ['phong-khach', 'nha'], ['van-phong', 'van-phong'],
     ['lop-hoc', 'truong-hoc'], ['phong-kham', 'phong-kham'], ['pho', 'pho'], ['cong-vien', 'cong-vien'], ['quan-nuoc', 'quan-nuoc']]);

@@ -2,11 +2,11 @@
 import {Fragment} from 'react';
 import {Duong, Hop, Net, Oval} from '../co-so';
 import {BONG, SANG} from '../mau';
-import type {KieuAo, Vai} from './vai';
+import {aoCocTay, type KieuAo, type Vai} from './vai';
 
 // Vest và đồ ngủ là cả bộ nên quần cùng màu áo.
 function mauQuan(vai: Vai, kieuAo: KieuAo): string {
-  if (kieuAo === 'aoThun' || kieuAo === 'soMi') return '#33456B';
+  if (aoCocTay(kieuAo)) return '#33456B';
   if (kieuAo === 'blouse') return '#3B4658';
   return vai.ao;
 }

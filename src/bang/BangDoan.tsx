@@ -1,4 +1,4 @@
-// Bảng duyệt mười hai vai của kênh: hai hàng, mỗi hàng sáu vai.
+// Bảng duyệt các vai của kênh: hai hàng, mỗi hàng bảy vai.
 import {Fragment} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Nguoi} from '../hinh/nguoi/Nguoi';
@@ -6,7 +6,7 @@ import {DOAN, type TenVai} from '../hinh/nguoi/vai';
 import {FPS} from '../types';
 import {KhungBang, Nhan} from './khung';
 
-const COT = 6, RONG_COT = 320, CAO_HANG = 535;
+const COT = 7, RONG_COT = 274, CAO_HANG = 535;
 
 export const BangDoan = () => {
   const t = useCurrentFrame() / FPS;
@@ -17,7 +17,7 @@ export const BangDoan = () => {
         return (
           <Fragment key={vai}>
             <Nguoi vai={vai} x={x} y={y} s={0.76} t={t} />
-            <Nhan x={x} y={y + 40}>{vai}</Nhan>
+            <Nhan x={x} y={y + 40} co={26}>{vai}</Nhan>
           </Fragment>
         );
       })}

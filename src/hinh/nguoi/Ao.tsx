@@ -3,7 +3,7 @@
 import type {ReactNode} from 'react';
 import {Duong, Hop, Net, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import type {KieuAo, Vai} from './vai';
+import {aoCocTay, type KieuAo, type Vai} from './vai';
 
 // Đường bao thân dùng chung, chỉ khác đoạn gấu: áo mở có xẻ giữa, áo thun liền một đường.
 const thanVoiGau = (gau: string) =>
@@ -122,7 +122,22 @@ function Blouse({vai}: {vai: Vai}) {
   );
 }
 
-const KIEU = {vest: Vest, aoThun: AoThun, doNgu: DoNgu, blouse: Blouse, soMi: SoMi};
+// Áo thun trơn, bên ngoài là tạp dề màu nhan: yếm che ngực, thân tạp dề tới gấu, dây vòng cổ và một túi giữa.
+function TapDe({vai}: {vai: Vai}) {
+  return (
+    <>
+      <Duong d="M-20 69Q0 98 20 69Z" mau={vai.da} />
+      <Duong d="M-20 71Q0 98 20 71" mau={vai.vien} day={7} />
+      <Duong d="M-24 112L-15 72M24 112L15 72" mau={vai.nhan} day={7} />
+      <Duong d="M-27 108H27L33 156L52 166L56 259H-56L-52 166L-33 156Z" mau={vai.nhan} />
+      <Duong d="M-52 166L-33 156H33L52 166L52 176H-52Z" mau={BONG} />
+      <Hop x={-22} y={194} w={44} h={36} mau={BONG} r={6} />
+      <HaiBen><NepBen /></HaiBen>
+    </>
+  );
+}
+
+const KIEU = {vest: Vest, aoThun: AoThun, doNgu: DoNgu, blouse: Blouse, soMi: SoMi, tapDe: TapDe};
 
 export function Ao({vai, kieuAo}: {vai: Vai; kieuAo: KieuAo}) {
   const Kieu = KIEU[kieuAo];
@@ -130,7 +145,7 @@ export function Ao({vai, kieuAo}: {vai: Vai; kieuAo: KieuAo}) {
     <>
       <Hop x={-17} y={38} w={35} h={61} mau={vai.da} r={8} />
       <Duong d="M-17 49L18 50V71L-17 62Z" mau={BONG} />
-      <Duong d={kieuAo === 'aoThun' || kieuAo === 'soMi' ? THAN_AO_THUN : THAN} mau={mauAo(vai, kieuAo)} />
+      <Duong d={aoCocTay(kieuAo) ? THAN_AO_THUN : THAN} mau={mauAo(vai, kieuAo)} />
       <Kieu vai={vai} />
     </>
   );

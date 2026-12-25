@@ -5,11 +5,11 @@ Bảng cảnh chỉ được dùng tên trong tệp này. Thứ chưa có thì v
 Kho có hai lớp: **dùng chung** (ở cảnh nào cũng được) và **gói địa điểm** (đồ của một nơi). Chọn nơi trước, rồi lấy đồ trong gói ấy và trong lớp chung.
 Gói chỉ để dễ tìm: đạo cụ của nơi này vẫn dùng được ở nơi khác. Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng.
 
-## Vai (12)
+## Vai (14)
 
-`ban`, `bac-si`, `sep`, `dong-nghiep`, `co-giao`, `ong-lao`, `ban-than`, `nguoi-la`, `ban-toc-dung`, `hoc-sinh-1`, `hoc-sinh-2`, `hoc-sinh-3`
+`ban`, `bac-si`, `sep`, `dong-nghiep`, `co-giao`, `ong-lao`, `ban-than`, `nguoi-la`, `ban-toc-dung`, `hoc-sinh-1`, `hoc-sinh-2`, `hoc-sinh-3`, `phuc-vu`, `ba-lao`
 
-Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người trong truyện một vai riêng trong cả tập.
+Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi người trong truyện một vai riêng trong cả tập.
 
 ## Dùng chung
 

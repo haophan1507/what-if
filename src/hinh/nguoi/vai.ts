@@ -1,8 +1,11 @@
 // Sổ vai của kênh. Khung người chung lấy từ mẫu; vai chỉ khai màu, tóc, áo, phụ kiện.
 
 export type KieuToc = 'reNgoi' | 'bui' | 'hoaRam' | 'vuot' | 'xoanNgan' | 'dai' | 'duoiNgua' | 'tocBac'
-  | 'maiNgang' | 'dung';
-export type KieuAo = 'vest' | 'aoThun' | 'doNgu' | 'blouse' | 'soMi';
+  | 'maiNgang' | 'dung' | 'buiBac';
+export type KieuAo = 'vest' | 'aoThun' | 'doNgu' | 'blouse' | 'soMi' | 'tapDe';
+
+/** Áo cộc tay: tay áo dừng ở khuỷu, thân liền gấu, mặc với quần riêng màu. */
+export const aoCocTay = (kieuAo: KieuAo) => kieuAo === 'aoThun' || kieuAo === 'soMi' || kieuAo === 'tapDe';
 export type PhuKien = 'kinh' | 'kinhDen' | 'rau' | 'khuyenTai' | 'no';
 
 // da: màu da; ma: má, tai trong và mũi; vien: ve áo, cổ áo, nẹp; nhan: cà vạt, nơ, sọc, cúc, dây buộc tóc;
@@ -37,6 +40,12 @@ export const DOAN = {
     kieuToc: 'reNgoi', kieuAo: 'aoThun', pha: 9},
   'hoc-sinh-3': {da: '#E8B48C', ma: '#C07F5C', toc: '#1E1A22', ao: '#A8483C', vien: '#C97264', nhan: '#F4EBC8',
     kieuToc: 'vuot', kieuAo: 'soMi', phuKien: 'kinh', pha: 10},
+  // Người phục vụ quán: áo thun, tạp dề màu nhan.
+  'phuc-vu': {da: '#EBB28A', ma: '#C9805E', toc: '#2A1B1A', ao: '#3F7F6A', vien: '#2F6353', nhan: '#F4EBC8',
+    kieuToc: 'xoanNgan', kieuAo: 'tapDe', pha: 11},
+  // Bà lão: tóc bạc búi thấp, đeo kính.
+  'ba-lao': {da: '#F2C4A6', ma: '#D48C74', toc: '#DAD6CE', ao: '#8A5A7A', vien: '#A9789A', nhan: '#F4EBC8',
+    kieuToc: 'buiBac', kieuAo: 'vest', phuKien: 'kinh', nu: true, pha: 12},
 } as const satisfies Record<string, Vai>;
 
 export type TenVai = keyof typeof DOAN;

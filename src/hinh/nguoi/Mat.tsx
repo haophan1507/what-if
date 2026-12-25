@@ -18,6 +18,14 @@ function TocNen({vai}: {vai: Vai}) {
   switch (vai.kieuToc) {
     case 'tocBac':
       return <Duong d="M-48 -26Q-48 -68 6 -67Q56 -66 54 -18Z" mau={vai.da} />;   // đỉnh đầu hói tròn
+    case 'buiBac':   // búi thấp sau gáy
+      return (
+        <>
+          <Oval x={-56} y={14} rx={26} ry={24} mau={vai.toc} />
+          <Duong d="M-72 8Q-66 -4 -54 -6" mau={SANG} day={4} />
+          {nen}
+        </>
+      );
     case 'bui':
       return (
         <>
@@ -97,6 +105,7 @@ function TocTruoc({vai}: {vai: Vai}) {
         </>
       );
     case 'bui':
+    case 'buiBac':
       return (
         <>
           <Duong d="M-50 5Q-68 -48 -24 -61Q42 -80 60 -22Q36 -20 14 -42Q-6 -22 -38 -18L-42 4Z" mau={vai.toc} />
@@ -159,7 +168,7 @@ export function Mat({vai, t, nhin, quay, ngaDau, noi, cuoi, may}: {
 }) {
   const mo = noi ? moMieng(t, vai.pha) : 0;
   const mayLech = LONG_MAY[may];
-  const mauMay = vai.kieuToc === 'tocBac' ? '#A39C92' : vai.toc;   // mày bạc cùng màu tóc thì chìm vào da
+  const mauMay = vai.kieuToc === 'tocBac' || vai.kieuToc === 'buiBac' ? '#A39C92' : vai.toc;   // mày bạc cùng màu tóc thì chìm vào da
   const mat = 4.6 * chopMat(t, vai.pha);
   return (
     <Nhom x={0} y={1 + 1.8 * Math.sin(t * 3 + vai.pha)}

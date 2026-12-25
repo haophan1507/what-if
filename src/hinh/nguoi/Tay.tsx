@@ -4,7 +4,7 @@ import {BONG, MAU, SANG} from '../mau';
 import {BLOUSE_VIEN, mauAo} from './Ao';
 import {tinhKhuyu, VAI_X, VAI_Y} from './khuyu';
 import type {Tay} from './kieu';
-import type {KieuAo, Vai} from './vai';
+import {aoCocTay, type KieuAo, type Vai} from './vai';
 
 type Ben = -1 | 1;
 
@@ -19,7 +19,7 @@ export function TayAo({vai, kieuAo, ben, tay}: {vai: Vai; kieuAo: KieuAo; ben: B
     </>
   );
   // Áo thun, sơ mi cộc: tay áo dừng ở khuỷu và trùm lên cẳng tay trần, nên vẽ cẳng tay trước.
-  if (kieuAo === 'aoThun' || kieuAo === 'soMi') {
+  if (aoCocTay(kieuAo)) {
     return (
       <>
         <Net x1={kx} y1={ky} x2={tay.x} y2={tay.y} mau={vai.da} day={38} />
