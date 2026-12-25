@@ -1,45 +1,54 @@
-// Phòng khám: tường bạc hà, quầy và tủ thuốc bên phải, mảng tường trái để trống cho chữ.
+// Phòng khám: tường bạc hà, tủ thuốc bên phải, mảng tường trái để trống cho chữ.
+// Quầy không vẽ sẵn trong nền, vì nền trôi chậm hơn lớp người khi máy zoom: cảnh tự đặt
+// <Quay {...CHO_QUAY} /> ở lớp người, SAU người đứng trong quầy, cùng gio với nền.
 import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, DAY, DINH, type CanhProps} from './dai';
 
-// Chỗ đặt quầy trong cảnh; đặt <Quay {...CHO_QUAY} /> ở lớp trước để che thân dưới người sau quầy.
+// Chỗ đặt quầy trong cảnh.
 export const CHO_QUAY = {x: 1330, y: 1016};
 
+const NGOC_DAM = '#1F9E8E';
+
 const BANG = {
-  ngay: {tuong: '#A9E3D8', op: MAU.ngoc, nep: MAU.trang, chanTuong: '#1F9E8E', san: MAU.da, tu: MAU.trang, trongTu: '#D3EFEA'},
-  dem: {tuong: '#2F6F72', op: '#23595F', nep: '#5F9C9A', chanTuong: '#18444B', san: '#5E8587', tu: '#C9DAD6', trongTu: '#8FB6B2'},
+  ngay: {tuong: '#A9E3D8', op: MAU.ngoc, nep: MAU.trang, chanTuong: NGOC_DAM, san: MAU.da, tu: MAU.trang, trongTu: '#D3EFEA',
+    quay: MAU.trang, soc: MAU.ngoc, chanQuay: '#B9C9C6', matQuay: MAU.xanhReu},
+  dem: {tuong: '#2F6F72', op: '#23595F', nep: '#5F9C9A', chanTuong: '#18444B', san: '#5E8587', tu: '#C9DAD6', trongTu: '#8FB6B2',
+    quay: '#B4CBC8', soc: '#239C90', chanQuay: '#86A3A1', matQuay: '#48686A'},
 };
 
 // (x, y): điểm giữa chân quầy, trên mặt sàn. Rộng 900, mặt quầy cao 346.
-export const Quay: React.FC<{x: number; y: number}> = ({x, y}) => (
-  <Nhom x={x} y={y}>
-    <Hop x={-440} y={-4} w={880} h={14} mau={BONG} r={7} />
-    <Hop x={-424} y={-322} w={848} h={322} mau={MAU.trang} />
-    <Hop x={-424} y={-212} w={848} h={64} mau={MAU.ngoc} />
-    <Hop x={-424} y={-24} w={848} h={24} mau="#B9C9C6" />
-    <Hop x={250} y={-322} w={174} h={322} mau={BONG} />
-    <Hop x={-424} y={-322} w={848} h={16} mau={BONG} />
-    <Hop x={-450} y={-346} w={900} h={30} mau={MAU.xanhReu} r={6} />
-    <Hop x={-450} y={-346} w={900} h={10} mau={SANG} r={5} />
-    {/* Giá ống nghiệm bên trái, bìa hồ sơ bên phải; giữa quầy để trống cho người. */}
-    {[MAU.do, MAU.vang, '#5B86A6'].map((nuoc, i) => (
-      <Fragment key={nuoc}>
-        <Hop x={-384 + i * 54} y={-466} w={34} h={112} mau="#E9F5F4" r={16} />
-        <Hop x={-384 + i * 54} y={-420} w={34} h={66} mau={nuoc} r={16} />
-        <Hop x={-384 + i * 54} y={-420} w={34} h={20} mau={nuoc} />
-      </Fragment>
-    ))}
-    <Hop x={-404} y={-404} w={182} h={14} mau="#C98A5E" r={4} />
-    <Hop x={-404} y={-362} w={182} h={18} mau="#C98A5E" r={4} />
-    <Hop x={-404} y={-404} w={12} h={56} mau="#C98A5E" />
-    <Hop x={-234} y={-404} w={12} h={56} mau="#C98A5E" />
-    <Hop x={226} y={-366} w={170} h={20} mau={MAU.vangDat} r={3} />
-    <Hop x={236} y={-386} w={170} h={20} mau={MAU.kem} r={3} />
-    <Hop x={222} y={-406} w={170} h={20} mau={MAU.do} r={3} />
-  </Nhom>
-);
+export const Quay: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
+  const mau = BANG[gio];
+  return (
+    <Nhom x={x} y={y}>
+      <Hop x={-440} y={-4} w={880} h={14} mau={BONG} r={7} />
+      <Hop x={-424} y={-322} w={848} h={322} mau={mau.quay} />
+      <Hop x={-424} y={-212} w={848} h={64} mau={mau.soc} />
+      <Hop x={-424} y={-24} w={848} h={24} mau={mau.chanQuay} />
+      <Hop x={250} y={-322} w={174} h={322} mau={BONG} />
+      <Hop x={-424} y={-322} w={848} h={16} mau={BONG} />
+      <Hop x={-450} y={-346} w={900} h={30} mau={mau.matQuay} r={6} />
+      <Hop x={-450} y={-346} w={900} h={10} mau={SANG} r={5} />
+      {/* Giá ống nghiệm bên trái, bìa hồ sơ bên phải; giữa quầy để trống cho người. */}
+      {[MAU.do, MAU.vang, '#5B86A6'].map((nuoc, i) => (
+        <Fragment key={nuoc}>
+          <Hop x={-384 + i * 54} y={-466} w={34} h={112} mau="#E9F5F4" r={16} />
+          <Hop x={-384 + i * 54} y={-420} w={34} h={66} mau={nuoc} r={16} />
+          <Hop x={-384 + i * 54} y={-420} w={34} h={20} mau={nuoc} />
+        </Fragment>
+      ))}
+      <Hop x={-404} y={-404} w={182} h={14} mau="#C98A5E" r={4} />
+      <Hop x={-404} y={-362} w={182} h={18} mau="#C98A5E" r={4} />
+      <Hop x={-404} y={-404} w={12} h={56} mau="#C98A5E" />
+      <Hop x={-234} y={-404} w={12} h={56} mau="#C98A5E" />
+      <Hop x={226} y={-366} w={170} h={20} mau={MAU.vangDat} r={3} />
+      <Hop x={236} y={-386} w={170} h={20} mau={MAU.kem} r={3} />
+      <Hop x={222} y={-406} w={170} h={20} mau={MAU.do} r={3} />
+    </Nhom>
+  );
+};
 
 function TuThuoc({mau}: {mau: typeof BANG.ngay}) {
   const lo = [[30, 66, MAU.vangDat], [92, 84, MAU.do], [156, 58, MAU.trang], [236, 78, '#5B86A6'], [300, 60, MAU.vangDat], [362, 84, MAU.trang]] as const;
@@ -76,8 +85,8 @@ function BienChuThap({mau}: {mau: typeof BANG.ngay}) {
     <Nhom x={900} y={230}>
       <Oval x={4} y={8} rx={84} ry={84} mau={BONG} />
       <Oval x={0} y={0} rx={84} ry={84} mau={mau.tu} />
-      <Hop x={-18} y={-54} w={36} h={108} mau="#1F9E8E" r={4} />
-      <Hop x={-54} y={-18} w={108} h={36} mau="#1F9E8E" r={4} />
+      <Hop x={-18} y={-54} w={36} h={108} mau={NGOC_DAM} r={4} />
+      <Hop x={-54} y={-18} w={108} h={36} mau={NGOC_DAM} r={4} />
     </Nhom>
   );
 }
@@ -109,7 +118,6 @@ export const PhongKham: React.FC<CanhProps> = ({gio = 'ngay'}) => {
       <BienChuThap mau={mau} />
       <TuThuoc mau={mau} />
       <CayTruyen />
-      <Quay {...CHO_QUAY} />
     </>
   );
 };

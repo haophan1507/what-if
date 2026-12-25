@@ -1,44 +1,50 @@
 // Văn phòng: tường vàng đất, cửa sổ lớn bên phải, dãy vách ngăn thấp phía sau.
-// Mảng tường trái để trống cho chữ. Bàn làm không vẽ sẵn: cảnh tự đặt <BanLam /> ở lớp trước.
+// Mảng tường trái để trống cho chữ. Bàn làm không vẽ sẵn: cảnh tự đặt <BanLam /> ở lớp người, SAU người ngồi bàn.
 import {Fragment} from 'react';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, DAY, DINH, PHAI, TRAI, type CanhProps} from './dai';
+import {LA, LA_SANG} from './Pho';
 
 const VACH = 700;          // mép trên dãy vách ngăn
 const MAN_HINH = '#343149';
 
 const BANG = {
   ngay: {tuong: MAU.vangDat, vach: '#C89D8A', nepVach: '#DFA992', oVach: '#BD9180', chanTuong: '#A97160', san: '#875651',
-    kinh: MAU.troi, nha: '#7DB9C6', o: '#A9D8DC', khung: MAU.trang, sang: '#83B7CE'},
+    kinh: MAU.troi, nha: '#7DB9C6', o: '#A9D8DC', khung: MAU.trang, sang: '#83B7CE',
+    ban: '#C9825A', oBan: '#B8724D', matBan: '#E6AF8E'},
   dem: {tuong: '#8C6A3F', vach: '#7E5E5A', nepVach: '#96736B', oVach: '#73544F', chanTuong: '#5E423F', san: '#4E3438',
-    kinh: '#1D2250', nha: '#343C74', o: MAU.vang, khung: '#D8D2C4', sang: '#BFE6EA'},
+    kinh: '#1D2250', nha: '#343C74', o: MAU.vang, khung: '#D8D2C4', sang: '#BFE6EA',
+    ban: '#96604A', oBan: '#87533F', matBan: '#B98570'},
 };
 
 // (x, y): điểm giữa chân bàn, trên mặt sàn. Rộng 820, mặt bàn cao 336.
-export const BanLam: React.FC<{x: number; y: number}> = ({x, y}) => (
-  <Nhom x={x} y={y}>
-    <Hop x={-400} y={-4} w={800} h={14} mau={BONG} r={7} />
-    <Hop x={-384} y={-312} w={768} h={312} mau="#C9825A" />
-    <Hop x={-350} y={-268} w={700} h={226} mau="#B8724D" r={8} />
-    <Hop x={-384} y={-312} w={768} h={18} mau={BONG} />
-    <Hop x={-410} y={-336} w={820} h={28} mau="#E6AF8E" r={6} />
-    {/* Màn hình quay lưng về người xem, đặt lệch trái để không che ngực người ngồi. */}
-    <Hop x={-326} y={-352} w={132} h={16} mau="#454764" r={6} />
-    <Hop x={-276} y={-400} w={32} h={54} mau="#454764" />
-    <Hop x={-380} y={-556} w={240} h={170} mau={MAN_HINH} r={14} />
-    <Duong d="M-380 -418V-400Q-380 -386 -366 -386H-154Q-140 -386 -140 -400V-418Z" mau="#454764" />
-    <Oval x={-260} y={-480} rx={15} ry={15} mau="#525978" />
-    <Hop x={176} y={-356} w={150} h={20} mau={MAU.trang} r={3} />
-    <Hop x={184} y={-374} w={150} h={18} mau="#E6E5DE" r={3} />
-    <Hop x={172} y={-392} w={150} h={18} mau={MAU.ngoc} r={3} />
-  </Nhom>
-);
+export const BanLam: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
+  const mau = BANG[gio];
+  return (
+    <Nhom x={x} y={y}>
+      <Hop x={-400} y={-4} w={800} h={14} mau={BONG} r={7} />
+      <Hop x={-384} y={-312} w={768} h={312} mau={mau.ban} />
+      <Hop x={-350} y={-268} w={700} h={226} mau={mau.oBan} r={8} />
+      <Hop x={-384} y={-312} w={768} h={18} mau={BONG} />
+      <Hop x={-410} y={-336} w={820} h={28} mau={mau.matBan} r={6} />
+      {/* Màn hình quay lưng về người xem, đặt lệch trái để không che ngực người ngồi. */}
+      <Hop x={-326} y={-352} w={132} h={16} mau="#454764" r={6} />
+      <Hop x={-276} y={-400} w={32} h={54} mau="#454764" />
+      <Hop x={-380} y={-556} w={240} h={170} mau={MAN_HINH} r={14} />
+      <Duong d="M-380 -418V-400Q-380 -386 -366 -386H-154Q-140 -386 -140 -400V-418Z" mau="#454764" />
+      <Oval x={-260} y={-480} rx={15} ry={15} mau="#525978" />
+      <Hop x={176} y={-356} w={150} h={20} mau={MAU.trang} r={3} />
+      <Hop x={184} y={-374} w={150} h={18} mau="#E6E5DE" r={3} />
+      <Hop x={172} y={-392} w={150} h={18} mau={MAU.ngoc} r={3} />
+    </Nhom>
+  );
+};
 
 function CuaSo({dem, mau}: {dem: boolean; mau: typeof BANG.ngay}) {
   const nha = [[20, 190, 120], [140, 110, 110], [250, 230, 100], [380, 150, 130], [510, 80, 110], [620, 210, 100]] as const;
   return (
-    <Nhom x={1090} y={120}>
+    <Nhom x={1090} y={76}>
       <Hop x={0} y={0} w={740} h={430} mau={mau.khung} r={6} />
       <Hop x={20} y={20} w={700} h={390} mau={mau.kinh} />
       {nha.map(([x, y, w], i) => (
@@ -71,7 +77,7 @@ function ChauCay() {
       <Hop x={-74} y={-4} w={148} h={12} mau={BONG} r={6} />
       {([[-0.62, 0.86], [0.62, 0.86], [-0.28, 1.05], [0.3, 1.02], [0, 1.2]] as const).map(([xoay, s], i) => (
         <Nhom key={xoay} x={0} y={-130} xoay={xoay} s={s}>
-          <Duong d="M0 0Q-70 -120 0 -270Q70 -120 0 0Z" mau={i % 2 ? '#68AB49' : '#519748'} />
+          <Duong d="M0 0Q-70 -120 0 -270Q70 -120 0 0Z" mau={i % 2 ? LA_SANG : LA} />
         </Nhom>
       ))}
       <Duong d="M-72 -150H72L54 0H-54Z" mau={MAU.da} />
