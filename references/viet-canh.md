@@ -101,8 +101,7 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 | `Phang` (trong `canVat`) | 1010 | không có | cả tường |
 
 - Bảng này chép từ trang của từng gói trong `references/danh-muc/`; hai bên lệch nhau thì danh mục đúng. Mảnh che nào cũng nhận `gio` (`'ngay'`, `'hoang-hon'`, `'dem'`), phải cùng `gio` với cảnh.
-- Bố cục `rong` (`boCuc: 'rong'` ở dàn cảnh) không dùng mảnh che: bỏ cả `sauNguoi` và `che` của bối cảnh.
-- Tám bối cảnh trong bảng chưa vẽ riêng hoàng hôn và bố cục rộng: hoàng hôn hiện như ban ngày, rộng như thường.
+- Bố cục `rong` (`boCuc: 'rong'` ở dàn cảnh) không dùng mảnh che: bỏ cả `sauNguoi` và `che` của bối cảnh. Cột vùng trống ở bảng trên là của bố cục `thuong`; vùng chữ của `rong` tra ở `references/danh-muc/<gói>.md`.
 - Người đứng sau giường, sofa, bàn, quầy: `y: 1000`, để bóng giày không thò ra dưới chân đồ. Giường luôn cần cả `GiuongSau` lẫn `Chan`, cùng `gio` với cảnh.
 - Trang phục và giờ phải khớp nhau giữa các nhịp liền kề: đang đêm, mặc đồ ngủ thì nhịp sau không thể là ban ngày, áo sơ mi, nếu lời không nói thời gian đã trôi.
 
@@ -129,7 +128,7 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 - `<Phang tuong san />`: tường và sàn hai màu cho `canVat` có người đứng (chân người ở y 1010).
 - `GanDau`: vẽ thứ gắn theo đầu một người, `<GanDau vai x y s t nhin>…</GanDau>` với đúng `x, y, s` của người đó; dải băng trán là `<Hop x={-50} y={-34} w={100} h={12} />`.
 - Chữ ở nhịp `canMat`: đặt bên phải mặt, quanh x 1500, y 300; câu dài thì tách hai dòng.
-- Bối cảnh `pho` đã có sẵn một cột đèn đường (đầu đèn quanh x 1195, y 70) và mặt trăng (quanh x 1000, y 135): đừng vẽ thêm đèn, đừng đặt chữ lên trăng.
+- Bối cảnh `pho` đã có sẵn một cột đèn đường, ban đêm thêm mặt trăng: đừng vẽ thêm đèn, đừng đặt chữ lên trăng. Bố cục `thuong`: đầu đèn quanh x 1180, y 85, trăng quanh x 940, y 150 (trong vùng chữ). Bố cục `rong`: đầu đèn quanh x 1460, y 85, trăng quanh x 877, y 606 (dưới vùng chữ, giữa hai tòa nhà xa).
 
 Vẽ đạo cụ mới (mỗi món là khoản tốn nhất, nên giữ thật đơn giản):
 

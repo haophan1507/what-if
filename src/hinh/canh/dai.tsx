@@ -1,14 +1,10 @@
-// Phần dùng chung của bốn bối cảnh phòng ngủ, văn phòng, phố, phòng khám.
+// Phần dùng chung của mọi bối cảnh: tham số, mép vẽ, dải ngang.
 import {YOUTUBE} from '../../types';
 import {Hop} from '../co-so';
 import {DU} from '../khung-hinh';
 import type {BoCuc, Gio} from './gio.ts';
 
 export type CanhProps = {t: number; gio?: Gio; boCuc?: BoCuc};
-
-// Tạm, xóa ở Task 8
-// Bối cảnh cũ chỉ có bảng màu ngày và đêm: hoàng hôn vẽ như ngày. boCuc thì chúng không đọc, rộng vẽ như thường.
-export const gioCu = (gio: Gio = 'ngay'): Exclude<Gio, 'hoang-hon'> => (gio === 'dem' ? 'dem' : 'ngay');
 
 export const TRAI = -DU;
 export const PHAI = YOUTUBE.width + DU;

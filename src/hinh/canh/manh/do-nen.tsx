@@ -118,7 +118,7 @@ export const KeDo: React.FC<{
 
 const TRANH = {khung: MAU.go, nen: MAU.kem, troi: '#F6D58A', nui: MAU.xanhReu, nuiGan: '#4F6B68', cam: '#E07A5F', ngoc: MAU.ngoc, vang: MAU.vangDat};
 
-const DE_TRANH = {dem: {khung: '#6B5566', nen: '#8C86AE', troi: '#8F7A6A', nui: '#3B4A63', nuiGan: '#2C3850', cam: '#8A4A5E', ngoc: '#2D7F7F', vang: '#B99A3E'}} as const;
+const DE_TRANH = {'hoang-hon': {khung: '#96613F', nen: '#FBE8CB', troi: '#F4C67C'}, dem: {khung: '#6B5566', nen: '#8C86AE', troi: '#8F7A6A', nui: '#3B4A63', nuiGan: '#2C3850', cam: '#8A4A5E', ngoc: '#2D7F7F', vang: '#B99A3E'}} as const;
 
 // Tranh treo tường. (x, y): góc trái trên của khung. nui: núi và mặt trời; tron: hai hình tròn chồng nhau; ke: các dải ngang.
 export const KhungTranh: React.FC<{x: number; y: number; w: number; h: number; gio: Gio; kieu?: 'nui' | 'tron' | 'ke'}> = ({x, y, w, h, gio, kieu = 'nui'}) => {
@@ -156,7 +156,7 @@ export const KhungTranh: React.FC<{x: number; y: number; w: number; h: number; g
 const BANG_TREO = {go: MAU.go, ban: '#C9925E', bang: '#3E6B5E', phan: MAU.kem, ghim: MAU.doTuoi,
   giay: [MAU.trang, MAU.vang, MAU.ngoc, '#F2A7A0']};
 const DE_TREO = {
-  'hoang-hon': {bang: '#4E6A58'},
+  'hoang-hon': {go: '#96613F', ban: '#C08850', bang: '#4E6A58', giay: ['#FFF0D8', '#F5C250', '#5FAE98', '#EFB287']},
   dem: {go: '#54414F', ban: '#7A6370', bang: '#27444F', phan: '#B9C3DE', ghim: '#B03A5C', giay: ['#B9BDD6', '#B5A36A', '#3F8F8B', '#A07A86']},
 };
 
@@ -224,7 +224,7 @@ export const BangTreo: React.FC<{x: number; y: number; w: number; h: number; gio
 };
 
 const CAY = {la: '#519748', laSang: '#68AB49', chau: MAU.da, vien: MAU.trang, dat: '#7A5240', hoa: [MAU.doTuoi, MAU.vang, MAU.trang]};
-const DE_CAY = {dem: {la: '#24514F', laSang: '#2E655C', chau: '#9CA1C6', vien: '#B9BDD6', hoa: ['#B0406A', '#CDA843', '#B9BDD6']}};
+const DE_CAY = {'hoang-hon': {chau: '#EDD9B8', vien: '#FBEBD0'}, dem: {la: '#24514F', laSang: '#2E655C', chau: '#9CA1C6', vien: '#B9BDD6', hoa: ['#B0406A', '#CDA843', '#B9BDD6']}};
 
 // Chậu cây lá to đứng trên sàn, cao khoảng 455 × s. (x, y): điểm giữa đáy chậu.
 export const ChauCayNen: React.FC<{x: number; y: number; gio: Gio; s?: number}> = ({x, y, gio, s = 1}) => {
