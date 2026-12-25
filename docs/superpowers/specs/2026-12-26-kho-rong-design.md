@@ -1,6 +1,6 @@
 # Bộ kho rộng: 50 tiếng, 50 vai, 200 phương án nền, 200 đạo cụ
 
-Trạng thái: **chờ người dùng duyệt.** Nối tiếp `2026-12-25-kho-hinh-hai-lop-design.md` (kho hai lớp, đã xong và đã gộp vào `main`).
+Trạng thái: **chờ người dùng duyệt** (bốn điểm ở mục 4.2, 4.5, 5 và 7 đã chốt ngày 26/12/2026). Nối tiếp `2026-12-25-kho-hinh-hai-lop-design.md` (kho hai lớp, đã xong và đã gộp vào `main`).
 
 ## 1. Ý định
 
@@ -76,10 +76,12 @@ Dấu ● là tám nơi đang có; **đậm** là nơi có bố cục `rong`; (k
 | `lam-viec` (mới) | hiện đại | **phong-thi-nghiem**, nha-may, cong-truong, nong-trai |
 | `giai-tri` (mới) | hiện đại | san-van-dong, rap-phim (kín), san-khau (kín) |
 | `dac-biet` (mới) | hiện đại | vu-tru (kín), day-bien (kín), trong-co-the (kín), toa-an |
-| `lang-xua` (mới) | cổ | lang-co, lau-dai, cho-xua |
+| `lang-xua` (mới) | cổ | lang-co, dinh-lang, cho-xua |
 | `mai-sau` (mới) | tương lai | thanh-pho-tuong-lai, tram-vu-tru (kín), phong-dieu-khien (kín) |
 
 `tron` (nền một màu) vẫn thuộc lớp chung và không tính vào 50.
+
+Người dùng chốt: thời cổ là **Việt Nam xưa** (làng, đình, chợ), và đợt này hai gói `lang-xua`, `mai-sau` **chỉ làm nền**. Vai và trang phục đúng thời đại làm khi có tập cần; cho tới lúc đó bảng duyệt của hai gói này để nền trống, không đặt người hiện đại vào.
 
 ### 4.3 Bộ mảnh ghép
 
@@ -108,7 +110,9 @@ Chữ trên nền: màu chữ là dữ liệu của địa điểm theo từng g
 
 ### 4.5 Tám bối cảnh đang có
 
-Chuyển sang dùng mảnh ghép và `theoGio`, với điều kiện: ảnh ngày và đêm sau khi chuyển **không khác ảnh hiện tại ở mức nhìn thấy được**. Kiểm bằng cách xuất ảnh trước và sau rồi so điểm ảnh. Kho chưa có công cụ này: cần một composition xuất một địa điểm ở cỡ đầy đủ theo tham số (tên, giờ, bố cục), chụp ảnh gốc trước khi chuyển, và một lệnh nhỏ trừ hai bộ đệm điểm ảnh đọc bằng `sharp`. Ngưỡng do người thi công đề xuất trong kế hoạch. Bối cảnh nào chuyển mà lệch thì giữ bảng màu đêm chọn tay của nó dưới dạng khai đè.
+Người dùng chốt: **vẽ lại theo mảnh chung rồi duyệt lại**, không giữ nguyên từng điểm ảnh. Tám nơi cũ dùng cùng kiểu cửa, đèn, kệ và cùng `theoGio` với 42 nơi mới, để cả kho đều tay. Giữ lại bố cục tổng thể, chân người, vùng chữ và mảnh che của từng nơi, để bảng cảnh viết theo danh mục cũ vẫn đúng.
+
+Cách nghiệm thu: xuất ảnh cũ và ảnh mới của từng nơi (ngày, đêm) đặt cạnh nhau thành một bảng so sánh cho người dùng duyệt. Cần một composition xuất một địa điểm ở cỡ đầy đủ theo tham số (tên, giờ, bố cục), và phải chụp ảnh gốc trước khi vẽ lại.
 
 `bac-them` không chuyển, không thêm giờ, vẫn chỉ xem nội bộ.
 
@@ -131,7 +135,7 @@ Vai vẫn là một dòng khai trong `src/hinh/nguoi/vai.ts`. Việc thật là 
 - Kiểu áo, thêm 7 (đang có 6): áo khoác, áo dài, váy liền, áo bảo hộ phản quang, đồng phục có cầu vai, áo bếp, áo có mũ trùm.
 - Phụ kiện, thêm 6 (đang có 5): mũ lưỡi trai, mũ bảo hộ, khẩu trang, khăn cổ, tai nghe, mũ nghề (bếp, phi công…). Một vai mang được tối đa hai phụ kiện (trường `phuKien` thành danh sách). Mũ thay phần tóc phía trên đầu, để các kiểu tóc nhô cao không thò qua mũ. Tai nghe, mũ bảo hộ dùng chung một hình cho cả phụ kiện lẫn đạo cụ rời.
 - Váy liền và áo dài cần sửa phần chân (hiện luôn vẽ hai ống quần).
-- **Cỡ trẻ em:** thêm trường `co: 'tre-em'`. Trẻ em cao khoảng 62% người lớn và đầu to hơn tương đối. Đây là phần mở rộng của khung người chung, không sửa tỉ lệ người lớn; `CLAUDE.md` sẽ thêm một dòng ghi tỉ lệ trẻ em sau khi người dùng duyệt hình. Việc kéo theo: đầu thu phóng riêng với thân; máy quay cận mặt, đạo cụ cầm tay và đạo cụ bám thân (`ao-choang`, `ban-tay-lon`) phải tính theo cỡ; trẻ em không đứng sau quầy, bàn (mảnh che sẽ che gần hết).
+- **Ba cỡ người** (người dùng chốt): người lớn như hiện nay; `thieu-nien` cao khoảng 82%, dùng cho năm vai học sinh; `tre-em` cao khoảng 62% (cỡ 6–8 tuổi), dùng cho `em-trai`, `em-gai`. Hai cỡ nhỏ có đầu to hơn tương đối. Đây là phần mở rộng của khung người chung, không sửa tỉ lệ người lớn; `CLAUDE.md` sẽ thêm một dòng ghi tỉ lệ hai cỡ nhỏ sau khi người dùng duyệt hình. Việc kéo theo: đầu thu phóng riêng với thân; máy quay cận mặt, đạo cụ cầm tay và đạo cụ bám thân (`ao-choang`, `ban-tay-lon`) phải tính theo cỡ; cỡ `tre-em` không đứng sau quầy, bàn (mảnh che sẽ che gần hết).
 
 **Năm mươi vai** (● là 14 vai đang có)
 
@@ -139,7 +143,7 @@ Vai vẫn là một dòng khai trong `src/hinh/nguoi/vai.ts`. Việc thật là 
 |---|---|
 | Dẫn chuyện (4) | ban ●, ban-toc-dung ●, ban-nu, ban-than ● |
 | Gia đình (8) | bo, me, ong-lao ●, ba-lao ●, anh-trai, chi-gai, em-trai (trẻ em), em-gai (trẻ em) |
-| Học đường (7) | co-giao ●, thay-giao, hoc-sinh-1 ●, hoc-sinh-2 ●, hoc-sinh-3 ●, hoc-sinh-4 (nữ), hoc-sinh-5 (nữ) |
+| Học đường (7) | co-giao ●, thay-giao, hoc-sinh-1 ●, hoc-sinh-2 ●, hoc-sinh-3 ●, hoc-sinh-4 (nữ), hoc-sinh-5 (nữ); cả năm cỡ thiếu niên |
 | Công sở (6) | sep ●, sep-nu, dong-nghiep ●, dong-nghiep-nu, thuc-tap-sinh, bao-ve |
 | Y tế, khoa học (6) | bac-si ●, bac-si-nam, y-ta, duoc-si, nha-khoa-hoc, benh-nhan |
 | Dịch vụ, lao động (10) | phuc-vu ●, dau-bep, thu-ngan, giao-hang, tai-xe, tho-xay, nong-dan, phi-cong, tiep-vien, lao-cong |
@@ -202,6 +206,8 @@ Ba món hiện có trái luật "chữ là tham số" sẽ sửa trong đợt n�
 | Nền mới (5) | `nen-mua`, `nen-bien`, `nen-rung`, `nen-dam-dong`, `nen-may-moc` |
 | Tiếng đời (12) | `cua-mo`, `cua-dong`, `buoc-chan`, `vo-tay`, `cuoi` (đám đông cười), `o-a` (đám đông ồ lên), `giay-lat`, `rot-nuoc`, `go-phim`, `xe-chay-qua`, `sam`, `chuong-truong` |
 
+Cách tải (người dùng chốt): Freesound phải đăng nhập mới tải được, nên việc tải làm qua **Claude in Chrome**, trong trình duyệt người dùng đã tự đăng nhập. Trợ lý không nhập mật khẩu, không tạo tài khoản; nếu chưa đăng nhập thì dừng và nhờ người dùng đăng nhập. Mỗi tệp vẫn phải được người dùng duyệt (tên tệp, nguồn, dung lượng) trước khi tải.
+
 Cách duyệt: một tệp danh sách như `2026-12-25-tieng-nen-ung-vien.md`, mỗi tiếng một hoặc hai ứng viên có tên tệp, người đăng, giấy phép đã đọc trên trang, độ dài, dung lượng. Người dùng đánh dấu chọn; chỉ tệp được chọn mới tải. Tệp tải về đặt trong thư mục riêng, cắt 20–30 giây (nền) hoặc đúng một tiếng (tiếng đời), đưa về mp3 48 kHz, ghi vào `public/sfx/NGUON.md`.
 
 Tiếng nền của tám gói mới (`mua-sam`, `di-lai`…) chưa làm trong đợt này; thêm khi có tập dùng.
@@ -221,26 +227,26 @@ Bốn đợt, mỗi đợt một kế hoạch thi công riêng và một nhánh 
 
 | Đợt | Nội dung | Xong khi |
 |---|---|---|
-| 1. Nền móng | Giờ `hoang-hon`, bố cục `rong`, bộ mảnh ghép, `theoGio`, tách danh mục, bảng duyệt tự chia trang, chuyển tám bối cảnh cũ | Tám nơi cũ có ba giờ và bố cục rộng; ảnh ngày và đêm không lệch; test và typecheck qua |
-| 2. Vai | Bộ phận mới, cỡ trẻ em, 36 vai | Bảng vai đủ 50, chia theo nhóm; không vai nào trùng vai của mẫu |
+| 1. Nền móng | Giờ `hoang-hon`, bố cục `rong`, bộ mảnh ghép, `theoGio`, dữ liệu địa điểm, tách danh mục, bảng duyệt tự chia trang, vẽ lại tám bối cảnh cũ | Tám nơi cũ có ba giờ và bố cục rộng; người dùng duyệt bảng so sánh cũ và mới; test và typecheck qua |
+| 2. Vai | Bộ phận mới, hai cỡ nhỏ, 36 vai | Bảng vai đủ 50, chia theo nhóm; không vai nào trùng vai của mẫu |
 | 3. Đạo cụ và tiếng | 152 món theo lô 15–20 món; 18 tiếng tổng hợp; danh sách ứng viên bản thu, rồi tải những tệp được duyệt | Mỗi lô có bảng duyệt; tiếng nào cũng có dòng trong `NGUON.md` |
 | 4. Địa điểm | 42 địa điểm mới theo lô theo gói, kèm mảnh che và bố cục rộng | Đủ 50 địa điểm, khoảng 204 phương án; mỗi nơi có ít nhất hai chi tiết đặc trưng |
 
 Đợt 2 và 3 vẽ ở các tệp khác nhau nên làm song song được sau đợt 1; riêng các tệp sinh tự động (danh mục) và số đếm trong test thì sinh lại khi gộp, không sửa song song. Đợt 4 cần mảnh ghép của đợt 1.
 
-Chạy thử cuối: một tập thử dùng một địa điểm mới ở giờ `hoang-hon` bố cục `rong`, một vai trẻ em, ba đạo cụ mới, hai tiếng mới; đi hết luồng tới bước sinh khung cảnh rồi dọn.
+Chạy thử cuối: một tập thử dùng một địa điểm mới ở giờ `hoang-hon` bố cục `rong`, một vai cỡ trẻ em, ba đạo cụ mới, hai tiếng mới; đi hết luồng tới bước sinh khung cảnh rồi dọn.
 
 ## 10. Để người thi công quyết
 
 - Tên chính xác và tham số của từng mảnh ghép, từng món, từng kiểu tóc, kiểu áo.
-- Công thức trộn màu trong `theoGio` và ngưỡng so ảnh ở mục 4.5.
+- Công thức trộn màu trong `theoGio`.
 - Cách chia lô trong đợt 3 và đợt 4.
 - Thay một ứng viên bằng món khác cùng nhóm khi món đó khó vẽ cho ra hồn trong lối hình phẳng; phải ghi lại.
 
 ## 11. Rủi ro
 
 - **Nhạt.** Làm hàng loạt dễ ra hình không có nét. Chặn bằng luật hai chi tiết đặc trưng, bảng duyệt theo lô, và người dùng được trả lại cả lô.
-- **Chuyển tám bối cảnh cũ làm lệch hình.** Chặn bằng so ảnh; lệch thì giữ khai đè.
+- **Vẽ lại tám bối cảnh cũ ra hình kém hơn bản vẽ tay.** Chặn bằng bảng so sánh cũ và mới do người dùng duyệt; nơi nào không đạt thì sửa mảnh hoặc thêm chi tiết riêng cho tới khi đạt.
 - **Hoàng hôn suy ra tự động không đẹp ở vài nơi.** Có đường khai đè từng màu.
 - **Bản thu CC0 có lời nói rõ hoặc nhạc.** Chỉ dùng đoạn đã nghe và cắt; người dùng là người duyệt cuối.
 - **Khối lượng.** Khoảng 152 món, 42 địa điểm, 36 vai là nhiều lượt làm việc; chia đợt để mỗi đợt dùng được ngay, dừng giữa chừng kho vẫn nguyên vẹn.
