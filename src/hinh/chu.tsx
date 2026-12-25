@@ -78,6 +78,8 @@ const ChuVua: React.FC<ThuocTinhChu & {rongToiDa: number; giuaDong?: boolean}> =
 export const Chu: React.FC<ThuocTinhChu> = ({rongToiDa, ...p}) =>
   rongToiDa ? <ChuVua {...p} rongToiDa={rongToiDa} /> : <VeChu {...p} />;
 
+const CHU_THE = '#1C1C21';
+
 // Thẻ lịch trắng thò ra từ mép trái, theo priceSlug() của mẫu. Trượt vào khi t = 0.
 export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nhan, giaTri, t}) => (
   <Nhom x={AN_TOAN.trai - 26 - (1 - spring(t)) * 420} y={AN_TOAN.tren + 4}>
@@ -89,9 +91,9 @@ export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nh
     {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => (
       <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
     ))}
-    {/* y là đường chân chữ; mẫu canh giữa ở 35 và 75. */}
-    <ChuVua chu={nhan} x={90} y={43} co={23} mau={MAU.muc} rongToiDa={196} giuaDong />
-    <ChuVua chu={giaTri} x={90} y={92} co={48} mau={MAU.muc} net={900} rongToiDa={196} giuaDong />
+    {/* y là đường chân chữ, chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu. */}
+    <ChuVua chu={nhan} x={90} y={41} co={23} mau={CHU_THE} rongToiDa={196} giuaDong />
+    <ChuVua chu={giaTri} x={90} y={89} co={48} mau={CHU_THE} net={900} rongToiDa={196} giuaDong />
   </Nhom>
 );
 

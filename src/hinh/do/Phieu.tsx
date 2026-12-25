@@ -35,8 +35,8 @@ export const Phieu: React.FC<{
     {[0, 1, 2, 3].map((j) => <Hop key={j} x={42} y={-46 + j * 9} w={56} h={4} mau="#9BBF9E" r={2} />)}
     <ConDau x={69} y={17} r={25} />
     {/* Mẫu vẽ "$4" cỡ 79, rộng tối đa 123; "4 đô" dài hơn nên nới tới 136, sát con dấu, để chữ còn to.
-        y là đường chân chữ, đặt để "4 đô" (thu còn cỡ khoảng 63) canh giữa ở -15 như mẫu. */}
-    <Chu chu={dong1} x={-39} y={7} co={79} mau={CHU} can="middle" rongToiDa={136} />
-    <Chu chu={dong2} x={-29} y={45} co={20} mau={CHU} can="middle" rongToiDa={112} />
+        y là đường chân chữ, đặt để chân số 4 của "4 đô" (thu còn cỡ khoảng 63) ngang chân số 4 của mẫu. */}
+    <Chu chu={dong1} x={-39} y={3} co={79} mau={CHU} can="middle" rongToiDa={136} />
+    <Chu chu={dong2} x={-29} y={43} co={20} mau={CHU} can="middle" rongToiDa={112} />
   </Nhom>
 );
