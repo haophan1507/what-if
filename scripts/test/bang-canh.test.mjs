@@ -165,13 +165,13 @@ test('bảng cảnh: giờ hoặc bố cục địa điểm không có thì lỗ
 test('bảng cảnh: từ thừa trong ô Bối cảnh và giờ lạ là lỗi, không bị bỏ qua', () => {
   const sai = loiCua('pho dem rongg');
   assert.equal(sai.length, 1);
-  assert.match(sai[0], /dòng 9.*ô Bối cảnh.*"rongg"/);
+  assert.match(sai[0], /dòng 9.*ô Bối cảnh.*"pho".*"rongg"/);
   const them = loiCua('pho dem rong them');
   assert.equal(them.length, 1);
-  assert.match(them[0], /ô Bối cảnh.*"them"/);
+  assert.match(them[0], /ô Bối cảnh.*"pho".*"them"/);
   const toi = loiCua('pho toi');
   assert.equal(toi.length, 1);
-  assert.match(toi[0], /giờ "toi" phải là ngay, dem hoặc hoang-hon/);
+  assert.match(toi[0], /dòng 9: "pho".*giờ "toi" phải là ngay, dem hoặc hoang-hon/);
 });
 
 test('bảng cảnh: bảng cũ chỉ ghi pho hoặc pho dem vẫn chạy, bố cục để trống', () => {
@@ -184,6 +184,6 @@ test('bảng cảnh: bảng cũ chỉ ghi pho hoặc pho dem vẫn chạy, bố 
 
 test('bảng cảnh: bối cảnh xin vẽ mới chỉ soát giá trị giờ và từ thứ ba', () => {
   assert.deepEqual(loiCua('+ham-tau hoang-hon rong'), []);
-  assert.match(loiCua('+ham-tau toi')[0], /giờ "toi"/);
-  assert.match(loiCua('+ham-tau dem hep')[0], /ô Bối cảnh.*"hep"/);
+  assert.match(loiCua('+ham-tau toi')[0], /"ham-tau".*giờ "toi"/);
+  assert.match(loiCua('+ham-tau dem hep')[0], /ô Bối cảnh.*"ham-tau".*"hep"/);
 });

@@ -71,10 +71,10 @@ export const soatBangCanh = (bang, dm, soCau) => {
       if (d.boiCanh) xetTen('bối cảnh', d.boiCanh, d.soDong);
       // Bối cảnh xin vẽ mới chưa có trong danh mục thì chỉ soát được giá trị giờ và các từ, không soát theo địa điểm.
       const nen = d.boiCanh && noi.get(tran(d.boiCanh));
-      if (d.gio && !GIO.includes(d.gio)) loi.push(`${o}: giờ "${d.gio}" phải là ngay, dem hoặc hoang-hon`);
+      if (d.gio && !GIO.includes(d.gio)) loi.push(`${o}: "${tran(d.boiCanh)}": giờ "${d.gio}" phải là ngay, dem hoặc hoang-hon`);
       else if (nen && d.gio && !nen.gio.includes(d.gio)) loi.push(`${o}: "${nen.ten}" không có giờ ${d.gio}; có: ${nen.gio.join(', ')}`);
       if (nen && d.boCuc && !nen.boCuc.includes(d.boCuc)) loi.push(`${o}: "${nen.ten}" không có bố cục ${d.boCuc}; có: ${nen.boCuc.join(', ')}`);
-      if (d.thua?.length) loi.push(`${o}: ô Bối cảnh thừa ${d.thua.map((t) => `"${t}"`).join(', ')}; sau tên và giờ chỉ được thêm "rong"`);
+      if (d.thua?.length) loi.push(`${o}: ô Bối cảnh của "${tran(d.boiCanh)}" thừa ${d.thua.map((t) => `"${t}"`).join(', ')}; sau tên và giờ chỉ được thêm "rong"`);
       if (d.khung === 'canMat' && !d.vai.length) loi.push(`${o}: cận mặt cần một vai`);
       d.vai.forEach((v) => xetTen('vai', v, d.soDong));
       d.do.forEach((v) => xetTen('đạo cụ', v, d.soDong));
