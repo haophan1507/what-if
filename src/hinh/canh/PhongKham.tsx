@@ -19,6 +19,7 @@ const BANG = {
 };
 
 // (x, y): điểm giữa chân quầy, trên mặt sàn. Rộng 900, mặt quầy cao 346.
+// Mảnh truoc: che: <Quay {...CHO_QUAY} />. Quầy; vẽ lại đúng chỗ để che người đứng sau.
 export const Quay: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
   const mau = BANG[gio];
   return (

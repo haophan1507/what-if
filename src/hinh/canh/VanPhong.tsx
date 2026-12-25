@@ -19,6 +19,7 @@ const BANG = {
 };
 
 // (x, y): điểm giữa chân bàn, trên mặt sàn. Rộng 820, mặt bàn cao 336.
+// Mảnh truoc: che: <BanLam x={…} y={1016} />. Bàn làm việc; bối cảnh không vẽ sẵn.
 export const BanLam: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
   const mau = BANG[gio];
   return (

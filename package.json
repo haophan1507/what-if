@@ -12,7 +12,8 @@
     "tap": "node scripts/tap.mjs",
     "xuat": "node scripts/render-canh.mjs",
     "xem-nhip": "node scripts/xem-nhip.mjs",
-    "so-khung": "node scripts/so-khung.mjs"
+    "so-khung": "node scripts/so-khung.mjs",
+    "danh-muc": "node scripts/danh-muc.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.545",

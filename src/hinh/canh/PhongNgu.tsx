@@ -22,6 +22,7 @@ type MonProps = {x: number; y: number; gio?: 'ngay' | 'dem'};
 
 // (x, y) của GiuongSau và Chan: điểm giữa mép dưới giường, trên mặt sàn.
 // Đầu giường và gối, vẽ TRƯỚC người (nằm sau lưng người).
+// Mảnh sau: sauNguoi: <GiuongSau {...GIUONG} gio=… />. Đầu giường và gối, luôn đi cùng Chan.
 export const GiuongSau: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
   const mau = BANG[gio];
   return (
@@ -39,6 +40,7 @@ export const GiuongSau: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
 };
 
 // Chăn và thành giường, vẽ SAU người để che thân dưới. Rộng 840, cao 366.
+// Mảnh truoc: che: <Chan {...GIUONG} gio=… />. Chăn và thành giường, che thân dưới.
 export const Chan: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
   const mau = BANG[gio];
   return (
