@@ -5,7 +5,7 @@ Kho dựng video kênh What If: video giải thích bằng hình phẳng, vẽ b
 Kho gồm hai phần dùng chung cho mọi tập, và chưa chứa tập nào:
 
 - **Luồng làm tập**: các lệnh trong `scripts/` đưa một tập đi qua bốn bước, từ kịch bản tới video.
-- **Kho hình**: người, bối cảnh, đạo cụ và bộ máy dựng cảnh trong `src/`, liệt kê ở `references/danh-muc.md`.
+- **Kho hình**: người, bối cảnh, đạo cụ và bộ máy dựng cảnh trong `src/`, liệt kê ở `references/danh-muc.md`. Kho chia hai lớp: lớp chung dùng ở mọi cảnh, và các gói địa điểm (nhà, văn phòng, trường học…), mỗi gói thuộc một thời đại; danh sách gói ở `src/hinh/goi.ts`.
 
 ## Cần có
 

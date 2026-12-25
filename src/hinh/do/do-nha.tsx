@@ -1,4 +1,4 @@
-// Đồ trong nhà: gối, công tắc, áo choàng khăn trải giường, tivi cũ, ghế, chậu cây.
+// Gói nha: gối, công tắc, tivi cũ, ghế, chậu cây, tủ lạnh, bóng bầu dục.
 import {Fragment, useId} from 'react';
 import {Chu} from '../chu';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
@@ -75,43 +75,6 @@ export const CongTac: React.FC<DoProps & {bat?: number}> = ({x, y, s, xoay, bat 
       <Oval x={0} y={can + 5} rx={29} ry={24} mau={BONG} />
       <Oval x={0} y={can} rx={29} ry={24} mau={MAU.kem} />
       <Oval x={-6} y={can - 7} rx={13} ry={7} mau={MAU.trang} />
-    </Nhom>
-  );
-};
-
-// Khăn trải giường khoác làm áo choàng. Gốc trùng gốc của Nguoi (giữa hai bàn chân): truyền cùng x, y, s.
-// Vẽ hai lần: phan 'sau' trước Nguoi, phan 'truoc' (nút buộc ở cổ) sau Nguoi. bay: 0 (rủ thẳng) đến 1 (bay sang trái).
-export const AoChoang: React.FC<DoProps & {phan?: 'sau' | 'truoc'; bay?: number}> = ({x, y, s, xoay, t = 0, phan = 'sau', bay = 0}) => {
-  const b = clamp(bay);
-  const gio = 14 * b * Math.sin(t * 6);
-  const trai = -104 - 176 * b, day = -58 - 70 * b;
-  const phai = 104 - 74 * b;
-  // Mép dưới lượn ba nhịp giữa trai và phai.
-  const mep = [0, 1, 2, 3].map((i) => [phai + ((trai - phai) * i) / 3, day + (i % 2 ? gio : -gio) - 46 * b * (i / 3)] as const);
-  const lon = mep.slice(1).map(([mx, my], i) => {
-    const [tx, ty] = mep[i]!;
-    return `Q${(tx + mx) / 2} ${(ty + my) / 2 + 30} ${mx} ${my}`;
-  }).join('');
-  const veSau = `M-46 -404H46Q${92 - 30 * b} -300 ${phai} ${mep[0]![1]}${lon}Q${-96 - 70 * b} -290 -46 -404Z`;
-  return (
-    <Nhom x={x} y={y} s={s} xoay={xoay}>
-      {phan === 'sau' ? (
-        <>
-          <Duong d={veSau} mau={MAU.ngoc} />
-          {[1, 2].map((i) => {
-            const [mx, my] = mep[i]!;
-            return <Duong key={i} d={`M${20 - 34 * i} -350Q${mx * 0.5 - 20} -230 ${mx} ${my - 8}`} mau={BONG} day={13} />;
-          })}
-          <Duong d={`M${mep[0]![0]} ${mep[0]![1]}${lon}`} mau={MAU.trang} day={18} />
-        </>
-      ) : (
-        <>
-          <Duong d="M-64 -392Q-36 -368 0 -362Q36 -368 64 -392" mau={MAU.ngoc} day={24} />
-          <Duong d="M-4 -358L-32 -312L-8 -316L4 -350Z M4 -358L36 -318L12 -314L-4 -350Z" mau="#1F9E8E" />
-          <Oval x={0} y={-360} rx={17} ry={15} mau={MAU.ngoc} />
-          <Duong d="M-8 -364Q-2 -370 6 -367" mau={SANG} day={5} />
-        </>
-      )}
     </Nhom>
   );
 };

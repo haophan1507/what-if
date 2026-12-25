@@ -17,6 +17,7 @@ Tập mới: `node scripts/new-episode.mjs <mã> <slug> "<tên tập>"`. Chươn
 ## Bước 1: kịch bản và bảng cảnh, rồi người dùng duyệt
 
 Đọc: `references/danh-muc.md`, `references/soat-truoc-giong.md`, và `bang-canh.md` của tập (có ví dụ ở đầu).
+Danh mục có hai lớp: chọn nơi diễn ra cảnh trong "Gói địa điểm" trước, rồi lấy đồ của gói ấy và của lớp "Dùng chung".
 
 1. Viết lời vào `episodes/<tập>/script/chNN.tts.txt`: số viết bằng chữ, mỗi đoạn cách nhau một dòng trống. Câu có con số phải có
    nguồn trong `nguon.md` và số `[n]` trong `nhap-chNN.md`.

@@ -1,4 +1,4 @@
-// Đồ ngoài phố và trên sân khấu: biển báo, biển cấm cầm tay, xe hơi, đèn rọi.
+// Gói pho: biển báo, xe hơi.
 import {Fragment} from 'react';
 import {Chu} from '../chu';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
@@ -46,27 +46,6 @@ export const BienBao: React.FC<DoProps & {bongNguoi?: number; chu?: string}> = (
     </Nhom>
   );
 };
-
-const batGiac = (r: number) => `M${Array.from({length: 8}, (_, i) => {
-  const goc = ((i + 0.5) * TAU) / 8;
-  return `${(r * Math.cos(goc)).toFixed(1)} ${(r * Math.sin(goc)).toFixed(1)}`;
-}).join('L')}Z`;
-
-// Gốc: chỗ nắm trên cán. Biển rộng 222, tâm biển ở y = -196; cán thò xuống dưới tay 44.
-export const BienCam: React.FC<DoProps & {chu1?: string; chu2?: string}> = ({x, y, s, xoay, chu1 = 'CẤM', chu2 = ''}) => (
-  <Nhom x={x} y={y} s={s} xoay={xoay}>
-    <Hop x={-9} y={-120} w={18} h={164} mau={MAU.go} r={7} />
-    <Hop x={1} y={-120} w={8} h={164} mau={BONG} r={4} />
-    <Nhom x={0} y={-196}>
-      <Nhom x={4} y={7}><Duong d={batGiac(120)} mau={BONG} /></Nhom>
-      <Duong d={batGiac(120)} mau={MAU.trang} />
-      <Duong d={batGiac(109)} mau="#D62A40" />
-      <Duong d="M-100.7 -41.7L-41.7 -100.7H41.7L-100.7 41.7Z" mau={SANG} />
-      <Chu chu={chu1} x={0} y={chu2 ? -26 : 4} co={chu2 ? 56 : 72} net={900} mau={MAU.trang} can="middle" rongToiDa={176} giua />
-      {chu2 ? <Chu chu={chu2} x={0} y={34} co={56} net={900} mau={MAU.trang} can="middle" rongToiDa={184} giua /> : null}
-    </Nhom>
-  </Nhom>
-);
 
 const BANH = 48;
 const DUOI_XE = -312;
@@ -121,26 +100,3 @@ export const XeHoi: React.FC<DoProps & {quang?: number; thuoc?: number; chu?: st
     ))}
   </Nhom>
 );
-
-// Gốc: tâm vệt sáng trên sàn. cao: từ sàn lên đèn; rong: bề rộng vệt sáng. mo: 0 đến 1, độ mở của luồng sáng.
-// Vẽ trước người để người đứng trong luồng sáng. Dùng trên nền tối.
-export const DenRoi: React.FC<DoProps & {cao?: number; rong?: number; mo?: number}> = ({
-  x, y, s, xoay, cao = 720, rong = 360, mo = 1,
-}) => {
-  const k = clamp(mo);
-  const r = (rong / 2) * k;
-  return (
-    <Nhom x={x} y={y} s={s} xoay={xoay}>
-      {k > 0 ? (
-        <>
-          <Duong d={`M-34 ${-cao + 44}H34L${r} 0A${r} ${r * 0.17} 0 0 1 ${-r} 0Z`} mau="#FFE08A52" />
-          <Oval x={0} y={0} rx={r} ry={r * 0.17} mau="#FFE9A88C" />
-        </>
-      ) : null}
-      <Hop x={-7} y={-cao - 90} w={14} h={60} mau={MAU.thanToi} />
-      <Duong d={`M-30 ${-cao - 40}H30L46 ${-cao + 36}H-46Z`} mau={MAU.thep} />
-      <Duong d={`M6 ${-cao - 40}H30L46 ${-cao + 36}H14Z`} mau={BONG} />
-      <Hop x={-50} y={-cao + 32} w={100} h={15} mau={k > 0 ? '#FFF0BC' : MAU.thanToi} r={7} />
-    </Nhom>
-  );
-};

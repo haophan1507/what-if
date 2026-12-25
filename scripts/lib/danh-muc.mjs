@@ -22,37 +22,63 @@ export const docDo = (dsText, cacTep) =>
       const chuThich = chuThichTren(dong, i);
       if (!chuThich.some((c) => /gốc/i.test(c))) throw new Error(`${thanhPhan} (${tep}) thiếu dòng chú thích "// Gốc: …" ngay trên nó`);
       const kieu = dong[i].match(/React\.FC<(?:DoProps(?: & )?)?(\{.*?\})?>/)?.[1] ?? '';
-      return {ten, thanhPhan, thamSo: tenThamSo(kieu), goc: chuThich.join(' '), tep};
+      return {ten, thanhPhan, thamSo: tenThamSo(kieu), goc: chuThich.join(' '), tep, nhom: path.basename(tep).match(/^do-(.+)\.tsx$/)?.[1] ?? null};
     }
     throw new Error(`Không tìm thấy thành phần ${thanhPhan} của đạo cụ "${ten}" trong src/hinh/do/`);
   });
 
-/** Toàn bộ danh mục của kho ở thư mục gốc `goc`. */
-export const docDanhMuc = (goc) => {
-  const thuMucDo = 'src/hinh/do';
+/** Nhóm chung và gói địa điểm khai trong src/hinh/goi.ts. */
+export const docGoi = (text) => ({
+  nhomChung: [...(text.match(/NHOM_CHUNG = \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1]),
+  goi: [...(text.match(/GOI = \{([\s\S]*?)\n\}/)?.[1] ?? '').matchAll(/'([a-z0-9-]+)':\s*'([a-z-]+)'/g)].map(([, ten, thoiDai]) => ({ten, thoiDai})),
+});
+
+/** Toàn bộ danh mục của kho ở thư mục gốc `goc`. tieng: tên các tiếng đang có trong public/sfx/ (mặc định không có). */
+export const docDanhMuc = (goc, tieng = []) => {
+  const thuMucDo = 'src/hinh/do', thuMucCanh = 'src/hinh/canh';
+  const {nhomChung, goi} = docGoi(doc(goc, 'src/hinh/goi.ts'));
+  const tenGoi = goi.map((g) => g.ten);
   const tepDo = Object.fromEntries(fs.readdirSync(path.join(goc, thuMucDo)).filter((t) => t.endsWith('.tsx') && t !== 'ds-do.tsx').sort()
     .map((t) => [`${thuMucDo}/${t}`, doc(goc, `${thuMucDo}/${t}`)]));
-  const boiCanh = khoiDS(doc(goc, 'src/hinh/canh/ds-canh.tsx')).map((d) => d.match(/^\s*'([a-z0-9-]+)':.*?(?:\/\/\s*(.*))?$/)).filter(Boolean).map(([, ten, chan]) => {
-    if (!chan) throw new Error(`Bối cảnh "${ten}" trong src/hinh/canh/ds-canh.tsx thiếu chú thích "// Chân: …" cuối dòng`);
-    return {ten, chan};
+  const tepCanh = Object.fromEntries(fs.readdirSync(path.join(goc, thuMucCanh)).filter((x) => x.endsWith('.tsx')).sort()
+    .map((t) => [`${thuMucCanh}/${t}`, doc(goc, `${thuMucCanh}/${t}`)]));
+  const goiCuaTep = {};
+  const boiCanh = khoiDS(tepCanh[`${thuMucCanh}/ds-canh.tsx`]).map((d) => d.match(/^\s*'([a-z0-9-]+)':\s*(.*?),?\s*(?:\/\/\s*(.*))?$/)).filter(Boolean).map(([, ten, ve, ghi]) => {
+    const m = ghi?.match(/^Gói: ([a-z0-9-]+)\. (Chân: .*)$/);
+    if (!m) throw new Error(`Bối cảnh "${ten}" trong ${thuMucCanh}/ds-canh.tsx thiếu chú thích "// Gói: <gói>. Chân: …" cuối dòng`);
+    if (m[1] !== 'chung' && !tenGoi.includes(m[1])) throw new Error(`Bối cảnh "${ten}": gói "${m[1]}" không có trong src/hinh/goi.ts`);
+    const thanhPhan = ve.match(/([A-Z]\w+)/)?.[1];
+    const tep = Object.keys(tepCanh).find((t) => new RegExp(`^export const ${thanhPhan}\\b`, 'm').test(tepCanh[t]));
+    if (tep) goiCuaTep[tep] = m[1];
+    return {ten, goi: m[1], chan: m[2]};
   });
   const manh = [];
-  for (const t of fs.readdirSync(path.join(goc, 'src/hinh/canh')).filter((x) => x.endsWith('.tsx')).sort()) {
-    const dong = doc(goc, `src/hinh/canh/${t}`).split('\n');
+  for (const [tep, text] of Object.entries(tepCanh)) {
+    const dong = text.split('\n');
     dong.forEach((d, i) => {
       const m = d.match(/^\/\/ Mảnh (sau|truoc): (.*)$/), ten = dong[i + 1]?.match(/^export const (\w+)/)?.[1];
-      if (m && ten) manh.push({ten, truocSau: m[1], cach: m[2], tep: `src/hinh/canh/${t}`});
+      if (m && ten) manh.push({ten, truocSau: m[1], cach: m[2], tep, goi: goiCuaTep[tep] ?? null});
     });
   }
-  const thuTu = ['GiuongSau', 'Chan', 'BanLam', 'Quay'];
-  manh.sort((a, b) => (thuTu.indexOf(a.ten) + 99) % 99 - (thuTu.indexOf(b.ten) + 99) % 99);
+  // Theo thứ tự gói; trong một gói thì mảnh sau lưng người đứng trước.
+  const thuTu = (m) => tenGoi.indexOf(m.goi) * 2 + (m.truocSau === 'sau' ? 0 : 1);
+  manh.sort((a, b) => thuTu(a) - thuTu(b));
+  const dsDo = docDo(doc(goc, `${thuMucDo}/ds-do.tsx`), tepDo);
+  for (const d of dsDo) {
+    if (![...nhomChung, ...tenGoi].includes(d.nhom)) {
+      throw new Error(`${d.tep} (đạo cụ "${d.ten}"): tên tệp phải là do-<nhóm>.tsx với <nhóm> là một nhóm chung hoặc một gói trong src/hinh/goi.ts`);
+    }
+  }
   const hop = (text, ten) => [...(text.match(new RegExp(`export type ${ten} = ([^;]+);`))?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
   return {
     vai: [...doc(goc, 'src/hinh/nguoi/vai.ts').matchAll(/^\s+'([a-z0-9-]+)': \{da:/gm)].map((m) => m[1]),
     ao: hop(doc(goc, 'src/hinh/nguoi/vai.ts'), 'KieuAo'),
+    nhomChung,
+    goi,
     boiCanh,
     manh,
-    do: docDo(doc(goc, `${thuMucDo}/ds-do.tsx`), tepDo),
+    do: dsDo,
+    tieng: tieng.map((ten) => ({ten, goi: tenGoi.find((g) => ten === `nen-${g}`) ?? null})),
     dangTay: hop(doc(goc, 'src/hoat-hinh/dien.ts'), 'TenTay'),
     khuon: [...doc(goc, 'src/hoat-hinh/khuon.tsx').matchAll(/^export const ([a-z]\w+) = /gm)].map((m) => m[1]),
     phu: [...doc(goc, 'src/hoat-hinh/phu.tsx').matchAll(/^export const (\w+)/gm)].map((m) => m[1]),
@@ -62,43 +88,55 @@ export const docDanhMuc = (goc) => {
 /** Mọi tên được phép đứng trong bảng cảnh mà không cần dấu "+". */
 export const tenHopLe = (dm) => new Set([...dm.vai, ...dm.boiCanh.map((b) => b.ten), ...dm.do.map((d) => d.ten)]);
 
-/** Danh mục dạng Markdown, ghi ra references/danh-muc.md. */
+const ma = (ds) => ds.map((v) => `\`${v}\``).join(', ');
+const bangDo = (ds) => ds.length ? [
+  '| Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |',
+  '|---|---|---|---|---|',
+  ...ds.map((d) => `| \`${d.ten}\` | \`${d.thanhPhan}\` | ${ma(d.thamSo) || '(không)'} | ${d.goc.replaceAll('|', '\\|')} | \`${d.tep.replace('src/hinh/do/', '')}\` |`),
+  '',
+] : [];
+
+/** Danh mục dạng Markdown, ghi ra references/danh-muc.md: vai, lớp chung, rồi từng gói địa điểm. */
 export const veDanhMuc = (dm) => [
   '<!-- sinh tự động bởi npm run danh-muc; đừng sửa tay -->',
-  '# Danh mục hình',
+  '# Danh mục hình và tiếng',
   '',
   'Bảng cảnh chỉ được dùng tên trong tệp này. Thứ chưa có thì viết kèm dấu `+` ở đầu tên, và sẽ hiện ở mục "cần vẽ mới" khi duyệt.',
+  'Kho có hai lớp: **dùng chung** (ở cảnh nào cũng được) và **gói địa điểm** (đồ của một nơi). Chọn nơi trước, rồi lấy đồ trong gói ấy và trong lớp chung.',
+  'Gói chỉ để dễ tìm: đạo cụ của nơi này vẫn dùng được ở nơi khác. Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng.',
   '',
   `## Vai (${dm.vai.length})`,
   '',
-  dm.vai.map((v) => `\`${v}\``).join(', '),
+  ma(dm.vai),
   '',
-  `Kiểu áo (\`ao\`): ${dm.ao.map((v) => `\`${v}\``).join(', ')}. Mỗi người trong truyện một vai riêng trong cả tập.`,
+  `Kiểu áo (\`ao\`): ${ma(dm.ao)}. Mỗi người trong truyện một vai riêng trong cả tập.`,
   '',
-  `## Bối cảnh (${dm.boiCanh.length})`,
+  '## Dùng chung',
   '',
-  '| Tên | Chân người và vùng trống cho chữ |',
-  '|---|---|',
-  ...dm.boiCanh.map((b) => `| \`${b.ten}\` | ${b.chan} |`),
+  ...dm.boiCanh.filter((b) => b.goi === 'chung').map((b) => `- Bối cảnh \`${b.ten}\`. ${b.chan}`),
+  `- Tiếng: ${ma(dm.tieng.filter((t) => !t.goi).map((t) => t.ten)) || 'chưa có'}. Trong lời kể viết \`[tên]\` hoặc \`[tên giây]\`.`,
   '',
-  '## Mảnh che người',
+  ...dm.nhomChung.flatMap((n) => [`### ${n}`, '', ...(bangDo(dm.do.filter((d) => d.nhom === n)).length ? bangDo(dm.do.filter((d) => d.nhom === n)) : ['Chưa có đạo cụ.', ''])]),
+  '## Gói địa điểm',
   '',
-  '| Thành phần | Lớp | Cách đặt | Tệp |',
-  '|---|---|---|---|',
-  ...dm.manh.map((m) => `| \`${m.ten}\` | ${m.truocSau === 'sau' ? 'sau lưng người' : 'đè lên người'} | ${m.cach} | \`${m.tep}\` |`),
-  '',
-  `## Đạo cụ (${dm.do.length})`,
-  '',
-  'Mọi món nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng. Nhập thẳng thành phần từ tệp để được soát kiểu.',
-  '',
-  '| Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |',
-  '|---|---|---|---|---|',
-  ...dm.do.map((d) => `| \`${d.ten}\` | \`${d.thanhPhan}\` | ${d.thamSo.map((t) => `\`${t}\``).join(', ') || '(không)'} | ${d.goc.replaceAll('|', '\\|')} | \`${d.tep.replace('src/hinh/do/', '')}\` |`),
-  '',
+  ...dm.goi.flatMap((g) => {
+    const canh = dm.boiCanh.filter((b) => b.goi === g.ten), manh = dm.manh.filter((m) => m.goi === g.ten);
+    const tieng = dm.tieng.filter((t) => t.goi === g.ten).map((t) => t.ten);
+    return [
+      `### ${g.ten} (${g.thoiDai})`,
+      '',
+      ...(canh.length ? canh.map((b) => `- Bối cảnh \`${b.ten}\`. ${b.chan}`) : ['- Bối cảnh: chưa có.']),
+      ...manh.map((m) => `- Mảnh che \`${m.ten}\` (${m.truocSau === 'sau' ? 'sau lưng người' : 'đè lên người'}, \`${m.tep}\`). ${m.cach}`),
+      `- Tiếng nền: ${ma(tieng) || 'chưa có'}.`,
+      ...(dm.do.some((d) => d.nhom === g.ten) ? [] : ['- Đạo cụ: chưa có.']),
+      '',
+      ...bangDo(dm.do.filter((d) => d.nhom === g.ten)),
+    ];
+  }),
   '## Dáng tay, khuôn, đồ phụ',
   '',
-  `- Dáng tay: ${dm.dangTay.map((v) => `\`${v}\``).join(', ')}.`,
-  `- Khuôn nhịp (\`src/hoat-hinh/khuon.tsx\`): ${dm.khuon.map((v) => `\`${v}\``).join(', ')}.`,
-  `- Đồ phụ dùng chung (\`src/hoat-hinh/phu.tsx\`): ${dm.phu.map((v) => `\`${v}\``).join(', ')}.`,
+  `- Dáng tay: ${ma(dm.dangTay)}.`,
+  `- Khuôn nhịp (\`src/hoat-hinh/khuon.tsx\`): ${ma(dm.khuon)}.`,
+  `- Đồ phụ dùng chung (\`src/hoat-hinh/phu.tsx\`): ${ma(dm.phu)}.`,
   '',
 ].join('\n');

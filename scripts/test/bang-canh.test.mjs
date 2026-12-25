@@ -103,6 +103,12 @@ test('bảng cảnh của một tập mẫu khớp danh mục thật và phủ �
   assert.deepEqual(Object.keys(kq.cau), ['1']);
   assert.equal(kq.cau[1].length, 3);
   assert.equal(kq.bang[0].dong.length, 3);
+  // tên của kho hình cũ không còn trong danh mục thì thành lỗi nêu đúng tên, không ném lỗi lạ
+  const cu = path.join(dir, 'bang-canh.md'), goc0 = fs.readFileSync(cu, 'utf8');
+  fs.appendFileSync(cu, '| 3 | dungNoi | bac-them | randy | ban-do-my, song-buon-ngu | | x |\n');
+  const loiCu = soatTap('wi999', goc).loi.join('\n');
+  for (const ten of ['bac-them', 'randy', 'ban-do-my', 'song-buon-ngu']) assert.match(loiCu, new RegExp(ten));
+  fs.writeFileSync(cu, goc0);
   // tên không có trong danh mục thật thì thành lỗi
   fs.appendFileSync(path.join(dir, 'bang-canh.md'), '| 3 | canVat | - | - | may-khong-co | | x |\n');
   assert.match(soatTap('wi999', goc).loi.join('\n'), /may-khong-co/);

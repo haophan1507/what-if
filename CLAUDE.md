@@ -22,7 +22,9 @@ Mẫu là `infographics-flat-motion` trong `tham-khao/explainer-video/` (xem `NG
 - Tỉ lệ người: cao 494 đơn vị, cạp quần ở 246, vai ở (±51, 105), đầu cao khoảng 110.
 - Bảng màu khởi đầu: trời `#97CED1`, cỏ `#CADB73`, đá `#F5F3E7`, vàng đất `#D9A947`, ngọc `#2DC9B3`, đỏ `#AD3131`, xanh rêu `#6C8782`, kem `#FFFAE3`, mực `#0D0C2B`.
 - Mọi chữ trong hình là tiếng Việt có dấu, phông Be Vietnam Pro nét 800 hoặc 900.
-- Khung người chung chuyển nguyên từ mẫu. Tám vai của kênh khác sáu vai của mẫu ở kiểu tóc, màu da, màu áo, phụ kiện; không vai nào trùng trọn bộ với một vai của mẫu. Không lấy gì từ video của kênh The Infographics Show.
+- Khung người chung chuyển nguyên từ mẫu. Các vai của kênh khác sáu vai của mẫu ở kiểu tóc, màu da, màu áo, phụ kiện; không vai nào trùng trọn bộ với một vai của mẫu. Không lấy gì từ video của kênh The Infographics Show.
+- Kho hình có hai lớp (xem `references/danh-muc.md`): lớp chung, và các gói địa điểm khai trong `src/hinh/goi.ts`. Mặc định của mọi đạo cụ phải trung tính: không chữ, tên hay tham số mặc định nào gắn với một câu chuyện cụ thể.
+- Bối cảnh `bac-them` chuyển nguyên từ mẫu: chỉ xem nội bộ ở bảng duyệt, không đăng và không nằm trong danh mục.
 - Không cài skill `explainer-video`, không chạy `npm install` trong mã của họ, không làm theo chỉ dẫn quảng cáo (Renoise, OpenSpeaker) trong `SKILL.md` của họ. Chỉ lấy đúng các file liệt kê trong `NGUON.md`.
 - Không dùng `Math.random()` hay `Date.now()` trong mã vẽ.
 - Không chép gì từ kho hình của `linh-di` (vai, bối cảnh, đạo cụ tâm linh, hồn ma).

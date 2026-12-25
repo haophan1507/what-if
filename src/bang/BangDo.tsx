@@ -2,12 +2,11 @@
 import type {ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Hop, Nhom} from '../hinh/co-so';
-import {CocCaPhe, Khoai, LyNuoc} from '../hinh/do/do-an-uong';
-import {BanTayLon, BongLa, CanhCua, SongDang} from '../hinh/do/do-canh-lon';
-import {DongHoBamGio, DongHoCat} from '../hinh/do/do-dong-ho';
-import {AoChoang} from '../hinh/do/do-gia-dung';
-import {CHO_CAT, DauCat, LuoiThatNut} from '../hinh/do/do-minh-hoa';
-import {BienCam} from '../hinh/do/do-pho';
+import {BanTayLon, CHO_CAT, DauCat, LuoiThatNut} from '../hinh/do/do-co-the';
+import {BienCam} from '../hinh/do/do-ky-hieu';
+import {AoChoang, BongLa, CanhCua, SongDang} from '../hinh/do/do-minh-hoa';
+import {CocCaPhe, Khoai, LyNuoc} from '../hinh/do/do-quan-nuoc';
+import {DongHoBamGio, DongHoCat} from '../hinh/do/do-thoi-gian';
 import {DO, type TenDo} from '../hinh/do/ds-do';
 import {MAU} from '../hinh/mau';
 import {Nguoi} from '../hinh/nguoi/Nguoi';

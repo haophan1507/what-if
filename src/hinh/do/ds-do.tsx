@@ -1,13 +1,14 @@
-// Danh mục đạo cụ. Thêm một món là thêm một dòng vào DS.
+// Danh mục đạo cụ. Thêm một món là thêm một dòng vào DS. Nhóm của món là tên tệp chứa nó: do-<nhóm>.tsx,
+// với <nhóm> là một nhóm chung hoặc một gói địa điểm khai trong ../goi.ts.
 import type {FC} from 'react';
-import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-an-uong';
-import {BanTayLon, BongLa, CanhCua, MatTroi, SongDang} from './do-canh-lon';
-import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-dong-ho';
-import {AoChoang, BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-gia-dung';
-import {Nao, NuiLua} from './do-khoa-hoc';
-import {AnhKhoChiu, DauCat, LuoiThatNut} from './do-minh-hoa';
-import {BienBao, BienCam, DenRoi, XeHoi} from './do-pho';
+import {BanTayLon, DauCat, LuoiThatNut, Nao} from './do-co-the';
+import {BienCam} from './do-ky-hieu';
+import {AnhKhoChiu, AoChoang, BongLa, CanhCua, DenRoi, MatTroi, NuiLua, SongDang} from './do-minh-hoa';
+import {BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-nha';
+import {BienBao, XeHoi} from './do-pho';
+import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-quan-nuoc';
 import {BanDo, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
+import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-thoi-gian';
 
 const DS = {
   'bien-bao': BienBao,

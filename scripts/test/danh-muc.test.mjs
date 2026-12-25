@@ -10,7 +10,8 @@ const dm = docDanhMuc(ROOT);
 test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
   assert.equal(dm.vai.length, 12);
   assert.ok(dm.vai.includes('hoc-sinh-1') && !dm.vai.includes('randy'));
-  assert.deepEqual(dm.boiCanh.map((b) => b.ten), ['bac-them', 'lop-hoc', 'tron', 'phong-ngu', 'van-phong', 'pho', 'phong-kham']);
+  assert.deepEqual(dm.boiCanh.map((b) => [b.ten, b.goi]), [['tron', 'chung'], ['phong-ngu', 'nha'], ['van-phong', 'van-phong'],
+    ['lop-hoc', 'truong-hoc'], ['phong-kham', 'phong-kham'], ['pho', 'pho']]);
   assert.match(dm.boiCanh.find((b) => b.ten === 'pho').chan, /866/);
   assert.ok(dm.do.length >= 34);
   const kim = dm.do.find((d) => d.ten === 'kim-do');
@@ -19,6 +20,7 @@ test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
   assert.match(kim.goc, /tâm mặt đồng hồ đo/);
   assert.deepEqual(dm.do.find((d) => d.ten === 'thanh-tien-do').thamSo, ['so', 'tong', 'nhan', 'donVi']);
   assert.equal(kim.tep, 'src/hinh/do/do-so-lieu.tsx');
+  assert.equal(kim.nhom, 'so-lieu');
   assert.deepEqual(dm.dangTay, ['buong', 'chong-hong', 'gio', 'chi', 'khoanh', 'om-dau']);
   assert.deepEqual(dm.khuon, ['dungNoi', 'canMat', 'canVat', 'conSo']);
   assert.ok(dm.phu.includes('doiDang') && dm.phu.includes('Dv'));
@@ -26,6 +28,8 @@ test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
 
 test('danh mục: mảnh che người ghi rõ đặt trước hay sau người', () => {
   assert.deepEqual(dm.manh.map((m) => [m.ten, m.truocSau]), [['GiuongSau', 'sau'], ['Chan', 'truoc'], ['BanLam', 'truoc'], ['Quay', 'truoc']]);
+  assert.equal(dm.manh.find((m) => m.ten === 'Chan').goi, 'nha');
+  assert.equal(dm.manh.find((m) => m.ten === 'Quay').goi, 'phong-kham');
 });
 
 test('danh mục: tên hợp lệ gồm vai, bối cảnh và đạo cụ', () => {
@@ -38,7 +42,7 @@ test('danh mục: tên hợp lệ gồm vai, bối cảnh và đạo cụ', () =
 test('danh mục: đạo cụ thiếu dòng chú thích về gốc thì báo lỗi nêu tên', () => {
   const ds = "const DS = {\n  'mon-a': MonA,\n};";
   const co = "// Gốc: giữa đáy. Cao 10.\nexport const MonA: React.FC<DoProps & {muc?: number}> = ({x}) => null;";
-  assert.deepEqual(docDo(ds, {'a.tsx': co}), [{ten: 'mon-a', thanhPhan: 'MonA', thamSo: ['muc'], goc: 'Gốc: giữa đáy. Cao 10.', tep: 'a.tsx'}]);
+  assert.deepEqual(docDo(ds, {'a.tsx': co}), [{ten: 'mon-a', thanhPhan: 'MonA', thamSo: ['muc'], goc: 'Gốc: giữa đáy. Cao 10.', tep: 'a.tsx', nhom: null}]);
   assert.throws(() => docDo(ds, {'a.tsx': co.replace('// Gốc: giữa đáy. Cao 10.\n', '')}), /MonA.*Gốc/);
   assert.throws(() => docDo(ds, {'a.tsx': '// không có gì'}), /MonA/);
 });
@@ -57,4 +61,34 @@ test('kho hình không còn chữ của một câu chuyện cụ thể', () => {
     const text = fs.readFileSync(path.join(ROOT, d, f), 'utf8').toLowerCase();
     for (const c of CAM) assert.ok(!text.includes(c), `${d}/${f} còn chữ "${c}"`);
   }
+});
+
+test('danh mục hai lớp: nhóm chung, gói địa điểm có thời đại, mỗi đạo cụ thuộc một nhóm', () => {
+  assert.deepEqual(dm.nhomChung, ['ky-hieu', 'so-lieu', 'thoi-gian', 'co-the', 'minh-hoa']);
+  assert.deepEqual(dm.goi.map((g) => g.ten), ['nha', 'van-phong', 'truong-hoc', 'phong-kham', 'pho', 'cong-vien', 'quan-nuoc']);
+  assert.ok(dm.goi.every((g) => g.thoiDai === 'hien-dai'));
+  const nhom = (ten) => dm.do.find((d) => d.ten === ten).nhom;
+  assert.deepEqual(['kim-do', 'coc-ca-phe', 'nao', 'bien-cam', 'goi', 'xe-hoi', 'den-roi'].map(nhom),
+    ['so-lieu', 'quan-nuoc', 'co-the', 'ky-hieu', 'nha', 'pho', 'minh-hoa']);
+  const hopLe = new Set([...dm.nhomChung, ...dm.goi.map((g) => g.ten)]);
+  for (const d of dm.do) assert.ok(hopLe.has(d.nhom), `${d.ten}: nhóm ${d.nhom}`);
+  const md = veDanhMuc(dm);
+  assert.match(md, /^## Dùng chung$/m);
+  assert.match(md, /^### quan-nuoc \(hien-dai\)$/m);
+  assert.doesNotMatch(md, /bac-them/);
+  assert.ok(md.indexOf('### nha') < md.indexOf('`goi`'), 'đạo cụ của gói nằm dưới tiêu đề gói');
+});
+
+test('danh mục: tệp đạo cụ có tên không phải nhóm hay gói nào thì báo lỗi nêu tên tệp; bối cảnh thiếu gói cũng vậy', async () => {
+  const os = await import('node:os');
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'danh-muc-'));
+  try {
+    fs.cpSync(path.join(ROOT, 'src'), path.join(tam, 'src'), {recursive: true});
+    fs.renameSync(path.join(tam, 'src/hinh/do/do-pho.tsx'), path.join(tam, 'src/hinh/do/do-linh-tinh.tsx'));
+    assert.throws(() => docDanhMuc(tam), /do-linh-tinh\.tsx/);
+    fs.renameSync(path.join(tam, 'src/hinh/do/do-linh-tinh.tsx'), path.join(tam, 'src/hinh/do/do-pho.tsx'));
+    const ds = path.join(tam, 'src/hinh/canh/ds-canh.tsx');
+    fs.writeFileSync(ds, fs.readFileSync(ds, 'utf8').replace('// Gói: pho. Chân', '// Chân'));
+    assert.throws(() => docDanhMuc(tam), /"pho".*Gói/);
+  } finally { fs.rmSync(tam, {recursive: true, force: true}); }
 });

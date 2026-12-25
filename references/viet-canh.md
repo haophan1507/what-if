@@ -133,7 +133,7 @@ export const TuLanh: React.FC<DoProps & {mo?: number}> = ({x, y, s, xoay, mo = 0
 );
 ```
 
-- Viết vào một tệp `src/hinh/do/do-*.tsx` hợp nhóm; hình cơ bản là `Hop` (x, y là góc trái trên), `Oval` (tâm), `Nhom`, `Chu` từ `../co-so` và `../chu`; màu từ `MAU`, bóng `BONG`, vệt sáng `SANG`. Không nét viền.
+- Viết vào tệp `src/hinh/do/do-<nhóm>.tsx`, với `<nhóm>` là một nhóm chung hoặc một gói địa điểm trong `src/hinh/goi.ts` (tên tệp chính là nhóm của món trong danh mục; tên lạ thì lệnh danh mục báo lỗi). Chữ hiện trên món là tham số, mặc định không gợi một câu chuyện nào; hình cơ bản là `Hop` (x, y là góc trái trên), `Oval` (tâm), `Nhom`, `Chu` từ `../co-so` và `../chu`; màu từ `MAU`, bóng `BONG`, vệt sáng `SANG`. Không nét viền.
 - Dòng chú thích `// Gốc: …` ngay trên là bắt buộc: danh mục đọc từ đó.
 - Thêm tên vào bảng `DS` trong `src/hinh/do/ds-do.tsx`, chạy `npm run danh-muc`, rồi bỏ dấu `+` trong bảng cảnh.
 

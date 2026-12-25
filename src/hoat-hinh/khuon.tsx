@@ -54,10 +54,10 @@ const THUOC = {x: 1404, y: 76, cach: 160};   // góc phải trên; thẻ thứ h
 const lopCua = (t: Them): LopVe =>
   t.loai === 'vat' ? t.lop ?? 'truoc' : t.loai === 'C' && t.lop !== 'man' ? 'truoc' : 'man';
 
-// Màu chữ khi người viết không khai. Bậc thềm và lớp học chỉ có ban ngày.
+// Màu chữ khi người viết không khai. Lớp học chỉ có ban ngày.
 const mauChuCua = ({nen, mau, gio}: DanCanh): string => {
   if (nen === 'tron') return mauChuTren(mau ?? MAU.kem);
-  return gio === 'dem' && nen !== 'bac-them' && nen !== 'lop-hoc' ? MAU.trang : MAU.muc;
+  return gio === 'dem' && nen !== 'lop-hoc' ? MAU.trang : MAU.muc;
 };
 
 const veThem = (t: Them, thu: number, n: NhipNay, mauChu: string) => {

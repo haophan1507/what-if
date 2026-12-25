@@ -1,9 +1,112 @@
-// Đồ minh họa ý trừu tượng: ảnh khó chịu, đầu cắt lớp, lưỡi thắt nút.
-import {useId, type ReactNode} from 'react';
+// Nhóm minh-hoa, đồ minh họa ý trừu tượng và đồ cỡ lớn của cảnh: sóng dâng, mặt trời mọc, cánh cửa, bóng lạ,
+// chồng ảnh, đèn rọi, áo choàng, núi lửa phun bọt.
+import {Fragment, useId, type ReactNode} from 'react';
+import {DU, YOUTUBE} from '../../types';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
-import {clamp, lerp} from '../dong';
+import {clamp, lerp, TAU} from '../dong';
 import {BONG, MAU, SANG} from '../mau';
 import type {DoProps} from './chung';
+
+const LAN_SONG = [
+  {lech: -64, bien: 62, dai: 620, toc: 46, mau: '#9AA2D6'},
+  {lech: -14, bien: 54, dai: 500, toc: -64, mau: '#7981C2'},
+  {lech: 40, bien: 46, dai: 740, toc: 88, mau: '#5B5F9E'},
+];
+
+// Gốc: góc trái trên của khung hình (x = 0, y = 0). Vẽ dư DU mỗi phía.
+// muc: 0 (sóng nằm dưới cả phần vẽ dư) đến 1 (phủ kín cả phần vẽ dư); mặt sóng ở khoảng y = 1400 - 1700 × muc.
+// mau: một màu cho cả ba lớp sóng (lớp sau nhạt hơn); bỏ trống thì sóng tím xanh.
+export const SongDang: React.FC<DoProps & {muc?: number; mau?: string}> = ({x, y, s, xoay, t = 0, muc = 0.5, mau: mauRieng}) => {
+  const mat = 1400 - 1700 * clamp(muc);
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      {LAN_SONG.map(({lech, bien, dai, toc, mau}, i) => {
+        const troi = ((t * toc) % dai) - dai - DU;
+        const nhip = Math.ceil((YOUTUBE.width + 2 * DU) / dai) + 2;
+        return (
+          <g key={mau} opacity={mauRieng ? [0.5, 0.75, 1][i] : 1}><Duong mau={mauRieng ?? mau}
+            d={`M${troi} ${mat + lech}q${dai / 4} ${-bien} ${dai / 2} 0${`t${dai / 2} 0`.repeat(nhip * 2 - 1)}V${YOUTUBE.height + 2 * DU}H${troi}Z`} /></g>
+        );
+      })}
+    </Nhom>
+  );
+};
+
+// Gốc: điểm giữa trên đường chân trời; phần dưới đường này bị cắt. Đĩa rộng 280, cả tia rộng 480.
+// cao: 0 (chưa ló) đến 1 (cả đĩa và tia đã lên khỏi chân trời).
+export const MatTroi: React.FC<DoProps & {cao?: number}> = ({x, y, s, xoay, t = 0, cao = 1}) => {
+  const id = useId();
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <clipPath id={id}><rect x={-320} y={-600} width={640} height={600} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        <Nhom x={0} y={lerp(250, -250, clamp(cao))}>
+          <Nhom x={0} y={0} xoay={0.12 * t}>
+            {Array.from({length: 12}, (_, i) => (
+              <Nhom key={i} x={0} y={0} xoay={(i * TAU) / 12}><Duong d="M-30 -158H30L0 -240Z" mau={i % 2 ? '#F9B92C' : MAU.vang} /></Nhom>
+            ))}
+          </Nhom>
+          <Oval x={0} y={0} rx={140} ry={140} mau="#F9B92C" />
+          <Oval x={0} y={0} rx={116} ry={116} mau={MAU.vang} />
+          <Duong d="M-84 -20Q-76 -66 -34 -84" mau="#FFF0A5" day={16} />
+        </Nhom>
+      </g>
+    </Nhom>
+  );
+};
+
+// Gốc: giữa ngưỡng cửa, trên mặt sàn. Khung rộng 316, cao 632; lòng cửa rộng 260, cao 600, lọt một người lớn.
+// mo: 0 (đóng) đến 1 (cánh mở vào trong, bản lề bên trái). trong: màu phía sau cửa.
+// children vẽ trong lòng cửa, sau cánh cửa, theo tọa độ của cửa (ví dụ <BongLa x={30} y={0} />).
+export const CanhCua: React.FC<DoProps & {mo?: number; mau?: string; trong?: string; children?: ReactNode}> = ({
+  x, y, s, xoay, mo = 0, mau = '#B8724D', trong = '#20265A', children,
+}) => {
+  const id = useId();
+  const goc = (clamp(mo) * Math.PI) / 2 * 0.86;
+  const rong = 260 * Math.cos(goc), hut = 34 * Math.sin(goc);
+  // u: từ bản lề ra mép, v: từ đỉnh xuống sàn; cạnh xa nhỏ lại vì cánh lùi vào trong.
+  const diem = (u: number, v: number) => `${(-130 + rong * u).toFixed(1)} ${(-600 + hut * u + (600 - 2 * hut * u) * v).toFixed(1)}`;
+  const o = (u0: number, v0: number, u1: number, v1: number) => `M${diem(u0, v0)}L${diem(u1, v0)}L${diem(u1, v1)}L${diem(u0, v1)}Z`;
+  const [nx, ny] = diem(0.87, 0.54).split(' ').map(Number) as [number, number];
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <clipPath id={id}><rect x={-130} y={-600} width={260} height={600} /></clipPath>
+      <Hop x={-166} y={-4} w={332} h={14} mau={BONG} r={7} />
+      <Hop x={-158} y={-632} w={316} h={632} mau={MAU.kem} r={6} />
+      <Hop x={-136} y={-606} w={272} h={606} mau="#CFC7B2" />
+      <Hop x={-130} y={-600} w={260} h={600} mau={trong} />
+      <g clipPath={`url(#${id})`}>
+        {children}
+        <Duong d={o(0, 0, 1, 1)} mau={mau} />
+        {[[0.07, 0.44], [0.53, 0.94]].map(([v0, v1]) => (
+          <g key={v0}>
+            <Duong d={o(0.14, v0!, 0.86, v1!)} mau={BONG} />
+            <Duong d={o(0.18, v0! + 0.02, 0.82, v1! - 0.02)} mau={SANG} />
+          </g>
+        ))}
+        {goc > 0.02 ? <Duong d={o(0, 0, 1, 1)} mau={BONG} /> : null}
+        <Oval x={nx} y={ny} rx={13 * (0.4 + 0.6 * Math.cos(goc))} ry={13} mau={MAU.vang} />
+      </g>
+    </Nhom>
+  );
+};
+
+// Gốc: giữa hai bàn chân, như Nguoi. Cao 556, rộng 190, không mặt mũi.
+export const BongLa: React.FC<DoProps & {mau?: string}> = ({x, y, s, xoay, mau = MAU.muc}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Oval x={0} y={0} rx={88} ry={9} mau={BONG} />
+    <Oval x={0} y={-494} rx={50} ry={60} mau={mau} />
+    <Hop x={-20} y={-450} w={40} h={60} mau={mau} />
+    <Duong d="M-50 -408Q0 -424 50 -408Q76 -402 74 -370L62 -220H-62L-74 -370Q-76 -402 -50 -408Z" mau={mau} />
+    {[-1, 1].map((ben) => (
+      <g key={ben}>
+        <Duong d={`M${ben * 60} -382Q${ben * 86} -300 ${ben * 78} -222`} mau={mau} day={38} />
+        <Net x1={ben * 34} y1={-232} x2={ben * 34} y2={-30} mau={mau} day={54} />
+        <Duong d={`M${ben * 6} 0V-22Q${ben * 30} -36 ${ben * 62} -24Q${ben * 84} -18 ${ben * 84} 0Z`} mau={mau} />
+      </g>
+    ))}
+  </Nhom>
+);
 
 function TamAnh({nen, children}: {nen: string; children: ReactNode}) {
   return (
@@ -56,72 +159,98 @@ export const AnhKhoChiu: React.FC<DoProps & {xoe?: number}> = ({x, y, s, xoay, x
   );
 };
 
-// Chỗ đặt đồng hồ cát trong DauCat, tính từ gốc của đầu: <DongHoCat x={CHO_CAT.x} y={CHO_CAT.y} /> (s = 1) nằm gọn trong ô cắt.
-export const CHO_CAT = {x: -60, y: -366};
-const O_CAT = {x: -60, y: -516, r: 184};
-
-const SO = 'M-150 -40V-130Q-160 -200 -215 -270Q-300 -370 -290 -500Q-270 -745 -20 -748Q214 -746 238 -560Q242 -505 233 -474Q242 -450 268 -402Q302 -348 286 -334Q266 -322 242 -322L247 -292Q264 -276 242 -264Q258 -246 240 -228Q232 -206 242 -182Q236 -128 160 -128Q96 -128 84 -92V-40Z';
-
-// Gốc: giữa mép dưới cổ áo. Rộng 600, cao 750, mặt quay sang phải.
-// mi: 0 (mở mắt) đến 1 (mí sụp kín). children vẽ trong ô cắt, theo tọa độ của đầu.
-export const DauCat: React.FC<DoProps & {mi?: number; da?: string; toc?: string; ao?: string; children?: ReactNode}> = ({
-  x, y, s, xoay, mi = 0, da = '#F8C39C', toc = MAU.nauToi, ao = '#E4633A', children,
+// Gốc: tâm vệt sáng trên sàn. cao: từ sàn lên đèn; rong: bề rộng vệt sáng. mo: 0 đến 1, độ mở của luồng sáng.
+// Vẽ trước người để người đứng trong luồng sáng. Dùng trên nền tối.
+export const DenRoi: React.FC<DoProps & {cao?: number; rong?: number; mo?: number}> = ({
+  x, y, s, xoay, cao = 720, rong = 360, mo = 1,
 }) => {
-  const id = useId();
-  const m = clamp(mi);
-  const mep = lerp(-474, -404, m);   // mép dưới mí mắt
+  const k = clamp(mo);
+  const r = (rong / 2) * k;
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
-      <Duong d={SO} mau={da} />
-      <Duong d="M84 -92Q96 -128 160 -128Q60 -140 -20 -190Q0 -110 -60 -40H84Z" mau="#58212921" />
-      <Duong d="M-250 0Q-236 -66 -160 -84Q-30 -40 94 -84Q170 -64 190 0Z" mau={ao} />
-      <Duong d="M-160 -84Q-30 -40 94 -84" mau="#B9472A" day={20} />
-      {/* Tóc trùm từ trán ra gáy; ô cắt khoét vào giữa mảng tóc. */}
-      <Duong d="M238 -560Q214 -746 -20 -752Q-276 -750 -296 -500Q-304 -366 -214 -266Q-150 -262 -146 -330L120 -520Q180 -590 238 -560Z" mau={toc} />
-      <Duong d="M-262 -560Q-236 -680 -130 -712" mau={SANG} day={16} />
-      <Oval x={-70} y={-268} rx={40} ry={48} mau={da} />
-      <Oval x={-68} y={-266} rx={20} ry={28} mau="#DF8A68" />
-      <Oval x={O_CAT.x} y={O_CAT.y} rx={O_CAT.r + 16} ry={O_CAT.r + 16} mau={MAU.kem} />
-      <Oval x={O_CAT.x} y={O_CAT.y} rx={O_CAT.r} ry={O_CAT.r} mau="#3B4A78" />
-      <Duong d={`M${O_CAT.x - O_CAT.r} ${O_CAT.y}A${O_CAT.r} ${O_CAT.r} 0 0 1 ${O_CAT.x + O_CAT.r} ${O_CAT.y}A${O_CAT.r} ${O_CAT.r - 26} 0 0 0 ${O_CAT.x - O_CAT.r} ${O_CAT.y}Z`} mau={BONG} />
-      {children}
-      <Oval x={190} y={-436} rx={27} ry={35} mau={MAU.trang} />
-      <Oval x={202} y={-432} rx={12} ry={16} mau={MAU.muc} />
-      {/* Mí mắt là mảng da sẫm hơn, hạ dần xuống che mắt. */}
-      <clipPath id={id}><ellipse cx={190} cy={-436} rx={29} ry={37} /></clipPath>
-      {m > 0 ? <g clipPath={`url(#${id})`}><Duong d={`M155 -480H225V${mep}Q190 ${mep + 12} 155 ${mep}Z`} mau="#DF9C78" /></g> : null}
-      {m > 0 ? <Duong d={`M161 ${mep}Q190 ${mep + 12} 219 ${mep}`} mau={MAU.muc} day={6} /> : null}
-      <Duong d={`M156 ${-502 + 10 * m}Q186 ${-522 + 14 * m} 218 ${-506 + 16 * m}`} mau={toc} day={14} />
-      <Duong d="M196 -262Q222 -258 242 -264" mau="#6B302B" day={7} />
+      {k > 0 ? (
+        <>
+          <Duong d={`M-34 ${-cao + 44}H34L${r} 0A${r} ${r * 0.17} 0 0 1 ${-r} 0Z`} mau="#FFE08A52" />
+          <Oval x={0} y={0} rx={r} ry={r * 0.17} mau="#FFE9A88C" />
+        </>
+      ) : null}
+      <Hop x={-7} y={-cao - 90} w={14} h={60} mau={MAU.thanToi} />
+      <Duong d={`M-30 ${-cao - 40}H30L46 ${-cao + 36}H-46Z`} mau={MAU.thep} />
+      <Duong d={`M6 ${-cao - 40}H30L46 ${-cao + 36}H14Z`} mau={BONG} />
+      <Hop x={-50} y={-cao + 32} w={100} h={15} mau={k > 0 ? '#FFF0BC' : MAU.thanToi} r={7} />
     </Nhom>
   );
 };
 
-const LUOI = '#F5756F';
-const LUOI_DUOI = 'M0 -62C0 -10 74 -20 74 34C74 78 -10 84 -52 58';
-const LUOI_TREN = 'M-52 58C-92 34 -76 -14 -30 -8C6 -4 22 26 40 60';
-
-// Gốc: đầu nhọn của bong bóng thoại (đặt cạnh miệng người nói), bong bóng ở phía trên bên phải. Rộng 400, cao 370.
-export const LuoiThatNut: React.FC<DoProps> = ({x, y, s, xoay, t = 0}) => {
-  const id = useId();
-  const v = 6 * Math.sin(t * 8);
+// Khăn trải giường khoác làm áo choàng. Gốc trùng gốc của Nguoi (giữa hai bàn chân): truyền cùng x, y, s.
+// Vẽ hai lần: phan 'sau' trước Nguoi, phan 'truoc' (nút buộc ở cổ) sau Nguoi. bay: 0 (rủ thẳng) đến 1 (bay sang trái).
+export const AoChoang: React.FC<DoProps & {phan?: 'sau' | 'truoc'; bay?: number}> = ({x, y, s, xoay, t = 0, phan = 'sau', bay = 0}) => {
+  const b = clamp(bay);
+  const gio = 14 * b * Math.sin(t * 6);
+  const trai = -104 - 176 * b, day = -58 - 70 * b;
+  const phai = 104 - 74 * b;
+  // Mép dưới lượn ba nhịp giữa trai và phai.
+  const mep = [0, 1, 2, 3].map((i) => [phai + ((trai - phai) * i) / 3, day + (i % 2 ? gio : -gio) - 46 * b * (i / 3)] as const);
+  const lon = mep.slice(1).map(([mx, my], i) => {
+    const [tx, ty] = mep[i]!;
+    return `Q${(tx + mx) / 2} ${(ty + my) / 2 + 30} ${mx} ${my}`;
+  }).join('');
+  const veSau = `M-46 -404H46Q${92 - 30 * b} -300 ${phai} ${mep[0]![1]}${lon}Q${-96 - 70 * b} -290 -46 -404Z`;
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
-      <Duong d="M8 8L58 -110H138Z" mau={BONG} />
-      <Hop x={14} y={-362} w={400} h={286} mau={BONG} r={64} />
-      <Duong d="M0 0L52 -120H140Z" mau={MAU.trang} />
-      <Hop x={6} y={-372} w={400} h={286} mau={MAU.trang} r={64} />
-      <Nhom x={206} y={-230}>
-        <Duong d="M-92 -104H92Q88 -44 0 -44Q-88 -44 -92 -104Z" mau="#541F32" />
-        <Duong d="M-78 -104H78L72 -86H-72Z" mau="#E6E5DE" />
-        {/* Đoạn lưỡi nằm dưới, rồi bóng của đoạn vắt qua (chỉ hiện trên đoạn dưới), rồi đoạn vắt qua. */}
-        <mask id={id} maskUnits="userSpaceOnUse" x={-150} y={-110} width={300} height={260}><Duong d={LUOI_DUOI} mau="#fff" day={36} /></mask>
-        <Duong d={LUOI_DUOI} mau={LUOI} day={36} />
-        <g mask={`url(#${id})`}><Duong d={LUOI_TREN} mau="#D9535C" day={54} /></g>
-        <Duong d={LUOI_TREN} mau={LUOI} day={36} />
-        <Duong d={`M40 60Q58 92 ${104 + v} ${84 - v}`} mau={LUOI} day={42} />
-        <Duong d={`M52 74Q70 90 ${100 + v} ${82 - v}`} mau="#D9535C" day={6} />
-      </Nhom>
+      {phan === 'sau' ? (
+        <>
+          <Duong d={veSau} mau={MAU.ngoc} />
+          {[1, 2].map((i) => {
+            const [mx, my] = mep[i]!;
+            return <Duong key={i} d={`M${20 - 34 * i} -350Q${mx * 0.5 - 20} -230 ${mx} ${my - 8}`} mau={BONG} day={13} />;
+          })}
+          <Duong d={`M${mep[0]![0]} ${mep[0]![1]}${lon}`} mau={MAU.trang} day={18} />
+        </>
+      ) : (
+        <>
+          <Duong d="M-64 -392Q-36 -368 0 -362Q36 -368 64 -392" mau={MAU.ngoc} day={24} />
+          <Duong d="M-4 -358L-32 -312L-8 -316L4 -350Z M4 -358L36 -318L12 -314L-4 -350Z" mau="#1F9E8E" />
+          <Oval x={0} y={-360} rx={17} ry={15} mau={MAU.ngoc} />
+          <Duong d="M-8 -364Q-2 -370 6 -367" mau={SANG} day={5} />
+        </>
+      )}
     </Nhom>
   );
 };
+
+// Bọt: vị trí, bán kính, thứ tự trào ra (0 trước, 1 sau).
+const BOT = [
+  [0, -206, 30, 0], [-30, -200, 24, 0.1], [30, -202, 25, 0.12], [-52, -168, 21, 0.3], [54, -166, 22, 0.34],
+  [-10, -240, 27, 0.25], [22, -250, 24, 0.35], [-72, -128, 20, 0.5], [74, -122, 19, 0.55], [2, -282, 24, 0.5],
+  [-94, -86, 18, 0.7], [-34, -272, 17, 0.6], [40, -290, 15, 0.7],
+] as const;
+
+// Gốc: giữa đáy khay, trên mặt bàn. Rộng 300, thân cao 200, bọt lên tới 330. phun: 0 đến 1.
+export const NuiLua: React.FC<DoProps & {phun?: number}> = ({x, y, s, xoay, t = 0, phun = 0}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Hop x={-146} y={-6} w={300} h={14} mau={BONG} r={7} />
+    <Hop x={-150} y={-20} w={300} h={20} mau="#E6AF8E" r={6} />
+    <Oval x={-104} y={-24} rx={30} ry={20} mau="#68AB49" />
+    <Oval x={110} y={-22} rx={26} ry={16} mau="#519748" />
+    <Duong d="M-124 -20Q-66 -70 -42 -188Q0 -202 42 -188Q66 -70 124 -20Z" mau="#8A5A3C" />
+    <Duong d="M10 -196Q28 -194 42 -188Q66 -70 124 -20H40Q30 -120 10 -196Z" mau={BONG} />
+    <Duong d="M-46 -90Q-54 -66 -70 -46 M-12 -120Q-14 -90 -22 -66" mau={SANG} day={9} />
+    <Oval x={0} y={-190} rx={42} ry={12} mau={MAU.nauToi} />
+    {BOT.map(([bx, by, r, tre], i) => {
+      const k = clamp((phun - tre * 0.75) * 5);
+      if (k <= 0) return null;
+      const no = r * k * (1 + 0.06 * Math.sin(t * 6 + i * 2));
+      const dy = by + (1 - k) * 34;
+      return (
+        <Fragment key={i}>
+          <Oval x={bx} y={dy} rx={no} ry={no} mau={i % 3 === 1 ? '#FFB3BE' : '#FF8FA0'} />
+          <Oval x={bx - no * 0.3} y={dy - no * 0.32} rx={no * 0.32} ry={no * 0.26} mau="#FFD6DC" />
+        </Fragment>
+      );
+    })}
+    {phun > 0.6 ? [[-66, -262], [70, -244], [-54, -314], [66, -312]].map(([bx, by], i) => (
+      <Oval key={i} x={bx!} y={by! + 6 * Math.sin(t * 5 + i)} rx={8} ry={8} mau="#FFB3BE" />
+    )) : null}
+  </Nhom>
+);
