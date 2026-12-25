@@ -24,7 +24,10 @@ try {
   await trang.evaluate(() => document.fonts.ready);
 
   for (const { ten, giay } of CANH) {
-    await trang.evaluate((t) => window.seekTo(t), giay);
+    await trang.evaluate((t) => {
+      window.seekTo(t);
+      return new Promise((xong) => requestAnimationFrame(() => xong()));   // chờ vẽ xong một khung
+    }, giay);
     const duongDan = `${thuMuc}${ten}.png`;
     await trang.locator('canvas').screenshot({ path: duongDan });
     console.log(`${ten}.png: giây ${giay}`);
