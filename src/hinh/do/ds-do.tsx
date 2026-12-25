@@ -1,9 +1,11 @@
 // Danh mục đạo cụ chương 1. Thêm một món là thêm một dòng vào DS.
 import type {FC} from 'react';
 import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-an-uong';
-import {DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-dong-ho';
+import {BanTayLon, BongLa, CanhCua, MatTroi, SongBuonNgu} from './do-canh-lon';
+import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-dong-ho';
 import {AoChoang, ChauCay, CongTac, Ghe, Goi, Tivi} from './do-gia-dung';
 import {Nao, NuiLua} from './do-khoa-hoc';
+import {AnhKhoChiu, DauCat, LuoiThatNut} from './do-minh-hoa';
 import {BienBao, BienCam, DenRoi, XeHoi} from './do-pho';
 import {BanDoMy, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
 
@@ -33,6 +35,15 @@ const DS = {
   'ghe': Ghe,
   'chau-cay': ChauCay,
   'thanh-tien-do': ThanhTienDo,
+  'ban-tay-lon': BanTayLon,
+  'song-buon-ngu': SongBuonNgu,
+  'mat-troi': MatTroi,
+  'canh-cua': CanhCua,
+  'anh-kho-chiu': AnhKhoChiu,
+  'bong-la': BongLa,
+  'dau-cat': DauCat,
+  'dong-ho-bam-gio': DongHoBamGio,
+  'luoi-that-nut': LuoiThatNut,
 };
 
 export type TenDo = keyof typeof DS;

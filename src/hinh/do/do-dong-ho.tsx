@@ -1,5 +1,6 @@
 // Các loại đồng hồ: báo thức, treo tường, cát.
 import {useId} from 'react';
+import {Chu} from '../chu';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {clamp, TAU} from '../dong';
 import {BONG, MAU, SANG} from '../mau';
@@ -127,6 +128,35 @@ export const DongHoCat: React.FC<DoProps & {day?: number}> = ({x, y, s, xoay, t 
           <Hop x={-86} y={0} w={172} h={10} mau="#BF8862" r={5} />
         </Nhom>
       ))}
+    </Nhom>
+  );
+};
+
+// Gốc: tâm mặt đồng hồ. Đường kính 320, núm bấm nhô tới y = -222.
+// gio: số giờ đã trôi, hiện phần nguyên thành chữ ("17 GIỜ"); kim và cung đỏ quay một vòng mỗi 24 giờ. bam: 0 đến 1, núm đang bị ấn.
+export const DongHoBamGio: React.FC<DoProps & {gio?: number; bam?: number}> = ({x, y, s, xoay, gio = 0, bam = 0}) => {
+  const gioDuong = Math.max(0, gio);
+  const du = gioDuong % 24;
+  const goc = ((gioDuong > 0 && du === 0 ? 24 : du) / 24) * TAU;   // tròn ngày thì cung đầy vòng
+  const [cx, cy] = [122 * Math.sin(goc), -122 * Math.cos(goc)];
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={5} y={11} rx={160} ry={160} mau={BONG} />
+      <Hop x={-15} y={-196} w={30} h={50} mau={MAU.thep} />
+      <Hop x={-36} y={-222 + 16 * clamp(bam)} w={72} h={34} mau={MAU.doTuoi} r={10} />
+      <Nhom x={0} y={0} xoay={0.72}>
+        <Hop x={-10} y={-180} w={20} h={34} mau={MAU.thep} />
+        <Hop x={-20} y={-194} w={40} h={24} mau={MAU.thep} r={7} />
+      </Nhom>
+      <Oval x={0} y={0} rx={160} ry={160} mau={VIEN} />
+      <Oval x={0} y={0} rx={146} ry={146} mau="#FFFDF6" />
+      <Oval x={0} y={0} rx={133} ry={133} mau="#E6E5DE" />
+      {goc >= TAU ? <Oval x={0} y={0} rx={133} ry={133} mau={MAU.doTuoi} />
+        : goc > 0 ? <Duong d={`M0 0V-133A133 133 0 ${goc > Math.PI ? 1 : 0} 1 ${133 * Math.sin(goc)} ${-133 * Math.cos(goc)}Z`} mau={MAU.doTuoi} /> : null}
+      <Oval x={0} y={0} rx={111} ry={111} mau="#FFFDF6" />
+      <Oval x={cx} y={cy} rx={18} ry={18} mau={MAU.muc} />
+      <Chu chu={String(Math.floor(gioDuong))} x={0} y={-20} co={104} net={900} mau={MAU.muc} can="middle" rongToiDa={176} giua />
+      <Chu chu="GIỜ" x={0} y={56} co={46} net={900} mau={MAU.do} can="middle" giua />
     </Nhom>
   );
 };

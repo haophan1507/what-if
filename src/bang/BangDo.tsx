@@ -1,9 +1,12 @@
-// Bảng duyệt đạo cụ, hai trang; món có tham số hiện ở hai mức. Ô "Cầm thử" soát chỗ nắm và tỉ lệ với người.
+// Bảng duyệt đạo cụ, ba trang; món có tham số hiện ở hai mức. Ô "Cầm thử" soát chỗ nắm và tỉ lệ với người.
 import type {ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
-import {Hop} from '../hinh/co-so';
+import {Hop, Nhom} from '../hinh/co-so';
 import {CocCaPhe, Khoai, LyNuoc} from '../hinh/do/do-an-uong';
+import {BanTayLon, BongLa, CanhCua, SongBuonNgu} from '../hinh/do/do-canh-lon';
+import {DongHoBamGio, DongHoCat} from '../hinh/do/do-dong-ho';
 import {AoChoang} from '../hinh/do/do-gia-dung';
+import {CHO_CAT, DauCat, LuoiThatNut} from '../hinh/do/do-minh-hoa';
 import {BienCam} from '../hinh/do/do-pho';
 import {DO, type TenDo} from '../hinh/do/ds-do';
 import {MAU} from '../hinh/mau';
@@ -47,6 +50,16 @@ const TRANG: O[][] = [
     {ten: 'Chậu cây', do: 'chau-cay', s: 0.66, mon: [{x: -92, y: 112}, {x: 60, y: 112, lac: 1}]},
     {ten: 'Thanh tiến độ', do: 'thanh-tien-do', s: 0.38, mon: [{x: 0, y: -56, so: 2}, {x: 0, y: 56, so: 7.5}]},
   ],
+  [
+    {ten: 'Bàn tay lớn', do: 'ban-tay-lon', s: 0.36, mon: [{x: -98, y: 96, mo: 0}, {x: 78, y: 96, mo: 1}]},
+    {ten: 'Mặt trời mọc', do: 'mat-troi', s: 0.38, mon: [{x: -90, y: 90, cao: 0.5}, {x: 90, y: 90, cao: 1}]},
+    {ten: 'Cánh cửa', do: 'canh-cua', s: 0.42, mon: [{x: -88, y: 132, mo: 0}, {x: 88, y: 132, mo: 0.7}]},
+    {ten: 'Ảnh khó chịu', do: 'anh-kho-chiu', s: 0.46, mon: [{x: 0, y: -70, xoe: 1}, {x: 0, y: 74, xoe: 0}]},
+    {ten: 'Bóng lạ', do: 'bong-la', s: 0.48, mon: [{x: 0, y: 134}]},
+    {ten: 'Đầu cắt lớp', do: 'dau-cat', s: 0.28, mon: [{x: -84, y: 110, mi: 0}, {x: 92, y: 110, mi: 0.7}]},
+    {ten: 'Đồng hồ bấm giờ', do: 'dong-ho-bam-gio', s: 0.52, mon: [{x: -90, y: 14, gio: 0, bam: 1}, {x: 90, y: 14, gio: 17}]},
+    {ten: 'Lưỡi thắt nút', do: 'luoi-that-nut', s: 0.68, mon: [{x: -140, y: 128}]},
+  ],
 ];
 
 const viTri = (i: number) => ({x: 26 + (i % 5) * 376, y: 14 + Math.floor(i / 5) * 354});
@@ -63,7 +76,7 @@ function OBang({i, ten, cot = 1, nen = MAU.troi, children}: {i: number; ten: str
   );
 }
 
-export const BangDo: React.FC<{trang: 1 | 2}> = ({trang}) => {
+export const BangDo: React.FC<{trang: 1 | 2 | 3}> = ({trang}) => {
   const t = useCurrentFrame() / FPS + 0.1;   // lệch để khung 0 thấy được độ rung
   const cam = {y: 134, s: 0.48, t};
   const thu = {y: 134, s: 0.44, t};
@@ -92,6 +105,28 @@ export const BangDo: React.FC<{trang: 1 | 2}> = ({trang}) => {
             <Nguoi vai="ban" x={720} {...thu} />
             <DO.ghe x={860} {...thu} />
             <DO.chuong x={600} {...thu} />
+          </OBang>
+        </>
+      ) : null}
+      {trang === 3 ? (
+        <>
+          {/* Khung con giữ tỉ lệ khung hình, chỉ cắt bớt hai bên cho vừa ô. */}
+          {[0.43, 0.6].map((muc, k) => (
+            <OBang key={muc} i={8 + k} ten={k ? 'Sóng ngập đầu' : 'Sóng buồn ngủ'}>
+              <Nhom x={0} y={-CAO / 2} s={CAO / 1080}>
+                <Nguoi vai="ban" ao="doNgu" x={0} y={1010} s={1.4} t={t} may="lo" />
+                <SongBuonNgu x={-960} y={0} t={t} muc={muc} />
+              </Nhom>
+            </OBang>
+          ))}
+          <OBang i={10} ten="Ghép thử: tay nhấc người, đồng hồ cát trong đầu, bóng lạ sau cửa, líu lưỡi" cot={5}>
+            <Nguoi vai="ban" ao="doNgu" x={-740} y={134} s={0.4} t={t} may="lo" />
+            <BanTayLon x={-740} y={134 - 389 * 0.4} s={0.4} />
+            <DauCat x={-330} y={140} s={0.36} mi={0.7}><DongHoCat {...CHO_CAT} day={0.7} t={t} /></DauCat>
+            <CanhCua x={90} y={134} s={0.42} mo={0.8}><BongLa x={34} y={0} s={0.95} /></CanhCua>
+            <Nguoi vai="ban" x={400} {...thu} may="lo" />
+            <LuoiThatNut x={440} y={-20} s={0.3} t={t} />
+            <DongHoBamGio x={790} y={14} s={0.6} gio={24} />
           </OBang>
         </>
       ) : null}
