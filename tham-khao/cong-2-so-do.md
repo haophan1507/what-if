@@ -5,7 +5,7 @@ Lập ngày 2026-12-25 từ sổ của người điều phối và từ file đ�
 ## Đọc số thế nào
 
 - **"Token" không phải số bị tính tiền.** Đó là con số mỗi trợ lý tự báo khi kết thúc. Trợ lý được gọi lại để sửa thì số này cộng dồn cả đời của nó. Vì vậy các tổng dưới đây chỉ là **mức "ít nhất"**, dùng để so phần này với phần kia, không phải hóa đơn.
-- **Sổ thiếu số.** Toàn bộ kế hoạch cổng 1 (8 task và lượt soát cuối) không ghi token hay thời gian nào. Ở cổng 2, lượt soát Task 4 và Task 8 không có số. Công của chính người điều phối, lượt soát cả nhánh và Task 13 (gói này) cũng chưa được ghi.
+- **Sổ thiếu số.** Sổ của cổng 1 chỉ ghi task, commit và kết luận soát của 8 task và lượt soát cuối; số token, thời gian chạy và số lượt gọi công cụ đều không được ghi, nên không điền được. Ở cổng 2, lượt soát Task 4 và Task 8 không có số. Công của chính người điều phối cũng không được ghi.
 - Thời gian chạy là tổng thời gian của từng lượt. Nhiều lượt chạy song song nên thời gian chờ thật ngắn hơn.
 - Tôi coi mỗi lượt soát lại là một trợ lý mới. Nếu thật ra là trợ lý cũ được gọi lại thì tổng token bị cộng trùng một phần.
 
@@ -18,6 +18,7 @@ Gồm bộ máy dựng, các lệnh, bối cảnh và bộ vai (Task 1 đến 8 
 | Kế hoạch cổng 1 (kho hình, hai cảnh so mẫu) | không ghi | không ghi | không ghi | không ghi |
 | Cổng 2: khảo sát mã cũ và viết mã (Task 1–8, 10) | 14 | khoảng 1,8 triệu | khoảng 88 phút | khoảng 240 |
 | Cổng 2: soát mã các task đó | 11 (thiếu 2) | khoảng 1,3 triệu | khoảng 11 phút | khoảng 110 |
+| Cổng 2: lượt soát cuối cả nhánh | 1 (bậc soát mạnh nhất) | người điều phối sẽ điền | người điều phối sẽ điền | người điều phối sẽ điền |
 | **Cộng phần đã ghi** | **25** | **ít nhất 3,1 triệu** | **khoảng 99 phút** | **khoảng 350** |
 
 Phần này không lặp lại ở chương sau, trừ khi muốn sửa bộ máy.
@@ -31,7 +32,7 @@ Phần này không lặp lại ở chương sau, trừ khi muốn sửa bộ má
 | Viết kịch bản (717 từ, 45 câu) | không ghi | không ghi | không ghi | chưa có lượt người dùng duyệt |
 | Đạo cụ (Task 11) | 4 | khoảng 0,57 triệu | khoảng 18 phút | 1 vòng sửa và soát lại |
 | Bảy cảnh và tiếng động (Task 12) | 4 | khoảng 0,91 triệu | khoảng 31 phút | 1 vòng sửa và soát lại |
-| Đóng gói (Task 13) | 1 | chưa ghi | chưa ghi | chờ người dùng |
+| Đóng gói (Task 13) | 1 | khoảng 0,15 triệu (154 nghìn, 47 lượt gọi công cụ) | khoảng 3 phút (188 giây) | chờ người dùng |
 | **Cộng phần đã ghi (Task 11 và 12)** | **8** | **ít nhất 1,5 triệu** | **khoảng 49 phút** | |
 
 Số của Task 11 gồm cả việc vẽ thêm chín đạo cụ lớn trong vòng sửa.
@@ -42,9 +43,10 @@ Số của Task 11 gồm cả việc vẽ thêm chín đạo cụ lớn trong v�
 |---|---|
 | Cảnh | 7 |
 | Nhịp | 65 |
-| Độ dài phim | 194,4 giây |
-| Dòng mã cảnh (`src/tap/wi001/*.tsx`) | 873 (cảnh 661, phần phụ 212) |
+| Độ dài phim | 195,9 giây (gồm 1,5 giây giữ hình sau câu cuối) |
+| Dòng mã cảnh (`src/tap/wi001/*.tsx`) | 876 (cảnh 664, phần phụ 212) |
 | Mốc tiếng động | 17 |
+| Vai trong sổ vai | 12 (8 vai từ cổng 1, 4 vai thêm cho chương này) |
 | Đạo cụ đã vẽ | 34 |
 | Bối cảnh vẽ mới | 4 (phòng ngủ, văn phòng, phố, phòng khám) |
 
@@ -52,8 +54,8 @@ Bốn bối cảnh được vẽ ở Task 10 nên số token của chúng nằm 
 
 ### Việc không tốn token
 
-- Xuất video bằng `npm run tap -- wi001 --giong-tam` (mốc câu, trộn tiếng, xuất) mất khoảng 2 phút 47 giây cho 194 giây phim.
-- Lệnh xuất có giữ lại cảnh cũ, nhưng sửa mã dùng chung hoặc đổi giọng thì xuất lại cả tập. Một tập năm chương như vậy mất khoảng 14 phút máy.
+- Xuất video bằng `npm run tap -- wi001 --giong-tam` (mốc câu, trộn tiếng, xuất) mất từ 2 phút 11 giây đến 2 phút 47 giây (hai lần đo) cho khoảng 195 giây phim.
+- Lệnh xuất có giữ lại cảnh cũ, nhưng sửa mã dùng chung hoặc đổi giọng thì xuất lại cả tập. Một tập năm chương như vậy mất khoảng 11 đến 14 phút máy.
 
 ### Tiền giọng
 
@@ -67,7 +69,7 @@ Số phút duyệt kịch bản (khi duyệt): ______ (người dùng điền)
 
 ## Nhân lên một tập năm chương
 
-Đây là ước lượng thô từ **một** chương, chưa tính viết kịch bản, đóng gói và công điều phối.
+Đây là ước lượng thô từ **một** chương, chưa tính viết kịch bản, đóng gói, soát cả nhánh và công điều phối.
 
 | Cách tính | Token (ít nhất) | Thời gian chạy của trợ lý |
 |---|---|---|
@@ -76,13 +78,18 @@ Số phút duyệt kịch bản (khi duyệt): ______ (người dùng điền)
 
 Thực tế nhiều khả năng nằm giữa hai mức, hoặc thấp hơn mức dưới, vì đạo cụ và bối cảnh dùng lại được và bộ máy không phải làm lại. Đây là kỳ vọng, chưa đo: chỉ khi dựng chương 2 mới biết. Phần tốn token nhất của một chương là dựng cảnh và soát cảnh; ghép giọng và xuất video không tốn token.
 
+## Khi thay giọng thật
+
+Cảnh neo vào câu kể nên đổi giọng thì cảnh tự dời theo mốc câu mới. Nhưng 22 trong 65 nhịp bắt đầu ở một số giây cố định bên trong câu, và chữ trên hình cũng hiện theo số giây cố định. Giọng đọc nhanh hơn giọng máy có thể làm một nhịp hoặc một dòng chữ chỉ còn hiện trong tích tắc. Vì vậy, sau khi có giọng thật cần chạy `npm run xem-nhip -- wi001 1-7` một lượt và có thể phải chỉnh vài mốc giây trong `src/tap/wi001/`. Lệnh `xem-nhip` và `xuat` in danh sách mọi nhịp ngắn hơn 1,5 giây và mọi dòng chữ, nhãn góc hiện dưới 1 giây; hai lệnh chỉ nhắc, không dừng. Danh sách không thấy chữ vẽ bên trong đồ vật (thẻ, bong bóng thoại), nên vẫn phải nhìn bảng nhịp.
+
 ## Nhịp cần xem lại khi có giọng thật
 
 Giờ dưới đây là của giọng máy. Không nhịp nào dài trên 7 giây (dài nhất 5,27 giây).
 
 | Nhịp | Bắt đầu ở | Độ dài | Ghi chú |
 |---|---|---|---|
-| Cảnh 7, nhịp 1 "đôi mắt" | 148,2 giây | 1,40 giây | ngắn hơn ngưỡng 1,5 giây |
+| Cảnh 6, nhịp 11 "nhai khoai" | 143,3 giây | 2,00 giây | chữ "RỘP!" thứ hai chỉ hiện 0,70 giây; chấp nhận được vì là tiếng nhai |
+| Cảnh 7, nhịp 1 "đôi mắt" | 148,2 giây | 1,60 giây | sát ngưỡng 1,5 giây |
 | Cảnh 7, nhịp 10 "dụi mắt" | 172,6 giây | 1,50 giây | vừa đúng ngưỡng |
 | Cảnh 7, nhịp 11 "ghế huýt sáo" | 174,1 giây | 1,50 giây | vừa đúng ngưỡng |
 

@@ -18,7 +18,7 @@ Nhật ký ghi: trang gốc ghi CC0, đã đọc, chưa chụp màn hình.
 | File | Nguồn | Tác giả | Xử lý | Nghe duyệt |
 |---|---|---|---|---|
 | `public/sfx/dong-ho-boong/` | https://freesound.org/people/pooky1/sounds/434787/ | pooky1 | Lấy tiếng điểm thứ mười (giây 43,07), nhỏ dần ở 3,4 giây | người dùng duyệt 2026-12-16 |
-| `public/sfx/ghe-keo-gach/` và `public/sfx/ghe-keo-ngan/` | https://freesound.org/people/kyles/sounds/455673/ | kyles | Lượt kéo dài giây 1,95–4,55; lượt ngắn giây 5,33–6,15. `goc.mp3` ở `ghe-keo-gach/` | chưa |
+| `public/sfx/ghe-keo-ngan/` | https://freesound.org/people/kyles/sounds/455673/ | kyles | Lượt kéo ngắn, giây 5,33–6,15 | chưa |
 | `public/sfx/chuong-nho-tay/` | https://freesound.org/people/se2001/sounds/503134/ | se2001 | Cắt giây 0,2–2,4, nâng 18 dB | chưa |
 
 ## Từ `linh-di/episodes/linh-di/ld008-bon-dam-gio/sfx-giay-phep.md`
