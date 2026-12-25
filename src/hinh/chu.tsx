@@ -85,7 +85,7 @@ export const Chu: React.FC<ThuocTinhChu> = ({rongToiDa, ...p}) =>
 
 const CHU_THE = '#1C1C21';
 
-// 'mau': đúng cỡ của mẫu, cho các cảnh so mẫu và bảng chữ của cổng 1; y của chữ chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu.
+// 'mau': đúng cỡ của mẫu, cho bảng duyệt chữ (BangChu); y của chữ chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu.
 // 'lon': cho các tập, cỡ chữ chọn để đọc được trên màn hình điện thoại.
 const CO_NHAN = {
   mau: {truot: 420, y: 4, w: 387, h: 116, lich: {x: 0, y: 0, s: 1}, rong: 196,

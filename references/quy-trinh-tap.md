@@ -42,8 +42,8 @@ Không làm ở bước này: không viết mã cảnh, không vẽ đạo cụ.
    `viet-canh.md`. Không chụp từng khung lẻ. Tối đa hai vòng sửa rồi xem lại; còn lỗi sau vòng hai thì ghi lại và đi tiếp.
 6. Ghi tên những nhịp có chuyển động riêng (lật, rung, trượt, đổi dáng) để người dùng để ý khi xem video: ảnh tĩnh không cho thấy độ mượt.
 
-Mô hình nên dùng cho bước này: bậc giữa. Ngân sách tham khảo, đo ở chương 2 của wi001 (38 nhịp, 2 đạo cụ mới): khoảng 12 lệnh,
-11 ảnh, 2 vòng sửa. Vượt gấp đôi mức này thì dừng lại xem mình đang đọc thừa gì. Chi tiết: `tham-khao/quy-trinh-so-do.md`.
+Mô hình nên dùng cho bước này: bậc giữa. Ngân sách tham khảo cho một chương khoảng 38 nhịp, 2 đạo cụ mới: khoảng 12 lệnh,
+11 ảnh, 2 vòng sửa. Vượt gấp đôi mức này thì dừng lại xem mình đang đọc thừa gì.
 
 ## Bước 3: ghép giọng (chỉ chạy lệnh)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Mở tập mới: tạo episodes/<mã>-<slug>/ đúng khuôn của wi001 (episode.json, script/ch01.tts.txt, nhap-ch01.md,
+// Mở tập mới: tạo episodes/<mã>-<slug>/ (episode.json, script/ch01.tts.txt, nhap-ch01.md,
 // nguon.md, bang-canh.md, sfx-moc.json), mở src/tap/<mã>/index.ts và đăng ký tập trong src/tap/index.ts.
 // Mã đã có tập thì dừng, không ghi đè.
 // Dùng: node scripts/new-episode.mjs wi002 khong-uong-nuoc-7-ngay "Nếu bạn không uống nước 7 ngày"
@@ -69,7 +69,7 @@ if (fs.existsSync(ds)) {
   const cu = fs.readFileSync(ds, 'utf8');
   if (!cu.includes(`{${TEN}}`)) {
     const moi = cu.replace(/((?:^import .*\n)+)/m, `$1import {${TEN}} from './${ma}';\n`)
-      .replace(/(export const TAP[^=]*= \{)([^}]*)\}/, `$1$2, ${ma}: ${TEN}}`);
+      .replace(/(export const TAP[^=]*= \{)([^}]*)\}/, (_, dau, cu) => `${dau}${cu.trim() ? `${cu}, ` : ''}${ma}: ${TEN}}`);
     if (moi === cu || !moi.includes(`${ma}: ${TEN}`)) dung(`Đã mở tập nhưng không tự đăng ký được vào src/tap/index.ts; thêm tay: import {${TEN}} from './${ma}' và ${ma}: ${TEN} trong TAP.`);
     fs.writeFileSync(ds, moi);
   }

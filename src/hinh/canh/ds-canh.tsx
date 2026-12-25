@@ -19,8 +19,8 @@ const Tron: FC<BoiCanhProps> = ({mau = MAU.kem}) => (
 );
 
 const DS = {
-  'bac-them': () => <BacThem />, // Chân: 1010. Chỉ ban ngày. Bối cảnh của cổng 1.
-  'lop-hoc': () => <LopHoc />, // Chân: 1010. Chỉ ban ngày. Bối cảnh của cổng 1.
+  'bac-them': () => <BacThem />, // Chân: 1010. Chỉ ban ngày. Chuyển từ mẫu.
+  'lop-hoc': () => <LopHoc />, // Chân: 1010. Chỉ ban ngày. Chuyển từ mẫu.
   'tron': Tron, // Chân: tùy cảnh. Nền một màu, khai thêm mau.
   'phong-ngu': PhongNgu, // Chân: 1010; sau giường 1000. Chữ: tường trái, x 0–650.
   'van-phong': VanPhong, // Chân: 1010; sau bàn 1000. Chữ: tường trái, x 0–1080, y 0–530.

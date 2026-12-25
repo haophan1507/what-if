@@ -245,7 +245,12 @@ test('new-episode tạo bảng cảnh mẫu soát được, lấy giọng của 
   assert.match(fs.readFileSync(path.join(k.goc, 'src/tap/wi002/index.ts'), 'utf8'), /export const WI002: \{canh: DinhNghiaCanh\[\]\} = \{canh: \[\]\};/);
   const ds = fs.readFileSync(path.join(k.goc, 'src/tap/index.ts'), 'utf8');
   assert.match(ds, /import \{WI002\} from '\.\/wi002';/);
-  assert.match(ds, /= \{wi001: WI001, wi002: WI002\};/);
+  assert.match(ds, /= \{wi002: WI002\};/);
+  // tập thứ hai nối vào sau tập đã có
+  assert.equal(k.chay('new-episode', 'wi003', 'tap-ba', 'Tập ba').status, 0);
+  const ds2 = fs.readFileSync(path.join(k.goc, 'src/tap/index.ts'), 'utf8');
+  assert.match(ds2, /import \{WI003\} from '\.\/wi003';/);
+  assert.match(ds2, /= \{wi002: WI002, wi003: WI003\};/);
 });
 
 test('status nói rõ vì sao không tính được bước tiếp theo, không lặng im', (t) => {

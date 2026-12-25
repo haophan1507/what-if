@@ -54,8 +54,12 @@ test('canhBaoNhip nêu nhịp dưới 1,5 giây và chữ hiện dưới 1 giây
   assert.match(ds[3], /Cảnh 8/);
 });
 test('tập chưa có src/tap/<mã> thì báo cách làm, không ném ENOENT', () => {
-  assert.throws(() => soatMaCanh('wi998'), /wi998 chưa có cảnh.*src\/tap\/wi998/);
-  assert.doesNotThrow(() => soatMaCanh('wi001'));
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'ma-canh-'));
+  try {
+    assert.throws(() => soatMaCanh('wi998', tam), /wi998 chưa có cảnh.*src\/tap\/wi998/);
+    fs.mkdirSync(path.join(tam, 'src/tap/wi998'), {recursive: true});
+    assert.doesNotThrow(() => soatMaCanh('wi998', tam));
+  } finally { fs.rmSync(tam, {recursive: true, force: true}); }
 });
 test('canhBaoNhip: chữ nối từ nhịp trước sang (hiện sẵn từ khung 0) được tính cả phần đã hiện ở nhịp trước', () => {
   const nhip = (chu2) => [{id: 1, tu: 0, den: 150, nhip: [

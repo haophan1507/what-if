@@ -39,7 +39,7 @@ const thuMucCanh = (ma, root = ROOT) => path.join(root, 'src/tap', ma);
 /** Báo lỗi nếu tập chưa có mã cảnh. */
 export const soatMaCanh = (ma, root = ROOT) => {
   if (!fs.existsSync(thuMucCanh(ma, root))) {
-    throw new Error(`Tập ${ma} chưa có cảnh: dựng cảnh trong src/tap/${ma}/ và khai vào src/tap/index.ts trước (xem src/tap/wi001/)`);
+    throw new Error(`Tập ${ma} chưa có cảnh: dựng cảnh trong src/tap/${ma}/ và khai vào src/tap/index.ts trước (tập mới mở bằng node scripts/new-episode.mjs)`);
   }
 };
 

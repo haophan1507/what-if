@@ -1,7 +1,11 @@
 # what-if
 
 Kho dựng video kênh What If: video giải thích bằng hình phẳng, vẽ bằng mã SVG và dựng bằng Remotion (1920×1080, 30 khung mỗi giây).
-Mỗi tập có kịch bản trong `episodes/`, cảnh trong `src/tap/`, và được xuất thành video bằng một lệnh.
+
+Kho gồm hai phần dùng chung cho mọi tập, và chưa chứa tập nào:
+
+- **Luồng làm tập**: các lệnh trong `scripts/` đưa một tập đi qua bốn bước, từ kịch bản tới video.
+- **Kho hình**: người, bối cảnh, đạo cụ và bộ máy dựng cảnh trong `src/`, liệt kê ở `references/danh-muc.md`.
 
 ## Cần có
 
@@ -10,31 +14,49 @@ Mỗi tập có kịch bản trong `episodes/`, cảnh trong `src/tap/`, và đ�
 - `ffmpeg` và `ffprobe` (cài bằng `brew install ffmpeg`).
 - Mạng ở lần chạy đầu, để tải phông chữ và trình duyệt của Remotion.
 
-## Dựng video từ đầu
-
 ```sh
 npm ci
-npm run tap -- wi001 --giong-tam
+npm test
+npm run typecheck
 ```
 
-Lệnh thứ hai đọc kịch bản bằng giọng máy, trộn tiếng động rồi xuất hình; không tốn tiền. Video nằm ở `out/wi001/chuong-1.mp4`.
+## Thư mục
 
-## Các lệnh khác
-
-- `npm run xuat -- wi001` chỉ xuất lại những cảnh đã đổi rồi nối thành chương, dùng mốc câu và tiếng đang có.
-- `npm run xem-nhip -- wi001 1-7` chụp mỗi nhịp một ảnh, ghép thành bảng trong `out/wi001/nhip/` và nhắc những chỗ hiện quá ngắn.
-- `node scripts/status.mjs wi001` cho biết tập đang ở bước nào và phần nào đã cũ.
-- `npm run cong-2` gom gói duyệt vào `out/cong-2/`, chạy sau `tap` và `xem-nhip`.
-- `node scripts/soat-kich-ban.mjs wi001 --ghi` soát kịch bản bằng máy và ghi vào `soat.md`; `--chot` để chốt bản đã soát.
-- `node scripts/gen-voice.mjs wi001 --dry-run` liệt kê chương sẽ gen giọng và số ký tự, không gọi dịch vụ. Lệnh cần `VOICE_ID` trong `.env` (xem `.env.example`) hoặc `voice.voiceId` trong `episode.json`.
+| Chỗ | Chứa gì |
+|---|---|
+| `episodes/<mã>-<slug>/` | Dữ liệu của một tập: `episode.json`, lời kể `script/chNN.tts.txt`, bản nháp có nguồn `nhap-chNN.md`, `nguon.md`, `bang-canh.md`, `sfx-moc.json`, `soat.md`. Giọng thật nằm ở `audio/` (không vào git). |
+| `src/tap/<mã>/` | Mã cảnh của tập; `src/tap/index.ts` là danh sách các tập. |
+| `src/hinh/` | Kho hình: `nguoi/` (khung người và sổ vai), `canh/` (bối cảnh), `do/` (đạo cụ), bảng màu, chữ. |
+| `src/hoat-hinh/` | Bộ máy dựng cảnh: nhịp, khuôn nhịp, máy quay, mốc câu. |
+| `src/bang/` | Các bảng duyệt hình, xem trong Studio. |
+| `scripts/` | Lệnh của luồng; phần dùng chung ở `scripts/lib/`, test ở `scripts/test/`. |
+| `references/` | Sổ tay: `quy-trinh-tap.md`, `viet-canh.md`, `soat-truoc-giong.md`, `danh-muc.md` (sinh tự động). |
+| `channel/` | Thiết lập của kênh: luật soát kịch bản, giọng đã chọn. |
+| `tham-khao/explainer-video/` | Mã mẫu về phong cách hình, chỉ để đối chiếu (xem `NGUON.md`). |
+| `public/<mã>/`, `out/<mã>/` | Tệp sinh ra: mốc câu, tiếng đã trộn, clip, video. Không vào git. |
 
 ## Bốn bước của một tập
 
-Chi tiết cho người (và trợ lý) làm tập mới nằm ở `references/quy-trinh-tap.md`. Tóm tắt:
+Chi tiết cho người (và trợ lý) làm tập nằm ở `references/quy-trinh-tap.md`. Tóm tắt:
 
-1. **Duyệt kịch bản.** Viết lời và `bang-canh.md` (chỉ dùng hình có trong `references/danh-muc.md`), chạy `npm run duyet -- <mã>`, người dùng duyệt `out/<mã>/duyet.md`. Tập mới mở bằng `node scripts/new-episode.mjs`.
+0. **Mở tập.** `node scripts/new-episode.mjs <mã> <slug> "<tên tập>"` tạo `episodes/<mã>-<slug>/`, `src/tap/<mã>/` và đăng ký tập. Mã tập gồm hai chữ và số, ví dụ `wi001`.
+1. **Duyệt kịch bản.** Viết lời và `bang-canh.md` (chỉ dùng hình có trong `references/danh-muc.md`), chạy `npm run duyet -- <mã>`, người dùng duyệt `out/<mã>/duyet.md`.
 2. **Dựng cảnh.** `npm run khung-canh -- <mã> <chương>` sinh khung mã cảnh; điền theo `references/viet-canh.md`; `npm run kiem -- <mã>` soát và chụp bảng xem nhịp.
 3. **Ghép giọng.** `node scripts/soat-kich-ban.mjs <mã> --chot` rồi `node scripts/gen-voice.mjs <mã> --da-duoc-dong-y` (lệnh từ chối chạy thật khi thiếu cờ này). **Lệnh gen giọng và `scripts/mau-giong.mjs` là hai lệnh duy nhất trong kho gọi dịch vụ tính tiền.**
-4. **Xuất video.** `npm run tap -- <mã>`, chỉnh các mốc giây bị nhắc, `npm run xuat -- <mã>`.
+4. **Xuất video.** `npm run tap -- <mã>`, chỉnh các mốc giây bị nhắc, `npm run xuat -- <mã>`. Video nằm ở `out/<mã>/chuong-N.mp4`.
 
-`node scripts/status.mjs <mã>` in ra bước tiếp theo. Thêm vai, bối cảnh hoặc đạo cụ thì chạy `npm run danh-muc` để sinh lại danh mục.
+`node scripts/status.mjs <mã>` in ra bước tiếp theo; không kèm mã thì liệt kê mọi tập.
+
+## Các lệnh khác
+
+- `npm run tap -- <mã> --giong-tam` đọc kịch bản bằng giọng máy, trộn tiếng động rồi xuất hình; không tốn tiền. Dùng để xem hình trước khi có giọng thật.
+- `npm run xuat -- <mã>` chỉ xuất lại những cảnh đã đổi rồi nối thành chương, dùng mốc câu và tiếng đang có.
+- `npm run xem-nhip -- <mã> <cảnh>` chụp mỗi nhịp một ảnh, ghép thành bảng trong `out/<mã>/nhip/` và nhắc những chỗ hiện quá ngắn.
+- `node scripts/soat-kich-ban.mjs <mã> --ghi` soát kịch bản bằng máy và ghi vào `soat.md`; `--chot` để chốt bản đã soát.
+- `node scripts/gen-voice.mjs <mã> --dry-run` liệt kê chương sẽ gen giọng và số ký tự, không gọi dịch vụ. Lệnh cần `VOICE_ID` trong `.env` (xem `.env.example`) hoặc `voice.voiceId` trong `episode.json`.
+- `npm run danh-muc` sinh lại `references/danh-muc.md` sau khi thêm vai, bối cảnh hoặc đạo cụ.
+- `npm run studio` mở Remotion Studio: các bảng duyệt hình, và tập khai sau cùng nếu kho đã có tập.
+
+## Tiếng động
+
+Tiếng động đặt ở `public/sfx/<tên>/<tên>.mp3`, đã chuẩn hóa mức âm; kho chưa có tiếng nào. Trong lời kể viết mốc `[tên]` hoặc `[tên giây]` để phát đúng chỗ, chỉnh thêm trong `sfx-moc.json` của tập (cách khai ở đầu `scripts/tron-am.mjs`). Mỗi tiếng thêm vào phải ghi nguồn và giấy phép.

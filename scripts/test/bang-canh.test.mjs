@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {docBangCanh, soatBangCanh, tachDoan} from '../lib/bang-canh.mjs';
 
 const DM = {vai: ['ban', 'randy'], boiCanh: [{ten: 'pho'}, {ten: 'phong-ngu'}], do: [{ten: 'to-lich'}, {ten: 'goi'}]};
@@ -78,13 +81,31 @@ test('tách đoạn và câu của một chương như lệnh lấy mốc', () =
   assert.deepEqual(tachDoan('Một câu. Hai câu!\nBa câu?\n\nĐoạn hai.'), [['Một câu.', 'Hai câu!', 'Ba câu?'], ['Đoạn hai.']]);
 });
 
-test('bảng cảnh của wi001 khớp danh mục và phủ đủ 45 câu của chương 1', async () => {
+// Tập mẫu tối thiểu, dựng trong thư mục tạm: ba câu, một cảnh, chỉ dùng tên có trong danh mục thật của kho.
+test('bảng cảnh của một tập mẫu khớp danh mục thật và phủ đủ câu của chương', async (t) => {
   const {soatTap} = await import('../soat-bang-canh.mjs');
-  const kq = soatTap('wi001');
+  const goc = fs.mkdtempSync(path.join(os.tmpdir(), 'tap-mau-'));
+  t.after(() => fs.rmSync(goc, {recursive: true, force: true}));
+  fs.cpSync(path.join(import.meta.dirname, '../../src'), path.join(goc, 'src'), {recursive: true});
+  const dir = path.join(goc, 'episodes/wi999-tap-mau');
+  fs.mkdirSync(path.join(dir, 'script'), {recursive: true});
+  fs.writeFileSync(path.join(dir, 'episode.json'), '{"ma": "wi999", "chapters": [{"n": 1}, {"n": 2}]}');
+  fs.writeFileSync(path.join(dir, 'script/ch01.tts.txt'), 'Ba giờ sáng, bạn vẫn thức. Mắt bạn nặng dần.\n\nĐồng hồ vẫn chạy.\n');
+  fs.writeFileSync(path.join(dir, 'bang-canh.md'), `# Bảng cảnh\n\n## Chương 1\n\n### Cảnh 1: Phòng ngủ\n\n${DAU}${[
+    '| 1 | dungNoi | phong-ngu dem | ban | dong-ho-bao-thuc | 03:00 | Bạn ngồi nhìn đồng hồ |',
+    '| 2 | canMat | phong-ngu dem | ban | - | | Mí mắt sụp dần |',
+    '| 3 | canVat | - | - | dong-ho-treo | | Kim đồng hồ quay |',
+  ].join('\n')}\n`);
+  const kq = soatTap('wi999', goc);
   assert.deepEqual(kq.loi, []);
   assert.deepEqual(kq.canVe, []);
-  assert.equal(kq.cau[1].length, 45);
-  assert.equal(kq.bang[0].dong.length, 65);
+  // chương 2 chưa có lời thì không tính
+  assert.deepEqual(Object.keys(kq.cau), ['1']);
+  assert.equal(kq.cau[1].length, 3);
+  assert.equal(kq.bang[0].dong.length, 3);
+  // tên không có trong danh mục thật thì thành lỗi
+  fs.appendFileSync(path.join(dir, 'bang-canh.md'), '| 3 | canVat | - | - | may-khong-co | | x |\n');
+  assert.match(soatTap('wi999', goc).loi.join('\n'), /may-khong-co/);
 });
 
 test('tách câu: mốc tiếng động trong lời không làm lệch số câu', () => {

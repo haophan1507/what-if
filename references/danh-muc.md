@@ -13,8 +13,8 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 
 | Tên | Chân người và vùng trống cho chữ |
 |---|---|
-| `bac-them` | Chân: 1010. Chỉ ban ngày. Bối cảnh của cổng 1. |
-| `lop-hoc` | Chân: 1010. Chỉ ban ngày. Bối cảnh của cổng 1. |
+| `bac-them` | Chân: 1010. Chỉ ban ngày. Chuyển từ mẫu. |
+| `lop-hoc` | Chân: 1010. Chỉ ban ngày. Chuyển từ mẫu. |
 | `tron` | Chân: tùy cảnh. Nền một màu, khai thêm mau. |
 | `phong-ngu` | Chân: 1010; sau giường 1000. Chữ: tường trái, x 0–650. |
 | `van-phong` | Chân: 1010; sau bàn 1000. Chữ: tường trái, x 0–1080, y 0–530. |

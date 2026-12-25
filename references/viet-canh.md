@@ -13,19 +13,19 @@ import {CanhNhip, type DanCanh, type Nhip} from '../../hoat-hinh/nhip';
 import {DEM, MiCua} from '../../hoat-hinh/phu';
 
 // @@canh 1
-const DAN1: DanCanh = {nen: 'pho', gio: 'dem', y: 866, s: 1.2, nguoi: {randy: {vai: 'randy', x: 520, nhin: 1}}};
+const DAN1: DanCanh = {nen: 'pho', gio: 'dem', y: 866, s: 1.2, nguoi: {ban: {vai: 'ban', x: 520, nhin: 1}}};
 const NHIP1: Nhip[] = [
   dungNoi({neo: 'Ba giờ sáng', ten: 'chào biển báo', phong: [1, 1.06], tam: [960, 540],
-    nguoi: {randy: {tayP: 'gio', cuoi: true}},
+    nguoi: {ban: {tayP: 'gio', cuoi: true}},
     them: [
       {loai: 'chu', chu: '03:00', tu: 0.15, x: 740, y: 160, co: 100},
       {loai: 'vat', lop: 'sau', C: <BienBao x={1130} y={870} s={1.2} />},
     ]}),
-  canMat({neo: 'Cậu chẳng bị ai', ten: 'mắt thâm quầng', ai: 'randy',
-    them: [{loai: 'vat', C: (n) => MiCua(n, 'randy', n.gt([[0, 0.3], [1.2, 0.75]]))}]}),
-  canVat({neo: 'Và cậu sẽ còn thức', ten: 'lịch lật', nen: DEM,
-    vat: (n) => <ToLich x={960} y={550} s={2.5} t={n.tCanh} ngay={n.gt([[0.25, 4], [2.6, 11]])} />}),
-  conSo({neo: 'Và cậu sẽ còn thức', lech: 2.75, ten: '264 giờ', so: '264 GIỜ', nhan: '= 11 NGÀY LIỀN'}),
+  canMat({neo: 'Bạn chẳng bị ai', ten: 'mắt thâm quầng', ai: 'ban',
+    them: [{loai: 'vat', C: (n) => MiCua(n, 'ban', n.gt([[0, 0.3], [1.2, 0.75]]))}]}),
+  canVat({neo: 'Và bạn sẽ còn chờ', ten: 'lịch lật', nen: DEM,
+    vat: (n) => <ToLich x={960} y={550} s={2.5} t={n.tCanh} ngay={n.gt([[0.25, 1], [2.6, 3]])} />}),
+  conSo({neo: 'Và bạn sẽ còn chờ', lech: 2.75, ten: '72 giờ', so: '72 GIỜ', nhan: '= 3 NGÀY LIỀN'}),
 ];
 export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 ```

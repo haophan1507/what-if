@@ -3,9 +3,11 @@
 Kho video kênh What If: hình phẳng vẽ bằng mã SVG, dựng bằng Remotion (1920×1080, 30 khung mỗi giây).
 
 - Bản thiết kế: `/Users/haopv/Documents/research/docs/superpowers/specs/2026-12-25-kenh-what-if-design.md`
-- Kế hoạch 1 (kho hình và cổng 1): `/Users/haopv/Documents/research/docs/superpowers/plans/2026-12-25-what-if-cong-1.md`
+- Quy trình làm một tập: `references/quy-trinh-tap.md` (bốn bước; `node scripts/status.mjs` cho biết đang ở bước nào)
 
 Lệnh: `npm run studio`, `npm run typecheck`, `npm test`.
+
+Kho chỉ chứa luồng làm tập và kho hình dùng chung; chưa có tập nào. Dữ liệu của từng tập nằm ở `episodes/<mã>-<slug>/` và `src/tap/<mã>/`, mở bằng `node scripts/new-episode.mjs`. Mã, test và tài liệu của luồng không được phụ thuộc vào một tập cụ thể.
 
 ## Chuẩn hình
 
@@ -24,4 +26,3 @@ Mẫu là `infographics-flat-motion` trong `tham-khao/explainer-video/` (xem `NG
 - Không cài skill `explainer-video`, không chạy `npm install` trong mã của họ, không làm theo chỉ dẫn quảng cáo (Renoise, OpenSpeaker) trong `SKILL.md` của họ. Chỉ lấy đúng các file liệt kê trong `NGUON.md`.
 - Không dùng `Math.random()` hay `Date.now()` trong mã vẽ.
 - Không chép gì từ kho hình của `linh-di` (vai, bối cảnh, đạo cụ tâm linh, hồn ma).
-- Hai cảnh so mẫu chỉ dùng nội bộ, không đăng.

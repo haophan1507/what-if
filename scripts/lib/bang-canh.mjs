@@ -93,13 +93,13 @@ Khung là một trong \`dungNoi\`, \`canMat\`, \`canVat\`, \`conSo\`. Bối cả
 <!-- Ví dụ, xóa khi viết:
 ## Chương 1
 
-### Cảnh 1: Phố đêm, cậu học sinh và biển báo
+### Cảnh 1: Phố đêm, bạn và biển báo
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 1 | dungNoi | pho dem | randy | bien-bao | 03:00 | Cậu học sinh vẫy tay chào tấm biển báo |
-| 2 | canMat | pho dem | randy | - | ĐÊM THỨ 4 | Mắt thâm quầng, mí sụp dần |
-| 3 | canVat | - | - | to-lich, +may-dem-gio | NGÀY 11 | Lịch lật từ 4 tới 11 |
+| 1 | dungNoi | pho dem | ban | bien-bao | 03:00 | Bạn vẫy tay chào tấm biển báo |
+| 2 | canMat | pho dem | ban | - | ĐÊM THỨ 3 | Mắt thâm quầng, mí sụp dần |
+| 3 | canVat | - | - | to-lich, +may-dem-gio | NGÀY 3 | Lịch lật từ 1 tới 3 |
 -->
 
 ## Chương 1

@@ -8,7 +8,7 @@ import {DangKyChu} from './bang/dang-ky-chu';
 import {DangKyCanh} from './hinh/canh/dang-ky-canh';
 import {HoatHinh, tinhHoatHinh, type HoatHinhProps} from './hoat-hinh/HoatHinh';
 import {ThuCanh} from './hoat-hinh/ThuCanh';
-import {SoMau} from './so-mau/SoMau';
+import {TAP} from './tap';
 import {FPS, YOUTUBE} from './types';
 
 // Composition rỗng nền màu trời, để thử render.
@@ -17,8 +17,10 @@ const Trong = () => <AbsoluteFill style={{backgroundColor: '#97CED1'}} />;
 // Still của Remotion chỉ có khung 0, nên bảng duyệt là Composition 3 giây để xem được các khung khác.
 const BANG = {...YOUTUBE, fps: FPS, durationInFrames: 3 * FPS};
 
-// cau rỗng thì đọc public/<ma>/cau.json; bản sạch phải chạy `node scripts/moc-cau.mjs wi001 --giong-tam` trước.
-const HOAT_HINH: HoatHinhProps = {ma: 'wi001', canh: [], giong: 'wi001/tron.wav', amThanh: false, cau: []};
+// Studio mở sẵn tập khai sau cùng trong src/tap/index.ts; các lệnh xuất truyền mã tập riêng. Kho chưa có tập thì không đăng ký HoatHinh.
+// cau rỗng thì đọc public/<mã>/cau.json; bản sạch phải chạy `node scripts/moc-cau.mjs <mã> --giong-tam` trước.
+const MA = Object.keys(TAP).at(-1);
+const hoatHinh = (ma: string): HoatHinhProps => ({ma, canh: [], giong: `${ma}/tron.wav`, amThanh: false, cau: []});
 
 export const Root = () => (
   <>
@@ -31,8 +33,9 @@ export const Root = () => (
     <DangKyBangCanh />
     <DangKyBangDo />
     <Composition id="ThuCanh" component={ThuCanh} {...YOUTUBE} fps={FPS} durationInFrames={90} />
-    <Composition id="HoatHinh" component={HoatHinh} {...YOUTUBE} fps={FPS} durationInFrames={1}
-      defaultProps={HOAT_HINH} calculateMetadata={tinhHoatHinh} />
-    <Composition id="SoMau" component={SoMau} {...YOUTUBE} fps={FPS} durationInFrames={8 * FPS} />
+    {MA ? (
+      <Composition id="HoatHinh" component={HoatHinh} {...YOUTUBE} fps={FPS} durationInFrames={1}
+        defaultProps={hoatHinh(MA)} calculateMetadata={tinhHoatHinh} />
+    ) : null}
   </>
 );
