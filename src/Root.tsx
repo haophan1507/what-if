@@ -2,6 +2,9 @@ import {AbsoluteFill, Composition, Still} from 'remotion';
 import {BangAo} from './bang/BangAo';
 import {BangDoan} from './bang/BangDoan';
 import {BangMat} from './bang/BangMat';
+import {DangKyChu} from './bang/dang-ky-chu';
+import {DangKyCanh} from './hinh/canh/dang-ky-canh';
+import {SoMau} from './so-mau/SoMau';
 import {FPS, YOUTUBE} from './types';
 
 // Composition rỗng nền màu trời, để thử render.
@@ -16,5 +19,8 @@ export const Root = () => (
     <Composition id="BangDoan" component={BangDoan} {...BANG} />
     <Composition id="BangAo" component={BangAo} {...BANG} />
     <Composition id="BangMat" component={BangMat} {...BANG} />
+    <DangKyChu />
+    <DangKyCanh />
+    <Composition id="SoMau" component={SoMau} {...YOUTUBE} fps={FPS} durationInFrames={8 * FPS} />
   </>
 );
