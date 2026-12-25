@@ -5,6 +5,7 @@ import {Duong, Hop, Net, Nhom, Oval} from '../../hinh/co-so';
 import {clamp, spring, TAU} from '../../hinh/dong';
 import {DU} from '../../hinh/khung-hinh';
 import {BONG, MAU, SANG} from '../../hinh/mau';
+import {tinhKhuyu} from '../../hinh/nguoi/khuyu';
 import type {Tay} from '../../hinh/nguoi/kieu';
 import {DAU_DEN_DAT, Nguoi, type NguoiProps} from '../../hinh/nguoi/Nguoi';
 import {DOAN, type TenVai, type Vai} from '../../hinh/nguoi/vai';
@@ -32,13 +33,15 @@ export const GanDau: React.FC<DauProps & {children: ReactNode}> = ({vai: ten, x,
   );
 };
 
-// Mí mắt sụp và quầng thâm. mi: 0 (mở) đến 1 (nhắm).
-export const MiMat: React.FC<DauProps & {mi?: number; tham?: boolean}> = ({mi = 0, tham = true, ...dau}) => {
+// Hoành độ hai mắt trong hệ đầu.
+export const HAI_MAT = [-7.2, 35.8];
+// Mí mắt sụp và quầng thâm. mat: vẽ cho mắt nào (mắt bị tay che thì bỏ). mi: 0 (mở) đến 1 (nhắm).
+export const MiMat: React.FC<DauProps & {mi?: number; tham?: boolean; mat?: number[]}> = ({mi = 0, tham = true, mat = HAI_MAT, ...dau}) => {
   const vai: Vai = DOAN[dau.vai];
   const mep = -3 + 11 * clamp(mi);
   return (
     <GanDau {...dau}>
-      {[-7.2, 35.8].map((x) => (
+      {mat.map((x) => (
         <g key={x}>
           {tham ? <Duong d={`M${x - 8} 11Q${x} 17 ${x + 8} 11`} mau="#4B2F6B66" day={4.5} /> : null}
           {mi > 0.02 ? (
@@ -70,23 +73,28 @@ export const dang = (ten: TenTay, ben: 1 | -1): Tay => {
   return T ?? {...P, x: -P.x, khuyu: P.khuyu && [-P.khuyu[0], P.khuyu[1]]};
 };
 
+// Chuyển tay từ dáng a sang dáng b trong 0,3 giây, bắt đầu ở giây tu của nhịp.
+export const doiDang = (n: NhipNay, a: TenTay, b: TenTay, tu: number): {tayT: Tay; tayP: Tay} => {
+  const k = n.gt([[tu, 0], [tu + 0.3, 1]]);
+  const tron = (ben: 1 | -1): Tay => {
+    const [d, c] = [dang(a, ben), dang(b, ben)];
+    const [kd, kc] = [tinhKhuyu(ben, [d.x, d.y], d.khuyu).khuyu, tinhKhuyu(ben, [c.x, c.y], c.khuyu).khuyu];
+    const l = (u: number, v: number) => u + (v - u) * k;
+    return {x: l(d.x, c.x), y: l(d.y, c.y), khuyu: [l(kd[0], kc[0]), l(kd[1], kc[1])], dang: k < 0.5 ? d.dang : c.dang};
+  };
+  return {tayT: tron(-1), tayP: tron(1)};
+};
+
 // Diễn viên đứng ngoài dàn cảnh, cho các nhịp canVat có nền riêng. trai, phai: tên dáng của từng tay.
-type DvProps = Omit<NguoiProps, 'doCam'> & {trai?: TenTay; phai?: TenTay; mi?: number; tham?: boolean; cam?: ReactNode};
-export const Dv: React.FC<DvProps> = ({trai = 'buong', phai = 'buong', mi, tham, cam, tayT = dang(trai, -1), tayP = dang(phai, 1), s = 1.4, ...p}) => (
+type DvProps = Omit<NguoiProps, 'doCam'> & {trai?: TenTay; phai?: TenTay; mi?: number; tham?: boolean; mat?: number[]; cam?: ReactNode; camBen?: 'T' | 'P'};
+export const Dv: React.FC<DvProps> = ({trai = 'buong', phai = 'buong', mi, tham, mat, cam, camBen = 'P', tayT = dang(trai, -1), tayP = dang(phai, 1), s = 1.4, ...p}) => (
   <>
-    <Nguoi {...p} s={s} tayT={tayT} tayP={tayP} doCam={cam ? <Nhom x={tayP.x} y={tayP.y}>{cam}</Nhom> : undefined} />
-    {mi !== undefined || tham ? <MiMat {...p} s={s} mi={mi} tham={tham ?? false} /> : null}
+    <Nguoi {...p} s={s} tayT={tayT} tayP={tayP} doCam={cam ? <Nhom x={(camBen === 'T' ? tayT : tayP).x} y={(camBen === 'T' ? tayT : tayP).y}>{cam}</Nhom> : undefined} />
+    {mi !== undefined || tham ? <MiMat {...p} s={s} mi={mi} tham={tham ?? false} mat={mat} /> : null}
   </>
 );
 // Cỡ và chỗ đứng để mặt to bằng khuôn cận mặt.
 export const CAN = {s: 3.64, y: 2229};
-
-// Tóc dựng sau một đêm trắng.
-export const TocDung: React.FC<DauProps> = (p) => (
-  <GanDau {...p}>
-    <Duong d="M-50 -30L-72 -56L-46 -54L-48 -82L-22 -64L-8 -92L10 -66L32 -88L34 -60L64 -70L52 -30Q0 -56 -50 -30Z" mau={DOAN[p.vai].toc} />
-  </GanDau>
-);
 
 export const SaoQuay: React.FC<{t: number}> = ({t}) => (
   <>
@@ -198,7 +206,7 @@ export const TaiXe: React.FC<{x: number; y: number; s: number; t: number; mi: nu
   return (
     <Nhom x={x} y={y} s={s}>
       <clipPath id={id}><path d="M-10 -232H44Q74 -230 128 -146H-10Z" /></clipPath>
-      <g clipPath={`url(#${id})`}><Dv vai="ban" x={34} y={92} s={0.55} t={t} nhin={1} nuaNguoi mi={mi} tham ngaDau={ngaDau} /></g>
+      <g clipPath={`url(#${id})`}><Dv vai="ban-toc-dung" ao="aoThun" may={mi === 1 ? 'lo' : 'thuong'} x={34} y={92} s={0.55} t={t} nhin={1} nuaNguoi mi={mi} tham ngaDau={ngaDau} /></g>
     </Nhom>
   );
 };
