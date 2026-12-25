@@ -1,6 +1,19 @@
 // Danh mục đạo cụ. Thêm một món là thêm một dòng vào DS. Nhóm của món là tên tệp chứa nó: do-<nhóm>.tsx,
 // với <nhóm> là một nhóm chung hoặc một gói địa điểm khai trong ../goi.ts.
 import type {FC} from 'react';
+import {NHOM_CHUNG, type TenGoi} from '../goi.ts';
+import * as tepCoThe from './do-co-the';
+import * as tepCongVien from './do-cong-vien';
+import * as tepKyHieu from './do-ky-hieu';
+import * as tepMinhHoa from './do-minh-hoa';
+import * as tepNha from './do-nha';
+import * as tepPho from './do-pho';
+import * as tepPhongKham from './do-phong-kham';
+import * as tepQuanNuoc from './do-quan-nuoc';
+import * as tepSoLieu from './do-so-lieu';
+import * as tepThoiGian from './do-thoi-gian';
+import * as tepTruongHoc from './do-truong-hoc';
+import * as tepVanPhong from './do-van-phong';
 import {BanTayLon, DauCat, LuoiThatNut, Nao} from './do-co-the';
 import {BienCam, DauHoi, DauTich, MuiTen} from './do-ky-hieu';
 import {Cay, GheDa} from './do-cong-vien';
@@ -69,3 +82,19 @@ export type TenDo = keyof typeof DS;
 
 // Kiểu chung cho mọi món nên tham số riêng không được soát kiểu ở đây; cần soát thì nhập thẳng component.
 export const DO = DS as unknown as Record<TenDo, FC<{x: number; y: number; s?: number; t: number} & Record<string, unknown>>>;
+
+export type NhomDo = (typeof NHOM_CHUNG)[number] | TenGoi;
+
+// Mỗi nhóm một tệp. Thêm gói vào goi.ts mà chưa khai tệp ở đây thì typecheck báo thiếu.
+const TEP_NHOM: Record<NhomDo, object> = {
+  'ky-hieu': tepKyHieu, 'so-lieu': tepSoLieu, 'thoi-gian': tepThoiGian, 'co-the': tepCoThe, 'minh-hoa': tepMinhHoa,
+  'nha': tepNha, 'van-phong': tepVanPhong, 'truong-hoc': tepTruongHoc, 'phong-kham': tepPhongKham,
+  'pho': tepPho, 'cong-vien': tepCongVien, 'quan-nuoc': tepQuanNuoc,
+};
+
+/** Nhóm của từng món: tên tệp do-<nhóm>.tsx chứa nó. */
+export const NHOM_DO = Object.fromEntries(Object.entries(DS).map(([ten, mon]) => {
+  const nhom = Object.entries(TEP_NHOM).find(([, tep]) => Object.values(tep).includes(mon));
+  if (!nhom) throw new Error(`Đạo cụ "${ten}" không nằm trong tệp do-<nhóm>.tsx nào đã khai ở TEP_NHOM`);
+  return [ten, nhom[0]];
+})) as Record<TenDo, NhomDo>;
