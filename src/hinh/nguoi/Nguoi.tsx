@@ -8,6 +8,8 @@ import {Mat, TocSau} from './Mat';
 import {BanTay, TayAo} from './Tay';
 import {DOAN, type KieuAo} from './vai';
 
+export const DAU_DEN_DAT = 494;   // từ tâm đầu xuống mặt đất, trong hệ người
+
 export type DangTay = 'nam' | 'xoe' | 'chi';
 export type Tay = {x: number; y: number; dang?: DangTay; khuyu?: [number, number]};   // tọa độ trong hệ người, gốc ở tâm đầu
 export type May = 'thuong' | 'lo' | 'gian';
@@ -30,7 +32,7 @@ export const Nguoi: FC<NguoiProps> = ({
   const kieuAo = ao ?? vai.kieuAo;
   const tho = Math.sin(3 * t + vai.pha) * 1.9;
   return (
-    <Nhom x={x} y={y - 494 * s} s={s}>
+    <Nhom x={x} y={y - DAU_DEN_DAT * s} s={s}>
       {!nuaNguoi && <Chan vai={vai} kieuAo={kieuAo} goi={goi} />}
       <Nhom x={241 * Math.sin(nghieng)} y={tho + 241 * (1 - Math.cos(nghieng))} xoay={nghieng}>
         <TocSau vai={vai} />
