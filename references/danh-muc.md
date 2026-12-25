@@ -5,6 +5,7 @@ Bảng cảnh chỉ được dùng tên trong mục lục này. Thứ chưa có 
 Viết bảng cảnh chỉ cần đọc tệp này. Dựng cảnh thì đọc thêm trang chi tiết (`references/danh-muc/<tên>.md`) của các gói và nhóm mà chương dùng.
 Kho có hai lớp: **dùng chung** (ở cảnh nào cũng được) và **gói địa điểm** (đồ của một nơi). Chọn nơi trước, rồi lấy đồ trong gói ấy và trong lớp chung.
 Gói chỉ để dễ tìm: đạo cụ của nơi này vẫn dùng được ở nơi khác.
+Bố cục `rong` không dùng mảnh che, người đứng tự do ở chỗ trống.
 Sau tên địa điểm là giờ và bố cục có: "3 giờ" là `ngay`, `hoang-hon`, `dem`; nơi nào cũng có bố cục `thuong` trừ khi ghi "chỉ rong".
 
 ## Vai (14)
@@ -15,7 +16,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 
 ## Dùng chung
 
-- Bối cảnh `tron` (ngay, dem). Chân: tùy cảnh. Nền một màu, khai thêm mau.
+- Bối cảnh `tron` (ngay). Chân: tùy cảnh. Nền một màu theo mau (khai thêm mau), không đổi theo giờ: muốn tối thì khai màu tối.
 - Tiếng: `bup`, `dung`, `keng`, `pop`, `sai`, `tich-tac`, `ting`, `whoosh`. Trong lời kể viết `[tên]` hoặc `[tên giây]`.
 - ky-hieu (`danh-muc/ky-hieu.md`): `bien-cam`, `mui-ten`, `dau-hoi`, `dau-tich`.
 - so-lieu (`danh-muc/so-lieu.md`): `to-lich`, `so-ky-luc`, `ban-do`, `kim-do`, `bieu-do`, `thanh-tien-do`.

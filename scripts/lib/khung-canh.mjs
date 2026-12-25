@@ -36,7 +36,9 @@ export const sinhKhung = (ch, cau, {ma, chuong, dm}) => {
     const nen = dau?.boiCanh ?? 'tron', chan = coNen.get(nen).chan[0];
     const vai = [...new Set(c.dong.filter((d) => ['dungNoi', 'canMat'].includes(d.khung)).flatMap((d) => d.vai).filter((v) => coVai.has(v)))];
     const nguoi = vai.map((v, i) => {
-      const x = vai.length === 1 ? 960 : Math.round(520 + (i * 880) / (vai.length - 1));
+      // Một người trong bố cục rộng đứng ở chỗ trống gợi ý của địa điểm, nếu có.
+      const motMinh = (dau?.boCuc === 'rong' && coNen.get(nen).mauRong?.x) || 960;
+      const x = vai.length === 1 ? motMinh : Math.round(520 + (i * 880) / (vai.length - 1));
       return `${khoa(v)}: {vai: ${q(v)}, x: ${x}, nhin: ${x <= 960 ? 1 : -1}}`;
     });
     // Chỉ ghi giá trị khác mặc định: giờ ngày, bố cục thường, cỡ người 1,4.

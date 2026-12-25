@@ -19,6 +19,15 @@ const chanTa = (ten, chan) => {
   const khacCo = new Set(chan.map((c) => c.s)).size > 1;
   return chan.map((c) => `${c.ta ? `${c.ta} ` : ''}${c.y}${khacCo ? ` với cỡ ${String(c.s).replace('.', ',')}` : ''}`).join('; ');
 };
+/** Nơi trong bảng DS (ds-canh.tsx) và trong DIA_DIEM phải là cùng một tập; lệch thì ném lỗi nêu tên nơi và bên thiếu. */
+export const soatDsCanh = (tenDs, tenDiaDiem) => {
+  const lech = [
+    ...tenDiaDiem.filter((t) => !tenDs.includes(t)).map((t) => `"${t}" thiếu trong bảng DS của src/hinh/canh/ds-canh.tsx`),
+    ...tenDs.filter((t) => !tenDiaDiem.includes(t)).map((t) => `"${t}" thiếu trong DIA_DIEM của src/hinh/canh/dia-diem.ts`),
+  ];
+  if (lech.length) throw new Error(`Địa điểm lệch: ${lech.join('; ')}`);
+};
+
 /** Đạo cụ: tên trong bảng DS, thành phần, tham số riêng và chú thích về gốc tọa độ. cacTep: {đường dẫn: nội dung}. */
 export const docDo = (dsText, cacTep) =>
   khoiDS(dsText).map((d) => d.match(/^\s*'([a-z0-9-]+)':\s*(\w+)/)).filter(Boolean).map(([, ten, thanhPhan]) => {
@@ -51,13 +60,15 @@ export const docDanhMuc = (goc, tieng = []) => {
     .map((t) => [`${thuMucCanh}/${t}`, doc(goc, `${thuMucCanh}/${t}`)]));
   // require được tệp .ts thuần; đọc theo `goc` để test chạy trên bản chép của src.
   const {DIA_DIEM} = createRequire(import.meta.url)(path.resolve(goc, thuMucCanh, 'dia-diem.ts'));
-  const boiCanh = Object.entries(DIA_DIEM).map(([ten, {goi, gio, boCuc, chan, chu, mauChu, ghiChu}]) => {
+  const boiCanh = Object.entries(DIA_DIEM).map(([ten, {goi, gio, boCuc, chan, chu, mauChu, mauRong, ghiChu}]) => {
     if (goi !== 'chung' && !tenGoi.includes(goi)) throw new Error(`Địa điểm "${ten}": gói "${goi}" không có trong src/hinh/goi.ts`);
-    return {ten, goi, gio, boCuc, chan, chanTa: chanTa(ten, chan), chu, mauChu, ghiChu};
+    return {ten, goi, gio, boCuc, chan, chanTa: chanTa(ten, chan), chu, mauChu, mauRong, ghiChu};
   });
   // Mảnh che thuộc gói của địa điểm vẽ trong cùng tệp; bảng DS cho biết địa điểm nào vẽ bằng thành phần nào.
   const goiCuaTep = {};
-  for (const [, ten, thanhPhan] of khoiDS(tepCanh[`${thuMucCanh}/ds-canh.tsx`]).map((d) => d.match(/^\s*'([a-z0-9-]+)':\s*(\w+)/)).filter(Boolean)) {
+  const dsCanh = khoiDS(tepCanh[`${thuMucCanh}/ds-canh.tsx`]).map((d) => d.match(/^\s*'([a-z0-9-]+)':\s*(\w+)/)).filter(Boolean);
+  soatDsCanh(dsCanh.map(([, ten]) => ten), Object.keys(DIA_DIEM));
+  for (const [, ten, thanhPhan] of dsCanh) {
     const tep = Object.keys(tepCanh).find((t) => new RegExp(`^export const ${thanhPhan}\\b`, 'm').test(tepCanh[t]));
     if (tep) goiCuaTep[tep] = DIA_DIEM[ten]?.goi;
   }
@@ -135,6 +146,7 @@ const vePhanMucLuc = (dm, coTrang) => [
   'Viết bảng cảnh chỉ cần đọc tệp này. Dựng cảnh thì đọc thêm trang chi tiết (`references/danh-muc/<tên>.md`) của các gói và nhóm mà chương dùng.',
   'Kho có hai lớp: **dùng chung** (ở cảnh nào cũng được) và **gói địa điểm** (đồ của một nơi). Chọn nơi trước, rồi lấy đồ trong gói ấy và trong lớp chung.',
   'Gói chỉ để dễ tìm: đạo cụ của nơi này vẫn dùng được ở nơi khác.',
+  'Bố cục `rong` không dùng mảnh che, người đứng tự do ở chỗ trống.',
   `Sau tên địa điểm là giờ và bố cục có: "${cacGio().length} giờ" là ${ma(cacGio())}; nơi nào cũng có bố cục \`thuong\` trừ khi ghi "chỉ rong".`,
   '',
   `## Vai (${dm.vai.length})`,
@@ -178,11 +190,13 @@ const vePhanMucLuc = (dm, coTrang) => [
 const veTrang = (dm, ten) => {
   const canh = dm.boiCanh.filter((b) => b.goi === ten), manh = dm.manh.filter((m) => m.goi === ten);
   const mon = dm.do.filter((d) => d.nhom === ten);
+  const choRong = canh.filter((b) => b.boCuc.includes('rong') && b.mauRong).map((b) => `\`${b.ten}\` x ${b.mauRong.x}`);
   return [
     SINH,
     `# ${ten}`,
     '',
     ...(canh.length ? ['## Địa điểm', '', ...bangCanh(canh)] : []),
+    ...(choRong.length ? [`Bố cục \`rong\`, chỗ đứng gợi ý: ${choRong.join('; ')}.`, ''] : []),
     ...(manh.length ? ['## Mảnh che', '', ...manh.map((m) => `- \`${m.ten}\` (${m.truocSau === 'sau' ? 'sau lưng người' : 'đè lên người'}, \`${m.tep}\`). ${m.cach}`), ''] : []),
     ...(mon.length ? ['## Đạo cụ', '', 'Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng.', '', ...bangDo(mon)] : []),
   ].join('\n');

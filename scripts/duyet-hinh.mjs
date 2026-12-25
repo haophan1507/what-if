@@ -2,7 +2,7 @@
 // Không tiền tố thì xóa các ảnh Bang*.png cũ trong out/duyet-hinh/ trước khi xuất (số trang đổi theo dữ liệu).
 // node scripts/duyet-hinh.mjs --goc        xuất XemCanh của mọi bối cảnh (trừ tron), ngày và đêm, không người,
 //                                          vào out/duyet-hinh/goc/<tên>-<giờ>.png
-// node scripts/duyet-hinh.mjs --so-sanh    chụp lại (bố cục thuong) các nơi có ảnh mốc trong tham-khao/goc-truoc-kho-rong/
+// node scripts/duyet-hinh.mjs --so-sanh    chụp lại (bố cục thuong) tám nơi cũ, đòi đủ 16 ảnh mốc trong tham-khao/goc-truoc-kho-rong/,
 //                                          rồi ghép cũ cạnh mới thành out/duyet-hinh/so-sanh-<tên>.png (trên ngày, dưới đêm)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import {getCompositions, openBrowser, renderStill, selectComposition} from '@rem
 import sharp from 'sharp';
 import {docThamSo, dongGoi, thuMucBundle} from './lib/canh.mjs';
 import {docDanhMuc} from './lib/danh-muc.mjs';
-import {chonComp, chonTepXoa, oSoSanh} from './lib/duyet-hinh.mjs';
+import {chonComp, chonTepXoa, NOI_CU, oSoSanh, tepMocThieu} from './lib/duyet-hinh.mjs';
 import {GL_MAC_DINH} from './lib/may.mjs';
 import {ROOT} from './lib/paths.mjs';
 
@@ -34,10 +34,12 @@ const chay = async () => {
   if (goc && soSanh) throw new Error('Chỉ chọn một trong --goc và --so-sanh');
   if ((goc || soSanh) && tu.length) throw new Error(`--${goc ? 'goc' : 'so-sanh'} xuất mọi bối cảnh, không nhận tiền tố`);
 
-  // --so-sanh: mỗi nơi có ảnh mốc ngày là một ảnh ghép
-  const noiMoc = soSanh && fs.existsSync(MOC)
-    ? fs.readdirSync(MOC).flatMap((t) => t.match(/^(.+)-ngay\.png$/)?.[1] ?? []).sort() : [];
-  if (soSanh && !noiMoc.length) throw new Error(`Không có ảnh mốc trong ${path.relative(ROOT, MOC)}/ để so sánh`);
+  // --so-sanh: mỗi nơi cũ là một ảnh ghép; đủ ảnh mốc mới đóng gói
+  const noiMoc = soSanh ? NOI_CU : [];
+  if (soSanh) {
+    const thieu = tepMocThieu(fs.existsSync(MOC) ? fs.readdirSync(MOC) : []);
+    if (thieu.length) throw new Error(`Thiếu ${thieu.length} ảnh mốc trong ${path.relative(ROOT, MOC)}/: ${thieu.join(', ')}`);
+  }
 
   const chromiumOptions = {gl: GL_MAC_DINH};
   const serveUrl = await dongGoi(thuMucBundle());

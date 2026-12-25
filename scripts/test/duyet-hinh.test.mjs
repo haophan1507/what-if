@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {chonComp, chonTepXoa, oSoSanh} from '../lib/duyet-hinh.mjs';
+import {chonComp, chonTepXoa, NOI_CU, oSoSanh, tepMocThieu} from '../lib/duyet-hinh.mjs';
 
 const IDS = ['Trong', 'BangDo1', 'BangCanh2', 'HoatHinh'];
 
@@ -30,4 +30,13 @@ test('oSoSanh: cũ bên trái, mới bên phải; ngày hàng trên, đêm hàng
     {tep: 'goc/pho-dem', trai: 0, tren: 540},
     {tep: 'moi/pho-dem', trai: 960, tren: 540},
   ]);
+});
+
+test('ảnh mốc: tám nơi cũ khai cố định, thiếu tệp nào kể tên tệp đó', () => {
+  assert.deepEqual(NOI_CU, ['phong-ngu', 'phong-khach', 'van-phong', 'lop-hoc', 'phong-kham', 'quan-nuoc', 'pho', 'cong-vien']);
+  const du = NOI_CU.flatMap((t) => [`${t}-ngay.png`, `${t}-dem.png`]);
+  assert.equal(du.length, 16);
+  assert.deepEqual(tepMocThieu([...du, 'khac.png']), []);
+  assert.deepEqual(tepMocThieu(du.filter((t) => t !== 'pho-ngay.png' && t !== 'cong-vien-dem.png')), ['pho-ngay.png', 'cong-vien-dem.png']);
+  assert.deepEqual(tepMocThieu([]), du);
 });

@@ -7,6 +7,8 @@
 |---|---|---|---|---|---|---|
 | `pho` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | vỉa hè 866, cỡ 1,2; lòng đường 1010, cỡ 1,4 | thuong: trời giữa, x 480–1080, y 0–480; rong: trời giữa, x 260–1370, y 0–530 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
+Bố cục `rong`, chỗ đứng gợi ý: `pho` x 560.
+
 ## Đạo cụ
 
 Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng.

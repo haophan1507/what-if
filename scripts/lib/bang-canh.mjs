@@ -45,6 +45,8 @@ export const docBangCanh = (text) => {
 };
 
 const tran = (t) => t.replace(/^\+/, '');
+// Ô Bối cảnh của một dòng sau khi điền giá trị mặc định.
+const boBa = (d) => `${tran(d.boiCanh)}, giờ ${d.gio ?? 'ngay'}, bố cục ${d.boCuc ?? 'thuong'}`;
 
 /** Soát bảng với danh mục và số câu của từng chương ({1: 45}). Gom đủ mọi lỗi, không dừng ở lỗi đầu. */
 export const soatBangCanh = (bang, dm, soCau) => {
@@ -64,14 +66,22 @@ export const soatBangCanh = (bang, dm, soCau) => {
     loi.push(...ch.loi);
     const duoc = new Set();
     let truoc = null, chuoi = [];
+    const dauCanh = new Map(); // cảnh → dòng đầu có bối cảnh; khung-canh dựng cả cảnh theo dòng này
     for (const d of ch.dong) {
       const o = `dòng ${d.soDong}`;
       if (!KHUNG.includes(d.khung)) loi.push(`${o}: khung "${d.khung}" không có; dùng một trong ${KHUNG.join(', ')}`);
       if (CO_BOI_CANH.includes(d.khung) && !d.boiCanh) loi.push(`${o}: khung ${d.khung} cần bối cảnh`);
       if (d.boiCanh) xetTen('bối cảnh', d.boiCanh, d.soDong);
+      if (d.boiCanh) {
+        const dau = dauCanh.get(d.canh);
+        if (!dau) dauCanh.set(d.canh, d);
+        else if (boBa(d) !== boBa(dau)) {
+          loi.push(`${o}: Cảnh ${d.canh} ghi "${boBa(d)}" nhưng dòng ${dau.soDong} ghi "${boBa(dau)}"; một cảnh chỉ một bối cảnh, giờ và bố cục: tách dòng ${d.soDong} thành cảnh mới ("### Cảnh N: tên")`);
+        }
+      }
       // Bối cảnh xin vẽ mới chưa có trong danh mục thì chỉ soát được giá trị giờ và các từ, không soát theo địa điểm.
       const nen = d.boiCanh && noi.get(tran(d.boiCanh));
-      if (d.gio && !GIO.includes(d.gio)) loi.push(`${o}: "${tran(d.boiCanh)}": giờ "${d.gio}" phải là ngay, dem hoặc hoang-hon`);
+      if (d.gio && !GIO.includes(d.gio)) loi.push(`${o}: "${tran(d.boiCanh)}": giờ "${d.gio}" phải là ngay, dem hoặc hoang-hon${d.gio === 'rong' ? `; muốn bố cục rộng thì viết "${tran(d.boiCanh)} <giờ> rong", ví dụ "${tran(d.boiCanh)} ngay rong"` : ''}`);
       else if (nen && d.gio && !nen.gio.includes(d.gio)) loi.push(`${o}: "${nen.ten}" không có giờ ${d.gio}; có: ${nen.gio.join(', ')}`);
       if (nen && d.boCuc && !nen.boCuc.includes(d.boCuc)) loi.push(`${o}: "${nen.ten}" không có bố cục ${d.boCuc}; có: ${nen.boCuc.join(', ')}`);
       if (d.thua?.length) loi.push(`${o}: ô Bối cảnh của "${tran(d.boiCanh)}" thừa ${d.thua.map((t) => `"${t}"`).join(', ')}; sau tên và giờ chỉ được thêm "rong"`);
@@ -98,6 +108,7 @@ export const MAU_BANG_CANH = `# Bảng cảnh
 Mỗi dòng là một nhịp hình. Số câu đếm từ 1 theo \`script/chNN.tts.txt\`; một câu dài có thể chiếm nhiều dòng liền nhau.
 Tên bối cảnh, vai, đạo cụ lấy từ \`references/danh-muc.md\`; thứ chưa có viết kèm dấu \`+\`.
 Khung là một trong \`dungNoi\`, \`canMat\`, \`canVat\`, \`conSo\`. Bối cảnh kèm \`ngay\`, \`dem\` hoặc \`hoang-hon\`, thêm \`rong\` nếu cần khoảng trống lớn; \`canVat\` và \`conSo\` ghi \`-\`.
+Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong ba thì mở cảnh mới. Ô để \`-\` theo cảnh.
 
 <!-- Ví dụ, xóa khi viết:
 ## Chương 1

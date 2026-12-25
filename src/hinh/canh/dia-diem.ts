@@ -18,15 +18,15 @@ export type DiaDiem = {
   // mau.x: chỗ người đứng ở bảng duyệt. Với nơi có mảnh che, đó cũng là vị trí đồ đạc trong cảnh thật
   // (GIUONG, CHO_SOFA, CHO_QUAY, CHO_BAN_QUAN, và BanLam ở bảng duyệt): đổi mau.x là dời đồ của mọi cảnh.
   mau: {x: number; ao?: KieuAo};
-  mauRong?: {x: number};                     // chỗ người đứng ở bảng duyệt khi bố cục rộng; bỏ trống thì dùng mau.x
+  mauRong?: {x: number};                     // chỗ người đứng khi bố cục rộng (bảng duyệt; khung-canh khi cảnh có một người); bỏ trống thì dùng mau.x ở bảng duyệt
   ghiChu?: string;
 };
 
 export const DIA_DIEM = {
   'tron': {
-    goi: 'chung', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'chung', gio: ['ngay'], boCuc: ['thuong'],
     chan: [{y: 1010, s: 1.4}], chu: {}, mau: {x: 960},
-    ghiChu: 'Nền một màu, khai thêm mau.',
+    ghiChu: 'Nền một màu theo mau (khai thêm mau), không đổi theo giờ: muốn tối thì khai màu tối.',
   },
   'phong-ngu': {
     goi: 'nha', gio: CAC_GIO, boCuc: ['thuong', 'rong'],

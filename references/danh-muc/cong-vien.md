@@ -7,6 +7,8 @@
 |---|---|---|---|---|---|---|
 | `cong-vien` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | lối đi 1010, cỡ 1,4 | thuong: trời giữa, x 420–1420, y 40–440; rong: trời giữa, x 400–1600, y 0–530 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
+Bố cục `rong`, chỗ đứng gợi ý: `cong-vien` x 1040.
+
 ## Đạo cụ
 
 Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng.

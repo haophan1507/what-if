@@ -25,6 +25,7 @@ Danh mục có hai lớp: chọn nơi diễn ra cảnh trong "Gói địa điể
 2. Viết `bang-canh.md`: mỗi dòng một nhịp hình, khoảng 3 đến 5 giây một nhịp; câu dài hai ý thì hai dòng cùng số câu.
    Chỉ dùng tên có trong danh mục. Thứ thật sự cần mà chưa có thì viết `+tên`; mỗi chương tối đa ba thứ như vậy, vì mỗi món vẽ mới
    là khoản tốn nhất của cả quy trình. Mỗi người trong truyện một vai riêng.
+   Một cảnh chỉ một bối cảnh, giờ và bố cục: các dòng có ghi ô Bối cảnh trong cùng cảnh phải trùng nhau, đổi thì mở cảnh mới.
 3. Chạy `npm run duyet -- <mã>`, sửa cho tới khi không còn lỗi.
 4. **Dừng.** Đưa người dùng `out/<mã>/duyet.md` và nói rõ ba điều họ đang duyệt: lời, hình (kể cả các thứ cần vẽ mới), tiền giọng.
 

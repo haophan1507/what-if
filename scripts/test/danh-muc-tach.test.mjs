@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {test} from 'node:test';
 import {DIA_DIEM, mauChuCua} from '../../src/hinh/canh/dia-diem.ts';
-import {ghiDanhMuc, veDanhMuc} from '../lib/danh-muc.mjs';
+import {ghiDanhMuc, soatDsCanh, veDanhMuc} from '../lib/danh-muc.mjs';
 
 const noi = (ten, goi, them = {}) => ({
   ten, goi, gio: ['ngay', 'dem'], boCuc: ['thuong'], chan: [{y: 1010, s: 1.4}], chanTa: '1010',
@@ -76,4 +76,21 @@ test('ghi danh mục: ghi mọi tệp và xóa trang .md không còn trong kết
     ghiDanhMuc(tam, {'danh-muc.md': 'a', 'danh-muc/nha.md': 'b'});
     assert.equal(fs.readFileSync(path.join(thuMuc, 'nha.md'), 'utf8'), 'b');
   } finally { fs.rmSync(tam, {recursive: true, force: true}); }
+});
+
+test('bảng DS và DIA_DIEM lệch nhau thì ném lỗi nêu tên nơi và bên thiếu', () => {
+  soatDsCanh(['a', 'b'], ['b', 'a']);
+  assert.throws(() => soatDsCanh(['a'], ['a', 'b']), /"b".*thiếu trong bảng DS .*ds-canh\.tsx/);
+  assert.throws(() => soatDsCanh(['a', 'c'], ['a']), /"c".*thiếu trong DIA_DIEM .*dia-diem\.ts/);
+});
+
+test('mục lục nói bố cục rộng không có mảnh che; trang chi tiết in chỗ đứng gợi ý của bố cục rộng', () => {
+  const chu = {thuong: {x: [1, 2], y: [3, 4], ta: 'tường'}, rong: {x: [1, 2], y: [3, 4], ta: 'tường'}};
+  const kq = veDanhMuc(gia([
+    noi('co', 'goi-a', {boCuc: ['thuong', 'rong'], chu, mauRong: {x: 560}}),
+    noi('khong', 'goi-a', {boCuc: ['thuong', 'rong'], chu}),
+  ]));
+  assert.match(kq['danh-muc.md'], /Bố cục `rong` không dùng mảnh che, người đứng tự do ở chỗ trống\./);
+  assert.match(kq['danh-muc/goi-a.md'], /^Bố cục `rong`, chỗ đứng gợi ý: `co` x 560\.$/m);
+  assert.doesNotMatch(veDanhMuc(gia([noi('khong', 'goi-a')]))['danh-muc/goi-a.md'], /chỗ đứng gợi ý/);
 });

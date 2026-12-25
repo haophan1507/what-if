@@ -94,3 +94,16 @@ test('khung cảnh: giờ, bố cục, chỗ đặt chân và cỡ người lấ
     assert.doesNotMatch(thang, /gio:|boCuc:|\bs: /);
   }
 });
+
+test('khung cảnh: bố cục rộng có đúng một người thì đứng ở mauRong của địa điểm', () => {
+  const noi = (ten, them) => ({ten, gio: ['ngay'], boCuc: ['thuong', 'rong'], chan: [{y: 1010, s: 1.4}], ...them});
+  const gia = {vai: ['ban', 'me'], do: [], boiCanh: [noi('co', {mauRong: {x: 560}}), noi('khong')]};
+  const x = (o, vai = 'ban') => {
+    const [c] = docBangCanh(`## Chương 1\n\n### Cảnh 1: Thử\n\n| 1 | dungNoi | ${o} | ${vai} | - | | Đứng |\n`);
+    return [...sinhKhung(c, ['Một câu.'], {ma: 'wi777', chuong: 1, dm: gia}).match(/const DAN1: DanCanh = .*/)[0].matchAll(/x: (\d+)/g)].map((m) => Number(m[1]));
+  };
+  assert.deepEqual(x('co ngay rong'), [560]);
+  assert.deepEqual(x('co ngay'), [960]);
+  assert.deepEqual(x('khong ngay rong'), [960]);
+  assert.deepEqual(x('co ngay rong', 'ban, me'), [520, 1400]);
+});

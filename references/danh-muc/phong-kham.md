@@ -7,6 +7,8 @@
 |---|---|---|---|---|---|---|
 | `phong-kham` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4; sau quầy 1000, cỡ 1,4 | thuong: tường trái, x 0–800, y 0–340; rong: tường trái và giữa, x 230–1400, y 40–640 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
+Bố cục `rong`, chỗ đứng gợi ý: `phong-kham` x 960.
+
 ## Mảnh che
 
 - `Quay` (đè lên người, `src/hinh/canh/PhongKham.tsx`). che: <Quay {...CHO_QUAY} gio=… />. Quầy; vẽ lại đúng chỗ để che người đứng sau.

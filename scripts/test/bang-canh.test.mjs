@@ -187,3 +187,28 @@ test('bảng cảnh: bối cảnh xin vẽ mới chỉ soát giá trị giờ v�
   assert.match(loiCua('+ham-tau toi')[0], /"ham-tau".*giờ "toi"/);
   assert.match(loiCua('+ham-tau dem hep')[0], /ô Bối cảnh.*"ham-tau".*"hep"/);
 });
+
+test('bảng cảnh: các dòng cùng cảnh ghi bối cảnh, giờ hoặc bố cục khác dòng đầu là lỗi nêu hai dòng và hai giá trị', () => {
+  const dong = (cau, o) => `| ${cau} | dungNoi | ${o} | ban | - | | x |`;
+  const loi = (o1, o2) => soatBangCanh(docBangCanh(bang(dong(1, o1), dong(2, o2))), DM_GIO, {1: 2}).loi;
+  const gio = loi('pho hoang-hon rong', 'pho ngay');
+  assert.equal(gio.length, 1);
+  assert.match(gio[0], /dòng 10: .*dòng 9/);
+  assert.ok(gio[0].includes('"pho, giờ hoang-hon, bố cục rong"') && gio[0].includes('"pho, giờ ngay, bố cục thuong"'), gio[0]);
+  assert.match(gio[0], /tách .*cảnh mới/);
+  assert.equal(loi('pho', 'thang').length, 1);
+  assert.equal(loi('pho dem rong', 'pho dem').length, 1);
+});
+
+test('bảng cảnh: giờ, bố cục mặc định viết ra hay bỏ trống là như nhau; ô trống và cảnh khác không bị so', () => {
+  const dong = (cau, o) => `| ${cau} | ${o === '-' ? 'canVat' : 'dungNoi'} | ${o} | ${o === '-' ? '-' : 'ban'} | - | | x |`;
+  const text = bang(dong(1, '-'), dong(2, 'pho'), dong(3, '-'), dong(4, 'pho ngay'), '', '### Cảnh 2: Khác', '', DAU.trim(), dong(5, 'thang dem'));
+  assert.deepEqual(soatBangCanh(docBangCanh(text), DM_GIO, {1: 5}).loi, []);
+});
+
+test('bảng cảnh: quên giờ trước "rong" thì thông báo gợi ý cách viết', () => {
+  const loi = loiCua('pho rong');
+  assert.equal(loi.length, 1);
+  assert.match(loi[0], /giờ "rong" phải là .*muốn bố cục rộng thì viết "pho <giờ> rong", ví dụ "pho ngay rong"/);
+  assert.doesNotMatch(loiCua('pho toi')[0], /bố cục rộng/);
+});
