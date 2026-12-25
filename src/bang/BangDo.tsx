@@ -9,7 +9,7 @@ import {BienCam} from '../hinh/do/do-ky-hieu';
 import {AoChoang, BongLa, CanhCua, SongDang} from '../hinh/do/do-minh-hoa';
 import {CocCaPhe, Khoai, LyNuoc} from '../hinh/do/do-quan-nuoc';
 import {DongHoBamGio, DongHoCat} from '../hinh/do/do-thoi-gian';
-import {DO, NHOM_DO, type TenDo} from '../hinh/do/ds-do';
+import {DO, NHOM_DO, type NhomDo, type TenDo} from '../hinh/do/ds-do';
 import {MAU_DO} from '../hinh/do/mau-do.ts';
 import {GOI, NHOM_CHUNG} from '../hinh/goi.ts';
 import {MAU} from '../hinh/mau';
@@ -17,6 +17,7 @@ import {Nguoi} from '../hinh/nguoi/Nguoi';
 import {FPS} from '../types';
 import {chiaTrang} from './chia-trang.ts';
 import {KhungBang, Nhan} from './khung';
+import {TEN_NHOM} from './ten-hien-thi.ts';
 
 const RONG = 364, CAO = 288, MOI_TRANG = 15;
 
@@ -29,7 +30,7 @@ export const SO_TRANG_DO = TRANG.length;
 
 const viTri = (i: number) => ({x: 26 + (i % 5) * 376, y: 14 + Math.floor(i / 5) * 354});
 
-// nhom: thẻ nhỏ ở góc ô cho biết món thuộc nhóm nào.
+// nhom: tên nhóm của món, dòng nhỏ dưới nhãn để không che hình.
 function OBang({i, ten, nhom, cot = 1, nen = MAU.troi, children}: {i: number; ten: string; nhom?: string; cot?: number; nen?: string; children: ReactNode}) {
   const {x, y} = viTri(i);
   const w = RONG + (cot - 1) * 376;
@@ -37,13 +38,8 @@ function OBang({i, ten, nhom, cot = 1, nen = MAU.troi, children}: {i: number; te
     <>
       <Hop x={x} y={y} w={w} h={CAO} mau={nen} r={14} />
       <svg x={x} y={y} width={w} height={CAO} viewBox={`${-w / 2} ${-CAO / 2} ${w} ${CAO}`}>{children}</svg>
-      {nhom ? (
-        <>
-          <Hop x={x + 6} y={y + 6} w={nhom.length * 12 + 18} h={26} mau={MAU.kem} r={7} />
-          <Chu chu={nhom} x={x + 15} y={y + 25} co={18} />
-        </>
-      ) : null}
-      <Nhan x={x + w / 2} y={y + CAO + 38} co={27}>{ten}</Nhan>
+      <Nhan x={x + w / 2} y={y + CAO + 32} co={27}>{ten}</Nhan>
+      {nhom ? <Chu chu={nhom} x={x + w / 2} y={y + CAO + 55} co={18} can="middle" mau={MAU.xanhReu} /> : null}
     </>
   );
 }
@@ -59,7 +55,7 @@ export const BangDo: React.FC<{trang: number}> = ({trang}) => {
       {TRANG[trang - 1]!.flatMap(({ten: nhom, muc}) => muc.map((ma) => ({nhom, ma}))).map(({nhom, ma}, i) => {
         const C = DO[ma];
         const {ten, s, mon, nen} = MAU_DO[ma]!;
-        return <OBang key={ma} i={i} ten={ten} nhom={nhom} nen={nen}>{mon.map((m, k) => <C key={k} s={s} t={t} {...m} />)}</OBang>;
+        return <OBang key={ma} i={i} ten={ten} nhom={TEN_NHOM[nhom as NhomDo]} nen={nen}>{mon.map((m, k) => <C key={k} s={s} t={t} {...m} />)}</OBang>;
       })}
     </KhungBang>
   );

@@ -11,8 +11,9 @@ import {BONG} from '../hinh/mau';
 import {Nguoi} from '../hinh/nguoi/Nguoi';
 import {FPS, YOUTUBE} from '../types';
 import {chiaTrang} from './chia-trang.ts';
-import {CHO} from './cho-dung';
+import {choCua} from './cho-dung';
 import {KhungBang, Nhan} from './khung';
+import {TEN_CANH, TEN_GOI} from './ten-hien-thi.ts';
 
 const CAC_BO_CUC: readonly BoCuc[] = ['thuong', 'rong'];
 const TEN_BO_CUC: Record<BoCuc, string> = {thuong: 'Bố cục thường', rong: 'Bố cục rộng'};
@@ -23,33 +24,30 @@ const KHE = 16, LE = (YOUTUBE.width - 6 * RONG - 5 * KHE) / 2;
 const MOI_TRANG = 4; // số hàng địa điểm vừa một trang
 const cotX = (k: number) => LE + k * (RONG + KHE);
 
-// Gói không có địa điểm nào thì không có trang; gói nhiều hơn MOI_TRANG nơi thì sang trang tiếp.
-const TRANG = Object.keys(GOI).flatMap((goi) => chiaTrang(
+// Gói (kể cả 'chung') không có địa điểm nào thì không có trang; gói nhiều hơn MOI_TRANG nơi thì sang trang tiếp.
+const CAC_GOI: readonly DiaDiem['goi'][] = [...(Object.keys(GOI) as (keyof typeof GOI)[]), 'chung'];
+const TRANG = CAC_GOI.flatMap((goi) => chiaTrang(
   [{ten: goi, muc: (Object.keys(DIA_DIEM) as TenCanh[]).filter((ten) => DIA_DIEM[ten].goi === goi)}],
   MOI_TRANG,
 )).map((trang) => trang[0]!);
 
 export const SO_TRANG_CANH = TRANG.length + 1; // thêm trang bậc thềm
 
-// Tạm: thay bằng choCua của cho-dung.tsx sau khi gộp
-const choTam = (ten: TenCanh, boCuc: BoCuc) => {
-  const cho = CHO[ten];
-  if (boCuc === 'thuong') return cho;
-  const {y, s} = DIA_DIEM[ten].chan[0];
-  return {sau: undefined, truoc: undefined, nguoi: {...cho.nguoi, y, s}};
-};
-
 function OCanh({x, y, ten, gio, boCuc, t}: {x: number; y: number; ten: TenCanh; gio: Gio; boCuc: BoCuc; t: number}) {
   const Canh = BOI_CANH[ten];
-  const {sau, truoc, nguoi} = choTam(ten, boCuc);
+  const {sau, truoc, nguoi} = choCua(ten, boCuc);
   return (
-    // svg lồng nhau tự cắt phần vẽ dư ở mép ô.
-    <svg x={x} y={y} width={RONG} height={CAO} viewBox={`0 0 ${YOUTUBE.width} ${YOUTUBE.height}`}>
-      <Canh t={t} gio={gio} boCuc={boCuc} />
-      {sau?.(gio)}
-      <Nguoi vai="ban" t={t} {...nguoi} />
-      {truoc?.(gio)}
-    </svg>
+    <>
+      {/* Viền mảnh: nền của 'tron' trùng màu giấy, không có viền thì trông như ô trống. */}
+      <Hop x={x - 3} y={y - 3} w={RONG + 6} h={CAO + 6} mau={BONG} r={4} />
+      {/* svg lồng nhau tự cắt phần vẽ dư ở mép ô. */}
+      <svg x={x} y={y} width={RONG} height={CAO} viewBox={`0 0 ${YOUTUBE.width} ${YOUTUBE.height}`}>
+        <Canh t={t} gio={gio} boCuc={boCuc} />
+        {sau?.(gio)}
+        <Nguoi vai="ban" t={t} {...nguoi} />
+        {truoc?.(gio)}
+      </svg>
+    </>
   );
 }
 
@@ -71,7 +69,7 @@ export const BangCanh: React.FC<{trang: number}> = ({trang}) => {
   }
   return (
     <KhungBang>
-      <Nhan x={YOUTUBE.width / 2} y={56} co={40}>{`Gói ${nhom.ten}`}</Nhan>
+      <Nhan x={YOUTUBE.width / 2} y={56} co={40}>{nhom.ten === 'chung' ? TEN_GOI.chung : `Gói ${TEN_GOI[nhom.ten as keyof typeof TEN_GOI]}`}</Nhan>
       {CAC_BO_CUC.map((boCuc, b) => (
         <g key={boCuc}>
           <Nhan x={cotX(b * 3) + (3 * RONG + 2 * KHE) / 2} y={108} co={30}>{TEN_BO_CUC[boCuc]}</Nhan>
@@ -83,7 +81,7 @@ export const BangCanh: React.FC<{trang: number}> = ({trang}) => {
         const y = 170 + i * 222;
         return (
           <g key={ten}>
-            <Nhan x={YOUTUBE.width / 2} y={y + 32} co={30}>{ten}</Nhan>
+            <Nhan x={YOUTUBE.width / 2} y={y + 32} co={30}>{TEN_CANH[ten]}</Nhan>
             {CAC_BO_CUC.flatMap((boCuc, b) => CAC_GIO.map((gio, k) => {
               const x = cotX(b * 3 + k);
               if (noi.boCuc.includes(boCuc) && noi.gio.includes(gio)) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {chonComp} from '../lib/duyet-hinh.mjs';
+import {chonComp, chonTepXoa} from '../lib/duyet-hinh.mjs';
 
 const IDS = ['Trong', 'BangDo1', 'BangCanh2', 'HoatHinh'];
 
@@ -16,4 +16,9 @@ test('chonComp: tiền tố lọc trong các bảng', () => {
 
 test('chonComp: nhiều tiền tố chồng nhau vẫn giữ thứ tự và không trùng', () => {
   assert.deepEqual(chonComp(IDS, ['BangCanh', 'Bang']), ['BangDo1', 'BangCanh2']);
+});
+
+test('chonTepXoa: chỉ chọn ảnh bảng duyệt cũ Bang*.png', () => {
+  assert.deepEqual(chonTepXoa(['BangDo1.png', 'BangDoGhep.png', 'XemCanh.png', 'goc', 'BangCanh1.jpg', 'x-Bang.png']),
+    ['BangDo1.png', 'BangDoGhep.png']);
 });
