@@ -20,7 +20,7 @@ export const readVoiceMeta = (dir) => {
  */
 export const loiGiongCu = (meta, ten, text) => {
   const m = meta[ten];
-  if (!m) return `${ten}: không có trong ${META_FILE} nên không biết giọng thu từ bản kịch bản nào — chạy lại gen-voice với --force`;
+  if (!m) return `${ten}: không có trong ${META_FILE} nên không biết giọng thu từ bản kịch bản nào — chạy lại gen-voice với --only <số chương> --force (lệnh này tốn tiền)`;
   return m.hash === voiceHash(text, m) ? null : `${ten}: giọng thu từ bản kịch bản cũ — chạy lại gen-voice`;
 };
 

@@ -18,8 +18,10 @@ Gồm bộ máy dựng, các lệnh, bối cảnh và bộ vai (Task 1 đến 8 
 | Kế hoạch cổng 1 (kho hình, hai cảnh so mẫu) | không ghi | không ghi | không ghi | không ghi |
 | Cổng 2: khảo sát mã cũ và viết mã (Task 1–8, 10) | 14 | khoảng 1,8 triệu | khoảng 88 phút | khoảng 240 |
 | Cổng 2: soát mã các task đó | 11 (thiếu 2) | khoảng 1,3 triệu | khoảng 11 phút | khoảng 110 |
-| Cổng 2: lượt soát cuối cả nhánh | 1 (bậc soát mạnh nhất) | người điều phối sẽ điền | người điều phối sẽ điền | người điều phối sẽ điền |
-| **Cộng phần đã ghi** | **25** | **ít nhất 3,1 triệu** | **khoảng 99 phút** | **khoảng 350** |
+| Cổng 2: lượt soát cuối cả nhánh | 1 | khoảng 0,33 triệu (327 nghìn) | khoảng 4 phút (243 giây) | 38 |
+| Cổng 2: đợt sửa sau lượt soát cuối | 1 | khoảng 0,29 triệu (289 nghìn) | khoảng 9 phút (531 giây) | 36 |
+| Cổng 2: soát lại đợt sửa đó | 1 | khoảng 0,20 triệu (198 nghìn) | khoảng 2 phút (99 giây) | 20 |
+| **Cộng phần đã ghi** | **28** | **khoảng 3,9 triệu** | **khoảng 114 phút** | **khoảng 440** |
 
 Phần này không lặp lại ở chương sau, trừ khi muốn sửa bộ máy.
 
