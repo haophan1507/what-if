@@ -18,8 +18,8 @@ export function TayAo({vai, kieuAo, ben, tay}: {vai: Vai; kieuAo: KieuAo; ben: B
       <Net x1={vaiX} y1={VAI_Y} x2={kx} y2={ky} mau={BONG} day={39} />
     </>
   );
-  // Áo thun: tay áo dừng ở khuỷu và trùm lên cẳng tay trần, nên vẽ cẳng tay trước.
-  if (kieuAo === 'aoThun') {
+  // Áo thun, sơ mi cộc: tay áo dừng ở khuỷu và trùm lên cẳng tay trần, nên vẽ cẳng tay trước.
+  if (kieuAo === 'aoThun' || kieuAo === 'soMi') {
     return (
       <>
         <Net x1={kx} y1={ky} x2={tay.x} y2={tay.y} mau={vai.da} day={38} />

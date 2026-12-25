@@ -67,6 +67,22 @@ function AoThun({vai}: {vai: Vai}) {
   );
 }
 
+// Sơ mi cộc tay một màu, cổ bẻ.
+function SoMi({vai}: {vai: Vai}) {
+  return (
+    <>
+      <Duong d="M-18 68L0 98L18 68Z" mau={vai.da} />
+      <Net x1={0} y1={100} x2={0} y2={256} mau={BONG} day={4} />
+      <HaiBen>
+        <Duong d="M16 64L0 98L27 108L38 78Z" mau={vai.vien} />
+        <NepBen />
+      </HaiBen>
+      <Hop x={22} y={134} w={30} h={30} mau={vai.vien} r={4} />
+      {[122, 152, 182, 212, 242].map((y) => <Oval key={y} x={0} y={y} rx={4} ry={4} mau={vai.nhan} />)}
+    </>
+  );
+}
+
 function DoNgu({vai}: {vai: Vai}) {
   return (
     <>
@@ -106,7 +122,7 @@ function Blouse({vai}: {vai: Vai}) {
   );
 }
 
-const KIEU = {vest: Vest, aoThun: AoThun, doNgu: DoNgu, blouse: Blouse};
+const KIEU = {vest: Vest, aoThun: AoThun, doNgu: DoNgu, blouse: Blouse, soMi: SoMi};
 
 export function Ao({vai, kieuAo}: {vai: Vai; kieuAo: KieuAo}) {
   const Kieu = KIEU[kieuAo];
@@ -114,7 +130,7 @@ export function Ao({vai, kieuAo}: {vai: Vai; kieuAo: KieuAo}) {
     <>
       <Hop x={-17} y={38} w={35} h={61} mau={vai.da} r={8} />
       <Duong d="M-17 49L18 50V71L-17 62Z" mau={BONG} />
-      <Duong d={kieuAo === 'aoThun' ? THAN_AO_THUN : THAN} mau={mauAo(vai, kieuAo)} />
+      <Duong d={kieuAo === 'aoThun' || kieuAo === 'soMi' ? THAN_AO_THUN : THAN} mau={mauAo(vai, kieuAo)} />
       <Kieu vai={vai} />
     </>
   );

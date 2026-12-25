@@ -87,18 +87,20 @@ const CHU_THE = '#1C1C21';
 
 // Thẻ lịch trắng thò ra từ mép trái, theo priceSlug() của mẫu. Trượt vào khi t = 0.
 export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nhan, giaTri, t}) => (
-  <Nhom x={AN_TOAN.trai - 26 - (1 - spring(t)) * 420} y={AN_TOAN.tren + 4}>
-    <Hop x={-90} y={8} w={387} h={116} mau={BONG} r={6} />
-    <Hop x={-90} y={0} w={387} h={116} mau={MAU.trang} r={6} />
-    <Hop x={-13} y={29} w={82} h={65} mau="#DE9D28" r={6} />
-    <Hop x={-7} y={48} w={70} h={40} mau={MAU.trang} />
-    {[4, 46].map((k) => <Hop key={k} x={k} y={20} w={7} h={19} mau="#BC831C" r={3} />)}
-    {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => (
-      <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
-    ))}
-    {/* y chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu. */}
-    <Chu chu={nhan} x={90} y={32.95} co={23} mau={CHU_THE} rongToiDa={196} giua />
-    <Chu chu={giaTri} x={90} y={72.2} co={48} mau={CHU_THE} net={900} rongToiDa={196} giua />
+  <Nhom x={AN_TOAN.trai - 26 - (1 - spring(t)) * 520} y={AN_TOAN.tren - 12}>
+    <Hop x={-90} y={8} w={464} h={150} mau={BONG} r={6} />
+    <Hop x={-90} y={0} w={464} h={150} mau={MAU.trang} r={6} />
+    <Nhom x={2} y={8} s={1.15}>
+      <Hop x={-13} y={29} w={82} h={65} mau="#DE9D28" r={6} />
+      <Hop x={-7} y={48} w={70} h={40} mau={MAU.trang} />
+      {[4, 46].map((k) => <Hop key={k} x={k} y={20} w={7} h={19} mau="#BC831C" r={3} />)}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => (
+        <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
+      ))}
+    </Nhom>
+    {/* Cỡ chữ chọn để đọc được trên màn hình điện thoại. */}
+    <Chu chu={nhan} x={104} y={42} co={40} mau={CHU_THE} rongToiDa={250} giua />
+    <Chu chu={giaTri} x={104} y={98} co={64} mau={CHU_THE} net={900} rongToiDa={250} giua />
   </Nhom>
 );
 

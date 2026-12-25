@@ -49,6 +49,20 @@ function TocTruoc({vai}: {vai: Vai}) {
           <Duong d="M-38 -43Q-12 -41 16 -51" mau={SANG} day={5} />
         </>
       );
+    case 'maiNgang':
+      return (
+        <>
+          <Duong d="M-46 5Q-57 -14 -54 -36Q-48 -65 2 -66Q51 -66 57 -38Q59 -28 54 -17L47 -31L33 -27L24 -33L10 -27L0 -33L-14 -27L-24 -32L-34 -27Q-38 -14 -38 4Z" mau={vai.toc} />
+          <Duong d="M-38 -47Q-14 -58 14 -57" mau={SANG} day={5} />
+        </>
+      );
+    case 'dung':
+      return (
+        <>
+          <Duong d="M-50 -30L-72 -56L-46 -54L-48 -82L-22 -64L-8 -92L10 -66L32 -88L34 -60L64 -70L52 -30Q0 -56 -50 -30Z" mau={vai.toc} />
+          <TocTruoc vai={{...vai, kieuToc: 'reNgoi'}} />
+        </>
+      );
     case 'vuot':
       return (
         <>

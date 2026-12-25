@@ -6,7 +6,7 @@ import type {KieuAo, Vai} from './vai';
 
 // Vest và đồ ngủ là cả bộ nên quần cùng màu áo.
 function mauQuan(vai: Vai, kieuAo: KieuAo): string {
-  if (kieuAo === 'aoThun') return '#33456B';
+  if (kieuAo === 'aoThun' || kieuAo === 'soMi') return '#33456B';
   if (kieuAo === 'blouse') return '#3B4658';
   return vai.ao;
 }

@@ -177,9 +177,9 @@ export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan1?: s
     </Nhom>
     <Oval x={0} y={0} rx={17} ry={17} mau={MAU.muc} />
     <Oval x={0} y={0} rx={8} ry={8} mau={MAU.vang} />
-    <Chu chu={nhan1} x={0} y={36} co={27} mau={MAU.muc} can="middle" rongToiDa={236} giua />
-    <Chu chu={giaTri} x={0} y={74} co={50} net={900} mau={MAU.do} can="middle" rongToiDa={200} giua />
-    <Chu chu={nhan2} x={0} y={110} co={23} mau={MAU.muc} can="middle" rongToiDa={154} giua />
+    <Chu chu={nhan1} x={0} y={34} co={27} mau={MAU.muc} can="middle" rongToiDa={236} giua />
+    <Chu chu={giaTri} x={0} y={68} co={46} net={900} mau={MAU.do} can="middle" rongToiDa={200} giua />
+    <Chu chu={nhan2} x={0} y={114} co={22} mau={MAU.muc} can="middle" rongToiDa={142} giua />
   </Nhom>
 );
 
