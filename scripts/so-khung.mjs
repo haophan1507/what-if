@@ -15,10 +15,13 @@ const tenKhung = (i) => `khung-${String(i).padStart(2, '0')}.png`;
 const tho = (tep) => ff(['-i', tep, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']);
 
 /** Lưu 40 khung cách đều của phim vào thư mục; trả số khung đã lưu. */
-export const luuKhung = (mp4, thuMuc) => {
+export const luuKhung = (mp4, thuMuc, moc = null) => {
   const dai = daiPhim(mp4);
   fs.mkdirSync(thuMuc, {recursive: true});
-  for (let i = 0; i < SO_KHUNG; i++) ff(['-ss', String(((i + 0.5) * dai) / SO_KHUNG), '-i', mp4, '-frames:v', '1', path.join(thuMuc, tenKhung(i))]);
+  // Mốc giây của bản gốc được ghi lại, để phim sau dài ngắn khác đi vẫn được so ở đúng những giây ấy.
+  const giay = moc ?? Array.from({length: SO_KHUNG}, (_, i) => ((i + 0.5) * dai) / SO_KHUNG);
+  giay.forEach((t, i) => { if (t < dai) ff(['-ss', String(t), '-i', mp4, '-frames:v', '1', path.join(thuMuc, tenKhung(i))]); });
+  if (!moc) fs.writeFileSync(path.join(thuMuc, 'moc.json'), JSON.stringify(giay));
   return SO_KHUNG;
 };
 
@@ -28,10 +31,14 @@ export const soKhung = (mp4, thuMuc) => {
   if (thieu.length) throw new Error(`Bản lưu ở ${thuMuc} thiếu ${thieu.length} khung; chạy "luu" trước`);
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'so-khung-'));
   try {
-    luuKhung(mp4, tam);
+    const tepMoc = path.join(thuMuc, 'moc.json');
+    // Bản lưu cũ chưa có moc.json: so theo cách cũ, chia đều theo độ dài phim.
+    luuKhung(mp4, tam, fs.existsSync(tepMoc) ? JSON.parse(fs.readFileSync(tepMoc, 'utf8')) : null);
     const khac = [];
     let nhieuNhat = 0;
     for (let i = 0; i < SO_KHUNG; i++) {
+      // Phim mới ngắn hơn mốc này: coi là khác.
+      if (!fs.existsSync(path.join(tam, tenKhung(i)))) { khac.push(i); nhieuNhat = Infinity; continue; }
       const [a, b] = [tho(path.join(thuMuc, tenKhung(i))), tho(path.join(tam, tenKhung(i)))];
       if (a.equals(b)) continue;
       let dem = a.length === b.length ? 0 : Math.max(a.length, b.length) / 3;

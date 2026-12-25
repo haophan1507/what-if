@@ -251,3 +251,42 @@ export const ChauCay: React.FC<DoProps & {lac?: number}> = ({x, y, s, xoay, lac:
     </Nhom>
   );
 };
+
+// Gốc: giữa đáy tủ, trên mặt sàn. Thân rộng 300, cao 620; cánh mở sang phải, tới x = 150 + 250 × mo.
+// mo: 0 (đóng) đến 1 (mở hết, lộ ba ngăn kệ và ánh đèn trong tủ).
+export const TuLanh: React.FC<DoProps & {mo?: number}> = ({x, y, s, xoay, mo = 0}) => {
+  const m = clamp(mo);
+  const canh = 300 - 50 * m; // bề ngang cánh khi nhìn chéo
+  const ban = m > 0.02 ? 150 : -150; // cánh đóng thì nằm trên thân, mở thì bản lề ở mép phải
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={0} y={2} rx={190 + 120 * m} ry={16} mau={BONG} />
+      <Hop x={-150} y={-620} w={300} h={620} mau="#C9D6D4" r={22} />
+      {m > 0.02 && (
+        <>
+          <Hop x={-132} y={-600} w={264} h={580} mau="#FFF6C9" r={12} />
+          {[-440, -290, -140].map((ky) => <Hop key={ky} x={-132} y={ky} w={264} h={12} mau="#B9C9C6" />)}
+          <Hop x={-104} y={-506} w={56} h={66} mau={MAU.ngoc} r={8} />
+          <Oval x={50} y={-316} rx={36} ry={26} mau={MAU.do} />
+          <Hop x={-96} y={-218} w={150} h={78} mau={MAU.vangDat} r={10} />
+        </>
+      )}
+      <Hop x={ban} y={-620} w={m > 0.02 ? canh * m + 26 : 300} h={620} mau={MAU.trang} r={22} />
+      <Hop x={ban} y={-226} w={m > 0.02 ? canh * m + 26 : 300} h={8} mau="#DDD8CC" />
+      <Hop x={m > 0.02 ? ban + canh * m - 8 : -124} y={-420} w={16} h={130} mau={MAU.xanhReu} r={8} />
+      <Hop x={m > 0.02 ? ban + 8 : 108} y={-610} w={14} h={600} mau={SANG} r={7} />
+    </Nhom>
+  );
+};
+
+// Gốc: tâm quả bóng. Dài 150, cao 92, nằm ngang; xoay để đổi hướng.
+export const BongBauDuc: React.FC<DoProps> = ({x, y, s, xoay}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Oval x={0} y={0} rx={75} ry={46} mau={MAU.go} />
+    <Oval x={-8} y={-14} rx={52} ry={18} mau={SANG} />
+    <Hop x={-34} y={-4} w={68} h={8} mau={MAU.trang} r={4} />
+    {[-24, -8, 8, 24].map((dx) => <Hop key={dx} x={dx - 3} y={-14} w={6} h={28} mau={MAU.trang} r={3} />)}
+    <Hop x={-62} y={-30} w={8} h={60} mau={MAU.trang} r={4} />
+    <Hop x={54} y={-30} w={8} h={60} mau={MAU.trang} r={4} />
+  </Nhom>
+);

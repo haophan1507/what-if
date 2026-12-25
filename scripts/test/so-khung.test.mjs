@@ -7,7 +7,7 @@ import {test} from 'node:test';
 import {luuKhung, soKhung} from '../so-khung.mjs';
 
 // Phim thử 4 giây, nén không mất để khung ngoài chỗ sửa giống nhau từng điểm ảnh.
-const phim = (tep, loc) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=320x180:rate=30:duration=4',
+const phim = (tep, loc, dai = 4) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=size=320x180:rate=30:duration=${dai}`,
   ...(loc ? ['-vf', loc] : []), '-c:v', 'libx264', '-qp', '0', '-pix_fmt', 'yuv444p', tep]);
 
 test('so-khung: phim giống bản lưu thì 0 khung khác, phim bị đổi một chỗ thì đúng 1 khung khác', () => {
@@ -28,4 +28,13 @@ test('so-khung: thư mục lưu thiếu khung thì báo lỗi nêu thư mục, k
   const goc = path.join(tam, 'goc.mp4');
   phim(goc);
   assert.throws(() => soKhung(goc, path.join(tam, 'khong-co')), /khong-co/);
+});
+
+test('so-khung: phim dài thêm ở đuôi mà phần chung không đổi thì vẫn là 0 khung khác', () => {
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'so-khung-'));
+  const [goc, dai, luu] = ['goc.mp4', 'dai.mp4', 'luu'].map((x) => path.join(tam, x));
+  phim(goc);
+  phim(dai, null, 4.5);
+  luuKhung(goc, luu);
+  assert.deepEqual(soKhung(dai, luu), {khac: [], diemAnhKhacNhieuNhat: 0});
 });

@@ -1,5 +1,6 @@
 import type {DinhNghiaCanh} from '../../hoat-hinh/cau';
 import {Canh1, Canh2, Canh3, Canh4, Canh5, Canh6, Canh7} from './chuong-1';
+import {CHUONG2} from './chuong-2';
 
 export const WI001: {canh: DinhNghiaCanh[]} = {
   canh: [
@@ -10,5 +11,6 @@ export const WI001: {canh: DinhNghiaCanh[]} = {
     {id: 5, ten: 'Đêm đầu và mốc 24 giờ', neo: 'Đến nửa đêm', C: Canh5},
     {id: 6, ten: 'Chạm đáy, tỉnh giả, tâm trạng', neo: 'Khoảng chín giờ sáng', C: Canh6},
     {id: 7, ten: 'Đôi mắt, mốc 48 giờ, kết', neo: 'Tiếp theo là đôi mắt', C: Canh7},
+    ...CHUONG2,
   ],
 };

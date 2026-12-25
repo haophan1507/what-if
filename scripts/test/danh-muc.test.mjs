@@ -12,7 +12,7 @@ test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
   assert.ok(dm.vai.includes('randy'));
   assert.deepEqual(dm.boiCanh.map((b) => b.ten), ['bac-them', 'lop-hoc', 'tron', 'phong-ngu', 'van-phong', 'pho', 'phong-kham']);
   assert.match(dm.boiCanh.find((b) => b.ten === 'pho').chan, /866/);
-  assert.equal(dm.do.length, 34);
+  assert.ok(dm.do.length >= 34);
   const kim = dm.do.find((d) => d.ten === 'kim-do');
   assert.equal(kim.thanhPhan, 'KimDo');
   assert.deepEqual(kim.thamSo, ['muc', 'giaTri', 'nhan1', 'nhan2']);

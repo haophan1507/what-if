@@ -30,7 +30,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 | `BanLam` | đè lên người | che: <BanLam x={…} y={1016} />. Bàn làm việc; bối cảnh không vẽ sẵn. | `src/hinh/canh/VanPhong.tsx` |
 | `Quay` | đè lên người | che: <Quay {...CHO_QUAY} />. Quầy; vẽ lại đúng chỗ để che người đứng sau. | `src/hinh/canh/PhongKham.tsx` |
 
-## Đạo cụ (34)
+## Đạo cụ (36)
 
 Mọi món nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng. Nhập thẳng thành phần từ tệp để được soát kiểu.
 
@@ -53,6 +53,8 @@ Mọi món nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng. Nhậ
 | `kim-do` | `KimDo` | `muc`, `giaTri`, `nhan1`, `nhan2` | Mức ngà ngà tương đương, không phải cồn thật trong máu, nên nhãn phải giữ chữ "tương đương". Gốc: tâm mặt đồng hồ đo. Đường kính 320. muc: 0 đến 1, kim quay nửa vòng từ trái sang phải. | `do-so-lieu.tsx` |
 | `nao` | `Nao` | `bat`, `camXuc`, `mat`, `daoDien` | Gốc: tâm bộ não. Rộng 312, cao khoảng 240 (từ -126 đến 116), đáy thân não ở y = 116. bat: 0 (tắt, xám) đến 1 (hoạt động, hồng). camXuc: 0 đến 1, vùng cảm xúc phát sáng. mat: có mặt. daoDien: đội mũ nồi, cầm loa (đặt trên Ghe kiểu 'daoDien': y của ghế = y của não + 266). | `do-khoa-hoc.tsx` |
 | `cong-tac` | `CongTac` | `bat` | Gốc: tâm mặt công tắc. Rộng 150, cao 224. bat: 0 (tắt, cần gạt xuống) đến 1 (bật, cần gạt lên). | `do-gia-dung.tsx` |
+| `tu-lanh` | `TuLanh` | `mo` | Gốc: giữa đáy tủ, trên mặt sàn. Thân rộng 300, cao 620; cánh mở sang phải, tới x = 150 + 250 × mo. mo: 0 (đóng) đến 1 (mở hết, lộ ba ngăn kệ và ánh đèn trong tủ). | `do-gia-dung.tsx` |
+| `bong-bau-duc` | `BongBauDuc` | (không) | Gốc: tâm quả bóng. Dài 150, cao 92, nằm ngang; xoay để đổi hướng. | `do-gia-dung.tsx` |
 | `xe-hoi` | `XeHoi` | `quang`, `thuoc`, `chu`, `mau` | Gốc: giữa hai bánh, trên mặt đường. Dài 630, cao 258, đầu xe quay sang phải. quang: quãng xe đã đi (đơn vị hình), chỉ để quay bánh. thuoc: chiều dài thước dây kéo ra sau đuôi xe (đơn vị hình), từ 240 trở lên thì hiện chữ. | `do-pho.tsx` |
 | `bieu-do` | `BieuDo` | `muc`, `chu`, `nhan`, `co` | Gốc: giữa trục ngang. Rộng 900, cao 470. muc: 0 đến 1, đường biểu đồ chạy từ trái sang phải; cờ mọc lên khi đường qua đỉnh. co: false thì bỏ cờ ở đỉnh, chừa chỗ cho người. | `do-so-lieu.tsx` |
 | `ao-choang` | `AoChoang` | `phan`, `bay` | Khăn trải giường khoác làm áo choàng. Gốc trùng gốc của Nguoi (giữa hai bàn chân): truyền cùng x, y, s. Vẽ hai lần: phan 'sau' trước Nguoi, phan 'truoc' (nút buộc ở cổ) sau Nguoi. bay: 0 (rủ thẳng) đến 1 (bay sang trái). | `do-gia-dung.tsx` |

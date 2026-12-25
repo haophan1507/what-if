@@ -110,7 +110,34 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 - Chữ không tự tránh mặt người: đặt vào vùng trống của bối cảnh và xem ảnh.
 - Chữ phải hiện ít nhất 1,5 giây; con số quan trọng cỡ từ 100 trở lên.
 
-## 9. Mười lỗi đã gặp
+## 8b. Đồ phụ và đạo cụ mới
+
+Đồ phụ trong `src/hoat-hinh/phu.tsx` (toạ độ theo khung 1920×1080):
+
+- `<The x y w h? chu co nen? mau? s? />`: thẻ chữ, (x, y) là tâm. Bật lên bằng `s={n.gt([[0.2, 0], [0.5, 1]])}`.
+- `<BongThoai x y dx dy w h? chu={['DÒNG 1', 'DÒNG 2']} co t />`: (x, y) là **đầu nhọn**, đặt cạnh miệng; thân bong bóng lệch khỏi đầu nhọn `(dx, dy)`. `t` là giây kể từ lúc hiện.
+- `<Phang tuong san />`: tường và sàn hai màu cho `canVat` có người đứng (chân người ở y 1010).
+- `GanDau`: vẽ thứ gắn theo đầu một người, `<GanDau vai x y s t nhin>…</GanDau>` với đúng `x, y, s` của người đó; dải băng trán là `<Hop x={-50} y={-34} w={100} h={12} />`.
+- Chữ ở nhịp `canMat`: đặt bên phải mặt, quanh x 1500, y 300; câu dài thì tách hai dòng.
+- Bối cảnh `pho` đã có sẵn một cột đèn đường (đầu đèn quanh x 1195, y 70) và mặt trăng (quanh x 1000, y 135): đừng vẽ thêm đèn, đừng đặt chữ lên trăng.
+
+Vẽ đạo cụ mới (mỗi món là khoản tốn nhất, nên giữ thật đơn giản):
+
+```tsx
+// Gốc: giữa đáy tủ, trên mặt sàn. Thân rộng 300, cao 620. mo: 0 (đóng) đến 1 (mở hết).
+export const TuLanh: React.FC<DoProps & {mo?: number}> = ({x, y, s, xoay, mo = 0}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Oval x={0} y={2} rx={190} ry={16} mau={BONG} />
+    <Hop x={-150} y={-620} w={300} h={620} mau="#C9D6D4" r={22} />
+  </Nhom>
+);
+```
+
+- Viết vào một tệp `src/hinh/do/do-*.tsx` hợp nhóm; hình cơ bản là `Hop` (x, y là góc trái trên), `Oval` (tâm), `Nhom`, `Chu` từ `../co-so` và `../chu`; màu từ `MAU`, bóng `BONG`, vệt sáng `SANG`. Không nét viền.
+- Dòng chú thích `// Gốc: …` ngay trên là bắt buộc: danh mục đọc từ đó.
+- Thêm tên vào bảng `DS` trong `src/hinh/do/ds-do.tsx`, chạy `npm run danh-muc`, rồi bỏ dấu `+` trong bảng cảnh.
+
+## 9. Các lỗi đã gặp
 
 1. **Chỗ cắt nhảy nhẹ.** Hai nhịp cùng bối cảnh, khung gần giống nhau mà lệch chút ít. Nối liền theo mục 5, hoặc cắt khác hẳn.
 2. **Chữ biến mất đúng chỗ nối.** Hai nhịp nối liền mà chữ của nhịp trước tắt ngay ở mốc nối. Lặp lại chữ ở nhịp sau với `tu: -1` và `den` khoảng 0,9.
@@ -121,6 +148,8 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 7. **Ba nhịp liền cùng khung.** Xen một cận mặt, cận vật hoặc màn con số.
 8. **Nắm tay cùng màu da che mặt.** Tay đưa lên mặt phải nhỏ, chỉ che một mắt, mũi và miệng để trống.
 9. **Người đứng sát chân tường ở phố** trông như người khổng lồ. Vỉa hè dùng y 866 và cỡ 1,2.
+11. **Bong bóng thoại, chữ hoặc đồ cầm tay che mặt.** Bong bóng đặt lệch hẳn sang bên (`dx` từ 250 trở lên); đồ mở to (sổ, biển) cầm bằng dáng `chi`, đừng dùng `gio`.
+12. **Đồ trong lòng cửa bị cánh cửa che.** `CanhCua` mở dưới 0,8 thì cánh che gần hết lòng cửa.
 10. **Đạo cụ tự lật ra ngoài khung của nó** (tờ lịch lật quá gáy, che tiêu đề). Chuyển động bên trong một món đồ phải nằm trong hình bao của món đó; xem hai mốc 35% và 90% của nhịp.
 
 ## 10. Trước khi báo xong

@@ -38,11 +38,12 @@ Không làm ở bước này: không viết mã cảnh, không vẽ đạo cụ.
    của `ds-do.tsx`, rồi `npm run danh-muc`. Xem món mới bằng một nhịp `canVat` trong chính cảnh dùng nó, không dựng trang thử riêng.
 3. Thay từng nhịp mang dấu `CHUA_DIEN` (bỏ luôn dấu). Khung đã đặt sẵn đạo cụ và chữ ở giữa: chỉnh vị trí, cỡ, thời điểm, dáng người.
 4. `npm run kiem -- <mã> --canh=<cảnh đầu>-<cảnh cuối của chương>`. Sửa hết lỗi. Mỗi cảnh báo hoặc sửa, hoặc ghi một dòng lý do.
-5. Mở mỗi cảnh **một** ảnh `out/<mã>/nhip/canh-NN.png` (mỗi nhịp hai ô: 35% và 90% thời lượng) và đối chiếu mười lỗi ở cuối
+5. Mở mỗi cảnh **một** ảnh `out/<mã>/nhip/canh-NN.png` (mỗi nhịp hai ô: 35% và 90% thời lượng) và đối chiếu các lỗi ở mục 9 của
    `viet-canh.md`. Không chụp từng khung lẻ. Tối đa hai vòng sửa rồi xem lại; còn lỗi sau vòng hai thì ghi lại và đi tiếp.
 6. Ghi tên những nhịp có chuyển động riêng (lật, rung, trượt, đổi dáng) để người dùng để ý khi xem video: ảnh tĩnh không cho thấy độ mượt.
 
-Mô hình nên dùng cho bước này: bậc giữa. Ngân sách tham khảo: xem `tham-khao/quy-trinh-so-do.md`.
+Mô hình nên dùng cho bước này: bậc giữa. Ngân sách tham khảo, đo ở chương 2 của wi001 (38 nhịp, 2 đạo cụ mới): khoảng 12 lệnh,
+11 ảnh, 2 vòng sửa. Vượt gấp đôi mức này thì dừng lại xem mình đang đọc thừa gì. Chi tiết: `tham-khao/quy-trinh-so-do.md`.
 
 ## Bước 3: ghép giọng (chỉ chạy lệnh)
 
@@ -69,6 +70,8 @@ của đúng những nhịp bị nhắc rồi chạy `npm run xuat -- <mã>` (ch
 
 ## Khi quy trình vướng
 
+- Thêm một chương làm nhịp cuối của chương trước dài ra (nó kéo tới câu đầu chương mới), nên vài giây cuối chương trước đổi nhẹ.
+  Muốn chứng minh phần còn lại không đổi: `node scripts/so-khung.mjs luu <mp4 cũ> <thư mục>` trước, `so <mp4 mới> <thư mục>` sau.
 - Lệnh báo lỗi neo: câu trong lời đã đổi. Chạy lại `npm run khung-canh -- <mã> <chương>`: nó không ghi đè, chỉ kể câu nào chưa có nhịp
   và neo nào không còn câu.
 - Thiếu vai, bối cảnh hoặc dáng người (đi, ngồi, nằm): không tự thêm vào bộ máy. Đổi cách diễn tả trong bảng cảnh, hoặc hỏi người dùng.

@@ -3,7 +3,7 @@ import type {FC} from 'react';
 import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-an-uong';
 import {BanTayLon, BongLa, CanhCua, MatTroi, SongBuonNgu} from './do-canh-lon';
 import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-dong-ho';
-import {AoChoang, ChauCay, CongTac, Ghe, Goi, Tivi} from './do-gia-dung';
+import {AoChoang, BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-gia-dung';
 import {Nao, NuiLua} from './do-khoa-hoc';
 import {AnhKhoChiu, DauCat, LuoiThatNut} from './do-minh-hoa';
 import {BienBao, BienCam, DenRoi, XeHoi} from './do-pho';
@@ -27,6 +27,8 @@ const DS = {
   'kim-do': KimDo,
   'nao': Nao,
   'cong-tac': CongTac,
+  'tu-lanh': TuLanh,
+  'bong-bau-duc': BongBauDuc,
   'xe-hoi': XeHoi,
   'bieu-do': BieuDo,
   'ao-choang': AoChoang,
