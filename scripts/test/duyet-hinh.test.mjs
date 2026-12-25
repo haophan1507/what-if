@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {chonComp} from '../lib/duyet-hinh.mjs';
+
+const IDS = ['Trong', 'BangDo1', 'BangCanh2', 'HoatHinh'];
+
+test('chonComp: không tiền tố thì lấy mọi composition bắt đầu bằng Bang', () => {
+  assert.deepEqual(chonComp(IDS, []), ['BangDo1', 'BangCanh2']);
+});
+
+test('chonComp: tiền tố lọc trong các bảng', () => {
+  assert.deepEqual(chonComp(IDS, ['BangCanh']), ['BangCanh2']);
+  assert.deepEqual(chonComp(IDS, ['Khong']), []);
+  assert.deepEqual(chonComp(IDS, ['HoatHinh']), []);
+});
+
+test('chonComp: nhiều tiền tố chồng nhau vẫn giữ thứ tự và không trùng', () => {
+  assert.deepEqual(chonComp(IDS, ['BangCanh', 'Bang']), ['BangDo1', 'BangCanh2']);
+});

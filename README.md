@@ -55,6 +55,7 @@ Chi tiết cho người (và trợ lý) làm tập nằm ở `references/quy-tri
 - `node scripts/soat-kich-ban.mjs <mã> --ghi` soát kịch bản bằng máy và ghi vào `soat.md`; `--chot` để chốt bản đã soát.
 - `node scripts/gen-voice.mjs <mã> --dry-run` liệt kê chương sẽ gen giọng và số ký tự, không gọi dịch vụ. Lệnh cần `VOICE_ID` trong `.env` (xem `.env.example`) hoặc `voice.voiceId` trong `episode.json`.
 - `npm run danh-muc` sinh lại `references/danh-muc.md` sau khi thêm vai, bối cảnh hoặc đạo cụ.
+- `npm run duyet-hinh` xuất mọi trang bảng duyệt vào `out/duyet-hinh/`; `-- BangCanh` chỉ xuất các bảng có tên bắt đầu như vậy. Xem riêng một nơi: `npx remotion still src/index.ts XemCanh out/duyet-hinh/x.png --props='{"ten":"pho","gio":"dem"}'`.
 - `npm run studio` mở Remotion Studio: các bảng duyệt hình, và tập khai sau cùng nếu kho đã có tập.
 
 ## Tiếng động
