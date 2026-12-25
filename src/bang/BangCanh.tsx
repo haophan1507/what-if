@@ -4,14 +4,16 @@ import {useCurrentFrame} from 'remotion';
 import {BacThem} from '../hinh/canh/BacThem';
 import {CongVien} from '../hinh/canh/CongVien';
 import {LopHoc} from '../hinh/canh/LopHoc';
-import {CHO_SOFA, PhongKhach, Sofa} from '../hinh/canh/PhongKhach';
-import {BanQuan, CHO_BAN_QUAN, QuanNuoc} from '../hinh/canh/QuanNuoc';
+import {PhongKhach} from '../hinh/canh/PhongKhach';
+import {QuanNuoc} from '../hinh/canh/QuanNuoc';
 import {Pho} from '../hinh/canh/Pho';
-import {CHO_QUAY, PhongKham, Quay} from '../hinh/canh/PhongKham';
-import {Chan, GIUONG, GiuongSau, PhongNgu} from '../hinh/canh/PhongNgu';
-import {BanLam, VanPhong} from '../hinh/canh/VanPhong';
+import {PhongKham} from '../hinh/canh/PhongKham';
+import {PhongNgu} from '../hinh/canh/PhongNgu';
+import {VanPhong} from '../hinh/canh/VanPhong';
+import type {TenCanh} from '../hinh/canh/ds-canh';
 import {Nguoi, type NguoiProps} from '../hinh/nguoi/Nguoi';
 import {FPS, YOUTUBE} from '../types';
+import {CHO, type Gio} from './cho-dung';
 import {KhungBang, Nhan} from './khung';
 
 const RONG = 600;
@@ -20,20 +22,19 @@ const CAO = (RONG * YOUTUBE.height) / YOUTUBE.width;
 // sau: vẽ trước người, nằm sau lưng người; truoc: vẽ sau người, che thân dưới.
 type O = {ten: string; nen: (t: number) => ReactNode; nguoi: Pick<NguoiProps, 'x' | 'y' | 's' | 'ao'>; sau?: ReactNode; truoc?: ReactNode};
 
-type Gio = 'ngay' | 'dem';
-const phongNgu = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng ngủ, đêm' : 'Phòng ngủ', nen: (t) => <PhongNgu t={t} gio={gio} />,
-  nguoi: {x: GIUONG.x, y: 1000, s: 1.4, ao: 'doNgu'}, sau: <GiuongSau {...GIUONG} gio={gio} />, truoc: <Chan {...GIUONG} gio={gio} />});
-const vanPhong = (gio: Gio): O => ({ten: gio === 'dem' ? 'Văn phòng, đêm' : 'Văn phòng', nen: (t) => <VanPhong t={t} gio={gio} />,
-  nguoi: {x: 960, y: 1000, s: 1.4}, truoc: <BanLam x={960} y={1016} gio={gio} />});
-const pho = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phố, đêm' : 'Phố', nen: (t) => <Pho t={t} gio={gio} />, nguoi: {x: 760, y: 866, s: 1.2}});
-const phongKham = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng khám, đêm' : 'Phòng khám', nen: (t) => <PhongKham t={t} gio={gio} />,
-  nguoi: {x: CHO_QUAY.x, y: 1000, s: 1.4}, truoc: <Quay {...CHO_QUAY} gio={gio} />});
-const lopHoc = (gio: Gio): O => ({ten: gio === 'dem' ? 'Lớp học, đêm' : 'Lớp học', nen: (t) => <LopHoc t={t} gio={gio} />, nguoi: {x: 1050, y: 1010, s: 1.4}});
-const phongKhach = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng khách, đêm' : 'Phòng khách', nen: (t) => <PhongKhach t={t} gio={gio} />,
-  nguoi: {x: CHO_SOFA.x, y: 1000, s: 1.4}, truoc: <Sofa {...CHO_SOFA} gio={gio} />});
-const congVien = (gio: Gio): O => ({ten: gio === 'dem' ? 'Công viên, đêm' : 'Công viên', nen: (t) => <CongVien t={t} gio={gio} />, nguoi: {x: 960, y: 1010, s: 1.4}});
-const quanNuoc = (gio: Gio): O => ({ten: gio === 'dem' ? 'Quán nước, đêm' : 'Quán nước', nen: (t) => <QuanNuoc t={t} gio={gio} />,
-  nguoi: {x: CHO_BAN_QUAN.x, y: 1000, s: 1.4}, truoc: <BanQuan {...CHO_BAN_QUAN} gio={gio} />});
+// Một ô: nền của nơi đó, chỗ đứng và mảnh che lấy từ CHO.
+const o = (noi: TenCanh, nhan: string, gio: Gio, nen: O['nen']): O => {
+  const {nguoi, sau, truoc} = CHO[noi];
+  return {ten: gio === 'dem' ? `${nhan}, đêm` : nhan, nen, nguoi, sau: sau?.(gio), truoc: truoc?.(gio)};
+};
+const phongNgu = (gio: Gio) => o('phong-ngu', 'Phòng ngủ', gio, (t) => <PhongNgu t={t} gio={gio} />);
+const vanPhong = (gio: Gio) => o('van-phong', 'Văn phòng', gio, (t) => <VanPhong t={t} gio={gio} />);
+const pho = (gio: Gio) => o('pho', 'Phố', gio, (t) => <Pho t={t} gio={gio} />);
+const phongKham = (gio: Gio) => o('phong-kham', 'Phòng khám', gio, (t) => <PhongKham t={t} gio={gio} />);
+const lopHoc = (gio: Gio) => o('lop-hoc', 'Lớp học', gio, (t) => <LopHoc t={t} gio={gio} />);
+const phongKhach = (gio: Gio) => o('phong-khach', 'Phòng khách', gio, (t) => <PhongKhach t={t} gio={gio} />);
+const congVien = (gio: Gio) => o('cong-vien', 'Công viên', gio, (t) => <CongVien t={t} gio={gio} />);
+const quanNuoc = (gio: Gio) => o('quan-nuoc', 'Quán nước', gio, (t) => <QuanNuoc t={t} gio={gio} />);
 
 const TRANG: O[][] = [
   [{ten: 'Bậc thềm (nội bộ, không đăng)', nen: () => <BacThem />, nguoi: {x: 620, y: 1010, s: 1.4}},

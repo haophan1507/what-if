@@ -2,11 +2,9 @@
 // node scripts/duyet-hinh.mjs --goc        xuất XemCanh của mọi bối cảnh (trừ tron), ngày và đêm, không người,
 //                                          vào out/duyet-hinh/goc/<tên>-<giờ>.png
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import {bundle} from '@remotion/bundler';
 import {getCompositions, openBrowser, renderStill, selectComposition} from '@remotion/renderer';
-import {docThamSo} from './lib/canh.mjs';
+import {docThamSo, dongGoi, thuMucBundle} from './lib/canh.mjs';
 import {docDanhMuc} from './lib/danh-muc.mjs';
 import {chonComp} from './lib/duyet-hinh.mjs';
 import {GL_MAC_DINH} from './lib/may.mjs';
@@ -20,12 +18,7 @@ const chay = async () => {
   if (goc && tu.length) throw new Error('--goc xuất mọi bối cảnh, không nhận tiền tố');
 
   const chromiumOptions = {gl: GL_MAC_DINH};
-  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'what-if-bundle-'));
-  const xoa = () => fs.rmSync(outDir, {recursive: true, force: true});
-  process.on('exit', xoa);
-  process.on('SIGINT', () => process.exit(130));
-  process.on('SIGTERM', () => process.exit(143));
-  const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true});
+  const serveUrl = await dongGoi(thuMucBundle());
 
   const ra = path.join(ROOT, 'out/duyet-hinh', goc ? 'goc' : '');
   const browser = await openBrowser('chrome', {chromiumOptions});
