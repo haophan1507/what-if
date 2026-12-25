@@ -5,7 +5,7 @@ Mỗi tiếng trong thư mục này phải có một dòng ở đây. Tiếng t�
 ## Tiếng chung (tổng hợp)
 
 Tạo bằng `npm run tao-sfx` theo công thức trong `scripts/lib/tieng.mjs`: sóng và nhiễu do `ffmpeg` sinh ra, không dùng bản thu nào nên không vướng giấy phép.
-Mức âm: đỉnh ở −3 dBFS, 48 kHz, stereo, mp3 192 kbps. Lệnh trộn hạ tiếng nhấn thêm 6 dB theo mặc định.
+Tiếng có nhiễu khai `seed` cố định nên chạy lại ra đúng tệp cũ. Mức âm: đỉnh ở −3 dBFS, 48 kHz, stereo, mp3 192 kbps. Lệnh trộn hạ tiếng nhấn thêm 6 dB theo mặc định.
 
 | Tên | Nghe ra sao | Dài | Dùng khi |
 |---|---|---|---|

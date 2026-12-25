@@ -13,7 +13,7 @@ export const CONG_THUC = {
   'pop': {ta: 'tiếng "bốp" tròn, ngắn', dai: 0.15,
     ffmpeg: "aevalsrc='0.9*sin(2*PI*(520-1400*t)*t)*exp(-26*t)':s=48000:d=0.15"},
   'whoosh': {ta: 'tiếng gió lướt, to dần rồi tắt', dai: 0.5,
-    ffmpeg: 'anoisesrc=c=pink:a=0.9:r=48000:d=0.5,bandpass=f=1400:w=1100,afade=t=in:d=0.22,afade=t=out:st=0.22:d=0.28'},
+    ffmpeg: 'anoisesrc=c=pink:a=0.9:r=48000:seed=7:d=0.5,bandpass=f=1400:w=1100,afade=t=in:d=0.22,afade=t=out:st=0.22:d=0.28'},
   'bup': {ta: 'tiếng trầm, đục, như vật nặng đặt xuống', dai: 0.3,
     ffmpeg: "aevalsrc='0.9*sin(2*PI*(120-130*t)*t)*exp(-12*t)':s=48000:d=0.3"},
   'keng': {ta: 'chuông kim loại gõ một tiếng, ngân dài', dai: 1.2,
@@ -45,6 +45,6 @@ export const tiengThieu = ({kichBan, khai, coSan}) => {
   const co = new Set(coSan), ra = [];
   const xet = (ten, rieng) => { if (ten && !rieng && !co.has(ten) && !ra.includes(ten)) ra.push(ten); };
   for (const text of kichBan) for (const m of text.matchAll(MOC_RE)) xet(m[1], khai?.moc?.[m[1]]?.file);
-  for (const q of khai?.cues ?? []) xet(q.am, q.file);
+  for (const q of Array.isArray(khai?.cues) ? khai.cues : []) xet(q?.am, q?.file);
   return ra;
 };

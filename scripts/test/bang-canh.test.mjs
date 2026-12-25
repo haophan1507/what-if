@@ -112,6 +112,10 @@ test('bảng cảnh của một tập mẫu khớp danh mục thật và phủ �
   assert.equal(loiTieng.length, 1);
   assert.match(loiTieng[0], /tiếng "tieng-la" chưa có trong public\/sfx/);
   fs.writeFileSync(path.join(dir, 'script/ch01.tts.txt'), loi0);
+  // sfx-moc.json hỏng thì thành một lỗi nêu tên tệp, không ném lỗi JSON trần
+  fs.writeFileSync(path.join(dir, 'sfx-moc.json'), '{hỏng');
+  assert.match(soatTap('wi999', goc).loi.join('\n'), /sfx-moc\.json/);
+  fs.rmSync(path.join(dir, 'sfx-moc.json'));
   // tên của kho hình cũ không còn trong danh mục thì thành lỗi nêu đúng tên, không ném lỗi lạ
   const cu = path.join(dir, 'bang-canh.md'), goc0 = fs.readFileSync(cu, 'utf8');
   fs.appendFileSync(cu, '| 3 | dungNoi | bac-them | randy | ban-do-my, song-buon-ngu | | x |\n');
@@ -129,6 +133,6 @@ test('tách câu: mốc tiếng động trong lời không làm lệch số câu
 
 test('bảng cảnh: ô chữ ghi "-" là không có chữ, không phải chữ gạch ngang', () => {
   const [c] = docBangCanh('## Chương 1\n\n### Cảnh 1: Thử\n\n| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |\n|---|---|---|---|---|---|---|\n'
-    + '| 1 | dungNoi | pho dem | ban | - | - | Đứng |\n| 2 | dungNoi | pho dem | ban | - | 03:00 | Đứng |\n');
-  assert.deepEqual(c.dong.map((d) => d.chu), ['', '03:00']);
+    + '| 1 | dungNoi | pho dem | ban | - | - | Đứng |\n| 2 | dungNoi | pho dem | ban | - | 03:00 | Đứng |\n| 3 | dungNoi | pho dem | ban | - | – | Đứng |\n');
+  assert.deepEqual(c.dong.map((d) => d.chu), ['', '03:00', '']);
 });

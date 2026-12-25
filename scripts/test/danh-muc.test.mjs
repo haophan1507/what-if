@@ -58,7 +58,7 @@ test('danh mục: tệp references/danh-muc.md khớp với mã và không quá 
 });
 
 test('kho hình không còn chữ của một câu chuyện cụ thể', () => {
-  const CAM = ['không ngủ', 'buồn ngủ', 'nồng độ cồn', 'san diego', '1963', 'randy', 'nước mỹ'];
+  const CAM = ['không ngủ', 'buồn ngủ', 'nồng độ cồn', 'san diego', '1963', 'randy', 'nước mỹ', 'thức trắng', 'kỷ lục thế giới', 'ngày thứ bảy', '168 giờ'];
   const thuMuc = ['src/hinh', 'src/bang'];
   for (const d of thuMuc) for (const f of fs.readdirSync(path.join(ROOT, d), {recursive: true}).filter((x) => /\.tsx?$/.test(x))) {
     const text = fs.readFileSync(path.join(ROOT, d, f), 'utf8').toLowerCase();
@@ -136,4 +136,10 @@ test('đạo cụ ký hiệu và đồ của văn phòng, phòng khám, phố: �
   for (const g of dm.goi) assert.ok(dm.do.some((x) => x.nhom === g.ten), `gói ${g.ten} chưa có đạo cụ`);
   for (const n of dm.nhomChung) assert.ok(dm.do.some((x) => x.nhom === n), `nhóm ${n} chưa có đạo cụ`);
   assert.doesNotMatch(veDanhMuc(dm), /Đạo cụ: chưa có|Chưa có đạo cụ|Bối cảnh: chưa có/);
+});
+
+test('mảnh che có ngày và đêm thì cách dùng trong danh mục phải nêu gio; sổ tay viết cảnh nhắc đủ mọi bối cảnh', () => {
+  for (const ten of ['Sofa', 'BanQuan', 'BanLam', 'Quay', 'GiuongSau', 'Chan']) assert.match(dm.manh.find((m) => m.ten === ten).cach, /gio=…/, ten);
+  const soTay = fs.readFileSync(path.join(ROOT, 'references/viet-canh.md'), 'utf8');
+  for (const b of dm.boiCanh.filter((x) => x.goi !== 'chung')) assert.ok(soTay.includes(`\`${b.ten}\``), `viet-canh.md thiếu ${b.ten}`);
 });

@@ -20,7 +20,7 @@ const BANG = {
 type Mau = typeof BANG.ngay;
 
 // (x, y): điểm giữa chân sofa, trên mặt sàn. Rộng 800, lưng ghế cao 330 (ngang thắt lưng người đứng cỡ 1,4).
-// Mảnh truoc: che: <Sofa {...CHO_SOFA} />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
+// Mảnh truoc: che: <Sofa {...CHO_SOFA} gio=… />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
 export const Sofa: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
   const mau = BANG[gio];
   return (

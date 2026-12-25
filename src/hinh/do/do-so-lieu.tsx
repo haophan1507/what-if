@@ -206,7 +206,9 @@ export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan1?: s
 const DIEM_MAC_DINH: readonly Diem[] = [[0, 0.11], [0.16, 0.22], [0.3, 0.18], [0.5, 0.58], [0.58, 0.55], [0.72, 1], [1, 0.41]];
 const CAO_DINH = 366;
 function caoTai(diem: readonly Diem[], u: number): number {
-  const i = Math.max(1, diem.findIndex(([m]) => m >= u));
+  // Quá điểm cuối (điểm cuối có u < 1) thì giữ độ cao của điểm cuối.
+  const tim = diem.findIndex(([m]) => m >= u);
+  const i = Math.max(1, tim < 0 ? diem.length - 1 : tim);
   const [u0, h0] = diem[i - 1]!, [u1, h1] = diem[Math.min(i, diem.length - 1)]!;
   return CAO_DINH * (h0 + (h1 - h0) * smoothstep(u0, u1, u));
 }
@@ -219,8 +221,10 @@ export const DINH_BIEU_DO = {x: -NUA + 2 * NUA * 0.72, y: -CAO_DINH};
 // diem: các điểm (u, cao) của đường, cả hai từ 0 đến 1, u tăng dần, điểm đầu u = 0 và điểm cuối u = 1; bỏ trống thì dùng đường đi lên có một đỉnh.
 // nhan: tên trục ở góc trái trên; chu: chữ trên cờ. co: false, hoặc chu trống, thì không có cờ.
 export const BieuDo: React.FC<DoProps & {muc?: number; diem?: readonly Diem[]; chu?: string; nhan?: string; co?: boolean}> = ({
-  x, y, s, xoay, muc = 1, diem: moc0 = DIEM_MAC_DINH, chu = '', nhan = '', co = true,
+  x, y, s, xoay, muc = 1, diem: diemVao = DIEM_MAC_DINH, chu = '', nhan = '', co = true,
 }) => {
+  // Dưới hai điểm thì không thành đường: dùng đường mặc định.
+  const moc0 = diemVao.length >= 2 ? diemVao : DIEM_MAC_DINH;
   const id = useId();
   const m = clamp(muc);
   const uDinh = moc0.reduce((a, d) => (d[1] > a[1] ? d : a))[0];

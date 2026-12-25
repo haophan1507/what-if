@@ -36,7 +36,7 @@ export const docBangCanh = (text) => {
     if (!mCau) { ch.loi.push(`dòng ${soDong}: cột Câu "${o[0]}" phải là một số hoặc một khoảng như 4–5`); return; }
     const [boiCanh, gio = null] = o[2] === '-' || o[2] === '' ? [null] : o[2].split(/\s+/);
     ch.dong.push({canh: canh.id, tenCanh: canh.ten, cau: [Number(mCau[1]), Number(mCau[2] ?? mCau[1])], khung: o[1], boiCanh, gio,
-      vai: ds(o[3]), do: ds(o[4]), chu: o[5] === '-' ? '' : o[5], dienTa: o[6], soDong});
+      vai: ds(o[3]), do: ds(o[4]), chu: /^[-–—]$/.test(o[5]) ? '' : o[5], dienTa: o[6], soDong});
   });
   return kq;
 };

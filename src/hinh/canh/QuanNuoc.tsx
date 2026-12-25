@@ -23,7 +23,7 @@ const BANG = {
 type Mau = typeof BANG.ngay;
 
 // (x, y): điểm giữa chân quầy, trên mặt sàn. Rộng 900, mặt quầy cao 340 (ngang thắt lưng người đứng cỡ 1,4).
-// Mảnh truoc: che: <BanQuan {...CHO_BAN_QUAN} />. Quầy pha chế; người đứng sau quầy, quầy che thân dưới.
+// Mảnh truoc: che: <BanQuan {...CHO_BAN_QUAN} gio=… />. Quầy pha chế; người đứng sau quầy, quầy che thân dưới.
 export const BanQuan: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
   const mau = BANG[gio];
   return (

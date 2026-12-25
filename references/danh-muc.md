@@ -74,7 +74,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 - Bối cảnh `phong-ngu`. Chân: 1010; sau giường 1000. Chữ: tường trái, x 0–650.
 - Bối cảnh `phong-khach`. Chân: 1010; sau sofa 1000. Chữ: tường giữa, x 560–1220, y 60–560.
 - Mảnh che `GiuongSau` (sau lưng người, `src/hinh/canh/PhongNgu.tsx`). sauNguoi: <GiuongSau {...GIUONG} gio=… />. Đầu giường và gối, luôn đi cùng Chan.
-- Mảnh che `Sofa` (đè lên người, `src/hinh/canh/PhongKhach.tsx`). che: <Sofa {...CHO_SOFA} />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
+- Mảnh che `Sofa` (đè lên người, `src/hinh/canh/PhongKhach.tsx`). che: <Sofa {...CHO_SOFA} gio=… />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
 - Mảnh che `Chan` (đè lên người, `src/hinh/canh/PhongNgu.tsx`). che: <Chan {...GIUONG} gio=… />. Chăn và thành giường, che thân dưới.
 - Tiếng nền: chưa có.
 
@@ -91,7 +91,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 ### van-phong (hien-dai)
 
 - Bối cảnh `van-phong`. Chân: 1010; sau bàn 1000. Chữ: tường trái, x 0–1080, y 0–530.
-- Mảnh che `BanLam` (đè lên người, `src/hinh/canh/VanPhong.tsx`). che: <BanLam x={…} y={1016} />. Bàn làm việc; bối cảnh không vẽ sẵn.
+- Mảnh che `BanLam` (đè lên người, `src/hinh/canh/VanPhong.tsx`). che: <BanLam x={…} y={1016} gio=… />. Bàn làm việc; bối cảnh không vẽ sẵn.
 - Tiếng nền: chưa có.
 
 | Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
@@ -112,7 +112,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 ### phong-kham (hien-dai)
 
 - Bối cảnh `phong-kham`. Chân: 1010; sau quầy 1000. Chữ: tường trái, x 0–800, y 0–340.
-- Mảnh che `Quay` (đè lên người, `src/hinh/canh/PhongKham.tsx`). che: <Quay {...CHO_QUAY} />. Quầy; vẽ lại đúng chỗ để che người đứng sau.
+- Mảnh che `Quay` (đè lên người, `src/hinh/canh/PhongKham.tsx`). che: <Quay {...CHO_QUAY} gio=… />. Quầy; vẽ lại đúng chỗ để che người đứng sau.
 - Tiếng nền: chưa có.
 
 | Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
@@ -144,7 +144,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 ### quan-nuoc (hien-dai)
 
 - Bối cảnh `quan-nuoc`. Chân: 1010; sau quầy 1000. Chữ: tường giữa, x 620–1260, y 190–640.
-- Mảnh che `BanQuan` (đè lên người, `src/hinh/canh/QuanNuoc.tsx`). che: <BanQuan {...CHO_BAN_QUAN} />. Quầy pha chế; người đứng sau quầy, quầy che thân dưới.
+- Mảnh che `BanQuan` (đè lên người, `src/hinh/canh/QuanNuoc.tsx`). che: <BanQuan {...CHO_BAN_QUAN} gio=… />. Quầy pha chế; người đứng sau quầy, quầy che thân dưới.
 - Tiếng nền: chưa có.
 
 | Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |

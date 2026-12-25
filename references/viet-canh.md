@@ -88,12 +88,17 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 | Bối cảnh | Chân người (y) | Mảnh che người | Vùng trống cho chữ |
 |---|---|---|---|
 | `phong-ngu` | 1010 | `sauNguoi: <GiuongSau {...GIUONG} gio=… />`, `che: <Chan {...GIUONG} gio=… />` | tường trái, x 0–650 |
-| `van-phong` | 1010 | `che: <BanLam x={…} y={1016} />` | tường trái, x 0–1080, y 0–530 |
+| `phong-khach` | 1010 | `che: <Sofa {...CHO_SOFA} gio=… />` | tường giữa, x 560–1220, y 60–560 (phần trên đầu người đứng sau sofa) |
+| `van-phong` | 1010 | `che: <BanLam x={…} y={1016} gio=… />` | tường trái, x 0–1080, y 0–530 |
 | `pho` | vỉa hè 866 với `s: 1.2`; lòng đường 1010 với `s: 1.4` | không có | trời giữa, x 480–1080, y 0–480 |
-| `phong-kham` | 1010 | `che: <Quay {...CHO_QUAY} />` | tường trái, x 0–800, y 0–340 |
+| `phong-kham` | 1010 | `che: <Quay {...CHO_QUAY} gio=… />` | tường trái, x 0–800, y 0–340 |
+| `lop-hoc` | 1010 | không có | tường giữa, x 620–1480, y 60–640; cũng là chỗ treo `bang-den` |
+| `cong-vien` | lối đi 1010 | không có | trời giữa, x 420–1420, y 40–440 |
+| `quan-nuoc` | 1010 | `che: <BanQuan {...CHO_BAN_QUAN} gio=… />` | tường giữa, x 620–1260, y 190–640 (phần trên đầu người đứng sau quầy) |
 | `Phang` (trong `canVat`) | 1010 | không có | cả tường |
 
-- Người đứng sau giường, bàn, quầy: `y: 1000`, để bóng giày không thò ra dưới chân đồ. Giường luôn cần cả `GiuongSau` lẫn `Chan`, cùng `gio` với cảnh.
+- Bảng này chép từ `references/danh-muc.md`; hai bên lệch nhau thì danh mục đúng. Mảnh che nào cũng nhận `gio`, phải cùng `gio` với cảnh.
+- Người đứng sau giường, sofa, bàn, quầy: `y: 1000`, để bóng giày không thò ra dưới chân đồ. Giường luôn cần cả `GiuongSau` lẫn `Chan`, cùng `gio` với cảnh.
 - Trang phục và giờ phải khớp nhau giữa các nhịp liền kề: đang đêm, mặc đồ ngủ thì nhịp sau không thể là ban ngày, áo sơ mi, nếu lời không nói thời gian đã trôi.
 
 ## 8. Lớp phụ `them`
