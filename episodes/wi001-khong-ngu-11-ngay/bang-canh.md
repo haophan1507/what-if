@@ -104,3 +104,78 @@ Tên bối cảnh, vai, đạo cụ lấy từ `references/danh-muc.md`; thứ c
 | 44 | canVat | - | randy | - |  | cơ thể lên tiếng |
 | 45 | canVat | - | - | den-roi, ghe, nao |  | não làm đạo diễn |
 | 45 | canVat | - | - | canh-cua, bong-la | CHƯƠNG 2 | bóng lạ ở cửa |
+
+## Chương 2
+
+### Cảnh 8: Ngày thứ ba, trí nhớ rụng trước
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 1 | dungNoi | van-phong ngay | ban-toc-dung, sep | - | THỨ TƯ · NGÀY 3 | Bạn giơ tay chào sếp rồi khựng lại vì quên tên, sếp chống hông |
+| 2 | canVat | - | - | nao | TRÍ NHỚ NGẮN HẠN | Bộ não có mặt, mờ dần từ hồng sang xám |
+| 3 | canVat | - | ban-toc-dung | +tu-lanh | LẤY GÌ NHỈ? | Bạn đứng trước tủ lạnh mở cửa, ôm đầu |
+| 4 | canMat | van-phong ngay | ban-toc-dung | - | ĐỌC LẦN 3 | Cận mặt bạn, mí sụp, mắt lờ đờ |
+
+### Cảnh 9: Randy ngày thứ tư
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 5 | canVat | - | randy | to-lich | RANDY · NGÀY 4 | Tờ lịch sang ngày 4, Randy đứng cạnh gãi đầu |
+| 6 | canMat | pho dem | randy | - | CÁU KỈNH | Cận mặt Randy cau mày, một dải băng siết quanh trán |
+| 7 | dungNoi | pho dem | randy | - | | Randy ngước nhìn ngọn đèn đường có quầng sương mù |
+| 8 | dungNoi | pho dem | randy | bien-bao, bong-la | 03:00 | Tấm biển báo hiện thành bóng người, như cảnh mở đầu tập |
+| 9 | canVat | - | - | bien-bao, bong-la | ẢO ẢNH; nhìn nhầm một vật có thật | Biển báo và bóng người đặt cạnh nhau, có dấu bằng ở giữa |
+
+### Cảnh 10: Tin vào điều không có thật
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 10 | canMat | pho dem | randy | - | | Cận mặt Randy, mắt mở to |
+| 11 | canVat | - | randy | den-roi, +bong-bau-duc | CẦU THỦ NỔI TIẾNG? | Randy đứng dưới đèn rọi, ôm quả bóng, chống hông đầy tự tin |
+| 12 | canMat | pho dem | randy | - | TỰ ÁI | Cận mặt Randy giận, quay đi |
+| 13 | conSo | - | - | - | TIN NHẦM; không còn là nhìn nhầm | Màn chữ lớn |
+
+### Cảnh 11: Người gác cổng gật gù
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 14 | canVat | - | - | nao, canh-cua | NGƯỜI GÁC CỔNG | Bộ não có mặt đứng gác cạnh cánh cửa đóng |
+| 15 | canVat | - | - | nao, canh-cua | KIỂM TRA TỪNG TÍN HIỆU | Cửa hé, bộ não tỉnh táo soi thứ đi qua |
+| 16 | canVat | - | - | nao, canh-cua, bong-la | | Bộ não xám dần và gật gù, cửa mở toang, bóng lạ lọt vào |
+| 17 | conSo | - | - | - | 21 NGHIÊN CỨU; về thức trắng nhiều ngày | Màn con số |
+| 18 | canVat | - | - | thanh-tien-do | 24–48 GIỜ; NHÌN MÉO | Thanh tiến độ tô tới ngày 2 |
+| 19 | canVat | - | - | thanh-tien-do | 48–90 GIỜ; ẢO GIÁC, SUY NGHĨ RỐI | Thanh tiến độ tô tới gần ngày 4 |
+| 20 | canVat | - | - | thanh-tien-do | SAU 72 GIỜ; TIN ĐIỀU VÔ LÝ | Thanh tiến độ, mốc ngày 3 nhấp nháy |
+| 21 | canVat | - | - | - | MẮT 90%; DA 52%; TAI 33%; số nghiên cứu có ghi nhận | Ba thẻ chữ hiện lần lượt từ trái sang phải |
+
+### Cảnh 12: Đêm thứ Năm của bạn
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 22 | dungNoi | phong-ngu dem | ban-toc-dung | dong-ho-bam-gio | ĐÊM THỨ NĂM; 88 GIỜ | Bạn đứng cạnh giường, mắt thâm, đồng hồ bấm giờ chỉ 88 |
+| 23 | canVat | - | - | canh-cua, bong-la | | Sau cánh cửa hé là một bóng người đứng nhìn |
+| 24 | canVat | - | - | canh-cua, ao-choang | À, CÁI ÁO | Đèn bật, nền sáng lên, bóng người hóa ra là chiếc áo treo |
+| 25 | canMat | phong-ngu dem | ban-toc-dung | - | CÓ GÌ ĐANG BÒ? | Cận mặt bạn nhìn xuống cánh tay, hoảng |
+| 26 | dungNoi | phong-ngu dem | ban-toc-dung | - | | Bạn quay phắt sang trái, bong bóng thoại "NÀY!" thò vào từ mép khung |
+| 27 | canVat | - | - | ghe | KHÔNG CÓ AI | Căn phòng trống, chỉ có một cái ghế |
+
+### Cảnh 13: Randy ngày thứ năm
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 28 | canVat | - | randy | to-lich | RANDY · NGÀY 5 | Tờ lịch sang ngày 5, Randy đứng thẳng, giơ tay |
+| 29 | canVat | - | randy | chau-cay | | Quanh Randy mọc dần lên một lối mòn và cây cối, cậu vẫn mở mắt |
+| 30 | canVat | - | - | nao, song-buon-ngu | MƠ KHI ĐANG THỨC | Bộ não nổi trên sóng buồn ngủ đang dâng |
+| 31 | canMat | pho ngay | randy | - | | Cận mặt Randy đứng giữa phố, mí sụp nửa chừng |
+
+### Cảnh 14: Chưa tới một nửa
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 32 | dungNoi | phong-kham ngay | bac-si | - | XIN NHỚ MỘT ĐIỀU | Bác sĩ giơ tay chỉ lên |
+| 33 | dungNoi | phong-kham ngay | bac-si | so-ky-luc | 1 LẦN NHÌN NHẦM; 1 LẦN TIN NHẦM | Bác sĩ cầm cuốn sổ ghi chép mở ra |
+| 34 | canMat | phong-kham ngay | bac-si | - | KHÔNG HỀ PHÁT ĐIÊN | Cận mặt bác sĩ mỉm cười |
+| 35 | canVat | - | ban-toc-dung | tivi | THỨ BẢY 07:00; 120 GIỜ | Bạn đứng nói chuyện nghiêm túc với cái tivi đã tắt |
+| 36 | canVat | - | - | thanh-tien-do | 5/11 NGÀY; CHƯA TỚI MỘT NỬA | Thanh tiến độ tô năm ô |
+| 37 | canVat | - | randy | luoi-that-nut | | Randy nói, bong bóng lưỡi thắt nút hiện cạnh miệng |
+| 38 | canVat | - | - | nao, canh-cua | CHƯƠNG 3 | Bộ não bước qua cửa, đánh rơi lại một bong bóng suy nghĩ |

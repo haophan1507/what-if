@@ -28,3 +28,24 @@ Số `[n]` sau mỗi câu nằm trong `nhap-ch01.md`, mục "Lời kể".
 - **Chuyện tung đồng xu:** chỉ mở được một bài IFLScience, trang NPR và BBC không mở được, nên đã bỏ khỏi lời kể. Có thể thêm lại nếu người duyệt kiểm được.
 - **So sánh nồng độ cồn:** là mức suy giảm tương đương, không có nghĩa là có cồn trong máu; khi dựng hình nên giữ chữ "tương đương".
 - **Phần kể về "bạn":** giờ giấc, cái ghế, bạn cùng phòng là tình huống minh họa. Mốc giờ thứ 26 là mức trung bình trong thí nghiệm, mỗi người có thể khác.
+
+## Chương 2: bổ sung
+
+Chương 2 dùng lại nguồn 1 và nguồn 9. Tôi đã đọc bản chụp bài của Ross (trang 399–400) cho các chi tiết dưới đây.
+
+- **Nguồn 1, ngày 4:** cáu kỉnh, không hợp tác, hay quên, khó tập trung, cảm giác dải băng siết quanh đầu, thấy sương mù quanh đèn đường; khoảng 03:00 đêm đó nhìn biển báo thành người; ít lâu sau tưởng mình là một cầu thủ bóng bầu dục lớn và bực vì những lời nói về tài năng của mình.
+- **Nguồn 1, ngày 5:** thăng bằng bình thường trở lại; thỉnh thoảng có "hypnagogic reveries", như thấy lối mòn qua khu rừng yên tĩnh và cây trong vườn.
+- **Nguồn 1, về sau:** nói líu nhíu từng lúc từ ngày 7 và nặng dần; tới ngày 9 đôi khi nghĩ đứt đoạn và hay bỏ dở câu. Phần tóm tắt ca bệnh ghi "one brief visual illusion and one brief delusion".
+- **Nguồn 9 (phần tóm tắt của bài):** nhìn méo bắt đầu trong 24–48 giờ; ảo giác phức tạp và suy nghĩ rối sau 48–90 giờ; hoang tưởng sau 72 giờ; thị giác bị ảnh hưởng ở 90% số nghiên cứu, xúc giác 52%, thính giác 33%.
+
+### Điểm còn bỏ ngỏ của chương 2
+
+- **Cầu thủ:** Ross viết "a great Negro football player". Lời kể bỏ chi tiết chủng tộc và không nêu tên cầu thủ (các bài báo sau này nêu một cái tên, tôi chưa kiểm được ở nguồn gốc).
+- **"Bóng bầu dục":** "football" ở Mỹ là bóng bầu dục kiểu Mỹ; lời kể gọi gọn là bóng bầu dục.
+- **"Cậu không hề phát điên":** là cách nói của lời kể. Ross chỉ ghi một ảo ảnh ngắn và một hoang tưởng ngắn, và các lần khám sau đó trở về bình thường; ông không dùng chữ này.
+- **Thứ tự mắt, da, tai:** con số 90%, 52%, 33% là tỉ lệ số nghiên cứu có ghi nhận từng loại, không phải thứ tự thời gian trên một người. Câu "sau đó tới da, rồi mới tới tai" nói về mức độ thường gặp; nếu muốn chặt hơn thì đổi thành "mắt bị lừa thường gặp nhất".
+- **"Hai ngày đầu chủ yếu nhìn méo":** bài tổng quan ghi 24–48 giờ là lúc méo hình bắt đầu, kèm lo âu, cáu kỉnh, mất cảm giác về thời gian.
+- **"Giấc mơ chen vào lúc còn thức":** là cách giải thích dễ hiểu cho "hypnagogic reverie" (hình ảnh lúc chập chờn); Ross không giải thích cơ chế.
+- **Người gác cổng:** hình ảnh ví von của lời kể, không phải mô tả cơ chế có nguồn.
+- **Phần kể về "bạn":** quên tên sếp, tủ lạnh, cái áo sau cửa, kiến bò, tiếng gọi, cái tivi là tình huống minh họa cho ba loại cảm giác bị lừa. Mốc giờ tính từ 07:00 thứ Hai: đêm thứ Năm khoảng 88 giờ, 07:00 thứ Bảy là 120 giờ.
+- **Độ dài:** chương này ngắn hơn chương 1 (xem số từ ở `nhap-ch02.md`).
