@@ -119,12 +119,12 @@ export const ThuocDo: React.FC<{x: number; y: number; ten: string; phanTram: num
 };
 
 // Màn con số lớn phủ kín khung; con số và ghi chú bật ra theo lò xo.
-export const ConSo: React.FC<{so: string; ghiChu?: string; t: number}> = ({so, ghiChu, t}) => {
+export const ConSo: React.FC<{so: string; ghiChu?: string; mau?: string; t: number}> = ({so, ghiChu, mau = MAU.do, t}) => {
   const {width, height} = YOUTUBE;
   const rongToiDa = width - AN_TOAN.trai * 2;
   return (
     <g>
-      <Hop x={0} y={0} w={width} h={height} mau={MAU.do} />
+      <Hop x={0} y={0} w={width} h={height} mau={mau} />
       <Nhom x={width / 2} y={height / 2} s={spring(t)}>
         <Chu chu={so} x={0} y={ghiChu ? 60 : 115} co={320} mau={MAU.trang} net={900} can="middle" bong rongToiDa={rongToiDa} />
         {ghiChu ? (

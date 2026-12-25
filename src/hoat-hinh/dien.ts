@@ -2,7 +2,7 @@
 // File này không có JSX để `node --test` nhập thẳng được. Kiểu của dàn cảnh và nhịp nằm ở nhip.tsx.
 import {tinhKhuyu, type Diem} from '../hinh/nguoi/khuyu.ts';
 import type {DangTay, Tay} from '../hinh/nguoi/kieu.ts';
-import {DU} from '../types.ts';
+import {DU, YOUTUBE} from '../types.ts';
 import {timCau, type Ctx} from './cau.ts';
 import {GIUA_X, GIUA_Y, lopTai, type MocMay} from './may.ts';
 import {ease, theoMoc, type Moc} from './moc.ts';
@@ -194,7 +194,7 @@ export const tuTheTai = (c: Ctx, ds: NhipDaXep[], k: number, ten: string, f: num
     nghieng: ct.nghieng ?? st.nghieng ?? 0, goi: ct.goi ?? st.goi ?? 0,
   };
   const p = f / Math.round(CHUYEN * c.fps);
-  if (k === 0 || p >= 1 || dangAn(ds[k - 1], ten)) return moi;
+  if (k === 0 || p >= 1 || ds[k - 1].nhip.vang || dangAn(ds[k - 1], ten)) return moi;
   const cu = tuTheTai(c, ds, k - 1, ten, ds[k - 1].dur);
   const e = ease(p);
   const so = (o: 'quay' | 'ngaDau' | 'nghieng' | 'goi') => tron(cu[o], moi[o], e);
@@ -229,4 +229,14 @@ export const tamMay = (phong: [number, number], diem0: Diem, diem1: Diem, p: num
   const tam = (truc: 0 | 1, giua: number) =>
     giua + (tron(doi(phong[0], diem0[truc], giua), doi(phong[1], diem1[truc], giua), e) * s) / (s - 1);
   return [0, s, tam(0, GIUA_X), tam(1, GIUA_Y)];
+};
+
+// ---------------------------------------------------------------- chữ trên màn hình
+const LE = 96;   // lề ngang an toàn, như AN_TOAN của chu.tsx
+
+// Bề rộng tối đa của dòng chữ căn giữa ở x, để không chạm lề nào.
+export const rongChu = (x: number, rong = Infinity): number => {
+  const vua = 2 * Math.min(x - LE, YOUTUBE.width - LE - x);
+  if (vua <= 0) throw new Error(`Chữ đặt ở x = ${x}, ngoài lề an toàn (${LE} đến ${YOUTUBE.width - LE})`);
+  return Math.min(rong, vua);
 };

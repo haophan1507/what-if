@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DANG_TAY, dienTay, tamMay, tuTheTai, xepNhip, xTai} from '../../src/hoat-hinh/dien.ts';
+import {DANG_TAY, dienTay, rongChu, tamMay, tuTheTai, xepNhip, xTai} from '../../src/hoat-hinh/dien.ts';
 import {kiemMay, mayTai} from '../../src/hoat-hinh/may.ts';
 
 const gan = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} khác ${b}`);
@@ -80,4 +80,30 @@ test('tâm quá giới hạn thì kẹp, không ném lỗi, ở mọi đoạn ph
       kiemMay([tamMay(phong, [0, 0], [1920, 1080], p, ro)], [0.75, 0.9, 1, 1.25]);
     }
   }
+});
+
+test('đứng yên một tâm trong cú phóng: điểm nhắm ở giữa khung suốt đường', () => {
+  for (const x of [600, 960, 1500]) for (let p = 0; p <= 1; p += 0.1) {
+    const m = mayTai([tamMay([2.6, 2.75], [x, 400], [x, 400], p, true)], 0);
+    gan(m.x, x - 960); gan(m.y, -140);
+  }
+});
+test('người đứng sát mép: cận mặt vẫn trong giới hạn và mặt còn trong khung', () => {
+  for (const x of [80, 1840]) for (let p = 0; p <= 1; p += 0.1) {
+    const moc = tamMay([2.6, 2.75], [x, 380], [x, 380], p, true);
+    kiemMay([moc], [0.75, 0.9, 1, 1.25]);
+    const m = mayTai([moc], 0), man = 960 + m.s * (x - 960 - m.x);
+    assert.ok(man > 300 && man < 1620, `mặt ở ${man}`);
+  }
+});
+test('chữ: bề rộng tối đa không vượt lề an toàn, kể cả khi khai rộng hơn', () => {
+  assert.equal(rongChu(960), 1728);
+  assert.equal(rongChu(960, 600), 600);
+  assert.equal(rongChu(300, 900), 408);
+  assert.equal(rongChu(1700), 248);
+  assert.throws(() => rongChu(40), /lề/);
+});
+test('nhịp trước không có người thì không chuyển dáng ở đầu nhịp', () => {
+  const ds = xepNhip(C, DAN, [N('Câu một', {vang: true}), N('Câu hai', {nguoi: {a: {tay: 'om-dau'}}})]);
+  assert.equal(tuTheTai(C, ds, 1, 'a', 0).tayP.y, DANG_TAY['om-dau'].P.y);
 });

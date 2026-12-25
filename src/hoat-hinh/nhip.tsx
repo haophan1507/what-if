@@ -10,10 +10,24 @@ import {Canh} from './Canh';
 import {CanhCtx, type Ctx} from './cau';
 import {dangNoi, khungTai, xepNhip, type DiemTay, type Khoang, type NhipDaXep, type TenTay, type Tg} from './dien';
 import type {MocMay} from './may';
+import {theoMoc} from './moc';
 
 export type {DiemTay, Khoang, TenTay, Tg} from './dien';
 
 // ---------------------------------------------------------------- kiểu dữ liệu
+// Những gì một hình cần biết về lúc đang vẽ.
+export type NhipNay = {
+  at: (tg: Tg) => number;                        // khung tính từ đầu nhịp
+  gt: (moc: [Tg, number][]) => number;           // giá trị đang chạy theo các mốc, để làm đồ vật cử động
+  noi: (khoang: Khoang | undefined) => boolean;
+  dur: number; fps: number; khung: number;
+  tCanh: number;                                 // giây từ đầu cảnh: dùng cho `t` của Nguoi và đạo cụ
+  canh: Ctx; ds: NhipDaXep[]; k: number;         // cho các hàm của dien.ts
+};
+// Hình tĩnh, hoặc hàm vẽ theo thời gian: (n) => <KimDo x={960} y={700} t={n.tCanh} muc={n.gt([[0, 0], [2, 0.5]])} />
+export type Hinh = ReactNode | ((n: NhipNay) => ReactNode);
+export const veHinh = (h: Hinh, n: NhipNay): ReactNode => (typeof h === 'function' ? h(n) : h);
+
 // Phần của một người thay đổi trong một nhịp. Góc (ngaDau, nghieng) tính bằng radian như Nguoi.
 export type ChiTiet = {
   noi?: Khoang;                                  // true: nói theo giọng kể, nghỉ ở quãng lặng giữa các câu
@@ -24,7 +38,7 @@ export type ChiTiet = {
   tayT?: TenTay | DiemTay[]; tayP?: TenTay | DiemTay[];   // riêng từng tay (trái, phải màn hình), thắng `tay`
   dangTay?: DangTay;                             // hình bàn tay cho các tay không buông
   chiHuong?: 1 | -1;                             // bỏ trống thì theo hướng nhìn
-  doCam?: ReactNode; tayCam?: 'T' | 'P';         // đồ vẽ với gốc ở cổ tay cầm (mặc định P); null là bỏ xuống
+  doCam?: Hinh; tayCam?: 'T' | 'P';         // đồ vẽ với gốc ở cổ tay cầm (mặc định P); null là bỏ xuống
   x?: [Tg, number][];
   an?: boolean;
 };
@@ -35,12 +49,20 @@ export type DanCanh = {
   y: number; s?: number;                         // mặt đất và cỡ người mặc định
   nguoi: Record<string, NguoiDan>;
   sau?: ReactNode; truoc?: ReactNode;            // hai lớp trôi lệch của Canh
-  che?: ReactNode;                               // chăn, bàn, quầy: vẽ đè lên người, cùng lớp với người
+  // Đồ lớn cùng lớp với người, không tách khỏi người khi máy phóng:
+  sauNguoi?: Hinh;                               // vẽ trước người: đầu giường
+  che?: Hinh;                                    // vẽ đè lên người: chăn, bàn, quầy
 };
-// Thứ gắn thêm lên một nhịp. lop 'may' chịu máy quay cùng người, 'man' đứng yên trên màn hình.
-export type Them = {loai: 'C'; C: FC; lop?: 'may' | 'man'};
-// tam: điểm cần nhìn, tọa độ cảnh; bỏ trống thì khuôn tự chọn.
-export type MayNhip = MocMay[] | {phong: [number, number]; tam?: [number, number]};
+// Thứ gắn thêm lên một nhịp. 'chu', 'nhan', 'thuoc' đứng yên trên màn hình, không chịu máy quay;
+// 'vat' ở trong cảnh, sau hoặc trước người (mặc định trước).
+export type Them =
+  | {loai: 'chu'; chu: string; tu: Tg; den?: Tg; x: number; y: number; co: number; mau?: string; rong?: number}   // (x, y): tâm dòng chữ
+  | {loai: 'nhan'; nhan: string; giaTri: string; tu?: Tg; den?: Tg}
+  | {loai: 'thuoc'; nhan: string; phanTram: [Tg, number][]; x?: number; y?: number}   // (x, y): góc trái trên, thẻ 420 × 128
+  | {loai: 'vat'; C: Hinh; lop?: 'sau' | 'truoc'; tu?: Tg; den?: Tg}
+  | {loai: 'C'; C: FC; lop?: 'may' | 'man'};
+// tam: điểm cần nhìn, tọa độ cảnh; bỏ trống thì khuôn tự chọn. mat: bám mặt một người, phong bỏ trống thì theo cỡ người.
+export type MayNhip = MocMay[] | {phong: [number, number]; tam?: [number, number]} | {mat: string; phong?: [number, number]};
 export type NhipProps = {dan: DanCanh; nhip: Nhip; mo: [boolean, boolean]};
 export type Nhip = {
   neo: string; lech?: number; ten: string;
@@ -48,6 +70,7 @@ export type Nhip = {
   nguoi?: Record<string, ChiTiet>;               // chỉ trong nhịp này; riêng x, doCam, tayCam, nhin mang sang nhịp sau
   them?: Them[];
   may: MayNhip;
+  vang?: boolean;                                // nhịp không vẽ người (cận vật, màn con số)
   C: FC<NhipProps>;
 };
 
@@ -60,16 +83,18 @@ const useNhipCtx = () => {
   return n;
 };
 
-export const useNhip = () => {
+export const useNhip = (): NhipNay => {
   const {canh, ds, k} = useNhipCtx();
   const khung = useCurrentFrame();
   const d = ds[k];
+  const at = (tg: Tg) => khungTai(canh, d, tg);
   return {
-    at: (tg: Tg) => khungTai(canh, d, tg),
-    noi: (khoang: Khoang | undefined) => dangNoi(canh, d, khoang, khung),
-    dur: d.dur, fps: canh.fps,
-    tCanh: (d.tu + khung) / canh.fps,             // giây từ đầu cảnh: dùng cho `t` của Nguoi
-    canh, ds, k, khung,                           // cho các hàm của dien.ts
+    at,
+    gt: (moc) => theoMoc(khung, moc.map(([tg, v]): [number, number] => [at(tg), v]).sort((a, b) => a[0] - b[0])),
+    noi: (khoang) => dangNoi(canh, d, khoang, khung),
+    dur: d.dur, fps: canh.fps, khung,
+    tCanh: (d.tu + khung) / canh.fps,
+    canh, ds, k,
   };
 };
 
