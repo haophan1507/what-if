@@ -18,9 +18,10 @@ const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
   'hoang-hon': {tuong: '#E8BC80', op: '#7E8069', nep: '#A29E80', chan: '#615F50', san: '#B77B55', vanSan: '#A86E4A', khung: '#FBE6D2',
     nha: '#D99A72', mai: '#9C3B3B', o: '#F6CDA6', oSang: '#FFE39A', chup: '#3FA79A', bien: '#6F93A6', dat: '#A9A25C',
     ke: '#9A6248', sach: ['#A63A34', '#4FA596', '#DCA048', '#FFEBD8', '#6B7A96'], de: '#D9A047'},
+  // ke rất tối vì KeDo tự phủ hai lớp sáng lên khung ban đêm.
   dem: {tuong: '#5A5C85', op: '#3B4A63', nep: '#4C5D77', chan: '#2D3950', san: '#5E4A58', vanSan: '#54414F', khung: '#C9CDE4',
-    nha: '#3A4178', mai: '#4A3A63', o: '#2B3268', oSang: MAU.vang, ke: '#5E4A58', chup: '#2A8C8A',
-    sach: ['#8A4252', '#3F8F8B', '#A08A50', '#B9BDD6', '#4F6D9A'], bien: '#466F96', dat: '#5F8F72', de: '#B99A3E'},
+    nha: '#3A4178', mai: '#4A3A63', o: '#2B3268', oSang: MAU.vang, ke: '#26121C', chup: '#2A8C8A',
+    sach: ['#7A3A4C', '#357A7A', '#8C7846', '#8F94B8', '#435E88'], bien: '#466F96', dat: '#5F8F72', de: '#B99A3E'},
 };
 type Mau = typeof NGAY;
 

@@ -16,7 +16,7 @@ const NGAY = {
   ban: '#C9825A', oBan: '#B8724D', matBan: '#E6AF8E', giay: MAU.trang, giay2: '#E6E5DE', bia: MAU.ngoc,
 };
 const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
-  'hoang-hon': {tuong: '#E39A55', vach: '#B97F70', nepVach: '#D99A80', oVach: '#AB7265', chanTuong: '#8F5850', san: '#6F4244', vanSan: '#7D4F4E',
+  'hoang-hon': {tuong: '#E7BD78', vach: '#B97F70', nepVach: '#D99A80', oVach: '#AB7265', chanTuong: '#8F5850', san: '#6F4244', vanSan: '#7D4F4E',
     sang: '#F3C6A0', man: '#3A2C40', manSang: '#54405A', nhan: '#6B5570', ban: '#B96D4C', oBan: '#A65E42', matBan: '#E59E78', giay: '#FFEBD8', giay2: '#EBCFB4', bia: '#3FA79A'},
   dem: {tuong: '#6F5568', vach: '#5D5070', nepVach: '#7C6A88', oVach: '#514564', chanTuong: '#3E3552', san: '#352E4E', vanSan: '#433B60',
     sang: '#BFE6EA', man: '#262343', manSang: '#4B4C74', nhan: '#6A70A0',

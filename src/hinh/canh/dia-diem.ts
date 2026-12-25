@@ -12,10 +12,13 @@ export type DiaDiem = {
   goi: TenGoi | 'chung';
   gio: readonly Gio[];                       // các giờ có; nơi kín chỉ ['ngay', 'dem']
   boCuc: readonly BoCuc[];
-  chan: readonly ChoDung[];                  // phần tử đầu là mặc định; sau đó là chỗ sau mảnh che hay chỗ khác
+  chan: readonly ChoDung[];                  // mục đầu là mặc định; nơi có mảnh che thì mục CUỐI là chỗ đứng sau mảnh che
   chu: Partial<Record<BoCuc, VungChu>>;      // phải có cho mọi bố cục đã khai (trừ 'tron': cả khung trống)
   mauChu?: Partial<Record<Gio, 'muc' | 'trang'>>;   // bỏ trống: ngay và hoang-hon là 'muc', dem là 'trang'
-  mau: {x: number; ao?: KieuAo};             // chỗ người đứng ở bảng duyệt
+  // mau.x: chỗ người đứng ở bảng duyệt. Với nơi có mảnh che, đó cũng là vị trí đồ đạc trong cảnh thật
+  // (GIUONG, CHO_SOFA, CHO_QUAY, CHO_BAN_QUAN, và BanLam ở bảng duyệt): đổi mau.x là dời đồ của mọi cảnh.
+  mau: {x: number; ao?: KieuAo};
+  mauRong?: {x: number};                     // chỗ người đứng ở bảng duyệt khi bố cục rộng; bỏ trống thì dùng mau.x
   ghiChu?: string;
 };
 
@@ -34,6 +37,7 @@ export const DIA_DIEM = {
     },
     // mau.x cũng là chỗ đặt giường (GIUONG) trong cảnh: đừng đổi chỉ để dời người ở bảng duyệt.
     mau: {x: 1080, ao: 'doNgu'},
+    mauRong: {x: 900},   // tránh tủ đầu giường
   },
   'phong-khach': {
     goi: 'nha', gio: CAC_GIO, boCuc: ['thuong', 'rong'],
@@ -75,6 +79,7 @@ export const DIA_DIEM = {
     },
     // mau.x cũng là chỗ đặt quầy (CHO_QUAY) trong cảnh thật: đừng đổi.
     mau: {x: 1330},
+    mauRong: {x: 960},   // tránh hàng ghế chờ
   },
   'pho': {
     goi: 'pho', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],
@@ -85,6 +90,7 @@ export const DIA_DIEM = {
     },
     // mau.x là chỗ đứng trên vỉa hè, giữa hai căn nhà và tránh cột đèn: đừng đổi.
     mau: {x: 760},
+    mauRong: {x: 560},   // tránh trăng mọc giữa hai tòa nhà xa
   },
   'cong-vien': {
     goi: 'cong-vien', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],
@@ -95,6 +101,7 @@ export const DIA_DIEM = {
     },
     // mau.x là chỗ đứng giữa lối đi, tránh bụi hoa và cột đèn: đừng đổi.
     mau: {x: 960},
+    mauRong: {x: 1040},  // tránh hồ nước
   },
   'quan-nuoc': {
     goi: 'quan-nuoc', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],

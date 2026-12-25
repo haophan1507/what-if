@@ -10,11 +10,6 @@ const CHAN_NHA = 770;      // chân nhà, cũng là mép trong vỉa hè
 const LE = 900;            // mép vỉa hè
 const DUONG = LE + 26;     // mép trên lòng đường
 
-// Màu lá và mặt trăng, các bối cảnh khác nhập lại.
-export const LA = '#519748';
-export const LA_SANG = '#68AB49';
-export const TRANG_TRON = '#FFF0BC';
-
 const NGAY = {
   tiem: '#D98A6A', nha: '#E3B565', kinh: '#83B7CE', kinhToi: '#689EBE', vien: MAU.trang, cua: '#674536',
   soc: [MAU.do, MAU.kem], via: '#E3E2DE', le: '#C6C7C2', duong: MAU.xanhReu, vach: MAU.trang,
@@ -109,13 +104,15 @@ function NhaPhai({mau, gio}: {mau: Mau; gio: Gio}) {
 export const Pho: React.FC<CanhProps> = ({t, gio = 'ngay', boCuc = 'thuong'}) => {
   const mau = bangTheoGio(NGAY, gio, DE);
   const rong = boCuc === 'rong';
-  // Mặt trời lặn sau dãy nhà xa, ngoài vùng chữ. Trăng chỉ có ở bố cục thường: bố cục rộng không còn chỗ cho nó ngoài vùng chữ.
+  // Mặt trời lặn sau dãy nhà xa, ngoài vùng chữ. Trăng: bố cục thường ở trên cao, cách quầng đèn đường;
+  // bố cục rộng mới mọc, nằm lọt giữa hai tòa nhà xa ngay dưới vùng chữ.
   const maTroi: Record<Gio, [number, number] | false> = {
-    ngay: false, 'hoang-hon': rong ? [1190, 620] : [1150, 530], dem: rong ? false : [1010, 150],
+    ngay: false, 'hoang-hon': rong ? [1190, 620] : [1150, 530], dem: rong ? [877, 606] : [940, 150],
   };
   return (
     <>
-      <Troi gio={gio} den={CHAN_NHA} may={rong ? 2 : gio === 'ngay' ? 5 : 3} maTroi={maTroi[gio]} t={t} />
+      {/* Bố cục rộng không có mây: mây trôi theo t nên trước sau cũng vào vùng chữ. */}
+      <Troi gio={gio} den={CHAN_NHA} may={rong ? 0 : gio === 'ngay' ? 5 : 3} maTroi={maTroi[gio]} t={t} />
       {/* Bố cục rộng: chân dãy nhà xa nằm khuất sau vỉa hè nên cả dãy thấp đi 50. */}
       <ChanTroi gio={gio} y={rong ? CHAN_NHA + 50 : CHAN_NHA} kieu="nha" />
       {Array.from({length: rong ? 7 : 5}, (_, i) => (

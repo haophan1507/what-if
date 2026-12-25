@@ -63,8 +63,8 @@ export const PhongKham: React.FC<CanhProps> = ({gio = 'ngay', boCuc = 'thuong'})
       {rong ? (
         <>
           <BienChuThap mau={mau} gio={gio} x={1655} y={566} s={0.72} />
-          <GheCho mau={mau} x={1590} y={985} />
-          <ChauCayNen x={1866} y={990} gio={gio} s={0.72} />
+          <GheCho mau={mau} x={1440} y={985} />
+          <ChauCayNen x={1776} y={990} gio={gio} s={0.72} />
         </>
       ) : (
         <>
