@@ -74,8 +74,10 @@ export const dang = (ten: TenTay, ben: 1 | -1): Tay => {
 };
 
 // Chuyển tay từ dáng a sang dáng b trong 0,3 giây, bắt đầu ở giây tu của nhịp.
-export const doiDang = (n: NhipNay, a: TenTay, b: TenTay, tu: number): {tayT: Tay; tayP: Tay} => {
-  const k = n.gt([[tu, 0], [tu + 0.3, 1]]);
+// dai: số giây đổi dáng. Đường đi vào chậm, ra chậm để tay không giật ở hai đầu.
+export const doiDang = (n: NhipNay, a: TenTay, b: TenTay, tu: number, dai = 0.3): {tayT: Tay; tayP: Tay} => {
+  const u0 = n.gt([[tu, 0], [tu + dai, 1]]);
+  const k = u0 * u0 * (3 - 2 * u0);
   const tron = (ben: 1 | -1): Tay => {
     const [d, c] = [dang(a, ben), dang(b, ben)];
     const [kd, kc] = [tinhKhuyu(ben, [d.x, d.y], d.khuyu).khuyu, tinhKhuyu(ben, [c.x, c.y], c.khuyu).khuyu];

@@ -192,7 +192,7 @@ const NHIP3: Nhip[] = [
         <>
           <Hop x={-200} y={930} w={2320} h={400} mau="#161A44" />
           <DenRoi x={960} y={965} cao={880} rong={620} mo={mo} />
-          <Dv {...BAN} x={960} y={970} t={n.tCanh} nhin={1} may="lo" {...doiDang(n, 'buong', 'om-dau', 1.3)} />
+          <Dv {...BAN} x={960} y={970} t={n.tCanh} nhin={1} may="lo" {...doiDang(n, 'buong', 'om-dau', 1.0, 0.55)} />
         </>
       );
     },
@@ -384,8 +384,8 @@ const NHIP5: Nhip[] = [
       return (
         <>
           <DuongTrong quang={di} />
-          <XeHoi x={1340} y={905} s={1.35} quang={di / 1.35} thuoc={n.gt([[0, 0], [1.6, 600]])} />
-          <TaiXe x={1340} y={905} s={1.35} t={n.tCanh} mi={1} ngaDau={0.5} />
+          <XeHoi x={1340} y={905 + 2 * Math.sin(n.tCanh * 17)} s={1.35} quang={di / 1.35} thuoc={n.gt([[0, 0], [1.6, 600]])} />
+          <TaiXe x={1340} y={905 + 2 * Math.sin(n.tCanh * 17)} s={1.35} t={n.tCanh} mi={1} ngaDau={0.5} />
         </>
       );
     },
@@ -631,7 +631,7 @@ const NHIP7: Nhip[] = [
   canVat({neo: 'Đến ngày thứ ba', lech: 3.3, ten: 'líu lưỡi', nen: '#CADB73', phong: [1, 1.06],
     vat: (n) => (
       <>
-        <Dv {...RANDY} x={620} y={CAN.y + 60} s={CAN.s} t={n.tCanh} nhin={1} noi may="lo" mi={0.4} tham />
+        <Dv {...RANDY} x={620} y={CAN.y + 60} s={CAN.s} t={n.tCanh} nhin={1} may="lo" mi={0.4} tham ngaDau={n.gt([[0.2, 0], [0.9, 0.1]])} />
         <LuoiThatNut x={900} y={730} s={1.55 * spring(n.khung / n.fps)} t={n.tCanh} />
       </>
     )}),
