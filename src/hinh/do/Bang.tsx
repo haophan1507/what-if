@@ -1,9 +1,9 @@
 // Bảng trắng báo giá, chuyển từ board() (nhánh ngang) trong tham-khao/explainer-video/demo/index.html.
 import {Fragment, type ReactNode} from 'react';
+import {Chu} from '../chu';
 import {Duong, Hop, Net, Nhom} from '../co-so';
 import {ramp, spring} from '../dong';
 import {MAU} from '../mau';
-import {ChuDo} from './Phieu';
 import {Xu} from './Xu';
 
 const KHUNG = '#283032';
@@ -11,6 +11,7 @@ const DO_GACH = '#E3041C';
 
 // Gạch chéo chồng xu cũ, đẩy sang trái, rồi hiện mũi tên và giá mới.
 // Chữ "100 đô", "50 đô" dài hơn "$100", "$50" của mẫu nên cỡ chữ nhỏ hơn và gạch chân dài hơn.
+// Chữ đặt theo đường chân chữ: tâm của mẫu cộng 0,35 cỡ chữ.
 // t là giây tính từ lúc cảnh bắt đầu; children vẽ đè lên mặt bảng, theo tọa độ của bảng.
 export const Bang: React.FC<{x: number; y: number; s: number; t: number; children?: ReactNode}> = ({x, y, s, t, children}) => {
   const truot = ramp(t, 1.14, 0.57);
@@ -33,12 +34,12 @@ export const Bang: React.FC<{x: number; y: number; s: number; t: number; childre
       <Hop x={-91} y={296} w={110} h={18} mau="#EF334F" r={5} />
       <Hop x={-91} y={296} w={28} h={18} mau={MAU.muc} r={3} />
       <Nhom x={0} y={-6}>
-        <ChuDo x={0} y={-222} co={52} rong={441} mau="#242333">GIÁ</ChuDo>
+        <Chu chu="GIÁ" x={0} y={-203.8} co={52} mau="#242333" can="middle" />
         <Nhom x={-166 * truot} y={0}>
           <Xu x={0} y={90} so={10} />
           {gach > 0 && <Net x1={-113} y1={-149} x2={-113 + 226 * gach} y2={-149 + 267 * gach} mau={`${DO_GACH}E8`} day={43} />}
           {gachNguoc > 0 && <Net x1={113} y1={-149} x2={113 - 226 * gachNguoc} y2={-149 + 267 * gachNguoc} mau={`${DO_GACH}E8`} day={43} />}
-          <ChuDo x={0} y={202} co={72} rong={260} mau={MAU.muc}>100 đô</ChuDo>
+          <Chu chu="100 đô" x={0} y={227.2} co={72} mau={MAU.muc} can="middle" />
         </Nhom>
         {giam > 0 && (
           <Nhom x={-3} y={-22} s={giam}>
@@ -49,7 +50,7 @@ export const Bang: React.FC<{x: number; y: number; s: number; t: number; childre
         {hien > 0 && (
           <Nhom x={171} y={90} s={hien}>
             <Xu x={0} y={0} so={5} />
-            <ChuDo x={0} y={112} co={74} rong={222} mau="#137563">50 đô</ChuDo>
+            <Chu chu="50 đô" x={0} y={137.9} co={74} mau="#137563" can="middle" />
             {gachChan > 0 && <Net x1={-108} y1={166} x2={-108 + 216 * gachChan} y2={166 - 3 * gachChan} mau="#199781" day={8} />}
           </Nhom>
         )}

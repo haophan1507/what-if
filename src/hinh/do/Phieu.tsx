@@ -1,23 +1,8 @@
 // Tờ phiếu có con dấu, chuyển từ coupon() và seal() trong tham-khao/explainer-video/demo/index.html.
-import {loadFont} from '@remotion/google-fonts/BeVietnamPro';
+import {Chu} from '../chu';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {TAU} from '../dong';
 import {BONG, MAU} from '../mau';
-
-const {fontFamily} = loadFont('normal', {weights: ['800', '900'], subsets: ['vietnamese', 'latin']});
-
-// Chữ trên đạo cụ, tâm ở (x, y). Dài quá `rong` thì thu cỡ chữ, không bóp ngang.
-// Bề rộng ước theo 0,6 em mỗi ký tự nên không phải đo chữ lúc render.
-export function ChuDo({x, y, co, rong, mau, net = 800, children}: {
-  x: number; y: number; co: number; rong: number; mau: string; net?: 800 | 900; children: string;
-}) {
-  const coVua = Math.min(co, rong / (children.length * 0.6));
-  return (
-    <text x={x} y={y + coVua * 0.35} textAnchor="middle" fontFamily={fontFamily} fontWeight={net} fontSize={coVua} fill={mau}>
-      {children}
-    </text>
-  );
-}
 
 function ConDau({x, y, r}: {x: number; y: number; r: number}) {
   return (
@@ -49,8 +34,9 @@ export const Phieu: React.FC<{
     )))}
     {[0, 1, 2, 3].map((j) => <Hop key={j} x={42} y={-46 + j * 9} w={56} h={4} mau="#9BBF9E" r={2} />)}
     <ConDau x={69} y={17} r={25} />
-    {/* Mẫu giới hạn 79 cho "$4"; "4 đô" dài hơn nên nới tới mép con dấu để chữ còn to. */}
-    <ChuDo x={-39} y={-15} co={71} rong={136} mau={CHU}>{dong1}</ChuDo>
-    <ChuDo x={-29} y={38} co={20} rong={112} mau={CHU}>{dong2}</ChuDo>
+    {/* Mẫu vẽ "$4" cỡ 79, rộng tối đa 123; "4 đô" dài hơn nên nới tới 136, sát con dấu, để chữ còn to.
+        y là đường chân chữ, đặt để "4 đô" (thu còn cỡ khoảng 63) canh giữa ở -15 như mẫu. */}
+    <Chu chu={dong1} x={-39} y={7} co={79} mau={CHU} can="middle" rongToiDa={136} />
+    <Chu chu={dong2} x={-29} y={45} co={20} mau={CHU} can="middle" rongToiDa={112} />
   </Nhom>
 );
