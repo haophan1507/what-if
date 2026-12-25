@@ -1,4 +1,4 @@
-// Bảng duyệt sáu bối cảnh, mỗi ô có một người đứng để thấy tỉ lệ.
+// Bảng duyệt bối cảnh, mỗi ô có một người đứng để thấy tỉ lệ. Trang 1: ban ngày; trang 2: các gói thêm sau; trang 3: ban đêm.
 import type {ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {BacThem} from '../hinh/canh/BacThem';
@@ -17,21 +17,28 @@ const CAO = (RONG * YOUTUBE.height) / YOUTUBE.width;
 // sau: vẽ trước người, nằm sau lưng người; truoc: vẽ sau người, che thân dưới.
 type O = {ten: string; nen: (t: number) => ReactNode; nguoi: Pick<NguoiProps, 'x' | 'y' | 's' | 'ao'>; sau?: ReactNode; truoc?: ReactNode};
 
-const O_CANH: O[] = [
-  {ten: 'Bậc thềm', nen: () => <BacThem />, nguoi: {x: 620, y: 1010, s: 1.4}},
-  {ten: 'Lớp học', nen: () => <LopHoc />, nguoi: {x: 620, y: 1020, s: 1.4}},
-  {ten: 'Phòng ngủ', nen: (t) => <PhongNgu t={t} />, nguoi: {x: GIUONG.x, y: 1000, s: 1.4, ao: 'doNgu'},
-    sau: <GiuongSau {...GIUONG} />, truoc: <Chan {...GIUONG} />},
-  {ten: 'Văn phòng', nen: (t) => <VanPhong t={t} />, nguoi: {x: 960, y: 1000, s: 1.4}, truoc: <BanLam x={960} y={1016} />},
-  {ten: 'Phố', nen: (t) => <Pho t={t} gio="dem" />, nguoi: {x: 760, y: 866, s: 1.2}},
-  {ten: 'Phòng khám', nen: (t) => <PhongKham t={t} />, nguoi: {x: CHO_QUAY.x, y: 1000, s: 1.4}, truoc: <Quay {...CHO_QUAY} />},
+type Gio = 'ngay' | 'dem';
+const phongNgu = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng ngủ, đêm' : 'Phòng ngủ', nen: (t) => <PhongNgu t={t} gio={gio} />,
+  nguoi: {x: GIUONG.x, y: 1000, s: 1.4, ao: 'doNgu'}, sau: <GiuongSau {...GIUONG} gio={gio} />, truoc: <Chan {...GIUONG} gio={gio} />});
+const vanPhong = (gio: Gio): O => ({ten: gio === 'dem' ? 'Văn phòng, đêm' : 'Văn phòng', nen: (t) => <VanPhong t={t} gio={gio} />,
+  nguoi: {x: 960, y: 1000, s: 1.4}, truoc: <BanLam x={960} y={1016} gio={gio} />});
+const pho = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phố, đêm' : 'Phố', nen: (t) => <Pho t={t} gio={gio} />, nguoi: {x: 760, y: 866, s: 1.2}});
+const phongKham = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng khám, đêm' : 'Phòng khám', nen: (t) => <PhongKham t={t} gio={gio} />,
+  nguoi: {x: CHO_QUAY.x, y: 1000, s: 1.4}, truoc: <Quay {...CHO_QUAY} gio={gio} />});
+const lopHoc = (gio: Gio): O => ({ten: gio === 'dem' ? 'Lớp học, đêm' : 'Lớp học', nen: (t) => <LopHoc t={t} gio={gio} />, nguoi: {x: 1050, y: 1010, s: 1.4}});
+
+const TRANG: O[][] = [
+  [{ten: 'Bậc thềm (nội bộ, không đăng)', nen: () => <BacThem />, nguoi: {x: 620, y: 1010, s: 1.4}},
+    phongNgu('ngay'), vanPhong('ngay'), pho('ngay'), phongKham('ngay'), lopHoc('ngay')],
+  [],
+  [phongNgu('dem'), vanPhong('dem'), pho('dem'), phongKham('dem'), lopHoc('dem')],
 ];
 
-export const BangCanh = () => {
+export const BangCanh: React.FC<{trang: 1 | 2 | 3}> = ({trang}) => {
   const t = useCurrentFrame() / FPS;
   return (
     <KhungBang>
-      {O_CANH.map(({ten, nen, nguoi, sau, truoc}, i) => {
+      {TRANG[trang - 1]!.map(({ten, nen, nguoi, sau, truoc}, i) => {
         const x = 30 + (i % 3) * 630;
         const y = 80 + Math.floor(i / 3) * 490;
         return (

@@ -92,9 +92,13 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 
 ### truong-hoc (hien-dai)
 
-- Bối cảnh `lop-hoc`. Chân: 1010. Chỉ ban ngày.
+- Bối cảnh `lop-hoc`. Chân: 1010. Chữ: tường giữa, x 620–1480, y 60–640; cũng là chỗ treo bang-den.
 - Tiếng nền: chưa có.
-- Đạo cụ: chưa có.
+
+| Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
+|---|---|---|---|---|
+| `bang-den` | `BangDen` | `chu` | Gốc: tâm mặt bảng. Rộng 800, cao 460 kể cả khung gỗ; máng phấn thò xuống dưới thêm 24. chu: chữ viết phấn giữa bảng, tự thu cỡ cho vừa bề ngang; bỏ trống thì bảng trơn. | `do-truong-hoc.tsx` |
+| `ban-hoc` | `BanHoc` | (không) | Gốc: giữa bốn chân bàn, trên mặt sàn. Bàn học sinh nhìn ngang: rộng 330, mặt bàn ở y = -226, cao tới thắt lưng người lớn. Trên bàn có một cuốn vở và một cây bút; hộc bàn dưới mặt bàn. | `do-truong-hoc.tsx` |
 
 ### phong-kham (hien-dai)
 

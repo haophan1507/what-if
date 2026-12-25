@@ -8,6 +8,7 @@ import {BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-nha';
 import {BienBao, XeHoi} from './do-pho';
 import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-quan-nuoc';
 import {BanDo, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
+import {BanHoc, BangDen} from './do-truong-hoc';
 import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-thoi-gian';
 
 const DS = {
@@ -31,6 +32,8 @@ const DS = {
   'tu-lanh': TuLanh,
   'bong-bau-duc': BongBauDuc,
   'xe-hoi': XeHoi,
+  'bang-den': BangDen,
+  'ban-hoc': BanHoc,
   'bieu-do': BieuDo,
   'ao-choang': AoChoang,
   'khoai': Khoai,

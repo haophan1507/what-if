@@ -97,3 +97,15 @@ test('danh mục: tệp đạo cụ có tên không phải nhóm hay gói nào t
     assert.throws(() => docDanhMuc(tam), /"pho".*Gói/);
   } finally { fs.rmSync(tam, {recursive: true, force: true}); }
 });
+
+test('gói truong-hoc: lớp học có ngày và đêm, có bảng đen và bàn học', () => {
+  const nhom = (ten) => dm.do.find((d) => d.ten === ten)?.nhom;
+  assert.deepEqual(['bang-den', 'ban-hoc'].map(nhom), ['truong-hoc', 'truong-hoc']);
+  assert.deepEqual(dm.do.find((d) => d.ten === 'bang-den').thamSo, ['chu']);
+  assert.match(dm.boiCanh.find((b) => b.ten === 'lop-hoc').chan, /^Chân: 1010\. Chữ: /);
+  const doc = (tep) => fs.readFileSync(path.join(ROOT, tep), 'utf8');
+  assert.doesNotMatch(doc('src/hinh/canh/ds-canh.tsx'), /Chỉ ban ngày|chỉ có ban ngày/);
+  assert.doesNotMatch(doc('src/hoat-hinh/khuon.tsx'), /lop-hoc/);
+  assert.match(doc('src/hinh/canh/LopHoc.tsx'), /dem:/);
+  assert.doesNotMatch(doc('src/hinh/canh/LopHoc.tsx'), /chuyển từ|lesson\(\)/i);
+});

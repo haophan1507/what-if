@@ -6,7 +6,7 @@ import {BacThem} from './BacThem';
 import {LopHoc} from './LopHoc';
 
 const ThuBacThem = () => <KhungHinh><BacThem /></KhungHinh>;
-const ThuLopHoc = () => <KhungHinh><LopHoc /></KhungHinh>;
+const ThuLopHoc = () => <KhungHinh><LopHoc t={0} /></KhungHinh>;
 
 export const DangKyCanh = () => (
   <>

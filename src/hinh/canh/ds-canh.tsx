@@ -10,7 +10,7 @@ import {PhongKham} from './PhongKham';
 import {PhongNgu} from './PhongNgu';
 import {VanPhong} from './VanPhong';
 
-// t: giây. mau: chỉ 'tron' dùng. 'lop-hoc' chỉ có ban ngày nên bỏ qua gio.
+// t: giây. mau: chỉ 'tron' dùng.
 export type BoiCanhProps = {t: number; gio?: 'ngay' | 'dem'; mau?: string};
 
 const Tron: FC<BoiCanhProps> = ({mau = MAU.kem}) => (
@@ -23,7 +23,7 @@ const DS = {
   'tron': Tron, // Gói: chung. Chân: tùy cảnh. Nền một màu, khai thêm mau.
   'phong-ngu': PhongNgu, // Gói: nha. Chân: 1010; sau giường 1000. Chữ: tường trái, x 0–650.
   'van-phong': VanPhong, // Gói: van-phong. Chân: 1010; sau bàn 1000. Chữ: tường trái, x 0–1080, y 0–530.
-  'lop-hoc': () => <LopHoc />, // Gói: truong-hoc. Chân: 1010. Chỉ ban ngày.
+  'lop-hoc': LopHoc, // Gói: truong-hoc. Chân: 1010. Chữ: tường giữa, x 620–1480, y 60–640; cũng là chỗ treo bang-den.
   'phong-kham': PhongKham, // Gói: phong-kham. Chân: 1010; sau quầy 1000. Chữ: tường trái, x 0–800, y 0–340.
   'pho': Pho, // Gói: pho. Chân: vỉa hè 866 với cỡ 1,2; lòng đường 1010 với cỡ 1,4. Chữ: trời giữa, x 480–1080, y 0–480.
 } satisfies Record<string, FC<BoiCanhProps>>;

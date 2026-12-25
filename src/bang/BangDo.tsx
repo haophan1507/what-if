@@ -59,6 +59,11 @@ const TRANG: O[][] = [
     {ten: 'Đồng hồ bấm giờ', do: 'dong-ho-bam-gio', s: 0.52, mon: [{x: -90, y: 14, gio: 0, bam: 1}, {x: 90, y: 14, gio: 17}]},
     {ten: 'Lưỡi thắt nút', do: 'luoi-that-nut', s: 0.68, mon: [{x: -140, y: 128}]},
   ],
+  // Trang 4: đồ của các gói địa điểm và ký hiệu thêm sau.
+  [
+    {ten: 'Bảng đen', do: 'bang-den', s: 0.34, mon: [{x: -40, y: -58}, {x: 40, y: 62, chu: 'BÀI HỌC'}]},
+    {ten: 'Bàn học', do: 'ban-hoc', s: 0.8, mon: [{x: 0, y: 120}]},
+  ],
 ];
 
 const viTri = (i: number) => ({x: 26 + (i % 5) * 376, y: 14 + Math.floor(i / 5) * 354});
@@ -75,7 +80,7 @@ function OBang({i, ten, cot = 1, nen = MAU.troi, children}: {i: number; ten: str
   );
 }
 
-export const BangDo: React.FC<{trang: 1 | 2 | 3}> = ({trang}) => {
+export const BangDo: React.FC<{trang: 1 | 2 | 3 | 4}> = ({trang}) => {
   const t = useCurrentFrame() / FPS + 0.1;   // lệch để khung 0 thấy được độ rung
   const cam = {y: 134, s: 0.48, t};
   const thu = {y: 134, s: 0.44, t};
