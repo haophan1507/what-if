@@ -63,6 +63,8 @@ const TRANG: O[][] = [
   [
     {ten: 'Bảng đen', do: 'bang-den', s: 0.34, mon: [{x: -40, y: -58}, {x: 40, y: 62, chu: 'BÀI HỌC'}]},
     {ten: 'Bàn học', do: 'ban-hoc', s: 0.8, mon: [{x: 0, y: 120}]},
+    {ten: 'Ghế đá', do: 'ghe-da', s: 0.66, mon: [{x: 0, y: 110}]},
+    {ten: 'Cây', do: 'cay', s: 0.38, mon: [{x: -90, y: 128}, {x: 90, y: 128, lac: 1}]},
   ],
 ];
 

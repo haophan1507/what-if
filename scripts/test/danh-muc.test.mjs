@@ -11,8 +11,8 @@ const dm = docDanhMuc(ROOT, tiengCoSan(ROOT));
 test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
   assert.equal(dm.vai.length, 12);
   assert.ok(dm.vai.includes('hoc-sinh-1') && !dm.vai.includes('randy'));
-  assert.deepEqual(dm.boiCanh.map((b) => [b.ten, b.goi]), [['tron', 'chung'], ['phong-ngu', 'nha'], ['van-phong', 'van-phong'],
-    ['lop-hoc', 'truong-hoc'], ['phong-kham', 'phong-kham'], ['pho', 'pho']]);
+  assert.deepEqual(dm.boiCanh.map((b) => [b.ten, b.goi]), [['tron', 'chung'], ['phong-ngu', 'nha'], ['phong-khach', 'nha'], ['van-phong', 'van-phong'],
+    ['lop-hoc', 'truong-hoc'], ['phong-kham', 'phong-kham'], ['pho', 'pho'], ['cong-vien', 'cong-vien'], ['quan-nuoc', 'quan-nuoc']]);
   assert.match(dm.boiCanh.find((b) => b.ten === 'pho').chan, /866/);
   assert.ok(dm.do.length >= 34);
   const kim = dm.do.find((d) => d.ten === 'kim-do');
@@ -28,7 +28,7 @@ test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
 });
 
 test('danh mục: mảnh che người ghi rõ đặt trước hay sau người', () => {
-  assert.deepEqual(dm.manh.map((m) => [m.ten, m.truocSau]), [['GiuongSau', 'sau'], ['Chan', 'truoc'], ['BanLam', 'truoc'], ['Quay', 'truoc']]);
+  assert.deepEqual(dm.manh.map((m) => [m.ten, m.truocSau]), [['GiuongSau', 'sau'], ['Sofa', 'truoc'], ['Chan', 'truoc'], ['BanLam', 'truoc'], ['Quay', 'truoc'], ['BanQuan', 'truoc']]);
   assert.equal(dm.manh.find((m) => m.ten === 'Chan').goi, 'nha');
   assert.equal(dm.manh.find((m) => m.ten === 'Quay').goi, 'phong-kham');
 });
@@ -108,4 +108,17 @@ test('gói truong-hoc: lớp học có ngày và đêm, có bảng đen và bàn
   assert.doesNotMatch(doc('src/hoat-hinh/khuon.tsx'), /lop-hoc/);
   assert.match(doc('src/hinh/canh/LopHoc.tsx'), /dem:/);
   assert.doesNotMatch(doc('src/hinh/canh/LopHoc.tsx'), /chuyển từ|lesson\(\)/i);
+});
+
+test('gói nha, cong-vien, quan-nuoc: mỗi gói có bối cảnh riêng, mảnh che và đạo cụ đúng gói', () => {
+  const goi = (ten) => dm.boiCanh.find((b) => b.ten === ten)?.goi;
+  assert.deepEqual(['phong-khach', 'cong-vien', 'quan-nuoc'].map(goi), ['nha', 'cong-vien', 'quan-nuoc']);
+  for (const ten of ['phong-khach', 'cong-vien', 'quan-nuoc']) assert.match(dm.boiCanh.find((b) => b.ten === ten).chan, /^Chân: .*Chữ: /, ten);
+  const manh = (ten) => dm.manh.find((m) => m.ten === ten);
+  assert.deepEqual([manh('Sofa').goi, manh('Sofa').truocSau], ['nha', 'truoc']);
+  assert.deepEqual([manh('BanQuan').goi, manh('BanQuan').truocSau], ['quan-nuoc', 'truoc']);
+  const d = (ten) => dm.do.find((x) => x.ten === ten);
+  assert.equal(d('ghe-da').nhom, 'cong-vien');
+  assert.deepEqual([d('cay').nhom, d('cay').thamSo], ['cong-vien', ['lac']]);
+  assert.ok(dm.goi.every((g) => dm.boiCanh.some((b) => b.goi === g.ten)), 'gói nào cũng có ít nhất một bối cảnh');
 });

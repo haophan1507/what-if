@@ -2,7 +2,10 @@
 import type {ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {BacThem} from '../hinh/canh/BacThem';
+import {CongVien} from '../hinh/canh/CongVien';
 import {LopHoc} from '../hinh/canh/LopHoc';
+import {CHO_SOFA, PhongKhach, Sofa} from '../hinh/canh/PhongKhach';
+import {BanQuan, CHO_BAN_QUAN, QuanNuoc} from '../hinh/canh/QuanNuoc';
 import {Pho} from '../hinh/canh/Pho';
 import {CHO_QUAY, PhongKham, Quay} from '../hinh/canh/PhongKham';
 import {Chan, GIUONG, GiuongSau, PhongNgu} from '../hinh/canh/PhongNgu';
@@ -26,11 +29,16 @@ const pho = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phố, đêm' : 'Phố', ne
 const phongKham = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng khám, đêm' : 'Phòng khám', nen: (t) => <PhongKham t={t} gio={gio} />,
   nguoi: {x: CHO_QUAY.x, y: 1000, s: 1.4}, truoc: <Quay {...CHO_QUAY} gio={gio} />});
 const lopHoc = (gio: Gio): O => ({ten: gio === 'dem' ? 'Lớp học, đêm' : 'Lớp học', nen: (t) => <LopHoc t={t} gio={gio} />, nguoi: {x: 1050, y: 1010, s: 1.4}});
+const phongKhach = (gio: Gio): O => ({ten: gio === 'dem' ? 'Phòng khách, đêm' : 'Phòng khách', nen: (t) => <PhongKhach t={t} gio={gio} />,
+  nguoi: {x: CHO_SOFA.x, y: 1000, s: 1.4}, truoc: <Sofa {...CHO_SOFA} gio={gio} />});
+const congVien = (gio: Gio): O => ({ten: gio === 'dem' ? 'Công viên, đêm' : 'Công viên', nen: (t) => <CongVien t={t} gio={gio} />, nguoi: {x: 960, y: 1010, s: 1.4}});
+const quanNuoc = (gio: Gio): O => ({ten: gio === 'dem' ? 'Quán nước, đêm' : 'Quán nước', nen: (t) => <QuanNuoc t={t} gio={gio} />,
+  nguoi: {x: CHO_BAN_QUAN.x, y: 1000, s: 1.4}, truoc: <BanQuan {...CHO_BAN_QUAN} gio={gio} />});
 
 const TRANG: O[][] = [
   [{ten: 'Bậc thềm (nội bộ, không đăng)', nen: () => <BacThem />, nguoi: {x: 620, y: 1010, s: 1.4}},
     phongNgu('ngay'), vanPhong('ngay'), pho('ngay'), phongKham('ngay'), lopHoc('ngay')],
-  [],
+  [phongKhach('ngay'), congVien('ngay'), quanNuoc('ngay'), phongKhach('dem'), congVien('dem'), quanNuoc('dem')],
   [phongNgu('dem'), vanPhong('dem'), pho('dem'), phongKham('dem'), lopHoc('dem')],
 ];
 
