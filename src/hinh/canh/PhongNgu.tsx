@@ -3,7 +3,8 @@
 // theo thứ tự <GiuongSau {...GIUONG} />, người, <Chan {...GIUONG} />, cả ba cùng gio với nền.
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {Dai, DAY, DINH, gioCu, type CanhProps} from './dai';
+import type {Gio} from './gio.ts';
 import {DIA_DIEM} from './dia-diem.ts';
 import {TRANG_TRON} from './Pho';
 
@@ -19,12 +20,13 @@ const BANG = {
     go: '#7A5668', goSang: '#8F687A', chan: '#239C99', vai: '#C3CCE6', goi: '#AEB9DB', khung: '#C3CCE6'},
 };
 
-type MonProps = {x: number; y: number; gio?: 'ngay' | 'dem'};
+type MonProps = {x: number; y: number; gio?: Gio};
 
 // (x, y) của GiuongSau và Chan: điểm giữa mép dưới giường, trên mặt sàn.
 // Đầu giường và gối, vẽ TRƯỚC người (nằm sau lưng người).
 // Mảnh sau: sauNguoi: <GiuongSau {...GIUONG} gio=… />. Đầu giường và gối, luôn đi cùng Chan.
-export const GiuongSau: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
+export const GiuongSau: React.FC<MonProps> = ({x, y, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <Nhom x={x} y={y}>
@@ -42,7 +44,8 @@ export const GiuongSau: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
 
 // Chăn và thành giường, vẽ SAU người để che thân dưới. Rộng 840, cao 366.
 // Mảnh truoc: che: <Chan {...GIUONG} gio=… />. Chăn và thành giường, che thân dưới.
-export const Chan: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
+export const Chan: React.FC<MonProps> = ({x, y, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <Nhom x={x} y={y}>
@@ -107,7 +110,8 @@ function TuDauGiuong({mau}: {mau: typeof BANG.ngay}) {
 }
 
 // Mặt sàn chỗ chân đứng: y = 1010.
-export const PhongNgu: React.FC<CanhProps> = ({gio = 'ngay'}) => {
+export const PhongNgu: React.FC<CanhProps> = ({gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <>

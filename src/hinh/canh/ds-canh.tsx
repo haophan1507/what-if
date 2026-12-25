@@ -5,6 +5,7 @@ import {Hop} from '../co-so';
 import {DU} from '../khung-hinh';
 import {MAU} from '../mau';
 import {CongVien} from './CongVien';
+import type {CanhProps} from './dai';
 import type {DIA_DIEM} from './dia-diem.ts';
 import {LopHoc} from './LopHoc';
 import {PhongKhach} from './PhongKhach';
@@ -15,7 +16,7 @@ import {PhongNgu} from './PhongNgu';
 import {VanPhong} from './VanPhong';
 
 // t: giây. mau: chỉ 'tron' dùng.
-export type BoiCanhProps = {t: number; gio?: 'ngay' | 'dem'; mau?: string};
+export type BoiCanhProps = CanhProps & {mau?: string};
 
 const Tron: FC<BoiCanhProps> = ({mau = MAU.kem}) => (
   <Hop x={-DU} y={-DU} w={YOUTUBE.width + 2 * DU} h={YOUTUBE.height + 2 * DU} mau={mau} />

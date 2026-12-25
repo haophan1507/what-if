@@ -2,7 +2,8 @@
 // Mảng tường giữa để trống cho chữ. Sofa không vẽ sẵn: cảnh tự đặt <Sofa {...CHO_SOFA} /> ở lớp người, SAU người đứng sau sofa.
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {Dai, DAY, DINH, gioCu, type CanhProps} from './dai';
+import type {Gio} from './gio.ts';
 import {DIA_DIEM} from './dia-diem.ts';
 
 // Chỗ đặt sofa trong cảnh.
@@ -22,7 +23,8 @@ type Mau = typeof BANG.ngay;
 
 // (x, y): điểm giữa chân sofa, trên mặt sàn. Rộng 800, lưng ghế cao 330 (ngang thắt lưng người đứng cỡ 1,4).
 // Mảnh truoc: che: <Sofa {...CHO_SOFA} gio=… />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
-export const Sofa: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
+export const Sofa: React.FC<{x: number; y: number; gio?: Gio}> = ({x, y, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <Nhom x={x} y={y}>
@@ -109,7 +111,8 @@ function DenCay({mau, dem}: {mau: Mau; dem: boolean}) {
 }
 
 // Mặt sàn chỗ chân đứng: y = 1010; đứng sau sofa thì 1000. Chữ: tường giữa, x 560–1220, y 60–560.
-export const PhongKhach: React.FC<CanhProps> = ({gio = 'ngay'}) => {
+export const PhongKhach: React.FC<CanhProps> = ({gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <>

@@ -165,3 +165,11 @@ test('mảnh che có ngày và đêm thì cách dùng trong danh mục phải n�
   const soTay = fs.readFileSync(path.join(ROOT, 'references/viet-canh.md'), 'utf8');
   for (const b of dm.boiCanh.filter((x) => x.goi !== 'chung')) assert.ok(soTay.includes(`\`${b.ten}\``), `viet-canh.md thiếu ${b.ten}`);
 });
+
+test('kiểu giờ chỉ khai ở gio.ts: không tệp nào khác trong src còn khai kiểu hai giá trị', () => {
+  const src = path.join(ROOT, 'src');
+  const conLai = fs.readdirSync(src, {recursive: true})
+    .filter((f) => /\.tsx?$/.test(f) && f !== path.join('hinh', 'canh', 'gio.ts'))
+    .filter((f) => /'ngay'\s*\|\s*'dem'/.test(fs.readFileSync(path.join(src, f), 'utf8')));
+  assert.deepEqual(conLai, []);
+});

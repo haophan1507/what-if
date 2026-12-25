@@ -2,14 +2,13 @@
 import type {ReactNode} from 'react';
 import {DIA_DIEM, type DiaDiem} from '../hinh/canh/dia-diem.ts';
 import type {TenCanh} from '../hinh/canh/ds-canh';
+import type {Gio} from '../hinh/canh/gio.ts';
 import {CHO_SOFA, Sofa} from '../hinh/canh/PhongKhach';
 import {BanQuan, CHO_BAN_QUAN} from '../hinh/canh/QuanNuoc';
 import {CHO_QUAY, Quay} from '../hinh/canh/PhongKham';
 import {Chan, GIUONG, GiuongSau} from '../hinh/canh/PhongNgu';
 import {BanLam} from '../hinh/canh/VanPhong';
 import type {NguoiProps} from '../hinh/nguoi/Nguoi';
-
-export type Gio = 'ngay' | 'dem';
 
 // Chân và cỡ người của từng nơi; sau: mảnh che vẽ trước người, truoc: vẽ sau người.
 export type Cho = {nguoi: Pick<NguoiProps, 'x' | 'y' | 's' | 'ao'>; sau?: (gio: Gio) => ReactNode; truoc?: (gio: Gio) => ReactNode};

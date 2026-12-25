@@ -39,7 +39,8 @@ export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 
 | Mục | Ý nghĩa |
 |---|---|
-| `nen`, `gio` | tên bối cảnh trong danh mục; `'ngay'` (mặc định) hoặc `'dem'` |
+| `nen`, `gio` | tên bối cảnh trong danh mục; `'ngay'` (mặc định), `'hoang-hon'` hoặc `'dem'` |
+| `boCuc` | `'thuong'` (mặc định) hoặc `'rong'`; chỉ dùng giờ và bố cục mà địa điểm có trong danh mục |
 | `y`, `s` | mặt đất và cỡ người mặc định (`s` bỏ trống là 1,4) |
 | `nguoi` | `{tên: {vai, x, y?, s?, ao?, nhin?, nuaNguoi?}}` |
 | `sauNguoi`, `che` | đồ vẽ ngay sau lưng người và đồ đè lên người (xem mục 7) |
@@ -52,6 +53,8 @@ export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 | `canMat` | cận mặt một người của dàn cảnh | `ai: 'tên'`; mặc định 2,6 tới 2,75 |
 | `canVat` | một món đồ hoặc hình minh họa trên nền một màu | `nen` (mã màu, mặc định kem), `vat`, `phong` mặc định `[1, 1.08]` |
 | `conSo` | con số chiếm cả khung | `so`, `nhan`, `mau` (phải đậm, chữ trắng) |
+
+Giờ và bố cục không phải tham số của khuôn: khai ở dàn cảnh (mục 2), mọi nhịp `dungNoi` và `canMat` dùng chung. Với `boCuc: 'rong'` không dùng mảnh che (mục 7).
 
 Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` nhận thêm `nguoi`. `canVat` không có lớp người: muốn có người thì đặt `<Dv …/>` trong `vat` (mục 6).
 
@@ -97,7 +100,9 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 | `quan-nuoc` | 1010 | `che: <BanQuan {...CHO_BAN_QUAN} gio=… />` | tường giữa, x 620–1260, y 190–640 (phần trên đầu người đứng sau quầy) |
 | `Phang` (trong `canVat`) | 1010 | không có | cả tường |
 
-- Bảng này chép từ `references/danh-muc.md`; hai bên lệch nhau thì danh mục đúng. Mảnh che nào cũng nhận `gio`, phải cùng `gio` với cảnh.
+- Bảng này chép từ `references/danh-muc.md`; hai bên lệch nhau thì danh mục đúng. Mảnh che nào cũng nhận `gio` (`'ngay'`, `'hoang-hon'`, `'dem'`), phải cùng `gio` với cảnh.
+- Bố cục `rong` (`boCuc: 'rong'` ở dàn cảnh) không dùng mảnh che: bỏ cả `sauNguoi` và `che` của bối cảnh.
+- Tám bối cảnh trong bảng chưa vẽ riêng hoàng hôn và bố cục rộng: hoàng hôn hiện như ban ngày, rộng như thường.
 - Người đứng sau giường, sofa, bàn, quầy: `y: 1000`, để bóng giày không thò ra dưới chân đồ. Giường luôn cần cả `GiuongSau` lẫn `Chan`, cùng `gio` với cảnh.
 - Trang phục và giờ phải khớp nhau giữa các nhịp liền kề: đang đêm, mặc đồ ngủ thì nhịp sau không thể là ban ngày, áo sơ mi, nếu lời không nói thời gian đã trôi.
 

@@ -3,7 +3,7 @@ import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {DamMay} from './BacThem';
-import {Dai, DAY, DINH, PHAI, TRAI, type CanhProps} from './dai';
+import {Dai, DAY, DINH, PHAI, TRAI, gioCu, type CanhProps} from './dai';
 
 const CHAN_NHA = 770;      // chân nhà, cũng là mép trong vỉa hè
 const LE = 900;            // mép vỉa hè
@@ -104,7 +104,8 @@ function CotDen({dem, mau}: {dem: boolean; mau: BangPho}) {
 }
 
 // Chỗ chân đứng: vỉa hè y = 866; lòng đường (bánh xe, người qua đường) y = 1010.
-export const Pho: React.FC<CanhProps> = ({t, gio = 'ngay'}) => {
+export const Pho: React.FC<CanhProps> = ({t, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   const dem = gio === 'dem';
   return (

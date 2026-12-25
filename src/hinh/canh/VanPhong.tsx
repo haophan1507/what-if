@@ -3,7 +3,8 @@
 import {Fragment} from 'react';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import {Dai, DAY, DINH, PHAI, TRAI, type CanhProps} from './dai';
+import {Dai, DAY, DINH, PHAI, TRAI, gioCu, type CanhProps} from './dai';
+import type {Gio} from './gio.ts';
 import {LA, LA_SANG} from './Pho';
 
 const VACH = 700;          // mép trên dãy vách ngăn
@@ -20,7 +21,8 @@ const BANG = {
 
 // (x, y): điểm giữa chân bàn, trên mặt sàn. Rộng 820, mặt bàn cao 336.
 // Mảnh truoc: che: <BanLam x={…} y={1016} gio=… />. Bàn làm việc; bối cảnh không vẽ sẵn.
-export const BanLam: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
+export const BanLam: React.FC<{x: number; y: number; gio?: Gio}> = ({x, y, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <Nhom x={x} y={y}>
@@ -89,7 +91,8 @@ function ChauCay() {
 }
 
 // Mặt sàn chỗ chân đứng: y = 1010.
-export const VanPhong: React.FC<CanhProps> = ({gio = 'ngay'}) => {
+export const VanPhong: React.FC<CanhProps> = ({gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <>

@@ -3,7 +3,8 @@
 import {Fragment} from 'react';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {Dai, DAY, DINH, gioCu, type CanhProps} from './dai';
+import type {Gio} from './gio.ts';
 import {DIA_DIEM} from './dia-diem.ts';
 
 // Chỗ đặt quầy trong cảnh.
@@ -25,7 +26,8 @@ type Mau = typeof BANG.ngay;
 
 // (x, y): điểm giữa chân quầy, trên mặt sàn. Rộng 900, mặt quầy cao 340 (ngang thắt lưng người đứng cỡ 1,4).
 // Mảnh truoc: che: <BanQuan {...CHO_BAN_QUAN} gio=… />. Quầy pha chế; người đứng sau quầy, quầy che thân dưới.
-export const BanQuan: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
+export const BanQuan: React.FC<{x: number; y: number; gio?: Gio}> = ({x, y, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <Nhom x={x} y={y}>
@@ -128,7 +130,8 @@ function DenTha({x, mau, dem}: {x: number; mau: Mau; dem: boolean}) {
 }
 
 // Mặt sàn chỗ chân đứng: y = 1010; đứng sau quầy thì 1000. Chữ: tường giữa, x 620–1260, y 190–640.
-export const QuanNuoc: React.FC<CanhProps> = ({gio = 'ngay'}) => {
+export const QuanNuoc: React.FC<CanhProps> = ({gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   const dem = gio === 'dem';
   return (

@@ -11,9 +11,10 @@ import {PhongKham} from '../hinh/canh/PhongKham';
 import {PhongNgu} from '../hinh/canh/PhongNgu';
 import {VanPhong} from '../hinh/canh/VanPhong';
 import type {TenCanh} from '../hinh/canh/ds-canh';
+import type {Gio} from '../hinh/canh/gio.ts';
 import {Nguoi, type NguoiProps} from '../hinh/nguoi/Nguoi';
 import {FPS, YOUTUBE} from '../types';
-import {CHO, type Gio} from './cho-dung';
+import {CHO} from './cho-dung';
 import {KhungBang, Nhan} from './khung';
 
 const RONG = 600;

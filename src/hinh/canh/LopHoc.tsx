@@ -3,7 +3,7 @@
 import {Fragment} from 'react';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {Dai, DAY, DINH, gioCu, type CanhProps} from './dai';
 import {LA, LA_SANG} from './Pho';
 
 const OP = 690;   // mép trên phần ốp chân tường
@@ -98,7 +98,8 @@ function KeSach({mau}: {mau: Mau}) {
 }
 
 // Mặt sàn chỗ chân đứng: y = 1010. Chữ: tường giữa, x 620–1480, y 60–640.
-export const LopHoc: React.FC<CanhProps> = ({gio = 'ngay'}) => {
+export const LopHoc: React.FC<CanhProps> = ({gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <>

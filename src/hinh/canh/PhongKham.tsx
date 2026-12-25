@@ -4,7 +4,8 @@
 import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
-import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {Dai, DAY, DINH, gioCu, type CanhProps} from './dai';
+import type {Gio} from './gio.ts';
 import {DIA_DIEM} from './dia-diem.ts';
 
 // Chỗ đặt quầy trong cảnh.
@@ -21,7 +22,8 @@ const BANG = {
 
 // (x, y): điểm giữa chân quầy, trên mặt sàn. Rộng 900, mặt quầy cao 346.
 // Mảnh truoc: che: <Quay {...CHO_QUAY} gio=… />. Quầy; vẽ lại đúng chỗ để che người đứng sau.
-export const Quay: React.FC<{x: number; y: number; gio?: 'ngay' | 'dem'}> = ({x, y, gio = 'ngay'}) => {
+export const Quay: React.FC<{x: number; y: number; gio?: Gio}> = ({x, y, gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <Nhom x={x} y={y}>
@@ -108,7 +110,8 @@ function CayTruyen() {
 }
 
 // Mặt sàn chỗ chân đứng: y = 1010.
-export const PhongKham: React.FC<CanhProps> = ({gio = 'ngay'}) => {
+export const PhongKham: React.FC<CanhProps> = ({gio: gioVao}) => {
+  const gio = gioCu(gioVao);
   const mau = BANG[gio];
   return (
     <>
