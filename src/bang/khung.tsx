@@ -1,10 +1,8 @@
 // Nền kem và nhãn dùng chung cho các bảng duyệt.
-import {loadFont} from '@remotion/google-fonts/BeVietnamPro';
 import type {ReactNode} from 'react';
 import {AbsoluteFill} from 'remotion';
+import {PHONG} from '../hinh/chu';
 import {MAU} from '../hinh/mau';
-
-const {fontFamily} = loadFont('normal', {weights: ['800'], subsets: ['vietnamese', 'latin']});
 
 export function KhungBang({children}: {children: ReactNode}) {
   return (
@@ -16,7 +14,7 @@ export function KhungBang({children}: {children: ReactNode}) {
 
 export function Nhan({x, y, co = 30, children}: {x: number; y: number; co?: number; children: string}) {
   return (
-    <text x={x} y={y} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={co} fill={MAU.muc}>
+    <text x={x} y={y} textAnchor="middle" fontFamily={PHONG} fontWeight={800} fontSize={co} fill={MAU.muc}>
       {children}
     </text>
   );
