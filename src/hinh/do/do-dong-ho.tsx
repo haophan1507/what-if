@@ -25,7 +25,7 @@ function MatSo({r, gio}: {r: number; gio: number}) {
       })}
       <Nhom x={0} y={0} xoay={(gio / 12) * TAU}><Net x1={0} y1={0} x2={0} y2={-r * 0.44} mau={MAU.muc} day={day * 1.35} /></Nhom>
       <Nhom x={0} y={0} xoay={(gio % 1) * TAU}><Net x1={0} y1={0} x2={0} y2={-r * 0.66} mau={MAU.muc} day={day} /></Nhom>
-      <Oval x={0} y={0} rx={r * 0.11} ry={r * 0.11} mau="#ED3450" />
+      <Oval x={0} y={0} rx={r * 0.11} ry={r * 0.11} mau={MAU.doTuoi} />
     </>
   );
 }
@@ -33,8 +33,9 @@ function MatSo({r, gio}: {r: number; gio: number}) {
 // Gốc: giữa chân đồng hồ, trên mặt đặt. Cao 208, có tay chân thì cao 262.
 // rung: 0 đến 1, độ rung chuông. tayChan: mọc tay chân, hai tay đẩy sang phải.
 export const DongHoBaoThuc: React.FC<DoProps & {gio?: number; rung?: number; tayChan?: boolean}> = ({
-  x, y, s, xoay, t = 0, gio = 7, rung = 0, tayChan = false,
+  x, y, s, xoay, t = 0, gio = 7, rung: rungVao = 0, tayChan = false,
 }) => {
+  const rung = clamp(rungVao);
   const lac = 0.07 * rung * Math.sin(t * 55);
   const tam = tayChan ? -146 : -92;
   const buoc = 9 * Math.sin(t * 9);
@@ -44,7 +45,7 @@ export const DongHoBaoThuc: React.FC<DoProps & {gio?: number; rung?: number; tay
       {tayChan ? [-1, 1].map((ben) => (
         <Nhom key={ben} x={ben * 32} y={0}>
           <Net x1={0} y1={-90} x2={ben * buoc} y2={-14} mau={MAU.muc} day={13} />
-          <Duong d={`M${ben * buoc - 14} 0V-10Q${ben * buoc - 12} -22 ${ben * buoc + 4} -20Q${ben * buoc + 30} -18 ${ben * buoc + 32} 0Z`} mau="#ED3450" />
+          <Duong d={`M${ben * buoc - 14} 0V-10Q${ben * buoc - 12} -22 ${ben * buoc + 4} -20Q${ben * buoc + 30} -18 ${ben * buoc + 32} 0Z`} mau={MAU.doTuoi} />
         </Nhom>
       )) : null}
       <Nhom x={0} y={tam} xoay={lac}>
@@ -58,7 +59,7 @@ export const DongHoBaoThuc: React.FC<DoProps & {gio?: number; rung?: number; tay
         ))}
         <Net x1={0} y1={-70} x2={0} y2={-102} mau={VIEN} day={9} />
         <Hop x={-19} y={-114} w={38} h={19} mau={VIEN} r={8} />
-        <Oval x={0} y={0} rx={82} ry={82} mau="#ED3450" />
+        <Oval x={0} y={0} rx={82} ry={82} mau={MAU.doTuoi} />
         <Duong d="M30 -76.3A82 82 0 0 1 -44 69.2A92 92 0 0 0 30 -76.3Z" mau={BONG} />
         <MatSo r={63} gio={gio} />
         <Duong d="M-70 -20Q-64 -44 -46 -58" mau={SANG} day={8} />
@@ -108,6 +109,8 @@ export const DongHoCat: React.FC<DoProps & {day?: number}> = ({x, y, s, xoay, t 
       {[-1, 1].map((ben) => <Hop key={ben} x={ben * 72 - 7} y={-286} w={14} h={272} mau={ben < 0 ? '#BF8862' : '#8A5A3C'} />)}
       <Duong d={BAU_TREN} mau="#E4F3F5" />
       <Duong d={BAU_DUOI} mau="#E4F3F5" />
+      {/* Vệt trắng đặc cho phần kính trống; cát che lên rồi phủ thêm SANG. */}
+      <Duong d="M-46 -258Q-46 -214 -26 -190 M-46 -44Q-46 -72 -36 -92" mau={MAU.trang} day={8} />
       <g clipPath={`url(#${id}t)`}>
         {d < 1 ? <Duong d={`M-80 ${mucTren}Q0 ${mucTren + 16} 80 ${mucTren}V-140H-80Z`} mau={MAU.vang} /> : null}
         <Hop x={26} y={-280} w={50} h={140} mau={BONG} />
@@ -117,10 +120,10 @@ export const DongHoCat: React.FC<DoProps & {day?: number}> = ({x, y, s, xoay, t 
         {d > 0 ? <Duong d={`M-80 ${mucDuoi + go * 0.5}Q-20 ${mucDuoi - go * 0.2} 0 ${mucDuoi - go}Q20 ${mucDuoi - go * 0.2} 80 ${mucDuoi + go * 0.5}V-10H-80Z`} mau={MAU.vang} /> : null}
         <Hop x={26} y={-150} w={50} h={140} mau={BONG} />
       </g>
-      <Duong d="M-46 -258Q-46 -214 -26 -190 M-46 -44Q-46 -72 -36 -92" mau="#FFFFFFB0" day={8} />
+      <Duong d="M-46 -258Q-46 -214 -26 -190 M-46 -44Q-46 -72 -36 -92" mau={SANG} day={8} />
       {[-300, -26].map((dinh) => (
         <Nhom key={dinh} x={0} y={dinh}>
-          <Hop x={-86} y={0} w={172} h={26} mau="#A8714E" r={8} />
+          <Hop x={-86} y={0} w={172} h={26} mau={MAU.go} r={8} />
           <Hop x={-86} y={0} w={172} h={10} mau="#BF8862" r={5} />
         </Nhom>
       ))}

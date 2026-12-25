@@ -43,8 +43,8 @@ export const Goi: React.FC<DoProps & {mat?: 'khong' | 'buon' | 'doNo'; nhin?: -1
             <>
               <Duong d="M-15 -54H15" mau="#6B302B" day={6} />
               <Duong d="M-9 -42H9L5 -31L14 -9L0 2L-14 -9L-5 -31Z" mau="#CA3042" />
-              <Duong d="M-104 -158Q0 -138 104 -158Q112 -172 96 -176H-96Q-112 -172 -104 -158Z" mau="#343149" />
-              <Duong d="M-62 -168Q-60 -236 -34 -240Q0 -226 34 -240Q60 -236 62 -168Q0 -156 -62 -168Z" mau="#343149" />
+              <Duong d="M-104 -158Q0 -138 104 -158Q112 -172 96 -176H-96Q-112 -172 -104 -158Z" mau={MAU.thanToi} />
+              <Duong d="M-62 -168Q-60 -236 -34 -240Q0 -226 34 -240Q60 -236 62 -168Q0 -156 -62 -168Z" mau={MAU.thanToi} />
               <Duong d="M-62 -186Q0 -174 62 -186V-168Q0 -156 -62 -168Z" mau="#CA3042" />
               <Duong d="M-44 -194Q-42 -222 -32 -228" mau={SANG} day={8} />
             </>
@@ -127,15 +127,15 @@ export const Tivi: React.FC<DoProps & {bat?: number; nhieu?: number}> = ({x, y, 
       <clipPath id={id}><rect x={-148} y={-268} width={216} height={176} rx={30} /></clipPath>
       <Oval x={0} y={0} rx={160} ry={10} mau={BONG} />
       {[-1, 1].map((ben) => <Net key={ben} x1={ben * 116} y1={-60} x2={ben * 138} y2={-6} mau="#674536" day={16} />)}
-      <Net x1={-6} y1={-300} x2={-70} y2={-384} mau="#515267" day={8} />
-      <Net x1={6} y1={-300} x2={82} y2={-376} mau="#515267" day={8} />
-      <Oval x={-70} y={-384} rx={9} ry={9} mau="#ED3450" />
-      <Oval x={82} y={-376} rx={9} ry={9} mau="#ED3450" />
-      <Duong d="M-38 -300Q-34 -324 0 -324Q34 -324 38 -300Z" mau="#515267" />
-      <Hop x={-180} y={-304} w={360} h={254} mau="#A8714E" r={28} />
+      <Net x1={-6} y1={-300} x2={-70} y2={-384} mau={MAU.thep} day={8} />
+      <Net x1={6} y1={-300} x2={82} y2={-376} mau={MAU.thep} day={8} />
+      <Oval x={-70} y={-384} rx={9} ry={9} mau={MAU.doTuoi} />
+      <Oval x={82} y={-376} rx={9} ry={9} mau={MAU.doTuoi} />
+      <Duong d="M-38 -300Q-34 -324 0 -324Q34 -324 38 -300Z" mau={MAU.thep} />
+      <Hop x={-180} y={-304} w={360} h={254} mau={MAU.go} r={28} />
       <Duong d="M-180 -92V-78Q-180 -50 -152 -50H152Q180 -50 180 -78V-92Q180 -66 152 -66H-152Q-180 -66 -180 -92Z" mau={BONG} />
       <Hop x={-162} y={-282} w={244} h={204} mau="#EDE5D1" r={36} />
-      <Hop x={-148} y={-268} w={216} h={176} mau="#343149" r={30} />
+      <Hop x={-148} y={-268} w={216} h={176} mau={MAU.thanToi} r={30} />
       <g clipPath={`url(#${id})`}>
         {b > 0 ? (
           <g transform={`translate(-40 -180) scale(1 ${Math.max(0.03, b)}) translate(40 180)`}>
@@ -169,7 +169,7 @@ export const Tivi: React.FC<DoProps & {bat?: number; nhieu?: number}> = ({x, y, 
 };
 
 // Gốc: giữa các chân, trên mặt sàn. Kiểu 'go': rộng 176, cao 350, mặt ghế ở y = -160.
-// Kiểu 'daoDien': rộng 250, cao 340, mặt ghế ở y = -170, lưng ghế có chữ.
+// Kiểu 'daoDien': rộng 250, cao 494, mặt ghế ở y = -170; lưng ghế cao để chữ lộ trên đầu bộ não.
 // buoc: 0 đến 1, ghế nhấc chân nhích sang trái 60 đơn vị. huytSao: hiện mặt huýt sáo (chỉ kiểu 'go').
 export const Ghe: React.FC<DoProps & {kieu?: 'go' | 'daoDien'; buoc?: number; huytSao?: boolean; chu?: string}> = ({
   x, y, s, xoay, t = 0, kieu = 'go', buoc = 0, huytSao = false, chu = 'ĐẠO DIỄN',
@@ -183,13 +183,13 @@ export const Ghe: React.FC<DoProps & {kieu?: 'go' | 'daoDien'; buoc?: number; hu
         {kieu === 'go' ? (
           <g transform={`rotate(${9 * nhac} 78 0)`}>
             {[-54, 54].map((cx) => <Hop key={cx} x={cx - 8} y={-150} w={16} h={128} mau="#7D5036" r={4} />)}
-            {[-1, 1].map((ben) => <Hop key={ben} x={ben * 72 - 10} y={-344} w={20} h={200} mau="#A8714E" r={8} />)}
+            {[-1, 1].map((ben) => <Hop key={ben} x={ben * 72 - 10} y={-344} w={20} h={200} mau={MAU.go} r={8} />)}
             <Hop x={-66} y={-332} w={132} h={78} mau="#BF8862" r={12} />
             <Hop x={-66} y={-272} w={132} h={18} mau={BONG} r={9} />
             <Hop x={-66} y={-226} w={132} h={26} mau="#BF8862" r={6} />
-            {[-1, 1].map((ben) => <Hop key={ben} x={ben * 76 - 10} y={-150} w={20} h={150} mau="#A8714E" r={5} />)}
+            {[-1, 1].map((ben) => <Hop key={ben} x={ben * 76 - 10} y={-150} w={20} h={150} mau={MAU.go} r={5} />)}
             <Duong d="M-78 -178H78L92 -148H-92Z" mau="#D9A06F" />
-            <Hop x={-92} y={-150} w={184} h={22} mau="#A8714E" r={5} />
+            <Hop x={-92} y={-150} w={184} h={22} mau={MAU.go} r={5} />
             <Hop x={-86} y={-128} w={172} h={9} mau={BONG} />
             {huytSao ? (
               <>
@@ -215,12 +215,12 @@ export const Ghe: React.FC<DoProps & {kieu?: 'go' | 'daoDien'; buoc?: number; hu
         ) : (
           <>
             <Net x1={-92} y1={-8} x2={92} y2={-160} mau="#8A5A3C" day={17} />
-            <Net x1={92} y1={-8} x2={-92} y2={-160} mau="#A8714E" day={17} />
-            {[-1, 1].map((ben) => <Hop key={ben} x={ben * 104 - 9} y={-336} w={18} h={172} mau="#A8714E" r={6} />)}
-            <Hop x={-112} y={-328} w={224} h={76} mau="#343149" r={8} />
-            <Hop x={-112} y={-268} w={224} h={16} mau={BONG} r={8} />
-            <Chu chu={chu} x={0} y={-292} co={36} net={900} mau={MAU.trang} can="middle" rongToiDa={196} giua />
-            <Hop x={-104} y={-178} w={208} h={26} mau="#454764" r={8} />
+            <Net x1={92} y1={-8} x2={-92} y2={-160} mau={MAU.go} day={17} />
+            {[-1, 1].map((ben) => <Hop key={ben} x={ben * 104 - 9} y={-494} w={18} h={330} mau={MAU.go} r={6} />)}
+            <Hop x={-112} y={-484} w={224} h={76} mau="#1F9E8E" r={8} />
+            <Hop x={-112} y={-424} w={224} h={16} mau={BONG} r={8} />
+            <Chu chu={chu} x={0} y={-448} co={36} net={900} mau={MAU.trang} can="middle" rongToiDa={196} giua />
+            <Hop x={-104} y={-178} w={208} h={26} mau="#1F9E8E" r={8} />
             {[-1, 1].map((ben) => <Hop key={ben} x={ben * 108 - 20} y={-226} w={40} h={14} mau="#BF8862" r={6} />)}
             {[-1, 1].map((ben) => <Hop key={ben} x={ben * 92 - 22} y={-14} w={44} h={14} mau="#8A5A3C" r={6} />)}
           </>
@@ -231,20 +231,23 @@ export const Ghe: React.FC<DoProps & {kieu?: 'go' | 'daoDien'; buoc?: number; hu
 };
 
 // Gốc: giữa đáy chậu, trên mặt sàn. Rộng khoảng 250, cao 330. lac: -1 đến 1, lá ngả sang trái hoặc phải, chậu nghiêng nhẹ theo.
-export const ChauCay: React.FC<DoProps & {lac?: number}> = ({x, y, s, xoay, lac = 0}) => (
-  <Nhom x={x} y={y} s={s} xoay={xoay}>
-    <Oval x={0} y={0} rx={66} ry={9} mau={BONG} />
-    <Nhom x={0} y={0} xoay={0.05 * lac}>
-      {([[-0.85, 0.72], [0.85, 0.72], [-0.42, 0.95], [0.42, 0.95], [0, 1.1]] as const).map(([goc, co], i) => (
-        <Nhom key={goc} x={0} y={-104} xoay={goc + 0.3 * lac} s={co}>
-          <Duong d={`M-8 0Q-52 -92 ${46 * lac} -204Q52 -92 8 0Z`} mau={i % 2 ? '#68AB49' : '#519748'} />
-          <Duong d={`M0 -24Q0 -92 ${32 * lac} -152`} mau={SANG} day={6} />
-        </Nhom>
-      ))}
-      <Duong d="M-58 -108H58L44 0H-44Z" mau="#D9764A" />
-      <Duong d="M20 -108H58L44 0H14Z" mau={BONG} />
-      <Hop x={-68} y={-124} w={136} h={28} mau="#E98B5C" r={6} />
-      <Hop x={-58} y={-96} w={116} h={8} mau={BONG} />
+export const ChauCay: React.FC<DoProps & {lac?: number}> = ({x, y, s, xoay, lac: lacVao = 0}) => {
+  const lac = clamp(lacVao, -1, 1);
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={0} y={0} rx={66} ry={9} mau={BONG} />
+      <Nhom x={0} y={0} xoay={0.05 * lac}>
+        {([[-0.85, 0.72], [0.85, 0.72], [-0.42, 0.95], [0.42, 0.95], [0, 1.1]] as const).map(([goc, co], i) => (
+          <Nhom key={goc} x={0} y={-104} xoay={goc + 0.3 * lac} s={co}>
+            <Duong d={`M-8 0Q-52 -92 ${46 * lac} -204Q52 -92 8 0Z`} mau={i % 2 ? '#68AB49' : '#519748'} />
+            <Duong d={`M0 -24Q0 -92 ${32 * lac} -152`} mau={SANG} day={6} />
+          </Nhom>
+        ))}
+        <Duong d="M-58 -108H58L44 0H-44Z" mau="#D9764A" />
+        <Duong d="M20 -108H58L44 0H14Z" mau={BONG} />
+        <Hop x={-68} y={-124} w={136} h={28} mau="#E98B5C" r={6} />
+        <Hop x={-58} y={-96} w={116} h={8} mau={BONG} />
+      </Nhom>
     </Nhom>
-  </Nhom>
-);
+  );
+};

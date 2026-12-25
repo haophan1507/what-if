@@ -16,17 +16,17 @@ export const CocCaPhe: React.FC<DoProps & {ben?: 1 | -1; hoi?: number; chu?: str
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       {hoi > 0 ? [-24, 20].map((dx, i) => (
-        <Nhom key={dx} x={tam + dx} y={-82} s={hoi}>
+        <Nhom key={dx} x={tam + dx} y={-82} s={clamp(hoi)}>
           <Duong d={`M0 0Q${-20 + v} -18 0 -36T${i ? 6 : -2} -72`} mau="#FFFFFFC8" day={11} />
         </Nhom>
       )) : null}
       <Duong d={`M${ben * 32} -34Q${ben * -8} -40 ${ben * -6} -2Q${ben * -4} 34 ${ben * 34} 30`} mau="#CA3042" day={16} />
-      <Duong d={`M${tam - 59} -62H${tam + 59}L${tam + 52} 48Q${tam + 50} 62 ${tam + 36} 62H${tam - 36}Q${tam - 50} 62 ${tam - 52} 48Z`} mau="#ED3450" />
+      <Duong d={`M${tam - 59} -62H${tam + 59}L${tam + 52} 48Q${tam + 50} 62 ${tam + 36} 62H${tam - 36}Q${tam - 50} 62 ${tam - 52} 48Z`} mau={MAU.doTuoi} />
       <Duong d={`M${tam + 30} -62H${tam + 59}L${tam + 52} 48Q${tam + 50} 62 ${tam + 36} 62H${tam + 18}Z`} mau={BONG} />
       <Oval x={tam} y={-62} rx={59} ry={13} mau={MAU.kem} />
-      <Oval x={tam} y={-60} rx={50} ry={9} mau="#4A2A1E" />
+      <Oval x={tam} y={-60} rx={50} ry={9} mau={MAU.nauToi} />
       <Hop x={tam - 55} y={-24} w={110} h={46} mau={MAU.kem} />
-      <Chu chu={chu} x={tam} y={-1} co={28} net={900} mau="#4A2A1E" can="middle" rongToiDa={98} giua />
+      <Chu chu={chu} x={tam} y={-1} co={28} net={900} mau={MAU.nauToi} can="middle" rongToiDa={98} giua />
     </Nhom>
   );
 };
@@ -40,6 +40,8 @@ export const LyNuoc: React.FC<DoProps & {muc?: number}> = ({x, y, s, xoay, t = 0
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       <Duong d="M-46 -84H46L37 64Q36 72 28 72H-28Q-36 72 -37 64Z" mau="#EAF6F8" />
+      {/* Vệt trắng đặc cho phần kính trống; nước che lên rồi phủ thêm SANG. */}
+      <Duong d="M-32 -64L-26 44" mau={MAU.trang} day={7} />
       {m > 0 ? (
         <>
           <Duong d={`M${-rong + 2} ${dinh}H${rong - 2}L31 60H-31Z`} mau="#5DB3DB" />
@@ -47,7 +49,7 @@ export const LyNuoc: React.FC<DoProps & {muc?: number}> = ({x, y, s, xoay, t = 0
         </>
       ) : null}
       <Duong d="M20 -84H46L37 64Q36 72 28 72H12Z" mau={BONG} />
-      <Duong d="M-32 -64L-26 44" mau="#FFFFFFB0" day={7} />
+      <Duong d="M-32 -64L-26 44" mau={SANG} day={7} />
     </Nhom>
   );
 };
@@ -83,7 +85,7 @@ export const Khoai: React.FC<DoProps & {kieu?: 'goi' | 'mieng'; can?: number; ch
         <Oval x={0} y={0} rx={92} ry={9} mau={BONG} />
         <Nhom x={34} y={-246} xoay={0.3} s={0.8}><LatKhoai /></Nhom>
         <Nhom x={-32} y={-242} xoay={-0.4} s={0.76}><LatKhoai /></Nhom>
-        <Duong d="M-88 -226L-66 -238L-44 -226L-22 -238L0 -226L22 -238L44 -226L66 -238L88 -226Q76 -120 92 -10Q94 0 82 0H-82Q-94 0 -92 -10Q-76 -120 -88 -226Z" mau="#ED3450" />
+        <Duong d="M-88 -226L-66 -238L-44 -226L-22 -238L0 -226L22 -238L44 -226L66 -238L88 -226Q76 -120 92 -10Q94 0 82 0H-82Q-94 0 -92 -10Q-76 -120 -88 -226Z" mau={MAU.doTuoi} />
         <Duong d="M44 -226L66 -238L88 -226Q76 -120 92 -10Q94 0 82 0H50Q38 -120 44 -226Z" mau={BONG} />
         <Duong d="M-66 -196Q-60 -150 -66 -110" mau={SANG} day={11} />
         <Hop x={-88} y={-18} w={176} h={7} mau={BONG} />
@@ -99,7 +101,7 @@ export const Khoai: React.FC<DoProps & {kieu?: 'goi' | 'mieng'; can?: number; ch
 // rung: 0 đến 1, độ lắc. bit: 0 đến 1, hạt cà phê trồi lên và ôm hai tay bịt chuông, tiếng rung tắt dần theo.
 export const Chuong: React.FC<DoProps & {rung?: number; bit?: number}> = ({x, y, s, xoay, t = 0, rung = 0, bit = 0}) => {
   const b = clamp(bit);
-  const vang = rung * (1 - 0.85 * b);
+  const vang = clamp(rung) * (1 - 0.85 * b);
   const lac = 16 * vang * Math.sin(t * 24);
   const tayX = 150 - 74 * b;
   return (
@@ -109,13 +111,13 @@ export const Chuong: React.FC<DoProps & {rung?: number; bit?: number}> = ({x, y,
         <Nhom x={0} y={-120 - 46 * b} s={0.6 + 0.4 * b}>
           <Oval x={0} y={0} rx={92} ry={102} mau="#7A4A2E" />
           <Duong d="M20 -99.6A92 102 0 0 1 20 99.6Q74 0 20 -99.6Z" mau={BONG} />
-          <Duong d="M6 -98Q-14 -78 2 -56" mau="#4A2A1E" day={10} />
+          <Duong d="M6 -98Q-14 -78 2 -56" mau={MAU.nauToi} day={10} />
           <Duong d="M-66 -40Q-58 -62 -42 -74" mau={SANG} day={9} />
           {[-24, 24].map((mx) => (
             <Nhom key={mx} x={mx} y={-26}>
               <Oval x={0} y={0} rx={14} ry={16} mau={MAU.trang} />
               <Oval x={0} y={4} rx={6} ry={7} mau={MAU.muc} />
-              <Net x1={-12} y1={mx < 0 ? -26 : -20} x2={12} y2={mx < 0 ? -20 : -26} mau="#4A2A1E" day={6} />
+              <Net x1={-12} y1={mx < 0 ? -26 : -20} x2={12} y2={mx < 0 ? -20 : -26} mau={MAU.nauToi} day={6} />
             </Nhom>
           ))}
         </Nhom>

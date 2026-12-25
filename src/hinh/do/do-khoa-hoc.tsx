@@ -23,7 +23,7 @@ export const NuiLua: React.FC<DoProps & {phun?: number}> = ({x, y, s, xoay, t = 
     <Duong d="M-124 -20Q-66 -70 -42 -188Q0 -202 42 -188Q66 -70 124 -20Z" mau="#8A5A3C" />
     <Duong d="M10 -196Q28 -194 42 -188Q66 -70 124 -20H40Q30 -120 10 -196Z" mau={BONG} />
     <Duong d="M-46 -90Q-54 -66 -70 -46 M-12 -120Q-14 -90 -22 -66" mau={SANG} day={9} />
-    <Oval x={0} y={-190} rx={42} ry={12} mau="#4A2A1E" />
+    <Oval x={0} y={-190} rx={42} ry={12} mau={MAU.nauToi} />
     {BOT.map(([bx, by, r, tre], i) => {
       const k = clamp((phun - tre * 0.75) * 5);
       if (k <= 0) return null;
@@ -32,7 +32,7 @@ export const NuiLua: React.FC<DoProps & {phun?: number}> = ({x, y, s, xoay, t = 
       return (
         <Fragment key={i}>
           <Oval x={bx} y={dy} rx={no} ry={no} mau={i % 3 === 1 ? '#FFB3BE' : '#FF8FA0'} />
-          <Oval x={bx - no * 0.3} y={dy - no * 0.32} rx={no * 0.32} ry={no * 0.26} mau="#FFFFFF9C" />
+          <Oval x={bx - no * 0.3} y={dy - no * 0.32} rx={no * 0.32} ry={no * 0.26} mau="#FFD6DC" />
         </Fragment>
       );
     })}
@@ -93,8 +93,8 @@ export const Nao: React.FC<DoProps & {bat?: number; camXuc?: number; mat?: boole
       {daoDien ? (
         <>
           <Nhom x={-26} y={-112} xoay={-0.16}>
-            <Net x1={4} y1={-34} x2={10} y2={-52} mau="#343149" day={9} />
-            <Duong d="M-84 6Q-104 -36 -20 -42Q74 -46 84 -8Q86 10 60 12H-64Q-80 12 -84 6Z" mau="#343149" />
+            <Net x1={4} y1={-34} x2={10} y2={-52} mau={MAU.thanToi} day={9} />
+            <Duong d="M-84 6Q-104 -36 -20 -42Q74 -46 84 -8Q86 10 60 12H-64Q-80 12 -84 6Z" mau={MAU.thanToi} />
             <Hop x={-62} y={2} w={124} h={16} mau="#CA3042" r={8} />
             <Duong d="M-62 -14Q-44 -28 -16 -30" mau={SANG} day={9} />
           </Nhom>
@@ -103,7 +103,7 @@ export const Nao: React.FC<DoProps & {bat?: number; camXuc?: number; mat?: boole
             <Duong d="M-18 -14L62 -50V50L-18 14Z" mau={MAU.vang} />
             <Duong d="M-18 2L62 6V50L-18 14Z" mau="#E79D21" />
             <Oval x={62} y={0} rx={15} ry={50} mau="#FFF0A5" />
-            <Hop x={-32} y={-17} w={18} h={34} mau="#343149" r={5} />
+            <Hop x={-32} y={-17} w={18} h={34} mau={MAU.thanToi} r={5} />
           </Nhom>
           <Oval x={152} y={48} rx={22} ry={22} mau={sang} />
         </>

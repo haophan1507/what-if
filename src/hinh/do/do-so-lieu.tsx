@@ -26,7 +26,7 @@ export const ToLich: React.FC<DoProps & {ngay?: number; chu?: string}> = ({x, y,
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       <Hop x={-122} y={-142} w={256} h={304} mau={BONG} r={16} />
       <Hop x={-128} y={-152} w={256} h={304} mau="#CA3042" r={16} />
-      <Hop x={-128} y={-152} w={256} h={84} mau="#ED3450" r={16} />
+      <Hop x={-128} y={-152} w={256} h={84} mau={MAU.doTuoi} r={16} />
       <Chu chu={chu} x={0} y={-104} co={46} net={900} mau={MAU.trang} can="middle" rongToiDa={210} giua />
       <Nhom x={0} y={-72}>
         <MatLich ngay={lat > 0 ? so + 1 : so} />
@@ -40,7 +40,7 @@ export const ToLich: React.FC<DoProps & {ngay?: number; chu?: string}> = ({x, y,
       {[-70, 70].map((dx) => (
         <Fragment key={dx}>
           <Oval x={dx} y={-60} rx={9} ry={9} mau={BONG} />
-          <Hop x={dx - 7} y={-92} w={14} h={36} mau="#515267" r={7} />
+          <Hop x={dx - 7} y={-92} w={14} h={36} mau={MAU.thep} r={7} />
         </Fragment>
       ))}
     </Nhom>
@@ -61,10 +61,7 @@ export const SoKyLuc: React.FC<DoProps & {mo?: number; khoa?: number; chu1?: str
       <Hop x={-119} y={-290} w={234} h={280} mau="#E6E5DE" r={4} />
       <Hop x={-119} y={-290} w={226} h={274} mau={MAU.kem} r={4} />
       {co < 0.98 ? (
-        <>
-          <Chu chu="264 GIỜ" x={-4} y={-240} co={42} net={900} mau={MAU.do} can="middle" giua />
-          {[0, 1, 2, 3, 4, 5].map((i) => <Hop key={i} x={-90} y={-196 + i * 28} w={i % 3 === 2 ? 116 : 172} h={10} mau="#CFC7B2" r={5} />)}
-        </>
+        [0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Hop key={i} x={-90} y={-252 + i * 28} w={i % 3 === 2 ? 116 : 172} h={10} mau="#CFC7B2" r={5} />)
       ) : null}
       {/* Bìa trước xoay quanh gáy bên trái. */}
       <Nhom x={-121} y={0}>
@@ -85,14 +82,14 @@ export const SoKyLuc: React.FC<DoProps & {mo?: number; khoa?: number; chu1?: str
       </Nhom>
       {khoa > 0 ? (
         <Nhom x={(1 - vao) * 150} y={-92}>
-          <Hop x={128 - 262 * vao} y={-17} w={262 * vao} h={34} mau="#515267" r={4} />
+          <Hop x={128 - 262 * vao} y={-17} w={262 * vao} h={34} mau={MAU.thep} r={4} />
           <Hop x={128 - 262 * vao} y={-17} w={262 * vao} h={9} mau={SANG} r={4} />
           <Nhom x={14} y={4}>
             <Duong d={`M-22 ${-14 - 18 * (1 - sap)}V-34${sap < 1 ? `V${-34 - 18 * (1 - sap)}` : ''}Q-22 ${-60 - 18 * (1 - sap)} 0 ${-60 - 18 * (1 - sap)}Q22 ${-60 - 18 * (1 - sap)} 22 ${-34 - 18 * (1 - sap)}V${-14 - 18 * (1 - sap)}`} mau="#B9C9C6" day={13} />
             <Hop x={-40} y={-24} w={80} h={68} mau={MAU.vang} r={10} />
             <Duong d="M12 -24H30Q40 -24 40 -14V34Q40 44 30 44H12Z" mau="#EEA622" />
-            <Oval x={0} y={4} rx={10} ry={10} mau="#4A2A1E" />
-            <Hop x={-5} y={6} w={10} h={24} mau="#4A2A1E" r={4} />
+            <Oval x={0} y={4} rx={10} ry={10} mau={MAU.nauToi} />
+            <Hop x={-5} y={6} w={10} h={24} mau={MAU.nauToi} r={4} />
           </Nhom>
         </Nhom>
       ) : null}
@@ -141,9 +138,9 @@ export const BanDoMy: React.FC<DoProps & {ghim?: number; chu?: string}> = ({x, y
       <Duong d="M24 -112Q30 -70 46 -46Q58 -10 44 24Q36 56 52 80" mau="#6DB9CF" day={7} />
       {ghim > 0 ? (
         <>
-          <Oval x={GHIM_X} y={GHIM_Y} rx={17 * roi} ry={7 * roi} mau="#0D0C2B40" />
+          <Oval x={GHIM_X} y={GHIM_Y} rx={17 * roi} ry={7 * roi} mau={BONG} />
           <Nhom x={GHIM_X} y={GHIM_Y - 170 * (1 - roi)}>
-            <Duong d="M0 0Q-36 -44 -36 -72A36 36 0 0 1 36 -72Q36 -44 0 0Z" mau="#ED3450" />
+            <Duong d="M0 0Q-36 -44 -36 -72A36 36 0 0 1 36 -72Q36 -44 0 0Z" mau={MAU.doTuoi} />
             <Duong d="M0 0Q18 -50 8 -107A36 36 0 0 1 36 -72Q36 -44 0 0Z" mau={BONG} />
             <Oval x={0} y={-72} rx={14} ry={14} mau={MAU.trang} />
           </Nhom>
@@ -160,9 +157,10 @@ export const BanDoMy: React.FC<DoProps & {ghim?: number; chu?: string}> = ({x, y
   );
 };
 
+// Mức ngà ngà tương đương, không phải cồn thật trong máu, nên nhãn phải giữ chữ "tương đương".
 // Gốc: tâm mặt đồng hồ đo. Đường kính 320. muc: 0 đến 1, kim quay nửa vòng từ trái sang phải.
-export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan?: string}> = ({
-  x, y, s, xoay, muc = 0, giaTri = '0,05%', nhan = 'NỒNG ĐỘ CỒN',
+export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan1?: string; nhan2?: string}> = ({
+  x, y, s, xoay, muc = 0, giaTri = '0,05%', nhan1 = 'TƯƠNG ĐƯƠNG', nhan2 = 'NỒNG ĐỘ CỒN',
 }) => (
   <Nhom x={x} y={y} s={s} xoay={xoay}>
     <Oval x={5} y={10} rx={160} ry={160} mau={BONG} />
@@ -172,15 +170,16 @@ export const KimDo: React.FC<DoProps & {muc?: number; giaTri?: string; nhan?: st
     {Array.from({length: 13}, (_, i) => {
       const goc = Math.PI * (1 + i / 12);
       const [cx, cy] = [Math.cos(goc), Math.sin(goc)];
-      return <Net key={i} x1={108 * cx} y1={108 * cy} x2={124 * cx} y2={124 * cy} mau={i < 5 ? '#1FB798' : i < 9 ? '#F9B92C' : '#ED3450'} day={12} />;
+      return <Net key={i} x1={108 * cx} y1={108 * cy} x2={124 * cx} y2={124 * cy} mau={i < 5 ? '#1FB798' : i < 9 ? '#F9B92C' : MAU.doTuoi} day={12} />;
     })}
     <Nhom x={0} y={0} xoay={Math.PI * (1 + clamp(muc))}>
-      <Duong d="M-26 -9L102 0L-26 9Z" mau="#ED3450" />
+      <Duong d="M-14 -9L102 0L-14 9Z" mau={MAU.doTuoi} />
     </Nhom>
     <Oval x={0} y={0} rx={17} ry={17} mau={MAU.muc} />
     <Oval x={0} y={0} rx={8} ry={8} mau={MAU.vang} />
-    <Chu chu={giaTri} x={0} y={52} co={56} net={900} mau={MAU.muc} can="middle" rongToiDa={200} giua />
-    <Chu chu={nhan} x={0} y={105} co={22} mau={MAU.muc} can="middle" rongToiDa={156} giua />
+    <Chu chu={nhan1} x={0} y={36} co={27} mau={MAU.muc} can="middle" rongToiDa={236} giua />
+    <Chu chu={giaTri} x={0} y={74} co={50} net={900} mau={MAU.do} can="middle" rongToiDa={200} giua />
+    <Chu chu={nhan2} x={0} y={110} co={23} mau={MAU.muc} can="middle" rongToiDa={154} giua />
   </Nhom>
 );
 
@@ -218,16 +217,16 @@ export const BieuDo: React.FC<DoProps & {muc?: number; chu?: string; nhan?: stri
         <Duong d={`${duong}L${NUA} 0H${-NUA}Z`} mau="#5B5F9E" />
         {/* Mặt núi khuất sáng. */}
         <Duong d={`M${diem.slice(72).join('L')}V0H${DINH_BIEU_DO.x - 60}L${DINH_BIEU_DO.x + 24} -190Z`} mau={BONG} />
-        <Duong d={duong} mau="#ED3450" day={18} />
+        <Duong d={duong} mau={MAU.doTuoi} day={18} />
       </g>
-      {m < 1 ? <Oval x={dauX} y={dauY} rx={19} ry={19} mau="#ED3450" /> : null}
-      <Net x1={-NUA - 10} y1={0} x2={-NUA - 10} y2={-430} mau="#343149" day={14} />
-      <Duong d={`M${-NUA - 34} -424L${-NUA - 10} -462L${-NUA + 14} -424Z`} mau="#343149" />
-      <Net x1={-NUA - 10} y1={0} x2={NUA + 10} y2={0} mau="#343149" day={14} />
-      <Chu chu={nhan} x={-NUA + 28} y={-426} co={40} net={900} mau="#343149" rongToiDa={400} giua />
+      {m < 1 ? <Oval x={dauX} y={dauY} rx={19} ry={19} mau={MAU.doTuoi} /> : null}
+      <Net x1={-NUA - 10} y1={0} x2={-NUA - 10} y2={-430} mau={MAU.thanToi} day={14} />
+      <Duong d={`M${-NUA - 34} -424L${-NUA - 10} -462L${-NUA + 14} -424Z`} mau={MAU.thanToi} />
+      <Net x1={-NUA - 10} y1={0} x2={NUA + 10} y2={0} mau={MAU.thanToi} day={14} />
+      <Chu chu={nhan} x={-NUA + 28} y={-426} co={40} net={900} mau={MAU.thanToi} rongToiDa={400} giua />
       {co && moc > 0 ? (
         <Nhom x={DINH_BIEU_DO.x} y={DINH_BIEU_DO.y} s={moc}>
-          <Net x1={0} y1={0} x2={0} y2={-116} mau="#343149" day={11} />
+          <Net x1={0} y1={0} x2={0} y2={-116} mau={MAU.thanToi} day={11} />
           <Duong d="M0 -120H214L194 -88L214 -56H0Z" mau={MAU.vang} />
           <Chu chu={chu} x={98} y={-88} co={32} net={900} mau={MAU.muc} can="middle" rongToiDa={172} giua />
         </Nhom>
@@ -252,8 +251,8 @@ export const ThanhTienDo: React.FC<DoProps & {so?: number}> = ({x, y, s, xoay, s
         return (
           <Fragment key={i}>
             <Hop x={-418 + i * 76.6} y={2} w={70} h={64} mau="#E6E5DE" r={10} />
-            {day > 0 ? <Hop x={-418 + i * 76.6} y={2} w={70 * day} h={64} mau="#ED3450" r={10} /> : null}
-            {day > 0.5 ? <Hop x={-410 + i * 76.6} y={10} w={Math.max(0, 70 * day - 16)} h={9} mau="#FFFFFF60" r={4} /> : null}
+            {day > 0 ? <Hop x={-418 + i * 76.6} y={2} w={70 * day} h={64} mau={MAU.doTuoi} r={10} /> : null}
+            {day > 0.5 ? <Hop x={-410 + i * 76.6} y={10} w={Math.max(0, 70 * day - 16)} h={9} mau="#F7788A" r={4} /> : null}
           </Fragment>
         );
       })}

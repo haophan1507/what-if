@@ -10,6 +10,12 @@ export const MAU = {
   muc: '#0D0C2B',
   trang: '#FFFFFF',
   vang: '#FFCE44',
+  // Màu dùng chung của đạo cụ.
+  doTuoi: '#ED3450',
+  thanToi: '#343149',
+  go: '#A8714E',
+  nauToi: '#4A2A1E',
+  thep: '#515267',
 };
 
 // Lớp bóng và lớp sáng mờ 14%, đặt chồng lên màu nền thay cho nét viền.
