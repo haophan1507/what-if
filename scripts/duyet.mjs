@@ -19,6 +19,8 @@ const gia = fs.existsSync(tepGia) ? JSON.parse(fs.readFileSync(tepGia, 'utf8')) 
 const tien = gia?.creditMoiKyTu ? `khoảng ${Math.round(soKyTu * gia.creditMoiKyTu)} credit GenMax (${soKyTu} ký tự, giọng ${gia.voiceId ?? 'chưa chọn'})` : `chưa có đơn giá (${soKyTu} ký tự); xem channel/giong.json`;
 const soat = spawnSync('node', [path.join(ROOT, 'scripts/soat-kich-ban.mjs'), ma], {encoding: 'utf8'});
 const o = (s) => s.replaceAll('|', '\\|');
+const TEN_GIO = {ngay: 'ngày', dem: 'đêm', 'hoang-hon': 'hoàng hôn'};
+const gioVaBoCuc = (d) => [d.gio && (TEN_GIO[d.gio] ?? d.gio), d.boCuc && 'bố cục rộng'].filter(Boolean).join(', ');
 
 const ra = [
   `# Duyệt kịch bản: ${ep.ten} (${ma})`,
@@ -50,7 +52,7 @@ for (const [n, cs] of Object.entries(cau)) {
     const loi = [];
     for (let k = Math.max(d.cau[0], daIn + 1); k <= d.cau[1]; k++) if (cs[k - 1]) loi.push(cs[k - 1]);
     daIn = Math.max(daIn, d.cau[1]);
-    const hinh = [d.dienTa, d.boiCanh ? `ở ${d.boiCanh}${d.gio ? ` (${d.gio === 'dem' ? 'đêm' : 'ngày'})` : ''}` : '', d.do.length ? `đồ: ${d.do.join(', ')}` : '', d.chu ? `chữ: ${d.chu}` : ''].filter(Boolean).join(' · ');
+    const hinh = [d.dienTa, d.boiCanh ? `ở ${d.boiCanh}${gioVaBoCuc(d) ? ` (${gioVaBoCuc(d)})` : ''}` : '', d.do.length ? `đồ: ${d.do.join(', ')}` : '', d.chu ? `chữ: ${d.chu}` : ''].filter(Boolean).join(' · ');
     ra.push(`| ${d.cau[0] === d.cau[1] ? d.cau[0] : `${d.cau[0]}–${d.cau[1]}`} | ${o(loi.join(' ')) || '(tiếp câu trên)'} | ${o(hinh)} |`);
     if (ch.dong[ch.dong.indexOf(d) + 1]?.canh !== canh) ra.push('');
   }

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {docBangCanh, soatBangCanh, tachDoan} from '../lib/bang-canh.mjs';
 
-const DM = {vai: ['ban', 'hoc-sinh-1'], boiCanh: [{ten: 'pho'}, {ten: 'phong-ngu'}], do: [{ten: 'to-lich'}, {ten: 'goi'}]};
+const DM = {vai: ['ban', 'hoc-sinh-1'], boiCanh: [{ten: 'pho', gio: ['ngay', 'dem'], boCuc: ['thuong']}, {ten: 'phong-ngu', gio: ['ngay', 'dem'], boCuc: ['thuong']}], do: [{ten: 'to-lich'}, {ten: 'goi'}]};
 const DAU = '| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |\n|---|---|---|---|---|---|---|\n';
 const bang = (...dong) => `# Bảng cảnh\n\n## Chương 1\n\n### Cảnh 1: Phố đêm\n\n${DAU}${dong.join('\n')}\n`;
 const D1 = '| 1 | dungNoi | pho dem | hoc-sinh-1 | - | 03:00 | Cậu học sinh vẫy biển báo |';
@@ -15,7 +15,7 @@ const soat = (text, soCau = {1: 3}) => soatBangCanh(docBangCanh(text), DM, soCau
 test('bảng cảnh: đọc từng dòng thành cảnh, câu, khung, bối cảnh, vai, đạo cụ', () => {
   const [c] = docBangCanh(bang(D1, D2));
   assert.equal(c.chuong, 1);
-  assert.deepEqual(c.dong[0], {canh: 1, tenCanh: 'Phố đêm', cau: [1, 1], khung: 'dungNoi', boiCanh: 'pho', gio: 'dem', vai: ['hoc-sinh-1'], do: [],
+  assert.deepEqual(c.dong[0], {canh: 1, tenCanh: 'Phố đêm', cau: [1, 1], khung: 'dungNoi', boiCanh: 'pho', gio: 'dem', boCuc: null, thua: [], vai: ['hoc-sinh-1'], do: [],
     chu: '03:00', dienTa: 'Cậu học sinh vẫy biển báo', soDong: 9});
   assert.deepEqual(c.dong[1].cau, [2, 3]);
   assert.deepEqual([c.dong[1].boiCanh, c.dong[1].do], [null, ['to-lich']]);
@@ -135,4 +135,55 @@ test('bảng cảnh: ô chữ ghi "-" là không có chữ, không phải chữ 
   const [c] = docBangCanh('## Chương 1\n\n### Cảnh 1: Thử\n\n| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |\n|---|---|---|---|---|---|---|\n'
     + '| 1 | dungNoi | pho dem | ban | - | - | Đứng |\n| 2 | dungNoi | pho dem | ban | - | 03:00 | Đứng |\n| 3 | dungNoi | pho dem | ban | - | – | Đứng |\n');
   assert.deepEqual(c.dong.map((d) => d.chu), ['', '03:00', '']);
+});
+
+// Danh mục giả có đủ giờ và bố cục, không dựa vào dữ liệu địa điểm thật (sẽ còn đổi).
+const DM_GIO = {vai: ['ban'], do: [], boiCanh: [
+  {ten: 'pho', gio: ['ngay', 'dem', 'hoang-hon'], boCuc: ['thuong', 'rong'], chan: [{y: 866, s: 1.2}]},
+  {ten: 'thang', gio: ['ngay', 'dem'], boCuc: ['thuong'], chan: [{y: 1010, s: 1.4}]},
+]};
+const motDong = (o) => docBangCanh(bang(`| 1 | dungNoi | ${o} | ban | - | | x |`));
+const loiCua = (o) => soatBangCanh(motDong(o), DM_GIO, {1: 1}).loi;
+
+test('bảng cảnh: giờ hoàng hôn và bố cục rộng đọc ra và không lỗi khi địa điểm có', () => {
+  const [{dong: [d]}] = motDong('pho hoang-hon rong');
+  assert.deepEqual([d.boiCanh, d.gio, d.boCuc, d.thua], ['pho', 'hoang-hon', 'rong', []]);
+  assert.deepEqual(loiCua('pho hoang-hon rong'), []);
+});
+
+test('bảng cảnh: giờ hoặc bố cục địa điểm không có thì lỗi nêu dòng, tên và giá trị được phép', () => {
+  const gio = loiCua('thang hoang-hon');
+  assert.equal(gio.length, 1);
+  assert.match(gio[0], /dòng \d+: "thang" không có giờ hoang-hon; có: ngay, dem/);
+  const boCuc = loiCua('thang dem rong');
+  assert.equal(boCuc.length, 1);
+  assert.match(boCuc[0], /dòng 9: "thang" không có bố cục rong; có: thuong/);
+  // đã có trong danh mục mà còn dấu + thì vẫn soát theo địa điểm
+  assert.match(loiCua('+thang hoang-hon')[0], /"thang" không có giờ hoang-hon/);
+});
+
+test('bảng cảnh: từ thừa trong ô Bối cảnh và giờ lạ là lỗi, không bị bỏ qua', () => {
+  const sai = loiCua('pho dem rongg');
+  assert.equal(sai.length, 1);
+  assert.match(sai[0], /dòng 9.*ô Bối cảnh.*"rongg"/);
+  const them = loiCua('pho dem rong them');
+  assert.equal(them.length, 1);
+  assert.match(them[0], /ô Bối cảnh.*"them"/);
+  const toi = loiCua('pho toi');
+  assert.equal(toi.length, 1);
+  assert.match(toi[0], /giờ "toi" phải là ngay, dem hoặc hoang-hon/);
+});
+
+test('bảng cảnh: bảng cũ chỉ ghi pho hoặc pho dem vẫn chạy, bố cục để trống', () => {
+  for (const [o, gio] of [['pho', null], ['pho dem', 'dem']]) {
+    const [{dong: [d]}] = motDong(o);
+    assert.deepEqual([d.gio, d.boCuc, d.thua], [gio, null, []]);
+    assert.deepEqual(loiCua(o), []);
+  }
+});
+
+test('bảng cảnh: bối cảnh xin vẽ mới chỉ soát giá trị giờ và từ thứ ba', () => {
+  assert.deepEqual(loiCua('+ham-tau hoang-hon rong'), []);
+  assert.match(loiCua('+ham-tau toi')[0], /giờ "toi"/);
+  assert.match(loiCua('+ham-tau dem hep')[0], /ô Bối cảnh.*"hep"/);
 });
