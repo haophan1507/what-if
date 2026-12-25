@@ -4,6 +4,7 @@ import {BangDoan} from './bang/BangDoan';
 import {BangMat} from './bang/BangMat';
 import {DangKyChu} from './bang/dang-ky-chu';
 import {DangKyCanh} from './hinh/canh/dang-ky-canh';
+import {HoatHinh, tinhHoatHinh, type HoatHinhProps} from './hoat-hinh/HoatHinh';
 import {SoMau} from './so-mau/SoMau';
 import {FPS, YOUTUBE} from './types';
 
@@ -13,6 +14,19 @@ const Trong = () => <AbsoluteFill style={{backgroundColor: '#97CED1'}} />;
 // Still của Remotion chỉ có khung 0, nên bảng duyệt là Composition 3 giây để xem được các khung khác.
 const BANG = {...YOUTUBE, fps: FPS, durationInFrames: 3 * FPS};
 
+// Ba câu thử để HoatHinh chạy được trên bản sạch (chưa có public/wi001/). Muốn dùng cau.json thì truyền props cau: [].
+const HOAT_HINH: HoatHinhProps = {
+  ma: 'wi001',
+  canh: [],
+  giong: 'wi001/tron.wav',
+  amThanh: false,
+  cau: [
+    {ch: 1, i: 0, text: 'Ba giờ sáng, một cậu học sinh.', start: 0, end: 2},
+    {ch: 1, i: 1, text: 'Bây giờ, thử đặt bạn vào chỗ đó.', start: 2.5, end: 5},
+    {ch: 1, i: 2, text: 'Bây giờ thì khác.', start: 5.5, end: 7},
+  ],
+};
+
 export const Root = () => (
   <>
     <Still id="Trong" component={Trong} {...YOUTUBE} />
@@ -21,6 +35,8 @@ export const Root = () => (
     <Composition id="BangMat" component={BangMat} {...BANG} />
     <DangKyChu />
     <DangKyCanh />
+    <Composition id="HoatHinh" component={HoatHinh} {...YOUTUBE} fps={FPS} durationInFrames={1}
+      defaultProps={HOAT_HINH} calculateMetadata={tinhHoatHinh} />
     <Composition id="SoMau" component={SoMau} {...YOUTUBE} fps={FPS} durationInFrames={8 * FPS} />
   </>
 );
