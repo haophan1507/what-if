@@ -51,7 +51,7 @@ export const Bang: React.FC<{x: number; y: number; s: number; t: number; childre
           <Nhom x={171} y={90} s={hien}>
             <Xu x={0} y={0} so={5} />
             <Chu chu="50 đô" x={0} y={132.4} co={74} mau="#137563" can="middle" />
-            {gachChan > 0 && <Net x1={-108} y1={166} x2={-108 + 216 * gachChan} y2={166 - 3 * gachChan} mau="#199781" day={8} />}
+            {gachChan > 0 && <Net x1={-108} y1={166} x2={-108 + 206 * gachChan} y2={166 - 3 * gachChan} mau="#199781" day={8} />}
           </Nhom>
         )}
       </Nhom>
