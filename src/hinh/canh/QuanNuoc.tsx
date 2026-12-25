@@ -4,9 +4,10 @@ import {Fragment} from 'react';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {DIA_DIEM} from './dia-diem.ts';
 
 // Chỗ đặt quầy trong cảnh.
-export const CHO_BAN_QUAN = {x: 960, y: 1016};
+export const CHO_BAN_QUAN = {x: DIA_DIEM['quan-nuoc'].mau.x, y: 1016};
 
 const OP = 700;   // mép trên phần ốp gỗ chân tường
 

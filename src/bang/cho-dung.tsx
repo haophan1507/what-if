@@ -1,5 +1,6 @@
-// Chỗ đứng của người ở từng bối cảnh, dùng chung cho BangCanh và XemCanh.
+// Chỗ đứng của người ở từng bối cảnh, dùng chung cho BangCanh và XemCanh. Số liệu lấy từ dia-diem.ts, ở đây chỉ khai mảnh che.
 import type {ReactNode} from 'react';
+import {DIA_DIEM, type DiaDiem} from '../hinh/canh/dia-diem.ts';
 import type {TenCanh} from '../hinh/canh/ds-canh';
 import {CHO_SOFA, Sofa} from '../hinh/canh/PhongKhach';
 import {BanQuan, CHO_BAN_QUAN} from '../hinh/canh/QuanNuoc';
@@ -13,15 +14,21 @@ export type Gio = 'ngay' | 'dem';
 // Chân và cỡ người của từng nơi; sau: mảnh che vẽ trước người, truoc: vẽ sau người.
 export type Cho = {nguoi: Pick<NguoiProps, 'x' | 'y' | 's' | 'ao'>; sau?: (gio: Gio) => ReactNode; truoc?: (gio: Gio) => ReactNode};
 
+// Có mảnh che thì người đứng ở chỗ sau đồ (mục cuối của chan), không thì ở chỗ mặc định (mục đầu).
+const cho = (ten: TenCanh, manh: Pick<Cho, 'sau' | 'truoc'> = {}): Cho => {
+  const {chan, mau}: DiaDiem = DIA_DIEM[ten];
+  const {y, s} = chan[manh.sau || manh.truoc ? chan.length - 1 : 0]!;
+  return {nguoi: {x: mau.x, y, s, ao: mau.ao}, ...manh};
+};
+
 export const CHO: Record<TenCanh, Cho> = {
-  'tron': {nguoi: {x: 960, y: 1010, s: 1.4}},
-  'phong-ngu': {nguoi: {x: GIUONG.x, y: 1000, s: 1.4, ao: 'doNgu'},
-    sau: (gio) => <GiuongSau {...GIUONG} gio={gio} />, truoc: (gio) => <Chan {...GIUONG} gio={gio} />},
-  'phong-khach': {nguoi: {x: CHO_SOFA.x, y: 1000, s: 1.4}, truoc: (gio) => <Sofa {...CHO_SOFA} gio={gio} />},
-  'van-phong': {nguoi: {x: 960, y: 1000, s: 1.4}, truoc: (gio) => <BanLam x={960} y={1016} gio={gio} />},
-  'lop-hoc': {nguoi: {x: 1050, y: 1010, s: 1.4}},
-  'phong-kham': {nguoi: {x: CHO_QUAY.x, y: 1000, s: 1.4}, truoc: (gio) => <Quay {...CHO_QUAY} gio={gio} />},
-  'pho': {nguoi: {x: 760, y: 866, s: 1.2}},
-  'cong-vien': {nguoi: {x: 960, y: 1010, s: 1.4}},
-  'quan-nuoc': {nguoi: {x: CHO_BAN_QUAN.x, y: 1000, s: 1.4}, truoc: (gio) => <BanQuan {...CHO_BAN_QUAN} gio={gio} />},
+  'tron': cho('tron'),
+  'phong-ngu': cho('phong-ngu', {sau: (gio) => <GiuongSau {...GIUONG} gio={gio} />, truoc: (gio) => <Chan {...GIUONG} gio={gio} />}),
+  'phong-khach': cho('phong-khach', {truoc: (gio) => <Sofa {...CHO_SOFA} gio={gio} />}),
+  'van-phong': cho('van-phong', {truoc: (gio) => <BanLam x={DIA_DIEM['van-phong'].mau.x} y={1016} gio={gio} />}),
+  'lop-hoc': cho('lop-hoc'),
+  'phong-kham': cho('phong-kham', {truoc: (gio) => <Quay {...CHO_QUAY} gio={gio} />}),
+  'pho': cho('pho'),
+  'cong-vien': cho('cong-vien'),
+  'quan-nuoc': cho('quan-nuoc', {truoc: (gio) => <BanQuan {...CHO_BAN_QUAN} gio={gio} />}),
 };

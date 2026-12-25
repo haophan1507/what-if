@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
+import {mauChuCua} from '../../src/hinh/canh/dia-diem.ts';
 import {docDanhMuc, docDo, tenHopLe, veDanhMuc} from '../lib/danh-muc.mjs';
 import {ROOT} from '../lib/paths.mjs';
 import {tiengCoSan} from '../lib/tieng.mjs';
@@ -15,7 +16,16 @@ test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
   assert.ok(dm.vai.includes('hoc-sinh-1') && !dm.vai.includes('randy'));
   assert.deepEqual(dm.boiCanh.map((b) => [b.ten, b.goi]), [['tron', 'chung'], ['phong-ngu', 'nha'], ['phong-khach', 'nha'], ['van-phong', 'van-phong'],
     ['lop-hoc', 'truong-hoc'], ['phong-kham', 'phong-kham'], ['pho', 'pho'], ['cong-vien', 'cong-vien'], ['quan-nuoc', 'quan-nuoc']]);
-  assert.match(dm.boiCanh.find((b) => b.ten === 'pho').chan, /866/);
+  const canh = (ten) => dm.boiCanh.find((b) => b.ten === ten);
+  assert.deepEqual(canh('pho').chan, [{y: 866, s: 1.2, ta: 'vỉa hè'}, {y: 1010, s: 1.4, ta: 'lòng đường'}]);
+  assert.deepEqual(canh('lop-hoc').chu.thuong, {x: [620, 1480], y: [60, 640], ta: 'tường giữa'});
+  for (const b of dm.boiCanh) {
+    assert.ok(b.gio.length && b.boCuc.length, `${b.ten}: thiếu gio hoặc boCuc`);
+    if (b.ten !== 'tron') for (const bc of b.boCuc) assert.ok(b.chu[bc], `${b.ten}: thiếu vùng chữ cho bố cục ${bc}`);
+  }
+  assert.equal(canh('phong-ngu').chanTa, '1010; sau giường 1000');
+  assert.equal(canh('pho').chanTa, 'vỉa hè 866 với cỡ 1,2; lòng đường 1010 với cỡ 1,4');
+  assert.equal(canh('tron').chanTa, 'tùy cảnh');
   assert.ok(dm.do.length >= 34);
   const kim = dm.do.find((d) => d.ten === 'kim-do');
   assert.equal(kim.thanhPhan, 'KimDo');
@@ -86,7 +96,14 @@ test('danh mục hai lớp: nhóm chung, gói địa điểm có thời đại, 
   assert.ok(md.indexOf('### nha') < md.indexOf('`goi`'), 'đạo cụ của gói nằm dưới tiêu đề gói');
 });
 
-test('danh mục: tệp đạo cụ có tên không phải nhóm hay gói nào thì báo lỗi nêu tên tệp; bối cảnh thiếu gói cũng vậy', async () => {
+test('màu chữ của địa điểm lấy từ dữ liệu; tên lạ thì ném lỗi nêu tên', () => {
+  assert.equal(mauChuCua('pho', 'ngay'), 'muc');
+  assert.equal(mauChuCua('pho', 'hoang-hon'), 'muc');
+  assert.equal(mauChuCua('pho', 'dem'), 'trang');
+  assert.throws(() => mauChuCua('khong-co', 'ngay'), /khong-co/);
+});
+
+test('danh mục: tệp đạo cụ có tên không phải nhóm hay gói nào thì báo lỗi nêu tên tệp; địa điểm khai gói lạ cũng vậy', async () => {
   const os = await import('node:os');
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'danh-muc-'));
   try {
@@ -94,9 +111,14 @@ test('danh mục: tệp đạo cụ có tên không phải nhóm hay gói nào t
     fs.renameSync(path.join(tam, 'src/hinh/do/do-pho.tsx'), path.join(tam, 'src/hinh/do/do-linh-tinh.tsx'));
     assert.throws(() => docDanhMuc(tam), /do-linh-tinh\.tsx/);
     fs.renameSync(path.join(tam, 'src/hinh/do/do-linh-tinh.tsx'), path.join(tam, 'src/hinh/do/do-pho.tsx'));
-    const ds = path.join(tam, 'src/hinh/canh/ds-canh.tsx');
-    fs.writeFileSync(ds, fs.readFileSync(ds, 'utf8').replace('// Gói: pho. Chân', '// Chân'));
-    assert.throws(() => docDanhMuc(tam), /"pho".*Gói/);
+    // Bản chép riêng cho dia-diem.ts: require đã nhớ tệp đọc ở thư mục trên.
+    const tam2 = path.join(tam, 'goi-la');
+    fs.cpSync(path.join(ROOT, 'src'), path.join(tam2, 'src'), {recursive: true});
+    const dd = path.join(tam2, 'src/hinh/canh/dia-diem.ts');
+    const cu = fs.readFileSync(dd, 'utf8'), moi = cu.replace("goi: 'pho'", "goi: 'khong-co'");
+    assert.notEqual(moi, cu);
+    fs.writeFileSync(dd, moi);
+    assert.throws(() => docDanhMuc(tam2), /pho.*khong-co/);
   } finally { fs.rmSync(tam, {recursive: true, force: true}); }
 });
 
@@ -104,7 +126,7 @@ test('gói truong-hoc: lớp học có ngày và đêm, có bảng đen và bàn
   const nhom = (ten) => dm.do.find((d) => d.ten === ten)?.nhom;
   assert.deepEqual(['bang-den', 'ban-hoc'].map(nhom), ['truong-hoc', 'truong-hoc']);
   assert.deepEqual(dm.do.find((d) => d.ten === 'bang-den').thamSo, ['chu']);
-  assert.match(dm.boiCanh.find((b) => b.ten === 'lop-hoc').chan, /^Chân: 1010\. Chữ: /);
+  assert.match(veDanhMuc(dm), /^- Bối cảnh `lop-hoc`\. Chân: 1010\. Chữ: /m);
   const doc = (tep) => fs.readFileSync(path.join(ROOT, tep), 'utf8');
   assert.doesNotMatch(doc('src/hinh/canh/ds-canh.tsx'), /Chỉ ban ngày|chỉ có ban ngày/);
   assert.doesNotMatch(doc('src/hoat-hinh/khuon.tsx'), /lop-hoc/);
@@ -115,7 +137,7 @@ test('gói truong-hoc: lớp học có ngày và đêm, có bảng đen và bàn
 test('gói nha, cong-vien, quan-nuoc: mỗi gói có bối cảnh riêng, mảnh che và đạo cụ đúng gói', () => {
   const goi = (ten) => dm.boiCanh.find((b) => b.ten === ten)?.goi;
   assert.deepEqual(['phong-khach', 'cong-vien', 'quan-nuoc'].map(goi), ['nha', 'cong-vien', 'quan-nuoc']);
-  for (const ten of ['phong-khach', 'cong-vien', 'quan-nuoc']) assert.match(dm.boiCanh.find((b) => b.ten === ten).chan, /^Chân: .*Chữ: /, ten);
+  for (const ten of ['phong-khach', 'cong-vien', 'quan-nuoc']) assert.match(veDanhMuc(dm), new RegExp(`^- Bối cảnh \`${ten}\`\\. Chân: .*Chữ: `, 'm'), ten);
   const manh = (ten) => dm.manh.find((m) => m.ten === ten);
   assert.deepEqual([manh('Sofa').goi, manh('Sofa').truocSau], ['nha', 'truoc']);
   assert.deepEqual([manh('BanQuan').goi, manh('BanQuan').truocSau], ['quan-nuoc', 'truoc']);

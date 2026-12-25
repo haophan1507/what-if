@@ -1,5 +1,6 @@
 // Đọc danh mục hình thẳng từ mã, để hướng dẫn cho người viết kịch bản và viết cảnh không bao giờ cũ.
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 
 const doc = (goc, tep) => fs.readFileSync(path.join(goc, tep), 'utf8');
@@ -11,6 +12,18 @@ const chuThichTren = (dong, i) => {
   return kq;
 };
 const tenThamSo = (kieu) => [...kieu.matchAll(/(\w+)\??:/g)].map((m) => m[1]).filter((t) => t !== 'children');
+
+// Chuỗi chỗ đặt chân của một địa điểm, ví dụ "1010; sau quầy 1000". Chỉ nêu cỡ người khi các chỗ khác cỡ nhau.
+const chanTa = (ten, chan) => {
+  if (ten === 'tron') return 'tùy cảnh';
+  const khacCo = new Set(chan.map((c) => c.s)).size > 1;
+  return chan.map((c) => `${c.ta ? `${c.ta} ` : ''}${c.y}${khacCo ? ` với cỡ ${String(c.s).replace('.', ',')}` : ''}`).join('; ');
+};
+const moTaCanh = ({ten, chanTa, chu: {thuong: v}, ghiChu}) => [
+  `- Bối cảnh \`${ten}\`. Chân: ${chanTa}.`,
+  v && `Chữ: ${v.ta}, x ${v.x.join('–')}, y ${v.y.join('–')}.`,
+  ghiChu,
+].filter(Boolean).join(' ');
 
 /** Đạo cụ: tên trong bảng DS, thành phần, tham số riêng và chú thích về gốc tọa độ. cacTep: {đường dẫn: nội dung}. */
 export const docDo = (dsText, cacTep) =>
@@ -42,16 +55,18 @@ export const docDanhMuc = (goc, tieng = []) => {
     .map((t) => [`${thuMucDo}/${t}`, doc(goc, `${thuMucDo}/${t}`)]));
   const tepCanh = Object.fromEntries(fs.readdirSync(path.join(goc, thuMucCanh)).filter((x) => x.endsWith('.tsx')).sort()
     .map((t) => [`${thuMucCanh}/${t}`, doc(goc, `${thuMucCanh}/${t}`)]));
-  const goiCuaTep = {};
-  const boiCanh = khoiDS(tepCanh[`${thuMucCanh}/ds-canh.tsx`]).map((d) => d.match(/^\s*'([a-z0-9-]+)':\s*(.*?),?\s*(?:\/\/\s*(.*))?$/)).filter(Boolean).map(([, ten, ve, ghi]) => {
-    const m = ghi?.match(/^Gói: ([a-z0-9-]+)\. (Chân: .*)$/);
-    if (!m) throw new Error(`Bối cảnh "${ten}" trong ${thuMucCanh}/ds-canh.tsx thiếu chú thích "// Gói: <gói>. Chân: …" cuối dòng`);
-    if (m[1] !== 'chung' && !tenGoi.includes(m[1])) throw new Error(`Bối cảnh "${ten}": gói "${m[1]}" không có trong src/hinh/goi.ts`);
-    const thanhPhan = ve.match(/([A-Z]\w+)/)?.[1];
-    const tep = Object.keys(tepCanh).find((t) => new RegExp(`^export const ${thanhPhan}\\b`, 'm').test(tepCanh[t]));
-    if (tep) goiCuaTep[tep] = m[1];
-    return {ten, goi: m[1], chan: m[2]};
+  // require được tệp .ts thuần; đọc theo `goc` để test chạy trên bản chép của src.
+  const {DIA_DIEM} = createRequire(import.meta.url)(path.resolve(goc, thuMucCanh, 'dia-diem.ts'));
+  const boiCanh = Object.entries(DIA_DIEM).map(([ten, {goi, gio, boCuc, chan, chu, mauChu, ghiChu}]) => {
+    if (goi !== 'chung' && !tenGoi.includes(goi)) throw new Error(`Địa điểm "${ten}": gói "${goi}" không có trong src/hinh/goi.ts`);
+    return {ten, goi, gio, boCuc, chan, chanTa: chanTa(ten, chan), chu, mauChu, ghiChu};
   });
+  // Mảnh che thuộc gói của địa điểm vẽ trong cùng tệp; bảng DS cho biết địa điểm nào vẽ bằng thành phần nào.
+  const goiCuaTep = {};
+  for (const [, ten, thanhPhan] of khoiDS(tepCanh[`${thuMucCanh}/ds-canh.tsx`]).map((d) => d.match(/^\s*'([a-z0-9-]+)':\s*(\w+)/)).filter(Boolean)) {
+    const tep = Object.keys(tepCanh).find((t) => new RegExp(`^export const ${thanhPhan}\\b`, 'm').test(tepCanh[t]));
+    if (tep) goiCuaTep[tep] = DIA_DIEM[ten]?.goi;
+  }
   const manh = [];
   for (const [tep, text] of Object.entries(tepCanh)) {
     const dong = text.split('\n');
@@ -113,7 +128,7 @@ export const veDanhMuc = (dm) => [
   '',
   '## Dùng chung',
   '',
-  ...dm.boiCanh.filter((b) => b.goi === 'chung').map((b) => `- Bối cảnh \`${b.ten}\`. ${b.chan}`),
+  ...dm.boiCanh.filter((b) => b.goi === 'chung').map(moTaCanh),
   `- Tiếng: ${ma(dm.tieng.filter((t) => !t.goi).map((t) => t.ten)) || 'chưa có'}. Trong lời kể viết \`[tên]\` hoặc \`[tên giây]\`.`,
   '',
   ...dm.nhomChung.flatMap((n) => [`### ${n}`, '', ...(bangDo(dm.do.filter((d) => d.nhom === n)).length ? bangDo(dm.do.filter((d) => d.nhom === n)) : ['Chưa có đạo cụ.', ''])]),
@@ -125,7 +140,7 @@ export const veDanhMuc = (dm) => [
     return [
       `### ${g.ten} (${g.thoiDai})`,
       '',
-      ...(canh.length ? canh.map((b) => `- Bối cảnh \`${b.ten}\`. ${b.chan}`) : ['- Bối cảnh: chưa có.']),
+      ...(canh.length ? canh.map(moTaCanh) : ['- Bối cảnh: chưa có.']),
       ...manh.map((m) => `- Mảnh che \`${m.ten}\` (${m.truocSau === 'sau' ? 'sau lưng người' : 'đè lên người'}, \`${m.tep}\`). ${m.cach}`),
       `- Tiếng nền: ${ma(tieng) || 'chưa có'}.`,
       ...(dm.do.some((d) => d.nhom === g.ten) ? [] : ['- Đạo cụ: chưa có.']),

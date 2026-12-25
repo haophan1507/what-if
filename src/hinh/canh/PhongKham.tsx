@@ -5,9 +5,10 @@ import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {DIA_DIEM} from './dia-diem.ts';
 
 // Chỗ đặt quầy trong cảnh.
-export const CHO_QUAY = {x: 1330, y: 1016};
+export const CHO_QUAY = {x: DIA_DIEM['phong-kham'].mau.x, y: 1016};
 
 const NGOC_DAM = '#1F9E8E';
 

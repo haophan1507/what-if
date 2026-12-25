@@ -3,9 +3,10 @@
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {DIA_DIEM} from './dia-diem.ts';
 
 // Chỗ đặt sofa trong cảnh.
-export const CHO_SOFA = {x: 900, y: 1016};
+export const CHO_SOFA = {x: DIA_DIEM['phong-khach'].mau.x, y: 1016};
 
 const BANG = {
   ngay: {tuong: '#F1C8A6', chanTuong: MAU.trang, san: '#B9825A', vanSan: '#AB764F', tham: '#E9DDC4', vienTham: MAU.ngoc,

@@ -1,0 +1,84 @@
+// Số liệu của từng địa điểm: gói, giờ, bố cục, chỗ đặt chân, vùng chữ. Mã vẽ, lệnh danh mục và bảng duyệt cùng đọc tệp này.
+// Thêm một nơi: khai một mục ở đây và một dòng trong DS của ds-canh.tsx.
+// Tệp thuần (Node đọc thẳng): không JSX, không nhập tệp .tsx.
+// Bậc thềm (BacThem.tsx) chuyển nguyên từ mẫu, chỉ xem nội bộ ở bảng duyệt, không khai ở đây.
+import type {TenGoi} from '../goi.ts';
+import type {KieuAo} from '../nguoi/vai.ts';
+import type {BoCuc, Gio} from './gio.ts';
+
+export type VungChu = {x: [number, number]; y: [number, number]; ta: string};   // ta: "tường trái", "trời giữa"…
+export type ChoDung = {y: number; s: number; ta?: string};                        // ta: "vỉa hè", "sau quầy"…
+export type DiaDiem = {
+  goi: TenGoi | 'chung';
+  gio: readonly Gio[];                       // các giờ có; nơi kín chỉ ['ngay', 'dem']
+  boCuc: readonly BoCuc[];
+  chan: readonly ChoDung[];                  // phần tử đầu là mặc định; sau đó là chỗ sau mảnh che hay chỗ khác
+  chu: Partial<Record<BoCuc, VungChu>>;      // phải có cho mọi bố cục đã khai (trừ 'tron': cả khung trống)
+  mauChu?: Partial<Record<Gio, 'muc' | 'trang'>>;   // bỏ trống: ngay và hoang-hon là 'muc', dem là 'trang'
+  mau: {x: number; ao?: KieuAo};             // chỗ người đứng ở bảng duyệt
+  ghiChu?: string;
+};
+
+export const DIA_DIEM = {
+  'tron': {
+    goi: 'chung', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}], chu: {}, mau: {x: 960},
+    ghiChu: 'Nền một màu, khai thêm mau.',
+  },
+  'phong-ngu': {
+    goi: 'nha', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau giường'}],
+    chu: {thuong: {x: [0, 650], y: [0, 700], ta: 'tường trái'}},
+    mau: {x: 1080, ao: 'doNgu'},
+  },
+  'phong-khach': {
+    goi: 'nha', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau sofa'}],
+    chu: {thuong: {x: [560, 1220], y: [60, 560], ta: 'tường giữa'}},
+    mau: {x: 900},
+  },
+  'van-phong': {
+    goi: 'van-phong', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau bàn'}],
+    chu: {thuong: {x: [0, 1080], y: [0, 530], ta: 'tường trái'}},
+    mau: {x: 960},
+  },
+  'lop-hoc': {
+    goi: 'truong-hoc', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}],
+    chu: {thuong: {x: [620, 1480], y: [60, 640], ta: 'tường giữa'}},
+    mau: {x: 1050},
+    ghiChu: 'Vùng chữ cũng là chỗ treo bang-den.',
+  },
+  'phong-kham': {
+    goi: 'phong-kham', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau quầy'}],
+    chu: {thuong: {x: [0, 800], y: [0, 340], ta: 'tường trái'}},
+    mau: {x: 1330},
+  },
+  'pho': {
+    goi: 'pho', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 866, s: 1.2, ta: 'vỉa hè'}, {y: 1010, s: 1.4, ta: 'lòng đường'}],
+    chu: {thuong: {x: [480, 1080], y: [0, 480], ta: 'trời giữa'}},
+    mau: {x: 760},
+  },
+  'cong-vien': {
+    goi: 'cong-vien', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4, ta: 'lối đi'}],
+    chu: {thuong: {x: [420, 1420], y: [40, 440], ta: 'trời giữa'}},
+    mau: {x: 960},
+  },
+  'quan-nuoc': {
+    goi: 'quan-nuoc', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau quầy'}],
+    chu: {thuong: {x: [620, 1260], y: [190, 640], ta: 'tường giữa'}},
+    mau: {x: 960},
+  },
+} as const satisfies Record<string, DiaDiem>;
+
+/** Màu chữ đọc được trên nền của một địa điểm ở giờ đó. */
+export const mauChuCua = (ten: string, gio: Gio): 'muc' | 'trang' => {
+  const noi = (DIA_DIEM as Record<string, DiaDiem>)[ten];
+  if (!noi) throw new Error(`Không có địa điểm "${ten}" trong src/hinh/canh/dia-diem.ts`);
+  return noi.mauChu?.[gio] ?? (gio === 'dem' ? 'trang' : 'muc');
+};

@@ -71,7 +71,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 
 ### nha (hien-dai)
 
-- Bối cảnh `phong-ngu`. Chân: 1010; sau giường 1000. Chữ: tường trái, x 0–650.
+- Bối cảnh `phong-ngu`. Chân: 1010; sau giường 1000. Chữ: tường trái, x 0–650, y 0–700.
 - Bối cảnh `phong-khach`. Chân: 1010; sau sofa 1000. Chữ: tường giữa, x 560–1220, y 60–560.
 - Mảnh che `GiuongSau` (sau lưng người, `src/hinh/canh/PhongNgu.tsx`). sauNguoi: <GiuongSau {...GIUONG} gio=… />. Đầu giường và gối, luôn đi cùng Chan.
 - Mảnh che `Sofa` (đè lên người, `src/hinh/canh/PhongKhach.tsx`). che: <Sofa {...CHO_SOFA} gio=… />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
@@ -101,7 +101,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 
 ### truong-hoc (hien-dai)
 
-- Bối cảnh `lop-hoc`. Chân: 1010. Chữ: tường giữa, x 620–1480, y 60–640; cũng là chỗ treo bang-den.
+- Bối cảnh `lop-hoc`. Chân: 1010. Chữ: tường giữa, x 620–1480, y 60–640. Vùng chữ cũng là chỗ treo bang-den.
 - Tiếng nền: chưa có.
 
 | Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |

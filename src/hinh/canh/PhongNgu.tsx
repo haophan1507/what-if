@@ -4,10 +4,11 @@
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, DAY, DINH, type CanhProps} from './dai';
+import {DIA_DIEM} from './dia-diem.ts';
 import {TRANG_TRON} from './Pho';
 
 // Chỗ đặt giường trong cảnh.
-export const GIUONG = {x: 1080, y: 1016};
+export const GIUONG = {x: DIA_DIEM['phong-ngu'].mau.x, y: 1016};
 
 const BANG = {
   ngay: {tuong: MAU.troi, op: '#84BFC4', nep: '#B9DFE0', chanTuong: '#6CA6AD', san: '#DDBB92',
