@@ -1,0 +1,128 @@
+# Viết cảnh
+
+Đọc tệp này và `references/danh-muc.md` là đủ để điền cảnh. Không cần mở mã bộ máy (`src/hoat-hinh/`) hay các tập cũ.
+
+## 1. Một cảnh trông thế nào
+
+```tsx
+import {BienBao} from '../../hinh/do/do-pho';
+import {ToLich} from '../../hinh/do/do-so-lieu';
+import {MAU} from '../../hinh/mau';
+import {canMat, canVat, conSo, dungNoi} from '../../hoat-hinh/khuon';
+import {CanhNhip, type DanCanh, type Nhip} from '../../hoat-hinh/nhip';
+import {DEM, MiCua} from '../../hoat-hinh/phu';
+
+// @@canh 1
+const DAN1: DanCanh = {nen: 'pho', gio: 'dem', y: 866, s: 1.2, nguoi: {randy: {vai: 'randy', x: 520, nhin: 1}}};
+const NHIP1: Nhip[] = [
+  dungNoi({neo: 'Ba giờ sáng', ten: 'chào biển báo', phong: [1, 1.06], tam: [960, 540],
+    nguoi: {randy: {tayP: 'gio', cuoi: true}},
+    them: [
+      {loai: 'chu', chu: '03:00', tu: 0.15, x: 740, y: 160, co: 100},
+      {loai: 'vat', lop: 'sau', C: <BienBao x={1130} y={870} s={1.2} />},
+    ]}),
+  canMat({neo: 'Cậu chẳng bị ai', ten: 'mắt thâm quầng', ai: 'randy',
+    them: [{loai: 'vat', C: (n) => MiCua(n, 'randy', n.gt([[0, 0.3], [1.2, 0.75]]))}]}),
+  canVat({neo: 'Và cậu sẽ còn thức', ten: 'lịch lật', nen: DEM,
+    vat: (n) => <ToLich x={960} y={550} s={2.5} t={n.tCanh} ngay={n.gt([[0.25, 4], [2.6, 11]])} />}),
+  conSo({neo: 'Và cậu sẽ còn thức', lech: 2.75, ten: '264 giờ', so: '264 GIỜ', nhan: '= 11 NGÀY LIỀN'}),
+];
+export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
+```
+
+- Thành phần cảnh phải trả về đúng một `<CanhNhip/>`, không bọc gì thêm.
+- Giữ dấu `// @@canh N` trước mỗi cảnh và để `neo: '…', ten: '…'` đứng đầu mỗi lời gọi khuôn: các lệnh đọc theo lối này.
+- Khai cảnh trong `src/tap/<mã>/index.ts`: `{id, ten, neo, C}`; `neo` của cảnh trùng câu với neo của nhịp đầu.
+- Lệnh `npm run khung-canh` sinh sẵn tất cả những thứ trên; việc của bạn là thay các nhịp mang dấu `CHUA_DIEN`.
+
+## 2. Dàn cảnh (`DanCanh`)
+
+| Mục | Ý nghĩa |
+|---|---|
+| `nen`, `gio` | tên bối cảnh trong danh mục; `'ngay'` (mặc định) hoặc `'dem'` |
+| `y`, `s` | mặt đất và cỡ người mặc định (`s` bỏ trống là 1,4) |
+| `nguoi` | `{tên: {vai, x, y?, s?, ao?, nhin?, nuaNguoi?}}` |
+| `sauNguoi`, `che` | đồ vẽ ngay sau lưng người và đồ đè lên người (xem mục 7) |
+
+## 3. Bốn khuôn
+
+| Khuôn | Dùng khi | Tham số riêng |
+|---|---|---|
+| `dungNoi` | khung rộng, người trong bối cảnh | `phong: [đầu, cuối]`, `tam: [x, y]` |
+| `canMat` | cận mặt một người của dàn cảnh | `ai: 'tên'`; mặc định 2,6 tới 2,75 |
+| `canVat` | một món đồ hoặc hình minh họa trên nền một màu | `nen` (mã màu, mặc định kem), `vat`, `phong` mặc định `[1, 1.08]` |
+| `conSo` | con số chiếm cả khung | `so`, `nhan`, `mau` (phải đậm, chữ trắng) |
+
+Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` nhận thêm `nguoi`. `canVat` không có lớp người: muốn có người thì đặt `<Dv …/>` trong `vat` (mục 6).
+
+## 4. Thời gian
+
+- `neo`: mấy chữ đầu của câu; nhịp bắt đầu lúc câu đó bắt đầu. Hai câu cùng mở đầu thì thêm `#2`. `lech`: lùi vào trong câu bấy nhiêu giây (không dùng ở nhịp đầu cảnh).
+- Thời điểm bên trong nhịp (`Tg`): số giây từ đầu nhịp, hoặc `'neo câu'` (lúc câu bắt đầu), `['neo câu', 0.5]`, `{e: 'neo câu'}` (lúc câu kết thúc).
+- Trong hàm vẽ `(n) => …`: `n.gt([[Tg, giá trị], …])` cho số chạy mềm giữa các mốc; `n.tCanh` là giây của cảnh, truyền vào `t` của đạo cụ và của `Dv`; `n.khung / n.fps` là giây của nhịp.
+- Neo vào câu thuộc cảnh sau là lỗi. Muốn kéo tới hết câu cuối: `{e: 'câu cuối'}`.
+
+## 5. Máy quay
+
+- Nhịp không khai `phong`, `tam` **giữ nguyên khung của nhịp trước** và trôi thêm 0,06. Đây là cách nối hai nhịp liền mạch.
+- Khai `phong` hoặc `tam` là **cắt** sang khung mới. Cắt thì phải khác hẳn: độ gần lệch từ 0,3 trở lên, hoặc đổi khuôn. Lệch chút ít (1,06 sang 1,08, tâm lệch vài chục điểm) trông như hình bị giật.
+- Muốn nối liền mà vẫn đẩy máy: khai `phong` bắt đầu đúng số kết thúc của nhịp trước và giữ nguyên `tam`, ví dụ nhịp trước `[1, 1.06]` thì nhịp sau `[1.06, 1.14]`.
+- Về lại toàn cảnh sau một khung chặt: ghi rõ `phong: [1, 1.06]`.
+- `tam` là điểm của cảnh muốn đưa vào giữa. Ở độ gần nhỏ, `tam` bị kẹp để không lộ mép nền; với `canVat` cứ đặt đồ quanh (960, 540).
+- Không để ba nhịp liền nhau cùng khuôn và cùng độ gần.
+
+## 6. Người
+
+- Người không đi, không ngồi, không nằm, không quay lưng. Đổi chỗ thì cắt cảnh; "ngồi" thì dùng `nuaNguoi` sau bàn hoặc giường.
+- Trong `nguoi: {tên: {…}}` của nhịp: `noi`, `cuoi` (`true` hoặc các khoảng `[Tg, Tg][]`), `may: 'thuong' | 'lo' | 'gian'`, `nhin: 1 | -1`, `ngaDau`, `nghieng` (radian, 0,1 là nhẹ), `an` (ẩn).
+- Tay: `tay: 'buong' | 'chong-hong' | 'gio' | 'chi' | 'khoanh' | 'om-dau'` cho cả hai tay; `tayT`, `tayP` (trái, phải màn hình) cho từng tay, nhận tên dáng hoặc các mốc `[Tg, x, y][]` tính từ tâm đầu; `dangTay: 'nam' | 'xoe' | 'chi'`.
+- Cầm đồ: `doCam: <Đồ />` (gốc ở cổ tay), `tayCam: 'T' | 'P'`. Giơ đồ lên: `tayP: 'gio', dangTay: 'nam'`.
+- Mang sang nhịp sau: `x`, `doCam`, `tayCam`, `nhin` và mọi thứ trong `doi`. Còn lại trở về mặc định của dàn cảnh; dáng chuyển mềm trong 0,3 giây đầu nhịp.
+- `Dv` (trong `src/hoat-hinh/phu.tsx`): người đứng ngoài dàn cảnh, cho `canVat`. `<Dv vai="ban" ao="doNgu" x={960} y={1010} t={n.tCanh} nhin={1} trai="buong" phai="gio" mi={0.4} tham />`. `mi` 0 tới 1 là mí sụp, `tham` là quầng thâm. Cận mặt dựng tay: `{...CAN}` (cỡ 3,64, y 2229).
+- Đổi dáng tay giữa nhịp: `{...doiDang(n, 'buong', 'om-dau', 1.0, 0.55)}` (từ giây 1,0, trong 0,55 giây, vào chậm ra chậm). Không đổi tên dáng bằng điều kiện `t > …`: tay sẽ nhảy.
+- Mí mắt cho người của dàn cảnh: `{loai: 'vat', C: (n) => MiCua(n, 'tên', 0.5)}` trong `them`.
+- Miệng: mặc định khép. `noi` làm miệng mấp máy, trông như cười; nhân vật đang khó chịu thì đừng khai `noi` hay `cuoi`.
+
+## 7. Bối cảnh và chân người
+
+| Bối cảnh | Chân người (y) | Mảnh che người | Vùng trống cho chữ |
+|---|---|---|---|
+| `phong-ngu` | 1010 | `sauNguoi: <GiuongSau {...GIUONG} gio=… />`, `che: <Chan {...GIUONG} gio=… />` | tường trái, x 0–650 |
+| `van-phong` | 1010 | `che: <BanLam x={…} y={1016} />` | tường trái, x 0–1080, y 0–530 |
+| `pho` | vỉa hè 866 với `s: 1.2`; lòng đường 1010 với `s: 1.4` | không có | trời giữa, x 480–1080, y 0–480 |
+| `phong-kham` | 1010 | `che: <Quay {...CHO_QUAY} />` | tường trái, x 0–800, y 0–340 |
+| `Phang` (trong `canVat`) | 1010 | không có | cả tường |
+
+- Người đứng sau giường, bàn, quầy: `y: 1000`, để bóng giày không thò ra dưới chân đồ. Giường luôn cần cả `GiuongSau` lẫn `Chan`, cùng `gio` với cảnh.
+- Trang phục và giờ phải khớp nhau giữa các nhịp liền kề: đang đêm, mặc đồ ngủ thì nhịp sau không thể là ban ngày, áo sơ mi, nếu lời không nói thời gian đã trôi.
+
+## 8. Lớp phụ `them`
+
+```tsx
+{loai: 'chu', chu: '3 GIỜ SÁNG', tu: 0.4, den: 2.5, x: 330, y: 300, co: 100, mau: MAU.vang}   // chữ trên màn hình, (x, y) là tâm dòng
+{loai: 'nhan', nhan: 'ĐÃ THỨC', giaTri: '4 ĐÊM', tu: 0.1}                                      // thẻ góc trái trên
+{loai: 'thuoc', nhan: 'TỈNH TÁO', phanTram: [[0, 90], [2, 35]]}                                // thẻ thước đo góc phải trên
+{loai: 'vat', lop: 'sau', tu: 0.7, C: (n) => <DongHoTreo x={420} y={360} s={1.4} t={n.tCanh} />} // đồ trong cảnh, 'sau' hoặc 'truoc' người
+```
+
+- `chu` không chịu máy quay, bật lên trong 0,2 giây từ `tu`. `x` phải trong khoảng 96 tới 1824. Bỏ `mau` thì tự chọn mực hoặc trắng theo nền.
+- `tu: -1`: chữ đã có sẵn từ đầu nhịp, không bật lại. Dùng khi chữ của nhịp trước còn phải ở lại qua chỗ nối.
+- Chữ không tự tránh mặt người: đặt vào vùng trống của bối cảnh và xem ảnh.
+- Chữ phải hiện ít nhất 1,5 giây; con số quan trọng cỡ từ 100 trở lên.
+
+## 9. Mười lỗi đã gặp
+
+1. **Chỗ cắt nhảy nhẹ.** Hai nhịp cùng bối cảnh, khung gần giống nhau mà lệch chút ít. Nối liền theo mục 5, hoặc cắt khác hẳn.
+2. **Chữ biến mất đúng chỗ nối.** Hai nhịp nối liền mà chữ của nhịp trước tắt ngay ở mốc nối. Lặp lại chữ ở nhịp sau với `tu: -1` và `den` khoảng 0,9.
+3. **Tay nhảy dáng.** Đổi tên dáng giữa nhịp bằng điều kiện. Dùng `doiDang` hoặc các mốc `[Tg, x, y]`.
+4. **Một vai đóng nhiều người.** Mỗi người trong truyện một vai riêng trong cả tập; hết vai thì báo ở mục "cần vẽ mới", đừng dùng lại.
+5. **Trang phục, giờ trong ngày không khớp** giữa hai nhịp liền nhau (mục 7).
+6. **Chữ hiện quá ngắn** hoặc bật lên ở cuối nhịp nên chưa kịp to. Đặt `tu` trong nửa đầu nhịp.
+7. **Ba nhịp liền cùng khung.** Xen một cận mặt, cận vật hoặc màn con số.
+8. **Nắm tay cùng màu da che mặt.** Tay đưa lên mặt phải nhỏ, chỉ che một mắt, mũi và miệng để trống.
+9. **Người đứng sát chân tường ở phố** trông như người khổng lồ. Vỉa hè dùng y 866 và cỡ 1,2.
+10. **Đạo cụ tự lật ra ngoài khung của nó** (tờ lịch lật quá gáy, che tiêu đề). Chuyển động bên trong một món đồ phải nằm trong hình bao của món đó; xem hai mốc 35% và 90% của nhịp.
+
+## 10. Trước khi báo xong
+
+`npm run kiem -- <mã>` phải không còn lỗi; mỗi cảnh báo hoặc được sửa, hoặc có một dòng lý do. Mở mỗi cảnh một ảnh ở `out/<mã>/nhip/` và đối chiếu với mười lỗi trên. Ảnh tĩnh không cho thấy độ mượt: nhịp nào có chuyển động riêng (lật, rung, trượt) thì ghi tên ra để người xem video để ý.

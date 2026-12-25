@@ -21,9 +21,8 @@ import {MAU} from '../../hinh/mau';
 import type {Tay} from '../../hinh/nguoi/kieu';
 import {canMat, canVat, conSo, dungNoi} from '../../hoat-hinh/khuon';
 import {CanhNhip, type DanCanh, type Nhip} from '../../hoat-hinh/nhip';
-import {
-  BanHoiThi, BongThoai, CAN, DEM, DuongTrong, Dv, GanDau, HAI_MAT, Khoi, MiCua, Phang, SaoQuay, TaiXe, The, VoLang, doiDang,
-} from './phu';
+import {BongThoai, CAN, DEM, Dv, GanDau, HAI_MAT, Khoi, MiCua, Phang, SaoQuay, The, doiDang} from '../../hoat-hinh/phu';
+import {BanHoiThi, DuongTrong, TaiXe, VoLang} from './phu';
 
 const RANDY = {vai: 'randy'} as const;
 const BAN = {vai: 'ban', ao: 'doNgu'} as const;
