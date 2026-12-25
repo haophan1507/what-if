@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// Tình trạng của tập, tính từ file thật: kịch bản, soát, giọng, mốc câu, trộn, cảnh đã xuất.
+// Dùng: node scripts/status.mjs wi001   |   node scripts/status.mjs   (mọi tập, mỗi tập một dòng)
+// ✓ xong, ◐ dở hoặc đã cũ hơn file nguồn, ○ chưa có. Chỉ kiểm cái đo được; nghe và duyệt vẫn do người quyết.
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT, ID_RE, duongTap} from './lib/paths.mjs';
+import {tepSoat, tinhTrangSoat} from './lib/cho-gen.mjs';
+
+const mtime = (f) => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
+const ls = (dir, re) => { try { return fs.readdirSync(dir).filter((f) => re.test(f)).sort(); } catch { return []; } };
+const demChu = (s) => (s.match(/[\p{L}\p{N}]+/gu) ?? []).length;
+
+const tinhTrang = (ma) => {
+  const E = duongTap(ma);
+  const ep = JSON.parse(fs.readFileSync(path.join(E.goc, 'episode.json'), 'utf8'));
+  const cot = [];
+  const them = (ten, muc, ghiChu) => cot.push({ten, muc, ghiChu});
+  // Một file sinh ra so với các file nguồn của nó.
+  const sinhRa = (ten, file, nguon, chuaCo) => {
+    const cu = nguon.filter((f) => mtime(f) > mtime(file)).map((f) => path.basename(f));
+    if (!mtime(file)) them(ten, '○', chuaCo);
+    else them(ten, cu.length ? '◐' : '✓', cu.length ? `cũ hơn ${cu.join(', ')}` : path.relative(ROOT, file));
+  };
+
+  const chuong = tepSoat(path.dirname(E.script(1))).filter((c) => c.text.trim());
+  const so = chuong.map((c) => Number(c.f.match(/\d+/)[0]));
+  const can = Math.max(ep.chapters?.length ?? 0, 1);
+  them('kịch bản', !so.length ? '○' : so.length < can ? '◐' : '✓',
+    `${so.length}/${can} chương, ${chuong.reduce((a, c) => a + demChu(c.text), 0)} chữ`);
+
+  const {duoc, ghiChu} = tinhTrangSoat(E, ep);
+  them('soát', duoc ? '✓' : mtime(path.join(E.goc, 'soat.md')) ? '◐' : '○', ghiChu.replace(/^soát: /, ''));
+
+  const moi = so.filter((n) => mtime(E.audio(n)) >= mtime(E.script(n))).length;
+  const tam = !moi && mtime(path.join(E.public, 'giong-tam.wav')) ? ', đang dùng giọng tạm' : '';
+  them('giọng', !moi ? '○' : moi < so.length ? '◐' : '✓', `${moi}/${so.length} chương có mp3 mới nhất${tam}`);
+
+  const giongThat = so.map((n) => E.audio(n)).filter(mtime);
+  sinhRa('mốc câu', E.cau, [...so.map((n) => E.script(n)), ...giongThat], 'chưa có cau.json (moc-cau)');
+  const tron = path.join(E.public, 'tron.wav');
+  sinhRa('trộn', tron, [E.cau, path.join(E.goc, 'sfx-moc.json')], 'chưa có tron.wav (tron-am)');
+
+  // render-canh ghi out/<mã>/canh/canh-NN.mp4 rồi nối thành out/<mã>/chuong-N.mp4
+  const out = path.join(ROOT, 'out', ma);
+  const canh = ls(path.join(out, 'canh'), /^canh-\d+\.mp4$/);
+  const ghep = so.filter((n) => mtime(path.join(out, `chuong-${n}.mp4`)));
+  const cu = ghep.filter((n) => mtime(path.join(out, `chuong-${n}.mp4`)) < mtime(tron));
+  them('cảnh đã xuất', !canh.length && !ghep.length ? '○' : so.length && ghep.length === so.length && !cu.length ? '✓' : '◐',
+    `${canh.length} cảnh, ${ghep.length}/${so.length} chương đã nối${cu.length ? `, chương ${cu.join(', ')} cũ hơn tron.wav` : ''}`);
+  return {ten: path.basename(E.goc), cot};
+};
+
+try {
+  const ma = process.argv[2];
+  if (ma) {
+    const {ten, cot} = tinhTrang(ma);
+    console.log(`\n${ten}`);
+    for (const c of cot) console.log(`  ${c.muc} ${c.ten}: ${c.ghiChu}`);
+  } else {
+    const cacMa = ls(path.join(ROOT, 'episodes'), /-/).map((d) => d.split('-')[0]).filter((m) => ID_RE.test(m));
+    if (!cacMa.length) console.log('Chưa có tập nào trong episodes/');
+    for (const {ten, cot} of [...new Set(cacMa)].map(tinhTrang)) console.log(`${ten}: ${cot.map((c) => `${c.muc} ${c.ten}`).join('  ')}`);
+  }
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}

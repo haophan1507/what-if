@@ -1,0 +1,5 @@
+{
+  "luat": {"cauCoSoPhaiCoNguon": true, "khongChuSoTrongTts": true},
+  "tuRuiRo": ["chết", "mất mạng", "người chết", "xác chết", "giết", "sát hại", "tự tử", "tự sát", "máu", "máu me"],
+  "donVi": ["giây", "phút", "giờ", "tiếng", "ngày", "đêm", "tuần", "tháng", "năm", "thế kỷ", "tuổi", "người", "lần", "phần trăm", "độ", "mét", "mét vuông", "mét khối", "cây số", "ki lô mét", "xăng ti mét", "mi li mét", "tấn", "ki lô gam", "gam", "lít", "mi li lít", "ca lo", "đô la", "đồng"]
+}
