@@ -51,27 +51,43 @@ export const DIA_DIEM = {
     ghiChu: 'Vùng chữ cũng là chỗ treo bang-den.',
   },
   'phong-kham': {
-    goi: 'phong-kham', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'phong-kham', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau quầy'}],
-    chu: {thuong: {x: [0, 800], y: [0, 340], ta: 'tường trái'}},
+    chu: {
+      thuong: {x: [0, 800], y: [0, 340], ta: 'tường trái'},
+      rong: {x: [230, 1400], y: [40, 640], ta: 'tường trái và giữa'},
+    },
+    // mau.x cũng là chỗ đặt quầy (CHO_QUAY) trong cảnh thật: đừng đổi.
     mau: {x: 1330},
   },
   'pho': {
-    goi: 'pho', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'pho', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],
     chan: [{y: 866, s: 1.2, ta: 'vỉa hè'}, {y: 1010, s: 1.4, ta: 'lòng đường'}],
-    chu: {thuong: {x: [480, 1080], y: [0, 480], ta: 'trời giữa'}},
+    chu: {
+      thuong: {x: [480, 1080], y: [0, 480], ta: 'trời giữa'},
+      rong: {x: [260, 1370], y: [0, 530], ta: 'trời giữa'},
+    },
+    // mau.x là chỗ đứng trên vỉa hè, giữa hai căn nhà và tránh cột đèn: đừng đổi.
     mau: {x: 760},
   },
   'cong-vien': {
-    goi: 'cong-vien', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'cong-vien', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4, ta: 'lối đi'}],
-    chu: {thuong: {x: [420, 1420], y: [40, 440], ta: 'trời giữa'}},
+    chu: {
+      thuong: {x: [420, 1420], y: [40, 440], ta: 'trời giữa'},
+      rong: {x: [400, 1600], y: [0, 530], ta: 'trời giữa'},
+    },
+    // mau.x là chỗ đứng giữa lối đi, tránh bụi hoa và cột đèn: đừng đổi.
     mau: {x: 960},
   },
   'quan-nuoc': {
-    goi: 'quan-nuoc', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'quan-nuoc', gio: ['ngay', 'hoang-hon', 'dem'], boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau quầy'}],
-    chu: {thuong: {x: [620, 1260], y: [190, 640], ta: 'tường giữa'}},
+    chu: {
+      thuong: {x: [620, 1260], y: [190, 640], ta: 'tường giữa'},
+      rong: {x: [410, 1530], y: [160, 690], ta: 'tường giữa'},
+    },
+    // mau.x cũng là chỗ đặt quầy (CHO_BAN_QUAN) trong cảnh thật: đừng đổi.
     mau: {x: 960},
   },
 } as const satisfies Record<string, DiaDiem>;
