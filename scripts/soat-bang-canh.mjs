@@ -6,20 +6,27 @@ import {fileURLToPath} from 'node:url';
 import {docBangCanh, soatBangCanh, tachDoan} from './lib/bang-canh.mjs';
 import {docDanhMuc} from './lib/danh-muc.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
+import {tiengCoSan, tiengThieu} from './lib/tieng.mjs';
 
 /** Đọc tập: các chương có lời, câu của từng chương, bảng cảnh và kết quả soát. */
 export const soatTap = (ma, root = ROOT) => {
   const E = duongTap(ma, root);
   const ep = JSON.parse(fs.readFileSync(path.join(E.goc, 'episode.json'), 'utf8'));
-  const cau = {};
+  const cau = {}, kichBan = [];
   for (const {n} of ep.chapters) {
     const t = fs.existsSync(E.script(n)) ? fs.readFileSync(E.script(n), 'utf8') : '';
-    if (t.trim()) cau[n] = tachDoan(t).flat();
+    if (t.trim()) { cau[n] = tachDoan(t).flat(); kichBan.push(t); }
   }
   const tep = path.join(E.goc, 'bang-canh.md');
   const bang = docBangCanh(fs.existsSync(tep) ? fs.readFileSync(tep, 'utf8') : '');
   const soCau = Object.fromEntries(Object.entries(cau).map(([n, c]) => [n, c.length]));
-  return {E, ep, cau, bang, ...soatBangCanh(bang, docDanhMuc(root), soCau)};
+  const kq = soatBangCanh(bang, docDanhMuc(root), soCau);
+  // Tiếng dùng trong lời kể hoặc sfx-moc.json mà kho chưa có: báo ngay ở đây, không để tới bước trộn mới dừng.
+  const tepKhai = path.join(E.goc, 'sfx-moc.json');
+  const khai = fs.existsSync(tepKhai) ? JSON.parse(fs.readFileSync(tepKhai, 'utf8')) : {};
+  const thieu = tiengThieu({kichBan, khai, coSan: tiengCoSan(root)});
+  kq.loi.push(...thieu.map((ten) => `tiếng "${ten}" chưa có trong public/sfx/ (xem mục tiếng trong references/danh-muc.md)`));
+  return {E, ep, cau, bang, ...kq};
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -4,8 +4,9 @@ import path from 'node:path';
 import {test} from 'node:test';
 import {docDanhMuc, docDo, tenHopLe, veDanhMuc} from '../lib/danh-muc.mjs';
 import {ROOT} from '../lib/paths.mjs';
+import {tiengCoSan} from '../lib/tieng.mjs';
 
-const dm = docDanhMuc(ROOT);
+const dm = docDanhMuc(ROOT, tiengCoSan(ROOT));
 
 test('danh mục: đọc đủ vai, bối cảnh, đạo cụ từ mã', () => {
   assert.equal(dm.vai.length, 12);
@@ -76,6 +77,10 @@ test('danh mục hai lớp: nhóm chung, gói địa điểm có thời đại, 
   assert.match(md, /^## Dùng chung$/m);
   assert.match(md, /^### quan-nuoc \(hien-dai\)$/m);
   assert.doesNotMatch(md, /bac-them/);
+  assert.match(veDanhMuc({...dm, tieng: []}), /^- Tiếng: chưa có\./m);
+  const coTieng = veDanhMuc({...docDanhMuc(ROOT, ['ting', 'nen-pho', 'nen-la']), });
+  assert.match(coTieng, /^- Tiếng: `ting`, `nen-la`\./m);
+  assert.match(coTieng, /^- Tiếng nền: `nen-pho`\.$/m);
   assert.ok(md.indexOf('### nha') < md.indexOf('`goi`'), 'đạo cụ của gói nằm dưới tiêu đề gói');
 });
 

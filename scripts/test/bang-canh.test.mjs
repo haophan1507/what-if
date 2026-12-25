@@ -103,6 +103,15 @@ test('bảng cảnh của một tập mẫu khớp danh mục thật và phủ �
   assert.deepEqual(Object.keys(kq.cau), ['1']);
   assert.equal(kq.cau[1].length, 3);
   assert.equal(kq.bang[0].dong.length, 3);
+  // mốc tiếng chưa có trong public/sfx thì thành lỗi ngay ở bước duyệt; tiếng đã có thì không
+  const loi0 = fs.readFileSync(path.join(dir, 'script/ch01.tts.txt'), 'utf8');
+  fs.mkdirSync(path.join(goc, 'public/sfx/ting'), {recursive: true});
+  fs.writeFileSync(path.join(goc, 'public/sfx/ting/ting.mp3'), 'x');
+  fs.writeFileSync(path.join(dir, 'script/ch01.tts.txt'), loi0.replace('Mắt bạn', '[ting] [tieng-la 0.5] Mắt bạn'));
+  const loiTieng = soatTap('wi999', goc).loi;
+  assert.equal(loiTieng.length, 1);
+  assert.match(loiTieng[0], /tiếng "tieng-la" chưa có trong public\/sfx/);
+  fs.writeFileSync(path.join(dir, 'script/ch01.tts.txt'), loi0);
   // tên của kho hình cũ không còn trong danh mục thì thành lỗi nêu đúng tên, không ném lỗi lạ
   const cu = path.join(dir, 'bang-canh.md'), goc0 = fs.readFileSync(cu, 'utf8');
   fs.appendFileSync(cu, '| 3 | dungNoi | bac-them | randy | ban-do-my, song-buon-ngu | | x |\n');

@@ -14,7 +14,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 ## Dùng chung
 
 - Bối cảnh `tron`. Chân: tùy cảnh. Nền một màu, khai thêm mau.
-- Tiếng: chưa có. Trong lời kể viết `[tên]` hoặc `[tên giây]`.
+- Tiếng: `bup`, `dung`, `keng`, `pop`, `sai`, `tich-tac`, `ting`, `whoosh`. Trong lời kể viết `[tên]` hoặc `[tên giây]`.
 
 ### ky-hieu
 

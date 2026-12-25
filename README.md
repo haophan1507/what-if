@@ -59,4 +59,8 @@ Chi tiết cho người (và trợ lý) làm tập nằm ở `references/quy-tri
 
 ## Tiếng động
 
-Tiếng động đặt ở `public/sfx/<tên>/<tên>.mp3`, đã chuẩn hóa mức âm; kho chưa có tiếng nào. Trong lời kể viết mốc `[tên]` hoặc `[tên giây]` để phát đúng chỗ, chỉnh thêm trong `sfx-moc.json` của tập (cách khai ở đầu `scripts/tron-am.mjs`). Mỗi tiếng thêm vào phải ghi nguồn và giấy phép.
+Tiếng động nằm ở `public/sfx/<tên>/<tên>.mp3`; danh sách đang có ở `references/danh-muc.md`, nguồn và giấy phép từng tiếng ở `public/sfx/NGUON.md`.
+
+- Tám tiếng chung (`ting`, `pop`, `whoosh`, `bup`, `keng`, `dung`, `sai`, `tich-tac`) do `npm run tao-sfx` tổng hợp bằng `ffmpeg`, không tải gì về.
+- Tiếng nền của từng gói địa điểm đặt tên `nen-<gói>`; đây là bản thu thật, mỗi tệp thêm vào phải ghi nguồn và giấy phép.
+- Trong lời kể viết mốc `[tên]` hoặc `[tên giây]` để phát đúng chỗ, chỉnh thêm trong `sfx-moc.json` của tập (cách khai ở đầu `scripts/tron-am.mjs`). `npm run duyet` báo lỗi nếu tập dùng một tiếng kho chưa có.
