@@ -1,7 +1,7 @@
 // node scripts/tron-am.mjs <mã> [--giong=<file trong public/>] [--do] [--liet-ke]
-// Trộn hiệu ứng vào giọng kể, ghi public/<mã>/tron.wav (48 kHz stereo). render-canh dùng file này trước giong.wav.
+// Trộn hiệu ứng vào giọng kể, ghi public/<mã>/tron.wav (48 kHz stereo). render-canh ưu tiên file này.
 // Nguồn:
-//   giọng      public/<mã>/giong.wav (moc-cau --giong-that), không có thì giong-tam.wav
+//   giọng      file mà moc-cau đã đo để ra cau.json, ghi ở public/<mã>/giong.json; --giong để chỉ file khác
 //   mốc câu    public/<mã>/cau.json (moc-cau)
 //   hiệu ứng   public/sfx/<tên>/<tên>.mp3 (đã chuẩn hóa mức âm)
 //   khai báo   episodes/<tập>/sfx-moc.json:
@@ -25,6 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {giongCuaCau} from './lib/giong.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
 const args = process.argv.slice(2);
@@ -34,7 +35,8 @@ if (!ma) { console.error('Cách dùng: node scripts/tron-am.mjs <mã> [--giong=w
 
 const E = duongTap(ma);
 const PUB = path.join(ROOT, 'public');
-const giong = opt.giong ?? (fs.existsSync(path.join(E.public, 'giong.wav')) ? `${ma}/giong.wav` : `${ma}/giong-tam.wav`);
+let giong = opt.giong;
+try { giong ??= giongCuaCau(E, ma); } catch (e) { console.error(e.message); process.exit(1); }
 if (!fs.existsSync(path.join(PUB, giong))) { console.error(`Không có public/${giong}: chạy node scripts/moc-cau.mjs ${ma} --giong-that`); process.exit(1); }
 const cau = JSON.parse(fs.readFileSync(E.cau, 'utf8'));
 const fKhai = path.join(E.goc, 'sfx-moc.json');
@@ -142,5 +144,5 @@ const r2 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', tam, '-af', `volume=$
   '-c:a', 'pcm_s16le', '-ar', '48000', ra], {stdio: 'inherit'});
 if (r2.status !== 0) process.exit(r2.status ?? 1);
 fs.rmSync(tam, {force: true});
-console.log(`đã ghi ${path.relative(ROOT, ra)} (bản trộn ${truoc.I} LUFS, nâng ${tang.toFixed(1)} dB)`);
+console.log(`đã ghi ${path.relative(ROOT, ra)} (giọng ${giong}, bản trộn ${truoc.I} LUFS, nâng ${tang.toFixed(1)} dB)`);
 if (opt.do) for (const f of [path.join(PUB, giong), ra]) { const m = doLuong(f); console.log(`${path.basename(f)}: ${m.I} LUFS, đỉnh thật ${m.TP} dBTP`); }

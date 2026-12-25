@@ -23,10 +23,9 @@ try {
   node scripts/gen-voice.mjs ${ma}         gen giọng thật (tính tiền), xong chạy lại npm run tap -- ${ma}`);
     }
   }
-  // chỉ rõ file giọng cho tron-am: mặc định của nó ưu tiên giong.wav, có thể là giọng khác với cau.json vừa ghi
   const buoc = [
     ['moc-cau.mjs', ma, tam ? '--giong-tam' : '--giong-that'],
-    ['tron-am.mjs', ma, `--giong=${ma}/${tam ? 'giong-tam' : 'giong'}.wav`],
+    ['tron-am.mjs', ma],
     ['render-canh.mjs', ma],
   ];
   for (const [lenh, ...ts] of buoc) {

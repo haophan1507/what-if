@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {dauVan} from './dau-van.mjs';
+import {soatCau} from './giong.mjs';
 import {duongTap, ROOT} from './paths.mjs';
 
 /** Tách tham số thành {tu: [...], opt: {ten: giaTri}}; tham số không có trong `biet` thì ném lỗi. */
@@ -39,6 +40,20 @@ export const tenPhan = (phan, caChuong) => {
 };
 
 /**
+ * Gọi goi() tới khi dấu vân trước và sau khi gọi bằng nhau: mã sửa đúng lúc đang đóng gói thì bundle không ứng với dấu vân nào.
+ * outDir xóa trước mỗi lượt, vì bundle() của Remotion không ghi đè liên kết public/ của lượt trước.
+ */
+export const dongGoiOnDinh = async (outDir, layVan, goi) => {
+  for (let lan = 1; lan <= 5; lan++) {
+    fs.rmSync(outDir, {recursive: true, force: true});
+    const van = layVan();
+    const kq = await goi();
+    if (layVan() === van) return {van, kq};
+  }
+  throw new Error('Mã nguồn hoặc cau.json đang bị sửa liên tục, chưa đóng gói được bản ổn định. Chạy lại sau');
+};
+
+/**
  * Đóng gói mã rồi hỏi chính composition HoatHinh danh sách cảnh (props.khoang, tính từ TAP[ma].canh).
  * Trả {serveUrl, cau, khoang, fps, van, chon(canh)}; van là dấu vân của đúng bản mã đã đóng gói.
  */
@@ -46,26 +61,22 @@ export const moTap = async (ma, chromiumOptions) => {
   const {bundle} = await import('@remotion/bundler');
   const {selectComposition} = await import('@remotion/renderer');
   const E = duongTap(ma);
-  if (!fs.existsSync(E.cau)) throw new Error(`Thiếu public/${ma}/cau.json: chạy node scripts/moc-cau.mjs ${ma} --giong-tam`);
+  soatCau(E, ma);
   const nguon = [E.cau, ...[`src/tap/${ma}`, 'src/tap/index.ts', 'src/hoat-hinh', 'src/hinh', 'src/types.ts'].map((p) => path.join(ROOT, p))];
 
-  // Mã sửa đúng lúc đang đóng gói thì dấu vân không còn ứng với bundle: đóng gói lại.
   // Thư mục bundle tạo sẵn để xóa được cả khi dừng giữa lúc đóng gói (Ctrl-C).
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'what-if-bundle-'));
   const xoa = () => fs.rmSync(outDir, {recursive: true, force: true});
   process.on('exit', xoa);
   process.on('SIGINT', () => process.exit(130));
   process.on('SIGTERM', () => process.exit(143));
-  let serveUrl, cauText, van;
-  for (let lan = 1; ; lan++) {
-    van = dauVan(nguon);
-    cauText = fs.readFileSync(E.cau, 'utf8');
+  const {van, kq: {serveUrl, cauText}} = await dongGoiOnDinh(outDir, () => dauVan(nguon), async () => {
+    const cauText = fs.readFileSync(E.cau, 'utf8');
     // public/ chỉ trỏ tới, không chép
-    serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true})
+    const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true})
       .catch((e) => { throw new Error(`Không đóng gói được mã trong src/: ${e?.message ?? 'xem lỗi biên dịch ở trên'}`); });
-    if (dauVan(nguon) === van) break;
-    if (lan === 5) throw new Error('Mã nguồn hoặc cau.json đang bị sửa liên tục, chưa đóng gói được bản ổn định. Chạy lại sau');
-  }
+    return {serveUrl, cauText};
+  });
 
   const cau = JSON.parse(cauText);
   // cau: [] bắt buộc: Remotion trộn inputProps lên defaultProps, bỏ trống thì có thể dính câu thử thay vì cau.json

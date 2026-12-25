@@ -5,6 +5,7 @@
 //   --giong-tam  đọc từng câu bằng giọng macOS "Linh" (say), ghép thành public/<mã>/giong-tam.wav, lấy mốc thật của giọng tạm
 //   --giong-that chương có audio/chNN.mp3 (gen-voice) thì dùng giọng thật, tăng tempo theo episode.json, dò khoảng lặng
 //                (ffmpeg silencedetect) rồi khớp với ranh giới câu; chương chưa có thì đọc bằng giọng tạm. Ghi public/<mã>/giong.wav.
+// File giọng đã đo ghi vào public/<mã>/giong.json (lib/giong.mjs) để tron-am và render-canh dùng đúng file đó.
 // Mốc hiệu ứng [tên giây] trong kịch bản (scripts/lib/moc-am.mjs) thành một câu "[tên]" dài chừng ấy giây, giọng im lặng ở đó.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,6 +14,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {WORDS_PER_MIN} from './normalize-vi.mjs';
 import {tachMoc} from './lib/moc-am.mjs';
+import {ghiGiong} from './lib/giong.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
 const run = promisify(execFile);
@@ -169,5 +171,6 @@ function khopCau(cs, lang, dau, cuoi) {
   return ra;
 }
 const ra = cau.map(({ch, i, text, start, end}) => ({ch, i, text, start, end}));
+ghiGiong(E, 'giong-that' in opt ? 'giong.wav' : 'giong-tam' in opt ? 'giong-tam.wav' : null);
 fs.writeFileSync(E.cau, JSON.stringify(ra, null, 0).replace(/},{/g, '},\n{'));
 console.log(`đã ghi ${ten}/cau.json: ${ra.length} câu, chương ${chuong.join(', ')}`);

@@ -1,6 +1,6 @@
 // Composition "HoatHinh": dựng các cảnh của một tập theo mốc câu. Mỗi lần render chỉ một vài cảnh (props canh),
 // lệnh xuất nối các clip và ghép audio.
-import {Children, isValidElement, type ComponentProps, type ReactNode} from 'react';
+import {isValidElement, type ComponentProps, type ReactNode} from 'react';
 import {AbsoluteFill, Sequence, staticFile, type CalculateMetadataFunction} from 'remotion';
 import {Audio} from '@remotion/media';
 import {TAP} from '../tap';
@@ -28,16 +28,13 @@ const chon = (p: HoatHinhProps, fps: number) => {
   return khoang.map((k, j) => ({...k, def: tap.canh[j]})).filter((k) => !p.canh.length || p.canh.includes(k.id));
 };
 
-const timCanhNhip = (n: ReactNode): ComponentProps<typeof CanhNhip>[] => Children.toArray(n).flatMap((e) => {
-  if (!isValidElement<{children?: ReactNode}>(e)) return [];
-  return e.type === CanhNhip ? [e.props as unknown as ComponentProps<typeof CanhNhip>] : timCanhNhip(e.props.children);
-});
-
 // Lỗi trả thành chữ, không ném: cảnh đang dựng dở không chặn việc xuất các cảnh khác.
 const docNhip = (k: ReturnType<typeof chon>[number], cau: Cau[]): NhipXem[] | string => {
   try {
-    const [c, ...thua] = timCanhNhip((k.def.C as (p: object) => ReactNode)({}));
-    if (!c || thua.length) return `Cảnh ${k.id}: cần đúng một CanhNhip trong component của cảnh`;
+    const e = (k.def.C as (p: object) => ReactNode)({});
+    // Bọc thêm (Sequence, context) có thể dời giờ mà ở đây không thấy, nên chỉ nhận CanhNhip trần.
+    if (!isValidElement(e) || e.type !== CanhNhip) return `Cảnh ${k.id}: component của cảnh phải trả thẳng <CanhNhip …/>, không bọc trong thẻ khác`;
+    const c = e.props as ComponentProps<typeof CanhNhip>;
     return xepNhip({cau, id: k.id, i0: k.i0, tu: k.tu, dur: k.den - k.tu, fps: FPS}, c.dan, c.nhip)
       .map((d) => ({neo: d.nhip.neo, ten: d.nhip.ten, tu: d.tu, dai: d.dur}));
   } catch (loi) {

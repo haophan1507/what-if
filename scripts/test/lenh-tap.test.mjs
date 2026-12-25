@@ -104,3 +104,54 @@ test('status đọc từng cột từ file thật', (t) => {
   assert.equal(cot()['mốc câu'], '◐');
   assert.match(k.chay('status').stdout, /wi999-thu/);
 });
+
+// Tập đã có mốc câu; tep: {tên file trong public/wi999: giây sửa file, tính từ giờ gốc}
+const coMoc = (t, giong, tep) => {
+  const k = khoTam(t);
+  const pub = path.join(k.goc, 'public/wi999');
+  fs.mkdirSync(pub, {recursive: true});
+  fs.writeFileSync(path.join(pub, 'cau.json'), '[{"ch":1,"i":0,"text":"Cậu thức ba ngày.","start":0,"end":1}]');
+  fs.utimesSync(path.join(pub, 'cau.json'), 1000, 1000);
+  if (giong !== undefined) fs.writeFileSync(path.join(pub, 'giong.json'), JSON.stringify({giong}));
+  for (const [f, giay] of Object.entries(tep)) { fs.writeFileSync(path.join(pub, f), 'x'); fs.utimesSync(path.join(pub, f), giay, giay); }
+  return {...k, pub};
+};
+test('render-canh từ chối tron.wav cũ hơn cau.json; mới hơn thì qua chốt này', (t) => {
+  const k = coMoc(t, 'giong-tam.wav', {'giong-tam.wav': 1000, 'tron.wav': 900});
+  const cu = k.chay('render-canh', 'wi999');
+  assert.equal(cu.status, 1);
+  assert.match(cu.stderr, /tron\.wav cũ hơn cau\.json.*chạy tron-am/);
+  fs.utimesSync(path.join(k.pub, 'tron.wav'), 1100, 1100);
+  // bản chép không có node_modules nên dừng ở bước nạp Remotion, tức đã qua chốt tiếng
+  assert.match(k.chay('render-canh', 'wi999').stderr, /@remotion\/renderer/);
+});
+test('tron-am và render-canh dùng giọng ghi ở giong.json, không lấy giong.wav cũ thay vào', (t) => {
+  const k = coMoc(t, 'giong-tam.wav', {'giong.wav': 900});
+  for (const lenh of ['tron-am', 'render-canh']) {
+    const kq = k.chay(lenh, 'wi999');
+    assert.equal(kq.status, 1, lenh);
+    assert.match(kq.stderr, /đo từ public\/wi999\/giong-tam\.wav nhưng file này không còn/, lenh);
+  }
+  assert.equal(k.chay('tron-am', 'wi999', '--giong=wi999/giong.wav', '--liet-ke').status, 0);
+  fs.rmSync(path.join(k.pub, 'giong.json'));
+  assert.match(k.chay('tron-am', 'wi999').stderr, /Thiếu public\/wi999\/giong\.json/);
+});
+test('moc-cau ước theo số chữ thì ghi giong null, tron-am từ chối dù còn giong.wav', (t) => {
+  const k = coMoc(t, 'giong.wav', {'giong.wav': 900});
+  assert.equal(k.chay('moc-cau', 'wi999').status, 0);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(k.pub, 'giong.json'), 'utf8')), {giong: null});
+  assert.match(k.chay('tron-am', 'wi999').stderr, /ước theo số chữ/);
+});
+test('tap: không có giọng thật thì từ chối và nêu hai lựa chọn; bước đầu lỗi thì không chạy bước sau', (t) => {
+  const k = khoTam(t);
+  const kq = k.chay('tap', 'wi999');
+  assert.equal(kq.status, 1);
+  assert.match(kq.stderr, /chương 1[^]*--giong-tam[^]*gen-voice/);
+  assert.doesNotMatch(kq.stdout, /→/);
+  fs.mkdirSync(path.join(k.dir, 'audio'));
+  fs.writeFileSync(path.join(k.dir, 'audio/ch01.mp3'), 'không phải mp3');
+  const hong = k.chay('tap', 'wi999');
+  assert.equal(hong.status, 1);
+  assert.match(hong.stderr, /Dừng ở bước moc-cau/);
+  assert.deepEqual(hong.stdout.match(/→ \S+/g), ['→ moc-cau.mjs']);
+});

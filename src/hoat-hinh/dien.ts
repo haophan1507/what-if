@@ -96,7 +96,7 @@ const ketNhip = (c: Ctx, d: NhipDaXep): DanCanh => {
 // Tg nằm trong hàm vẽ (Hinh, C) thì không thấy được ở đây, chỉ báo lỗi khi vẽ tới.
 const soatNhip = (c: Ctx, d: NhipDaXep) => {
   const {may} = d.nhip;
-  // scripts/ cũng gọi xepNhip với nhịp đọc từ chữ, không có may.
+  // Mọi nhịp hiện đều có may; phép kiểm `may &&` chỉ để phòng nhịp dựng tay thiếu mục này.
   if (may && !Array.isArray(may) && 'mat' in may) {
     if (!(may.mat in d.dan.nguoi)) {
       loiNhip(c.id, d.nhip, `cận mặt "${may.mat}" nhưng dàn cảnh chỉ có ${Object.keys(d.dan.nguoi).join(', ')}`);

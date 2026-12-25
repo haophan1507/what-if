@@ -6,14 +6,14 @@
 // canh-NN.json cạnh clip ghi dấu vân của cau.json và mã cảnh, cách nén, khoảng khung; khác một thứ thì cảnh được xuất lại.
 //   --lai      xuất lại dù dấu vân còn khớp
 //   --chi-noi  chỉ nối và ghép tiếng, dùng sau khi trộn lại tiếng; clip thiếu hoặc cũ thì dừng
-// Tiếng mặc định: public/<mã>/tron.wav (tron-am), rồi giong.wav, rồi giong-tam.wav (moc-cau). tron.wav cũ hơn cau.json thì dừng.
+// Tiếng mặc định: public/<mã>/tron.wav (tron-am), cũ hơn cau.json thì dừng; chưa có thì file giọng ghi ở giong.json (moc-cau).
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {renderMedia} from '@remotion/renderer';
 import {chonCanh, docThamSo, moTap, tenPhan} from './lib/canh.mjs';
+import {tiengXuat} from './lib/giong.mjs';
 import {GL_MAC_DINH, LUONG_MAC_DINH} from './lib/may.mjs';
-import {ROOT} from './lib/paths.mjs';
+import {duongTap, ROOT} from './lib/paths.mjs';
 
 const NEN = {codec: 'h264', crf: 18, colorSpace: 'bt709', imageFormat: 'png'};
 const HZ = 48000;
@@ -27,17 +27,16 @@ const chay = async () => {
   const {tu: [ma], opt} = docThamSo(process.argv.slice(2), ['canh', 'lai', 'chi-noi', 'giong', 'gl', 'concurrency']);
   if (!ma) throw new Error('Cách dùng: node scripts/render-canh.mjs <mã> [--canh=1-7] [--lai] [--chi-noi]');
   if ('lai' in opt && 'chi-noi' in opt) throw new Error('--lai và --chi-noi trái nhau, chọn một');
+  const PUB = path.join(ROOT, 'public');
+  const giong = opt.giong || tiengXuat(duongTap(ma), ma);
+  const fileGiong = path.join(PUB, giong);
+  if (!fs.existsSync(fileGiong)) throw new Error(`Không có file tiếng public/${giong}`);
+
+  const {renderMedia} = await import('@remotion/renderer');
   const chromiumOptions = {gl: opt.gl ?? GL_MAC_DINH};
   const {serveUrl, cau, khoang, fps, van, chon} = await moTap(ma, chromiumOptions);
   const ds = 'canh' in opt ? chonCanh(opt.canh, khoang) : khoang;
 
-  const PUB = path.join(ROOT, 'public');
-  const giong = opt.giong ?? ['tron.wav', 'giong.wav', 'giong-tam.wav'].map((f) => `${ma}/${f}`).find((f) => fs.existsSync(path.join(PUB, f)));
-  if (!giong || !fs.existsSync(path.join(PUB, giong))) throw new Error(`Không có file tiếng ${giong ? `public/${giong}` : `trong public/${ma}/`}: chạy moc-cau rồi tron-am`);
-  const fileGiong = path.join(PUB, giong);
-  if (!opt.giong && giong.endsWith('/tron.wav') && fs.statSync(fileGiong).mtimeMs < fs.statSync(path.join(PUB, ma, 'cau.json')).mtimeMs) {
-    throw new Error(`public/${giong} cũ hơn cau.json, tiếng có thể lệch hình: chạy tron-am (node scripts/tron-am.mjs ${ma}) rồi xuất lại`);
-  }
   const daiGiong = Number(doFile(fileGiong).format.duration);
   const cuoi = Math.max(...ds.map((k) => k.den)) / fps;
   if (daiGiong < cuoi - LECH_TOI_DA) throw new Error(`public/${giong} dài ${daiGiong.toFixed(2)} giây, cảnh cuối kết thúc ở ${cuoi.toFixed(2)} giây: tiếng cũ hơn cau.json, chạy lại tron-am`);
