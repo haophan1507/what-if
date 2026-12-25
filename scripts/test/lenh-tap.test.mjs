@@ -226,3 +226,20 @@ test('status: clip khớp dấu vân thì ✓, mã cảnh đổi thì ◐; giọ
   fs.writeFileSync(path.join(k.pub, 'giong.json'), '{"giong":"giong.wav"}');
   assert.doesNotMatch(xem(), /giọng tạm/);
 });
+
+test('new-episode tạo bảng cảnh mẫu soát được, lấy giọng của kênh, mở sẵn thư mục cảnh và đăng ký tập', (t) => {
+  const k = khoTam(t, null);
+  fs.mkdirSync(path.join(k.goc, 'src/tap'), {recursive: true});
+  fs.copyFileSync(path.join(GOC, 'src/tap/index.ts'), path.join(k.goc, 'src/tap/index.ts'));
+  fs.writeFileSync(path.join(k.goc, 'channel/giong.json'), '{"voiceId": "giong-kenh", "creditMoiKyTu": 1}');
+  assert.equal(k.chay('new-episode', 'wi002', 'khong-uong-nuoc', 'Nếu bạn không uống nước').status, 0);
+  const dir = path.join(k.goc, 'episodes/wi002-khong-uong-nuoc');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8')).voice.voiceId, 'giong-kenh');
+  const bang = fs.readFileSync(path.join(dir, 'bang-canh.md'), 'utf8');
+  assert.match(bang, /\| Câu \| Khung \| Bối cảnh \| Vai \| Đạo cụ \| Chữ trên hình \| Diễn tả \|/);
+  assert.match(bang, /^## Chương 1$/m);
+  assert.match(fs.readFileSync(path.join(k.goc, 'src/tap/wi002/index.ts'), 'utf8'), /export const WI002: \{canh: DinhNghiaCanh\[\]\} = \{canh: \[\]\};/);
+  const ds = fs.readFileSync(path.join(k.goc, 'src/tap/index.ts'), 'utf8');
+  assert.match(ds, /import \{WI002\} from '\.\/wi002';/);
+  assert.match(ds, /= \{wi001: WI001, wi002: WI002\};/);
+});

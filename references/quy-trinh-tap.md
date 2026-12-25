@@ -1,0 +1,75 @@
+# Quy trình làm một chương: bốn bước
+
+Viết cho trợ lý của phiên sau. Mục tiêu: ít token nhất mà hình vẫn đúng. Mỗi bước chỉ đọc đúng những tệp được nêu.
+Không biết tập đang ở bước nào thì chạy `node scripts/status.mjs <mã>`: dòng "Bước tiếp theo" trả lời.
+
+Luật chung cho cả bốn bước:
+
+- Một trợ lý làm hết, ngay trong phiên. Không gọi trợ lý con, không nhờ trợ lý khác soát: `npm run kiem` là lượt soát.
+- Không mở mã bộ máy (`src/hoat-hinh/`, `src/hinh/`) và không mở mã cảnh của tập cũ để "tham khảo". Thiếu thông tin thì thiếu ở
+  `references/viet-canh.md` hoặc `references/danh-muc.md`: bổ sung vào đó, đừng đi đọc nguồn mỗi lần.
+- Không gọi GenMax khi người dùng chưa đồng ý tiền giọng cho đúng lần gọi đó. Không đẩy, không gộp nhánh khi chưa được bảo.
+- Người dùng chỉ dừng ở hai chỗ: duyệt kịch bản (cuối bước 1) và xem video (cuối bước 4).
+
+Tập mới: `node scripts/new-episode.mjs <mã> <slug> "<tên tập>"`. Chương mới của tập đã có: thêm `{"n": N, "ten": "…"}` vào
+`chapters` của `episode.json` và thêm `## Chương N` vào `bang-canh.md`.
+
+## Bước 1: kịch bản và bảng cảnh, rồi người dùng duyệt
+
+Đọc: `references/danh-muc.md`, `references/soat-truoc-giong.md`, và `bang-canh.md` của tập (có ví dụ ở đầu).
+
+1. Viết lời vào `episodes/<tập>/script/chNN.tts.txt`: số viết bằng chữ, mỗi đoạn cách nhau một dòng trống. Câu có con số phải có
+   nguồn trong `nguon.md` và số `[n]` trong `nhap-chNN.md`.
+2. Viết `bang-canh.md`: mỗi dòng một nhịp hình, khoảng 3 đến 5 giây một nhịp; câu dài hai ý thì hai dòng cùng số câu.
+   Chỉ dùng tên có trong danh mục. Thứ thật sự cần mà chưa có thì viết `+tên`; mỗi chương tối đa ba thứ như vậy, vì mỗi món vẽ mới
+   là khoản tốn nhất của cả quy trình. Mỗi người trong truyện một vai riêng.
+3. Chạy `npm run duyet -- <mã>`, sửa cho tới khi không còn lỗi.
+4. **Dừng.** Đưa người dùng `out/<mã>/duyet.md` và nói rõ ba điều họ đang duyệt: lời, hình (kể cả các thứ cần vẽ mới), tiền giọng.
+
+Không làm ở bước này: không viết mã cảnh, không vẽ đạo cụ.
+
+## Bước 2: dựng cảnh
+
+Đọc: `references/viet-canh.md`, `references/danh-muc.md`, và tệp khung vừa sinh. Không đọc gì khác.
+
+1. `node scripts/moc-cau.mjs <mã> --giong-tam` (mốc câu bằng giọng máy, không tốn tiền), rồi `npm run khung-canh -- <mã> <chương>`.
+   Lệnh in ra dòng cần thêm vào `src/tap/<mã>/index.ts`; thêm nó.
+2. Vẽ các thứ `+tên` trước: mỗi món một thành phần trong `src/hinh/do/`, có dòng chú thích `// Gốc: …` ngay trên, thêm vào bảng `DS`
+   của `ds-do.tsx`, rồi `npm run danh-muc`. Xem món mới bằng một nhịp `canVat` trong chính cảnh dùng nó, không dựng trang thử riêng.
+3. Thay từng nhịp mang dấu `CHUA_DIEN` (bỏ luôn dấu). Khung đã đặt sẵn đạo cụ và chữ ở giữa: chỉnh vị trí, cỡ, thời điểm, dáng người.
+4. `npm run kiem -- <mã> --canh=<cảnh đầu>-<cảnh cuối của chương>`. Sửa hết lỗi. Mỗi cảnh báo hoặc sửa, hoặc ghi một dòng lý do.
+5. Mở mỗi cảnh **một** ảnh `out/<mã>/nhip/canh-NN.png` (mỗi nhịp hai ô: 35% và 90% thời lượng) và đối chiếu mười lỗi ở cuối
+   `viet-canh.md`. Không chụp từng khung lẻ. Tối đa hai vòng sửa rồi xem lại; còn lỗi sau vòng hai thì ghi lại và đi tiếp.
+6. Ghi tên những nhịp có chuyển động riêng (lật, rung, trượt, đổi dáng) để người dùng để ý khi xem video: ảnh tĩnh không cho thấy độ mượt.
+
+Mô hình nên dùng cho bước này: bậc giữa. Ngân sách tham khảo: xem `tham-khao/quy-trinh-so-do.md`.
+
+## Bước 3: ghép giọng (chỉ chạy lệnh)
+
+```sh
+node scripts/soat-kich-ban.mjs <mã> --ghi     # xem bảng, xử lý từng dòng theo references/soat-truoc-giong.md
+node scripts/soat-kich-ban.mjs <mã> --chot
+node scripts/gen-voice.mjs <mã> --dry-run     # số ký tự sẽ gen
+node scripts/gen-voice.mjs <mã> --only <chương>   # TỐN TIỀN: chỉ khi người dùng đã đồng ý ở bước 1
+```
+
+Chưa chọn giọng của kênh (`channel/giong.json` chưa có `voiceId`) thì dừng và hỏi người dùng; lệnh nghe thử là `scripts/mau-giong.mjs`.
+Muốn xem hình trước khi có giọng thật: bỏ bước này, chạy bước 4 với `--giong-tam`.
+
+## Bước 4: xuất video
+
+```sh
+npm run tap -- <mã>              # giọng thật; thêm --giong-tam nếu chưa có giọng thật
+node scripts/status.mjs <mã>
+```
+
+Giọng thật dài ngắn khác giọng máy, nên lệnh có thể nhắc nhịp dưới 1,5 giây hoặc chữ hiện dưới 1 giây: chỉnh `lech`, `tu`, `den`
+của đúng những nhịp bị nhắc rồi chạy `npm run xuat -- <mã>` (chỉ xuất lại cảnh đã đổi). Sau đó đưa người dùng đường dẫn
+`out/<mã>/chuong-N.mp4` cùng danh sách nhịp có chuyển động riêng. Họ góp ý theo số giây; sửa gộp một lượt rồi `npm run xuat`.
+
+## Khi quy trình vướng
+
+- Lệnh báo lỗi neo: câu trong lời đã đổi. Chạy lại `npm run khung-canh -- <mã> <chương>`: nó không ghi đè, chỉ kể câu nào chưa có nhịp
+  và neo nào không còn câu.
+- Thiếu vai, bối cảnh hoặc dáng người (đi, ngồi, nằm): không tự thêm vào bộ máy. Đổi cách diễn tả trong bảng cảnh, hoặc hỏi người dùng.
+- Một điều phải tra trong mã bộ máy mới biết: tra một lần, rồi ghi vào `references/viet-canh.md` để lần sau không phải tra.

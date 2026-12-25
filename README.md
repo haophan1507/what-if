@@ -30,7 +30,11 @@ Lệnh thứ hai đọc kịch bản bằng giọng máy, trộn tiếng động
 
 ## Bốn bước của một tập
 
-1. **Duyệt kịch bản.** Viết `episodes/<tập>/script/chNN.tts.txt`, soát theo `references/soat-truoc-giong.md`, rồi người dùng duyệt và chốt. Tập mới mở bằng `node scripts/new-episode.mjs`.
-2. **Dựng cảnh.** Viết cảnh trong `src/tap/<mã>/`, khai vào `src/tap/index.ts`, xem thử bằng `npm run tap -- <mã> --giong-tam` và `xem-nhip`.
-3. **Ghép giọng.** Chạy `node scripts/gen-voice.mjs <mã>` để gen giọng thật. **Đây là lệnh duy nhất trong kho gọi dịch vụ tính tiền**, và nó từ chối khi kịch bản chưa soát và chốt.
-4. **Xuất video.** Chạy `npm run tap -- <mã>` (không có `--giong-tam`), rồi chạy `xem-nhip` một lượt và chỉnh các mốc giây bị nhắc. Sửa kịch bản sau khi gen giọng thì lệnh dừng và yêu cầu gen lại.
+Chi tiết cho người (và trợ lý) làm tập mới nằm ở `references/quy-trinh-tap.md`. Tóm tắt:
+
+1. **Duyệt kịch bản.** Viết lời và `bang-canh.md` (chỉ dùng hình có trong `references/danh-muc.md`), chạy `npm run duyet -- <mã>`, người dùng duyệt `out/<mã>/duyet.md`. Tập mới mở bằng `node scripts/new-episode.mjs`.
+2. **Dựng cảnh.** `npm run khung-canh -- <mã> <chương>` sinh khung mã cảnh; điền theo `references/viet-canh.md`; `npm run kiem -- <mã>` soát và chụp bảng xem nhịp.
+3. **Ghép giọng.** `node scripts/soat-kich-ban.mjs <mã> --chot` rồi `node scripts/gen-voice.mjs <mã>`. **Lệnh gen giọng và `scripts/mau-giong.mjs` là hai lệnh duy nhất trong kho gọi dịch vụ tính tiền.**
+4. **Xuất video.** `npm run tap -- <mã>`, chỉnh các mốc giây bị nhắc, `npm run xuat -- <mã>`.
+
+`node scripts/status.mjs <mã>` in ra bước tiếp theo. Thêm vai, bối cảnh hoặc đạo cụ thì chạy `npm run danh-muc` để sinh lại danh mục.

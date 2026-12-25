@@ -16,9 +16,12 @@ const ds = (o) => (o === '-' || o === '' ? [] : o.split(',').map((x) => x.trim()
 /** Đọc bảng cảnh thành [{chuong, dong[], loi[]}]; lỗi về hình thức của từng dòng nằm trong `loi`. */
 export const docBangCanh = (text) => {
   const kq = [];
-  let ch = null, canh = null;
+  let ch = null, canh = null, trongChuThich = false;
   text.split('\n').forEach((dong, i) => {
     const soDong = i + 1;
+    // Phần nằm trong <!-- … --> (ví dụ mẫu) không phải là bảng.
+    if (trongChuThich) { trongChuThich = !dong.includes('-->'); return; }
+    if (dong.includes('<!--')) { trongChuThich = !dong.includes('-->'); return; }
     const mCh = dong.match(/^## Chương (\d+)/), mCanh = dong.match(/^### Cảnh (\d+)(?::\s*(.*))?$/);
     if (mCh) { ch = {chuong: Number(mCh[1]), dong: [], loi: []}; kq.push(ch); canh = null; return; }
     if (mCanh) { canh = {id: Number(mCanh[1]), ten: (mCanh[2] ?? '').trim()}; return; }
@@ -77,3 +80,25 @@ export const soatBangCanh = (bang, dm, soCau) => {
   }
   return {loi, canhBao, canVe};
 };
+
+/** Bảng cảnh của một tập mới mở: lời dặn, một ví dụ nằm trong chú thích, và tiêu đề chương 1. */
+export const MAU_BANG_CANH = `# Bảng cảnh
+
+Mỗi dòng là một nhịp hình. Số câu đếm từ 1 theo \`script/chNN.tts.txt\`; một câu dài có thể chiếm nhiều dòng liền nhau.
+Tên bối cảnh, vai, đạo cụ lấy từ \`references/danh-muc.md\`; thứ chưa có viết kèm dấu \`+\`.
+Khung là một trong \`dungNoi\`, \`canMat\`, \`canVat\`, \`conSo\`. Bối cảnh kèm \`ngay\` hoặc \`dem\`; \`canVat\` và \`conSo\` ghi \`-\`.
+
+<!-- Ví dụ, xóa khi viết:
+## Chương 1
+
+### Cảnh 1: Phố đêm, cậu học sinh và biển báo
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 1 | dungNoi | pho dem | randy | bien-bao | 03:00 | Cậu học sinh vẫy tay chào tấm biển báo |
+| 2 | canMat | pho dem | randy | - | ĐÊM THỨ 4 | Mắt thâm quầng, mí sụp dần |
+| 3 | canVat | - | - | to-lich, +may-dem-gio | NGÀY 11 | Lịch lật từ 4 tới 11 |
+-->
+
+## Chương 1
+`;

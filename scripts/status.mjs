@@ -8,6 +8,8 @@ import {ROOT, ID_RE, duongTap} from './lib/paths.mjs';
 import {tepSoat, tinhTrangSoat} from './lib/cho-gen.mjs';
 import {NEN, vanTap} from './lib/canh.mjs';
 import {docGiong} from './lib/giong.mjs';
+import {buocTiep} from './lib/buoc.mjs';
+import {soatTap} from './soat-bang-canh.mjs';
 
 const mtime = (f) => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
 const ls = (dir, re) => { try { return fs.readdirSync(dir).filter((f) => re.test(f)).sort(); } catch { return []; } };
@@ -64,15 +66,29 @@ const tinhTrang = (ma) => {
     [`${canh.length} cảnh, ${ghep.length}/${so.length} chương đã nối`,
       lech.length && `cảnh ${lech.join(', ')} cũ hơn mã hoặc mốc câu`,
       cu.length && `chương ${cu.join(', ')} cũ hơn tron.wav hoặc clip cảnh`].filter(Boolean).join('; '));
-  return {ten: path.basename(E.goc), cot};
+  // Bước tiếp theo của quy trình bốn bước. Bản chép thiếu src/ (bài thử) thì bỏ qua dòng này.
+  let buoc = null;
+  try {
+    const tap = soatTap(ma);
+    const thuMuc = path.join(ROOT, 'src/tap', ma);
+    const ma1 = (n) => { try { return fs.readFileSync(path.join(thuMuc, `chuong-${n}.tsx`), 'utf8'); } catch { return null; } };
+    buoc = buocTiep({
+      ma, coLoi: so.length > 0, soDongBang: tap.bang.reduce((a, c) => a + c.dong.length, 0), loiBang: tap.loi.length,
+      thieuMa: so.filter((n) => ma1(n) === null),
+      chuaDien: so.reduce((a, n) => a + ((ma1(n) ?? '').match(/\/\* CHUA_DIEN \*\//g) ?? []).length, 0),
+      daChot: duoc, thieuGiong: so.filter((n) => mtime(E.audio(n)) < mtime(E.script(n))), daXuat: !!xong,
+    });
+  } catch {}
+  return {ten: path.basename(E.goc), cot, buoc};
 };
 
 try {
   const ma = process.argv[2];
   if (ma) {
-    const {ten, cot} = tinhTrang(ma);
+    const {ten, cot, buoc} = tinhTrang(ma);
     console.log(`\n${ten}`);
     for (const c of cot) console.log(`  ${c.muc} ${c.ten}: ${c.ghiChu}`);
+    if (buoc) console.log(`  Bước tiếp theo: ${buoc}`);
   } else {
     const cacMa = ls(path.join(ROOT, 'episodes'), /-/).map((d) => d.split('-')[0]).filter((m) => ID_RE.test(m));
     if (!cacMa.length) console.log('Chưa có tập nào trong episodes/');
