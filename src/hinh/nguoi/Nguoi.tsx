@@ -1,0 +1,47 @@
+// Khung người chung, chuyển từ person() trong tham-khao/explainer-video/demo/index.html.
+// Hệ người: gốc ở tâm đầu, vai (±51, 105), cạp quần 246, mặt đất 494.
+import type {FC, ReactNode} from 'react';
+import {Nhom} from '../co-so';
+import {Ao} from './Ao';
+import {Chan} from './Chan';
+import {Mat, TocSau} from './Mat';
+import {BanTay, TayAo} from './Tay.tsx';   // ghi đuôi vì ổ đĩa macOS không phân biệt với tay.ts
+import {DOAN, type KieuAo} from './vai';
+
+export type DangTay = 'nam' | 'xoe' | 'chi';
+export type Tay = {x: number; y: number; dang?: DangTay; khuyu?: [number, number]};   // tọa độ trong hệ người, gốc ở tâm đầu
+export type May = 'thuong' | 'lo' | 'gian';
+export type NguoiProps = {
+  vai: string; x: number; y: number; s?: number; t: number;   // (x, y): điểm giữa hai bàn chân trên khung hình; t: giây
+  nhin?: -1 | 1; quay?: number; ngaDau?: number; nghieng?: number; goi?: number;
+  tayT?: Tay; tayP?: Tay; banTay?: number;
+  noi?: boolean; cuoi?: boolean; may?: May; nuaNguoi?: boolean;
+  ao?: KieuAo;                                                // đè kiểu áo của vai
+  doCam?: ReactNode;                                          // vẽ giữa lớp tay áo và lớp bàn tay
+};
+
+export const Nguoi: FC<NguoiProps> = ({
+  vai: ten, x, y, s = 1, t, nhin = 1, quay = 1, ngaDau = 0, nghieng = 0, goi = 0,
+  tayT = {x: -71, y: 257}, tayP = {x: 71, y: 257}, banTay = 32,
+  noi = false, cuoi = false, may = 'thuong', nuaNguoi = false, ao, doCam,
+}) => {
+  const vai = DOAN[ten];
+  if (!vai) throw new Error(`Không có vai "${ten}" trong DOAN`);
+  const kieuAo = ao ?? vai.kieuAo;
+  const tho = Math.sin(3 * t + vai.pha) * 1.9;
+  return (
+    <Nhom x={x} y={y - 494 * s} s={s}>
+      {!nuaNguoi && <Chan vai={vai} kieuAo={kieuAo} goi={goi} />}
+      <Nhom x={241 * Math.sin(nghieng)} y={tho + 241 * (1 - Math.cos(nghieng))} xoay={nghieng}>
+        <TocSau vai={vai} />
+        <Ao vai={vai} kieuAo={kieuAo} />
+        <Mat vai={vai} t={t} nhin={nhin} quay={quay} ngaDau={ngaDau} noi={noi} cuoi={cuoi} may={may} />
+        <TayAo vai={vai} kieuAo={kieuAo} ben={-1} tay={tayT} />
+        <TayAo vai={vai} kieuAo={kieuAo} ben={1} tay={tayP} />
+        {doCam}
+        <BanTay vai={vai} ben={-1} tay={tayT} r={banTay} />
+        <BanTay vai={vai} ben={1} tay={tayP} r={banTay} />
+      </Nhom>
+    </Nhom>
+  );
+};

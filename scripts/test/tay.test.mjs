@@ -27,3 +27,7 @@ test('tay với ra ngoài: khuỷu gập xuống dưới đường vai tới c�
 test('khuỷu đặt tay thì giữ nguyên', () => {
   assert.deepEqual(tinhKhuyu(1, [38, 224], [-19, 178]).khuyu, [-19, 178]);
 });
+test('góc cẳng tay: duỗi ngang là 0, buông thẳng xuống là π/2', () => {
+  gan(tinhKhuyu(1, [451, 105]).goc, 0, 1e-9);
+  gan(tinhKhuyu(1, [38, 224], [38, 178]).goc, Math.PI / 2, 1e-9);
+});
