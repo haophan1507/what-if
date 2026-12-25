@@ -51,7 +51,7 @@ Mô hình nên dùng cho bước này: bậc giữa. Ngân sách tham khảo, đ
 node scripts/soat-kich-ban.mjs <mã> --ghi     # xem bảng, xử lý từng dòng theo references/soat-truoc-giong.md
 node scripts/soat-kich-ban.mjs <mã> --chot
 node scripts/gen-voice.mjs <mã> --dry-run     # số ký tự sẽ gen
-node scripts/gen-voice.mjs <mã> --only <chương>   # TỐN TIỀN: chỉ khi người dùng đã đồng ý ở bước 1
+node scripts/gen-voice.mjs <mã> --only <chương> --da-duoc-dong-y   # TỐN TIỀN: cờ này chỉ thêm khi người dùng đã đồng ý
 ```
 
 Chưa chọn giọng của kênh (`channel/giong.json` chưa có `voiceId`) thì dừng và hỏi người dùng; lệnh nghe thử là `scripts/mau-giong.mjs`.

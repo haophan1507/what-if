@@ -19,12 +19,12 @@ const TOI = '#3A4175';
 const CAT = '#DDBB92';
 
 // @@canh 8
-const DAN8: DanCanh = {nen: 'van-phong', y: 1010, nguoi: {ban: {vai: 'ban', ao: 'soMi', x: 640, nhin: 1}, sep: {vai: 'sep', x: 1320, nhin: -1}}};
+const DAN8: DanCanh = {nen: 'van-phong', y: 1010, nguoi: {ban: {vai: 'ban-toc-dung', ao: 'soMi', x: 640, nhin: 1}, sep: {vai: 'sep', x: 1320, nhin: -1}}};
 const NHIP8: Nhip[] = [
   dungNoi({neo: 'Thứ Tư, ngày thứ', ten: 'chào sếp rồi khựng', phong: [1, 1.06], tam: [960, 540],
     nguoi: {ban: {tayP: 'gio', cuoi: [[0, 2.2]], may: 'lo'}, sep: {tay: 'chong-hong'}},
     them: [
-      {loai: 'chu', chu: 'THỨ TƯ · NGÀY 3', tu: 0.3, x: 500, y: 170, co: 84},
+      {loai: 'chu', chu: 'THỨ TƯ · NGÀY 3', tu: 0.3, x: 420, y: 130, co: 76},
       {loai: 'vat', tu: 3.2, C: (n) => <BongThoai x={740} y={410} dx={300} dy={-40} w={330} chu={['ANH… GÌ NHỈ?']} co={44} t={n.khung / n.fps - 3.2} />},
     ]}),
   canVat({neo: 'Trí nhớ ngắn hạn', ten: 'bộ não xám dần', nen: MAU.kem,
@@ -35,7 +35,7 @@ const NHIP8: Nhip[] = [
       <>
         <Phang tuong={MAU.troi} san={CAT} />
         <TuLanh x={1180} y={1010} s={1.25} mo={n.gt([[0.2, 0], [0.9, 1]])} />
-        <Dv vai="ban" ao="soMi" x={760} y={1010} t={n.tCanh} nhin={1} mi={0.35} tham {...doiDang(n, 'buong', 'om-dau', 1.4, 0.55)} />
+        <Dv vai="ban-toc-dung" ao="soMi" x={760} y={1010} t={n.tCanh} nhin={1} mi={0.35} tham {...doiDang(n, 'buong', 'om-dau', 1.4, 0.55)} />
       </>
     ),
     them: [{loai: 'chu', chu: 'LẤY GÌ NHỈ?', tu: 1.6, x: 330, y: 150, co: 84}]}),
@@ -180,7 +180,7 @@ export const Canh11: React.FC = () => <CanhNhip dan={DAN11} nhip={NHIP11} />;
 const DAN12: DanCanh = {
   nen: 'phong-ngu', gio: 'dem', y: 1010,
   sauNguoi: <GiuongSau {...GIUONG} gio="dem" />, che: <Chan {...GIUONG} gio="dem" />,
-  nguoi: {ban: {vai: 'ban', ao: 'doNgu', x: 1080, y: 1000, nhin: -1}},
+  nguoi: {ban: {vai: 'ban-toc-dung', ao: 'doNgu', x: 1080, y: 1000, nhin: -1}},
 };
 const NHIP12: Nhip[] = [
   dungNoi({neo: 'Quay lại với bạn,', ten: 'đêm thứ Năm, 88 giờ', phong: [1, 1.06], tam: [960, 540],
@@ -283,7 +283,7 @@ const NHIP14: Nhip[] = [
       <>
         <Phang tuong="#FFF1B8" san={CAT} />
         <Tivi x={1280} y={1010} s={1.3} bat={0} t={n.tCanh} />
-        <Dv vai="ban" ao="doNgu" x={720} y={1010} t={n.tCanh} nhin={1} phai="chi" mi={0.5} tham />
+        <Dv vai="ban-toc-dung" ao="doNgu" x={720} y={1010} t={n.tCanh} nhin={1} phai="chi" mi={0.5} tham />
       </>
     ),
     them: [{loai: 'chu', chu: 'THỨ BẢY 07:00', tu: 0.3, x: 1280, y: 150, co: 80}, {loai: 'chu', chu: '120 GIỜ', tu: 1.2, x: 1280, y: 290, co: 120, mau: MAU.do}]}),

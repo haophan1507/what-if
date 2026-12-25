@@ -113,8 +113,8 @@ Tên bối cảnh, vai, đạo cụ lấy từ `references/danh-muc.md`; thứ c
 |---|---|---|---|---|---|---|
 | 1 | dungNoi | van-phong ngay | ban, sep | - | THỨ TƯ · NGÀY 3 | Bạn giơ tay chào sếp rồi khựng lại vì quên tên, sếp chống hông |
 | 2 | canVat | - | - | nao | TRÍ NHỚ NGẮN HẠN | Bộ não có mặt, mờ dần từ hồng sang xám |
-| 3 | canVat | - | ban | tu-lanh | LẤY GÌ NHỈ? | Bạn đứng trước tủ lạnh mở cửa, ôm đầu |
-| 4 | canMat | van-phong ngay | ban | - | ĐỌC LẦN 3 | Cận mặt bạn, mí sụp, mắt lờ đờ |
+| 3 | canVat | - | ban-toc-dung | tu-lanh | LẤY GÌ NHỈ? | Bạn đứng trước tủ lạnh mở cửa, ôm đầu |
+| 4 | canMat | van-phong ngay | ban-toc-dung | - | ĐỌC LẦN 3 | Cận mặt bạn, mí sụp, mắt lờ đờ |
 
 ### Cảnh 9: Randy ngày thứ tư
 
@@ -152,11 +152,11 @@ Tên bối cảnh, vai, đạo cụ lấy từ `references/danh-muc.md`; thứ c
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 22 | dungNoi | phong-ngu dem | ban | dong-ho-bam-gio | ĐÊM THỨ NĂM; 88 GIỜ | Bạn đứng cạnh giường, mắt thâm, đồng hồ bấm giờ chỉ 88 |
+| 22 | dungNoi | phong-ngu dem | ban-toc-dung | dong-ho-bam-gio | ĐÊM THỨ NĂM; 88 GIỜ | Bạn đứng cạnh giường, mắt thâm, đồng hồ bấm giờ chỉ 88 |
 | 23 | canVat | - | - | canh-cua, bong-la | | Sau cánh cửa hé là một bóng người đứng nhìn |
 | 24 | canVat | - | - | canh-cua, ao-choang | À, CÁI ÁO | Đèn bật, nền sáng lên, bóng người hóa ra là chiếc áo treo |
-| 25 | canMat | phong-ngu dem | ban | - | CÓ GÌ ĐANG BÒ? | Cận mặt bạn nhìn xuống cánh tay, hoảng |
-| 26 | dungNoi | phong-ngu dem | ban | - | | Bạn quay phắt sang trái, bong bóng thoại "NÀY!" thò vào từ mép khung |
+| 25 | canMat | phong-ngu dem | ban-toc-dung | - | CÓ GÌ ĐANG BÒ? | Cận mặt bạn nhìn xuống cánh tay, hoảng |
+| 26 | dungNoi | phong-ngu dem | ban-toc-dung | - | | Bạn quay phắt sang trái, bong bóng thoại "NÀY!" thò vào từ mép khung |
 | 27 | canVat | - | - | ghe | KHÔNG CÓ AI | Căn phòng trống, chỉ có một cái ghế |
 
 ### Cảnh 13: Randy ngày thứ năm
@@ -175,7 +175,7 @@ Tên bối cảnh, vai, đạo cụ lấy từ `references/danh-muc.md`; thứ c
 | 32 | dungNoi | phong-kham ngay | bac-si | - | XIN NHỚ MỘT ĐIỀU | Bác sĩ giơ tay chỉ lên |
 | 33 | dungNoi | phong-kham ngay | bac-si | so-ky-luc | 1 LẦN NHÌN NHẦM; 1 LẦN TIN NHẦM | Bác sĩ cầm cuốn sổ ghi chép mở ra |
 | 34 | canMat | phong-kham ngay | bac-si | - | KHÔNG HỀ PHÁT ĐIÊN | Cận mặt bác sĩ mỉm cười |
-| 35 | canVat | - | ban | tivi | THỨ BẢY 07:00; 120 GIỜ | Bạn đứng nói chuyện nghiêm túc với cái tivi đã tắt |
+| 35 | canVat | - | ban-toc-dung | tivi | THỨ BẢY 07:00; 120 GIỜ | Bạn đứng nói chuyện nghiêm túc với cái tivi đã tắt |
 | 36 | canVat | - | - | thanh-tien-do | 5/11 NGÀY; CHƯA TỚI MỘT NỬA | Thanh tiến độ tô năm ô |
 | 37 | canVat | - | randy | luoi-that-nut | | Randy nói, bong bóng lưỡi thắt nút hiện cạnh miệng |
 | 38 | canVat | - | - | nao, canh-cua | CHƯƠNG 3 | Bộ não bước qua cửa, đánh rơi lại một bong bóng suy nghĩ |

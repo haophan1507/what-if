@@ -71,3 +71,17 @@ test('kiểm mã: dòng của bảng cảnh mà câu đầu không có nhịp n�
   assert.deepEqual(kiemMa({'chuong-2.tsx': sach}, {2: {cau, dauDong: [1, 3, 4, 5]}}), ['chương 2: câu 5 ("Câu mới.") mở một dòng của bảng cảnh nhưng không nhịp nào neo vào']);
   assert.deepEqual(kiemMa({}, {2: {cau, dauDong: [1]}}), ['chương 2: có lời nhưng chưa có src/tap/…/chuong-2.tsx; chạy "npm run khung-canh"']);
 });
+
+test('kiểm mã: dấu CHUA_DIEN nằm ngoài lối viết quen (không có @@canh, lời gọi nhiều dòng) vẫn là lỗi', () => {
+  const la = "const N = [\n  dungNoi({\n    neo: \"Ba giờ\", ten: 'x', /*CHUA_DIEN*/ nguoi: {}}),\n];\n";
+  const kq = kiemMa({'chuong-3.tsx': la}, {});
+  assert.equal(kq.length, 1);
+  assert.match(kq[0], /chuong-3\.tsx.*dòng 3.*CHUA_DIEN/);
+});
+
+test('kiểm bố cục: một nhịp khai tam, nhịp kia để mặc định mà độ gần sát nhau thì vẫn cảnh báo', () => {
+  const kq = bao(rong('a', {phong: [1, 1.06], tam: [960, 540]}), rong('b', {phong: [1.08, 1.16]}));
+  assert.equal(kq.length, 1);
+  assert.match(kq[0], /nhịp 2 "b".*nhảy nhẹ.*không so được tâm/);
+  assert.equal(bao(rong('a', {phong: [1, 1.06], tam: [960, 540]}), rong('b', {phong: [1.5, 1.56]})).length, 0);
+});

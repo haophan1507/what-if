@@ -31,11 +31,17 @@ if (!tap) { console.error("Dùng: node scripts/gen-voice.mjs <mã tập> [--spee
 
 const E = duongTap(tap);
 const savedJson = JSON.parse(await readFile(path.join(E.goc, "episode.json"), "utf8"));
+const daDongY = args.includes("--da-duoc-dong-y");
 // Chốt chặn phải đứng trước mọi lời gọi API.
 const {duoc, lyDo} = tinhTrangSoat(E, savedJson);
 if (!duoc) {
   console.error(`Chưa gen giọng: ${lyDo}. Chạy bước soát (references/soat-truoc-giong.md).`);
   if (!dryRun) process.exit(1);
+}
+// Lệnh này tốn tiền: chỉ chạy thật khi người dùng đã đồng ý tiền giọng cho đúng lần gọi này.
+if (!dryRun && !daDongY) {
+  console.error("Lệnh này gọi dịch vụ tính tiền. Xem trước bằng --dry-run; khi người dùng đã đồng ý tiền giọng thì chạy lại với --da-duoc-dong-y.");
+  process.exit(1);
 }
 const saved = savedJson.voice ?? {};
 

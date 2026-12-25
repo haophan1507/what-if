@@ -148,10 +148,10 @@ export const TuLanh: React.FC<DoProps & {mo?: number}> = ({x, y, s, xoay, mo = 0
 7. **Ba nhịp liền cùng khung.** Xen một cận mặt, cận vật hoặc màn con số.
 8. **Nắm tay cùng màu da che mặt.** Tay đưa lên mặt phải nhỏ, chỉ che một mắt, mũi và miệng để trống.
 9. **Người đứng sát chân tường ở phố** trông như người khổng lồ. Vỉa hè dùng y 866 và cỡ 1,2.
-11. **Bong bóng thoại, chữ hoặc đồ cầm tay che mặt.** Bong bóng đặt lệch hẳn sang bên (`dx` từ 250 trở lên); đồ mở to (sổ, biển) cầm bằng dáng `chi`, đừng dùng `gio`.
-12. **Đồ trong lòng cửa bị cánh cửa che.** `CanhCua` mở dưới 0,8 thì cánh che gần hết lòng cửa.
-10. **Đạo cụ tự lật ra ngoài khung của nó** (tờ lịch lật quá gáy, che tiêu đề). Chuyển động bên trong một món đồ phải nằm trong hình bao của món đó; xem hai mốc 35% và 90% của nhịp.
+10. **Bong bóng thoại, chữ hoặc đồ cầm tay che mặt.** Bong bóng đặt lệch hẳn sang bên (`dx` từ 250 trở lên); đồ mở to (sổ, biển) cầm bằng dáng `chi`, đừng dùng `gio`.
+11. **Đồ trong lòng cửa bị cánh cửa che.** `CanhCua` mở dưới 0,8 thì cánh che gần hết lòng cửa.
+12. **Đạo cụ tự lật ra ngoài khung của nó** (tờ lịch lật quá gáy, che tiêu đề). Chuyển động bên trong một món đồ phải nằm trong hình bao của món đó; xem hai mốc 35% và 90% của nhịp.
 
 ## 10. Trước khi báo xong
 
-`npm run kiem -- <mã>` phải không còn lỗi; mỗi cảnh báo hoặc được sửa, hoặc có một dòng lý do. Mở mỗi cảnh một ảnh ở `out/<mã>/nhip/` và đối chiếu với mười lỗi trên. Ảnh tĩnh không cho thấy độ mượt: nhịp nào có chuyển động riêng (lật, rung, trượt) thì ghi tên ra để người xem video để ý.
+`npm run kiem -- <mã>` phải không còn lỗi; mỗi cảnh báo hoặc được sửa, hoặc có một dòng lý do. Mở mỗi cảnh một ảnh ở `out/<mã>/nhip/` và đối chiếu với các lỗi ở mục 9. Ảnh tĩnh không cho thấy độ mượt: nhịp nào có chuyển động riêng (lật, rung, trượt) thì ghi tên ra để người xem video để ý.

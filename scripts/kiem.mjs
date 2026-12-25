@@ -53,5 +53,5 @@ try {
 console.log(`\n== kiểm ${ma ?? ''}: ${loi.length} lỗi, ${canhBao.length} cảnh báo ==`);
 for (const l of loi) console.log(`LỖI  ${l}`);
 for (const l of canhBao) console.log(`chú ý  ${l}`);
-if (!loi.length) console.log('Không có lỗi. Mở mỗi cảnh một ảnh ở out/<mã>/nhip/ và đối chiếu mười lỗi trong references/viet-canh.md.');
+if (!loi.length) console.log('Không có lỗi. Mở mỗi cảnh một ảnh ở out/<mã>/nhip/ và đối chiếu các lỗi ở mục 9 của references/viet-canh.md.');
 process.exit(loi.length ? 1 : 0);

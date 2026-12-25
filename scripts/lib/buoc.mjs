@@ -7,7 +7,7 @@ export const buocTiep = (t) => {
   if (t.thieuMa.length) return `Bước 1 sang 2: người dùng duyệt out/${t.ma}/duyet.md, rồi chạy npm run khung-canh -- ${t.ma} ${t.thieuMa[0]}`;
   if (t.chuaDien) return `Bước 2: còn ${t.chuaDien} nhịp chưa điền hình; điền theo references/viet-canh.md rồi chạy npm run kiem -- ${t.ma}`;
   if (!t.daChot) return `Bước 3: chạy npm run kiem -- ${t.ma} cho sạch lỗi, rồi node scripts/soat-kich-ban.mjs ${t.ma} --chot`;
-  if (t.thieuGiong.length) return `Bước 3: node scripts/gen-voice.mjs ${t.ma} --only ${t.thieuGiong.join(',')} (tốn tiền: chỉ chạy khi người dùng đã đồng ý tiền giọng)`;
+  if (t.thieuGiong.length) return `Bước 3: node scripts/gen-voice.mjs ${t.ma} --only ${t.thieuGiong.join(',')} --da-duoc-dong-y (tốn tiền: chỉ chạy khi người dùng đã đồng ý tiền giọng cho đúng lần này)`;
   if (!t.daXuat) return `Bước 4: npm run tap -- ${t.ma}, sửa các mốc giây bị nhắc, rồi đưa video cho người dùng xem`;
   return 'Xong: video đã xuất và khớp với mã, lời và giọng hiện tại';
 };

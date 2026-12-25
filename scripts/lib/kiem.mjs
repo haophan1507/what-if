@@ -30,10 +30,12 @@ export const kiemBoCuc = (khoang) => {
         nham = tam ?? null;
         if (truoc) {
           const ds = Math.abs(s0 - truoc.s1);
-          const dt = nham && truoc.nham ? Math.hypot(nham[0] - truoc.nham[0], nham[1] - truoc.nham[1]) : !nham && !truoc.nham ? 0 : Infinity;
-          lien = ds < 1e-6 && dt < 1e-6;
-          if (!lien && ds < GAN_S && dt < GAN_TAM) {
-            canhBao.push(`${cho}: chỗ cắt nhảy nhẹ so với nhịp trước (độ gần ${so(truoc.s1)} sang ${so(s0)}, tâm lệch ${Math.round(dt)}); nối liền bằng đúng số cuối của nhịp trước và cùng tam, hoặc cắt khác hẳn`);
+          // Một bên khai tam, bên kia để mặc định (nhắm theo người): không biết tâm lệch bao nhiêu, nên coi là có thể sát nhau.
+          const dt = nham && truoc.nham ? Math.hypot(nham[0] - truoc.nham[0], nham[1] - truoc.nham[1]) : !nham && !truoc.nham ? 0 : null;
+          lien = ds < 1e-6 && dt !== null && dt < 1e-6;
+          if (!lien && ds < GAN_S && (dt === null || dt < GAN_TAM)) {
+            const lech = dt === null ? 'một bên để tâm mặc định nên không so được tâm' : `tâm lệch ${Math.round(dt)}`;
+            canhBao.push(`${cho}: chỗ cắt nhảy nhẹ so với nhịp trước (độ gần ${so(truoc.s1)} sang ${so(s0)}, ${lech}); nối liền bằng đúng số cuối của nhịp trước và cùng tam, hoặc cắt khác hẳn`);
           }
         }
       }
@@ -59,12 +61,21 @@ export const kiemBoCuc = (khoang) => {
 export const kiemMa = (cacTep, chuong) => {
   const loi = [];
   for (const [tep, text] of Object.entries(cacTep)) {
+    const daBao = new Set();
     for (const m of text.matchAll(/\/\/ @@canh (\d+)\n([\s\S]*?)(?=\/\/ @@canh |$)/g)) {
       const goi = [...m[2].matchAll(/(?:dungNoi|canMat|canVat|conSo)\(\s*\{neo: '(?:[^'\\]|\\.)*',(?: lech: [-\d.]+,)? ten: '((?:[^'\\]|\\.)*)'/g)];
       goi.forEach((g, j) => {
         const than = m[2].slice(g.index, goi[j + 1]?.index ?? m[2].length);
-        if (than.includes(`/* ${DAU_CHUA_DIEN} */`)) loi.push(`${tep}, cảnh ${m[1]}, nhịp "${g[1]}": chưa điền hình (còn dấu ${DAU_CHUA_DIEN})`);
+        if (!than.includes(`/* ${DAU_CHUA_DIEN} */`)) return;
+        loi.push(`${tep}, cảnh ${m[1]}, nhịp "${g[1]}": chưa điền hình (còn dấu ${DAU_CHUA_DIEN})`);
+        const dau = m.index + m[0].indexOf(m[2]) + g.index;
+        for (const x of than.matchAll(/CHUA_DIEN/g)) daBao.add(dau + x.index);
       });
+    }
+    // Dấu nằm ngoài lối viết quen (mất dòng @@canh, lời gọi xuống dòng, dấu viết khác đi) vẫn không được lọt.
+    for (const x of text.matchAll(/\/\*\s*CHUA_DIEN\s*\*\//g)) {
+      const vt = x.index + x[0].indexOf('CHUA_DIEN');
+      if (!daBao.has(vt)) loi.push(`${tep}, dòng ${text.slice(0, vt).split('\n').length}: chưa điền hình (còn dấu ${DAU_CHUA_DIEN})`);
     }
   }
   for (const [n, {cau, dauDong}] of Object.entries(chuong)) {

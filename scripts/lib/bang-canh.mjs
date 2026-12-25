@@ -3,12 +3,14 @@
 // | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 // Một câu dài có thể chiếm nhiều dòng liền nhau. Tên chưa có trong danh mục viết kèm dấu "+" ở đầu.
 
+import {boMoc} from './moc-am.mjs';
+
 export const KHUNG = ['dungNoi', 'canMat', 'canVat', 'conSo'];
 const CO_BOI_CANH = ['dungNoi', 'canMat'];
 
-/** Các đoạn của một chương, mỗi đoạn là danh sách câu; tách như scripts/moc-cau.mjs. */
+/** Các đoạn của một chương, mỗi đoạn là danh sách câu đọc thành tiếng; mốc tiếng động ([ting 0.5]) bị bỏ trước khi tách. */
 export const tachDoan = (text) =>
-  text.split(/\n\s*\n/).map((d) => d.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  boMoc(text).split(/\n\s*\n/).map((d) => d.replace(/\s+/g, ' ').trim()).filter(Boolean)
     .map((d) => (d.match(/[^.!?…]+[.!?…]+["”']?|[^.!?…]+$/g) ?? []).map((c) => c.trim()).filter(Boolean));
 
 const ds = (o) => (o === '-' || o === '' ? [] : o.split(',').map((x) => x.trim()).filter(Boolean));

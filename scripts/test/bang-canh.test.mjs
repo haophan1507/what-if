@@ -86,3 +86,7 @@ test('bảng cảnh của wi001 khớp danh mục và phủ đủ 45 câu của 
   assert.equal(kq.cau[1].length, 45);
   assert.equal(kq.bang[0].dong.length, 65);
 });
+
+test('tách câu: mốc tiếng động trong lời không làm lệch số câu', () => {
+  assert.deepEqual(tachDoan('Câu một. [ting 0.5] Câu hai.\n\n[bup] Câu ba.'), [['Câu một.', 'Câu hai.'], ['Câu ba.']]);
+});

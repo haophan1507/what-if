@@ -78,7 +78,9 @@ const tinhTrang = (ma) => {
       chuaDien: so.reduce((a, n) => a + ((ma1(n) ?? '').match(/\/\* CHUA_DIEN \*\//g) ?? []).length, 0),
       daChot: duoc, thieuGiong: so.filter((n) => mtime(E.audio(n)) < mtime(E.script(n))), daXuat: !!xong,
     });
-  } catch {}
+  } catch (e) {
+    buoc = `không tính được (${e.message.split('\n')[0]})`;
+  }
   return {ten: path.basename(E.goc), cot, buoc};
 };
 

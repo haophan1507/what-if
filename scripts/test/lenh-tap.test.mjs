@@ -75,8 +75,12 @@ test('gen-voice từ chối tới khi soat.md đã đọc và đã chốt; sửa
   sua(k.soat, (s) => s.replace('chưa chạy', 'cả tập'));
   tuChoi(/chưa chốt/);
   assert.equal(k.chay('soat-kich-ban', 'wi999', '--chot').status, 0);
-  // qua cổng soát thì dừng ở bước kế tiếp: thiếu khóa, chưa gọi API
-  tuChoi(/^Thiếu GENMAX_API_KEY/);
+  // qua cổng soát thì dừng ở bước kế tiếp: chưa có lời đồng ý tiền giọng của người dùng
+  tuChoi(/--da-duoc-dong-y/);
+  // có cờ đồng ý thì dừng ở bước sau nữa: thiếu khóa, chưa gọi API
+  const coCo = gen('--da-duoc-dong-y');
+  assert.equal(coCo.status, 1);
+  assert.match(coCo.stderr, /^Thiếu GENMAX_API_KEY/);
   sua(path.join(k.dir, 'script/ch01.tts.txt'), (s) => `${s}Hết.\n`);
   tuChoi(/kịch bản đã đổi/);
 });
@@ -242,4 +246,11 @@ test('new-episode tạo bảng cảnh mẫu soát được, lấy giọng của 
   const ds = fs.readFileSync(path.join(k.goc, 'src/tap/index.ts'), 'utf8');
   assert.match(ds, /import \{WI002\} from '\.\/wi002';/);
   assert.match(ds, /= \{wi001: WI001, wi002: WI002\};/);
+});
+
+test('status nói rõ vì sao không tính được bước tiếp theo, không lặng im', (t) => {
+  const k = khoTam(t);
+  const kq = k.chay('status', 'wi999');
+  assert.equal(kq.status, 0);
+  assert.match(kq.stdout, /Bước tiếp theo: không tính được \(/);
 });
