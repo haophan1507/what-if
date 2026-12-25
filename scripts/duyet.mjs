@@ -1,0 +1,64 @@
+// npm run duyet -- <mã>: gom lời, bảng cảnh, số phút, tiền giọng ước tính và danh sách cần vẽ mới vào một trang
+// out/<mã>/duyet.md để người dùng duyệt một lần trước khi dựng cảnh và trước khi tốn tiền giọng.
+import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {WORDS_PER_MIN} from './normalize-vi.mjs';
+import {ROOT} from './lib/paths.mjs';
+import {soatTap} from './soat-bang-canh.mjs';
+
+const ma = process.argv[2];
+let kq;
+try { kq = soatTap(ma); } catch (e) { console.error(e.message); process.exit(1); }
+const {E, ep, cau, bang} = kq;
+const tu = (s) => s.split(/\s+/).filter(Boolean).length;
+const tatCa = Object.values(cau).flat();
+const soTu = tatCa.reduce((a, c) => a + tu(c), 0), soKyTu = tatCa.join(' ').length;
+const tepGia = path.join(ROOT, 'channel/giong.json');
+const gia = fs.existsSync(tepGia) ? JSON.parse(fs.readFileSync(tepGia, 'utf8')) : null;
+const tien = gia?.donGiaMoiKyTu ? `khoảng ${(soKyTu * gia.donGiaMoiKyTu).toFixed(2)} ${gia.donVi ?? ''} (${soKyTu} ký tự, giọng ${gia.voiceId ?? 'chưa chọn'})` : `chưa có đơn giá (${soKyTu} ký tự); xem channel/giong.json`;
+const soat = spawnSync('node', [path.join(ROOT, 'scripts/soat-kich-ban.mjs'), ma], {encoding: 'utf8'});
+const o = (s) => s.replaceAll('|', '\\|');
+
+const ra = [
+  `# Duyệt kịch bản: ${ep.ten} (${ma})`,
+  '',
+  '| | |',
+  '|---|---|',
+  `| Chương có lời | ${Object.keys(cau).join(', ') || 'chưa có'} |`,
+  `| Số câu, số từ | ${tatCa.length} câu, ${soTu} từ |`,
+  `| Thời lượng ước tính | ${(soTu / WORDS_PER_MIN).toFixed(1)} phút (${WORDS_PER_MIN} từ mỗi phút) |`,
+  `| Tiền giọng ước tính | ${tien} |`,
+  `| Số nhịp hình | ${bang.reduce((a, c) => a + c.dong.length, 0)} |`,
+  `| Cần vẽ mới | ${kq.canVe.length ? kq.canVe.join('; ') : 'không có'} |`,
+  '',
+  ...(kq.loi.length ? ['## Lỗi của bảng cảnh (phải sửa trước khi duyệt)', '', ...kq.loi.map((l) => `- ${l}`), ''] : []),
+  ...(kq.canhBao.length ? ['## Chú ý của bảng cảnh', '', ...kq.canhBao.map((l) => `- ${l}`), ''] : []),
+  '## Soát lời (con số, nguồn, từ nhạy cảm)',
+  '',
+  '```',
+  (soat.stdout + soat.stderr).trim() || '(lệnh soát không in gì)',
+  '```',
+  '',
+];
+for (const [n, cs] of Object.entries(cau)) {
+  const ch = bang.find((b) => b.chuong === Number(n));
+  ra.push(`## Chương ${n}: ${ep.chapters.find((c) => c.n === Number(n))?.ten ?? ''}`, '');
+  let canh = null, daIn = 0;
+  for (const d of ch?.dong ?? []) {
+    if (d.canh !== canh) { canh = d.canh; ra.push(`### Cảnh ${d.canh}: ${d.tenCanh}`, '', '| Câu | Lời | Hình |', '|---|---|---|'); }
+    const loi = [];
+    for (let k = Math.max(d.cau[0], daIn + 1); k <= d.cau[1]; k++) if (cs[k - 1]) loi.push(cs[k - 1]);
+    daIn = Math.max(daIn, d.cau[1]);
+    const hinh = [d.dienTa, d.boiCanh ? `ở ${d.boiCanh}${d.gio ? ` (${d.gio === 'dem' ? 'đêm' : 'ngày'})` : ''}` : '', d.do.length ? `đồ: ${d.do.join(', ')}` : '', d.chu ? `chữ: ${d.chu}` : ''].filter(Boolean).join(' · ');
+    ra.push(`| ${d.cau[0] === d.cau[1] ? d.cau[0] : `${d.cau[0]}–${d.cau[1]}`} | ${o(loi.join(' ')) || '(tiếp câu trên)'} | ${o(hinh)} |`);
+    if (ch.dong[ch.dong.indexOf(d) + 1]?.canh !== canh) ra.push('');
+  }
+  if (!ch?.dong.length) ra.push(...cs.map((c, i) => `${i + 1}. ${c}`), '');
+}
+ra.push('## Quyết định', '', '- [ ] Duyệt lời', '- [ ] Duyệt hình (kể cả các thứ cần vẽ mới)', '- [ ] Đồng ý tiền giọng', '');
+const tep = path.join(ROOT, 'out', ma, 'duyet.md');
+fs.mkdirSync(path.dirname(tep), {recursive: true});
+fs.writeFileSync(tep, ra.join('\n'));
+console.log(`đã ghi ${path.relative(ROOT, tep)}: ${tatCa.length} câu, ${soTu} từ, ${kq.loi.length} lỗi bảng cảnh, ${kq.canVe.length} thứ cần vẽ mới`);
+process.exit(kq.loi.length ? 1 : 0);

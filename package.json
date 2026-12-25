@@ -13,7 +13,9 @@
     "xuat": "node scripts/render-canh.mjs",
     "xem-nhip": "node scripts/xem-nhip.mjs",
     "so-khung": "node scripts/so-khung.mjs",
-    "danh-muc": "node scripts/danh-muc.mjs"
+    "danh-muc": "node scripts/danh-muc.mjs",
+    "duyet": "node scripts/duyet.mjs",
+    "soat-bang-canh": "node scripts/soat-bang-canh.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.545",
