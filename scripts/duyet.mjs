@@ -16,7 +16,7 @@ const tatCa = Object.values(cau).flat();
 const soTu = tatCa.reduce((a, c) => a + tu(c), 0), soKyTu = tatCa.join(' ').length;
 const tepGia = path.join(ROOT, 'channel/giong.json');
 const gia = fs.existsSync(tepGia) ? JSON.parse(fs.readFileSync(tepGia, 'utf8')) : null;
-const tien = gia?.donGiaMoiKyTu ? `khoảng ${(soKyTu * gia.donGiaMoiKyTu).toFixed(2)} ${gia.donVi ?? ''} (${soKyTu} ký tự, giọng ${gia.voiceId ?? 'chưa chọn'})` : `chưa có đơn giá (${soKyTu} ký tự); xem channel/giong.json`;
+const tien = gia?.creditMoiKyTu ? `khoảng ${Math.round(soKyTu * gia.creditMoiKyTu)} credit GenMax (${soKyTu} ký tự, giọng ${gia.voiceId ?? 'chưa chọn'})` : `chưa có đơn giá (${soKyTu} ký tự); xem channel/giong.json`;
 const soat = spawnSync('node', [path.join(ROOT, 'scripts/soat-kich-ban.mjs'), ma], {encoding: 'utf8'});
 const o = (s) => s.replaceAll('|', '\\|');
 
