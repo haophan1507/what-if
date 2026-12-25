@@ -21,7 +21,9 @@ function MatLich({ngay}: {ngay: number}) {
 export const ToLich: React.FC<DoProps & {ngay?: number; chu?: string}> = ({x, y, s, xoay, ngay = 4, chu = 'NGÀY'}) => {
   const so = Math.floor(ngay);
   const lat = ngay - so;
-  const co = Math.cos(Math.PI * lat);   // 1: tờ phủ xuống; -1: tờ đã lật ngược lên trên
+  // Tờ cũ cuốn lên về phía gáy rồi biến mất: 1 là phủ kín, 0 là đã cuốn hết.
+  // Không lật ngược qua gáy, vì như thế tờ giấy che chữ ở đầu lịch và thò ra ngoài khung.
+  const co = 1 - lat * lat * (3 - 2 * lat);
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
       <Hop x={-122} y={-142} w={256} h={304} mau={BONG} r={16} />
@@ -32,8 +34,8 @@ export const ToLich: React.FC<DoProps & {ngay?: number; chu?: string}> = ({x, y,
         <MatLich ngay={lat > 0 ? so + 1 : so} />
         {lat > 0 ? (
           <g transform={`scale(1 ${co})`}>
-            {co > 0 ? <MatLich ngay={so} /> : <Hop x={-120} y={0} w={240} h={214} mau="#EDE5D1" r={6} />}
-            <Hop x={-120} y={0} w={240} h={214} mau={BONG} r={6} />
+            <MatLich ngay={so} />
+            <g opacity={1 - co}><Hop x={-120} y={0} w={240} h={214} mau={BONG} r={6} /></g>
           </g>
         ) : null}
       </Nhom>

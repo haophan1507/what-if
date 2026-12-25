@@ -34,6 +34,13 @@ const PhongGiuong: React.FC<{t: number; gio: 'ngay' | 'dem'; children: ReactNode
   <><PhongNgu t={t} gio={gio} /><GiuongSau {...GIUONG} gio={gio} />{children}<Chan {...GIUONG} gio={gio} /></>
 );
 
+// Lịch lật từng tờ một: mỗi tờ nằm yên một nhịp ngắn rồi mới cuốn lên, không trôi đều liên tục.
+const latTungTo = (v: number) => {
+  const so = Math.floor(v);
+  const le = v - so;
+  return so + Math.min(1, Math.max(0, (le - 0.25) / 0.75));
+};
+
 // @@canh 1
 const DAN1: DanCanh = {
   nen: 'pho', gio: 'dem', y: 866, s: 1.2,
@@ -48,10 +55,13 @@ const NHIP1: Nhip[] = [
       {loai: 'chu', chu: '17 TUỔI', tu: 0.9, x: 862, y: 440, co: 76, mau: MAU.vang},
       {loai: 'vat', lop: 'sau', C: <BienBao x={1130} y={870} s={1.2} />},
     ]}),
-  dungNoi({neo: 'Ba giờ sáng', lech: 2.7, ten: 'bóng thành người', phong: [1.08, 1.16], tam: [900, 560],
+  dungNoi({neo: 'Ba giờ sáng', lech: 2.7, ten: 'bóng thành người', phong: [1.06, 1.14], tam: [960, 540],
     nguoi: {randy: {tayP: [[0, 128, 50], [0.4, 150, 20], [0.8, 118, 40], [1.2, 150, 20], [1.6, 118, 40], [2, 150, 20], [2.4, 128, 50]], dangTay: 'xoe', cuoi: true}},
     them: [
       {loai: 'vat', C: (n) => MiCua(n, 'randy', 0.3)},
+      // Hai dòng chữ của nhịp trước ở lại thêm một lúc (tu âm: hiện sẵn, không bật lại), để chỗ nối nhịp không giật.
+      {loai: 'chu', chu: '03:00', tu: -1, den: 0.9, x: 740, y: 160, co: 100},
+      {loai: 'chu', chu: '17 TUỔI', tu: -1, den: 0.9, x: 862, y: 440, co: 76, mau: MAU.vang},
       // Bóng người hiện dần sau tấm biển: thứ cậu tưởng là mình thấy.
       {loai: 'vat', lop: 'sau', C: (n) => (
         <>
@@ -67,7 +77,7 @@ const NHIP1: Nhip[] = [
       {loai: 'chu', chu: 'ĐÊM THỨ 4', tu: 1.4, x: 1540, y: 300, co: 100},
     ]}),
   canVat({neo: 'Và cậu sẽ còn thức', ten: 'lịch lật', nen: DEM,
-    vat: (n) => <ToLich x={960} y={550} s={2.5} t={n.tCanh} ngay={n.gt([[0.3, 4], [2.4, 11]])} />}),
+    vat: (n) => <ToLich x={960} y={550} s={2.5} t={n.tCanh} ngay={latTungTo(n.gt([[0.25, 4], [2.6, 11]]))} />}),
   conSo({neo: 'Và cậu sẽ còn thức', lech: 2.75, ten: '264 giờ', so: '264 GIỜ', nhan: '= 11 NGÀY LIỀN'}),
 ];
 export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
