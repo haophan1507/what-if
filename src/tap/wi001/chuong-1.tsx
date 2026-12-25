@@ -43,6 +43,7 @@ const NHIP1: Nhip[] = [
   dungNoi({neo: 'Ba giờ sáng', ten: 'chào biển báo', phong: [1, 1.06], tam: [960, 540],
     nguoi: {randy: {tayP: 'gio', cuoi: true}},
     them: [
+      {loai: 'vat', C: (n) => MiCua(n, 'randy', 0.3)},
       {loai: 'chu', chu: '03:00', tu: 0.15, x: 740, y: 160, co: 100},
       {loai: 'chu', chu: '17 TUỔI', tu: 0.9, x: 862, y: 440, co: 76, mau: MAU.vang},
       {loai: 'vat', lop: 'sau', C: <BienBao x={1130} y={870} s={1.2} />},
@@ -50,6 +51,7 @@ const NHIP1: Nhip[] = [
   dungNoi({neo: 'Ba giờ sáng', lech: 2.7, ten: 'bóng thành người', phong: [1.08, 1.16], tam: [900, 560],
     nguoi: {randy: {tayP: [[0, 128, 50], [0.4, 150, 20], [0.8, 118, 40], [1.2, 150, 20], [1.6, 118, 40], [2, 150, 20], [2.4, 128, 50]], dangTay: 'xoe', cuoi: true}},
     them: [
+      {loai: 'vat', C: (n) => MiCua(n, 'randy', 0.3)},
       // Bóng người hiện dần sau tấm biển: thứ cậu tưởng là mình thấy.
       {loai: 'vat', lop: 'sau', C: (n) => (
         <>
@@ -185,8 +187,9 @@ const NHIP3: Nhip[] = [
       );
     },
     them: [
-      {loai: 'chu', chu: 'BẠN', tu: 1.4, x: 430, y: 420, co: 150, mau: MAU.vang},
-      {loai: 'chu', chu: 'ĐƯỢC CHỌN!', tu: 1.6, x: 1548, y: 420, co: 77, mau: MAU.vang},
+      {loai: 'chu', chu: 'BẠN', tu: 1.4, x: 430, y: 420, co: 140, mau: MAU.vang},
+      {loai: 'chu', chu: 'ĐƯỢC', tu: 1.6, x: 1565, y: 340, co: 140, mau: MAU.vang},
+      {loai: 'chu', chu: 'CHỌN!', tu: 1.6, x: 1565, y: 500, co: 140, mau: MAU.vang},
     ]}),
 ];
 export const Canh3: React.FC = () => <CanhNhip dan={DAN3} nhip={NHIP3} />;
@@ -272,7 +275,7 @@ const NHIP5: Nhip[] = [
       {loai: 'nhan', nhan: 'THỨ HAI', giaTri: '24:00', tu: -1},
       {loai: 'vat', lop: 'sau', C: (n) => <DongHoTreo x={345} y={455} s={1.25} gio={n.gt([[0, 23.6], [0.6, 24]])} />},
       {loai: 'vat', C: (n) => MiCua(n, 'ban', 0.35)},
-      {loai: 'chu', chu: '17 GIỜ THỨC', tu: 0.8, x: 345, y: 715, co: 74},
+      {loai: 'chu', chu: 'THỨC 17 GIỜ', tu: 0.8, x: 345, y: 715, co: 74},
     ]}),
   canVat({neo: 'Lúc này, bạn kém', ten: 'tương đương 0,05%', nen: MAU.troi,
     vat: (n) => (
@@ -451,7 +454,7 @@ const NHIP6: Nhip[] = [
       <>
         <PhongKham t={n.tCanh} gio="ngay" />
         <Dv vai="bac-si" x={400} y={1010} t={n.tCanh} nhin={1} trai="chong-hong" phai="chi" chiHuong={1} />
-        <Dv vai="nguoi-la" ao="aoThun" x={1640} y={1010} t={n.tCanh} nhin={-1} may="lo" ngaDau={0.16} />
+        <Dv vai="dong-nghiep" ao="aoThun" x={1640} y={1010} t={n.tCanh} nhin={-1} may="lo" mi={0.7} tham ngaDau={0.16} />
         <Dv vai="co-giao" ao="aoThun" x={1360} y={1010} t={n.tCanh} nhin={-1} may="lo" mi={0.6} tham ngaDau={-0.14} />
         <Dv vai="ong-lao" ao="aoThun" x={1080} y={1010} t={n.tCanh} nhin={-1} may="lo" mi={0.8} tham ngaDau={0.12} />
         <The x={1360} y={770} w={780} h={150} chu="THỨC 35 GIỜ" co={104} nen={MAU.vang} s={spring(n.khung / n.fps - 1.1)} />
@@ -502,7 +505,7 @@ const DAN7: DanCanh = {
 const NHIP7: Nhip[] = [
   canVat({neo: 'Tiếp theo là đôi mắt', ten: 'đôi mắt', nen: MAU.troi, phong: [1, 1.12],
     vat: (n) => <Dv {...BAN_TOC_DUNG} x={860} y={540 + 494 * 10} s={10} t={0.9} nhin={1} may="lo" mi={n.gt([[0, 0.9], [0.4, 0.2], [0.9, 0.55]])} tham />}),
-  canVat({neo: 'Ngay trong ngày thứ hai', ten: 'tivi nhòe', nen: '#E3B565', phong: [1, 1.08],
+  canVat({neo: 'Ngay trong ngày thứ hai', lech: 0.2, ten: 'tivi nhòe', nen: '#E3B565', phong: [1, 1.08],
     vat: (n) => {
       const lech = 34 + 22 * Math.sin(n.tCanh * 1.7);
       const tivi = <Tivi x={960} y={960} s={2.2} t={n.tCanh} nhieu={0.25} />;
@@ -609,7 +612,7 @@ const NHIP7: Nhip[] = [
         <>
           <Phang tuong="#CADB73" san="#8FA653" />
           <Dv {...RANDY} x={960} y={1010} t={n.tCanh} nhin={1} may="lo" mi={0.45} tham goi={10 * Math.sin(n.tCanh * 3)}
-            nghieng={nghieng} ngaDau={ngaDau} tayT={{x: 26, y: 196, khuyu: [-98, 178]}} tayP={{x: -26, y: 222, khuyu: [98, 184]}} />
+            nghieng={nghieng} ngaDau={ngaDau} tayT={{x: 4, y: 206, khuyu: [-104, 172]}} tayP={{x: 78, y: 274, khuyu: [90, 188]}} />
           <GanDau vai={RANDY.vai} x={960} y={1010} s={1.4} t={n.tCanh} nghieng={nghieng} ngaDau={ngaDau}><SaoQuay t={n.tCanh} /></GanDau>
         </>
       );
