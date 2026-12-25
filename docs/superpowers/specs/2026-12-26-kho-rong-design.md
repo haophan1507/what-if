@@ -1,6 +1,6 @@
 # Bộ kho rộng: 50 tiếng, 50 vai, 200 phương án nền, 200 đạo cụ
 
-Trạng thái: **chờ người dùng duyệt** (bốn điểm ở mục 4.2, 4.5, 5 và 7 đã chốt ngày 26/12/2026). Nối tiếp `2026-12-25-kho-hinh-hai-lop-design.md` (kho hai lớp, đã xong và đã gộp vào `main`).
+Trạng thái: **đã duyệt ngày 26/12/2026** (bốn điểm ở mục 4.2, 4.5, 5 và 7 đã chốt ngày 26/12/2026). Nối tiếp `2026-12-25-kho-hinh-hai-lop-design.md` (kho hai lớp, đã xong và đã gộp vào `main`).
 
 ## 1. Ý định
 
