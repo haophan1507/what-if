@@ -5,7 +5,9 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/test/*.test.mjs"
+    "test": "node --test scripts/test/*.test.mjs",
+    "so-svg": "node scripts/so-svg.mjs",
+    "cong-1": "node scripts/so-sanh.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.545",

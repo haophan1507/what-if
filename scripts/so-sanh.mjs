@@ -1,6 +1,6 @@
-// Dựng gói cổng 1 vào out/cong-1/: hai ảnh ghép với mẫu, bốn bảng duyệt và đoạn so mẫu 8 giây.
+// Dựng gói cổng 1 vào out/cong-1/: hai ảnh ghép với mẫu, bốn bảng duyệt, đoạn so mẫu 8 giây và bản ghi khác biệt.
 import { execFileSync } from 'node:child_process';
-import { mkdir, rm } from 'node:fs/promises';
+import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -55,6 +55,8 @@ try {
   for (const { ten, id, khung } of BANG) chup(id, khung, `${ra}${ten}.png`);
   // Thiếu bt709 thì video không ghi ma trận màu, trình phát HD giải mã lệch màu. PNG để khung không bị nén JPEG trước.
   remotion('render', 'src/index.ts', 'SoMau', `${ra}so-mau.mp4`, '--color-space=bt709', '--image-format=png');
+  // Bản gốc nằm trong git; sửa ở đó, không sửa bản trong out/.
+  await copyFile(`${goc}tham-khao/cong-1-khac-biet.md`, `${ra}khac-biet.md`);
 } finally {
   await rm(tam, { recursive: true, force: true });
 }
