@@ -15,7 +15,8 @@
     "so-khung": "node scripts/so-khung.mjs",
     "danh-muc": "node scripts/danh-muc.mjs",
     "duyet": "node scripts/duyet.mjs",
-    "soat-bang-canh": "node scripts/soat-bang-canh.mjs"
+    "soat-bang-canh": "node scripts/soat-bang-canh.mjs",
+    "khung-canh": "node scripts/khung-canh.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.545",
