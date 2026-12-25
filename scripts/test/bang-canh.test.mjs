@@ -126,3 +126,9 @@ test('bảng cảnh của một tập mẫu khớp danh mục thật và phủ �
 test('tách câu: mốc tiếng động trong lời không làm lệch số câu', () => {
   assert.deepEqual(tachDoan('Câu một. [ting 0.5] Câu hai.\n\n[bup] Câu ba.'), [['Câu một.', 'Câu hai.'], ['Câu ba.']]);
 });
+
+test('bảng cảnh: ô chữ ghi "-" là không có chữ, không phải chữ gạch ngang', () => {
+  const [c] = docBangCanh('## Chương 1\n\n### Cảnh 1: Thử\n\n| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |\n|---|---|---|---|---|---|---|\n'
+    + '| 1 | dungNoi | pho dem | ban | - | - | Đứng |\n| 2 | dungNoi | pho dem | ban | - | 03:00 | Đứng |\n');
+  assert.deepEqual(c.dong.map((d) => d.chu), ['', '03:00']);
+});

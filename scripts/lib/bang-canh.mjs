@@ -36,7 +36,7 @@ export const docBangCanh = (text) => {
     if (!mCau) { ch.loi.push(`dòng ${soDong}: cột Câu "${o[0]}" phải là một số hoặc một khoảng như 4–5`); return; }
     const [boiCanh, gio = null] = o[2] === '-' || o[2] === '' ? [null] : o[2].split(/\s+/);
     ch.dong.push({canh: canh.id, tenCanh: canh.ten, cau: [Number(mCau[1]), Number(mCau[2] ?? mCau[1])], khung: o[1], boiCanh, gio,
-      vai: ds(o[3]), do: ds(o[4]), chu: o[5], dienTa: o[6], soDong});
+      vai: ds(o[3]), do: ds(o[4]), chu: o[5] === '-' ? '' : o[5], dienTa: o[6], soDong});
   });
   return kq;
 };
@@ -93,12 +93,12 @@ Khung là một trong \`dungNoi\`, \`canMat\`, \`canVat\`, \`conSo\`. Bối cả
 <!-- Ví dụ, xóa khi viết:
 ## Chương 1
 
-### Cảnh 1: Phố đêm, bạn và biển báo
+### Cảnh 1: Công viên buổi sáng
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 1 | dungNoi | pho dem | ban | bien-bao | 03:00 | Bạn vẫy tay chào tấm biển báo |
-| 2 | canMat | pho dem | ban | - | ĐÊM THỨ 3 | Mắt thâm quầng, mí sụp dần |
+| 1 | dungNoi | cong-vien ngay | ban | ghe-da | 07:00 | Bạn vẫy tay chào, đứng cạnh ghế đá |
+| 2 | canMat | cong-vien ngay | ban | - | - | Bạn nhíu mày nhìn lên |
 | 3 | canVat | - | - | to-lich, +may-dem-gio | NGÀY 3 | Lịch lật từ 1 tới 3 |
 -->
 
