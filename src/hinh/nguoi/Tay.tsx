@@ -3,7 +3,7 @@ import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {BLOUSE_VIEN, mauAo} from './Ao';
 import type {Tay} from './Nguoi';
-import {tinhKhuyu, VAI_X, VAI_Y} from './tay.ts';
+import {tinhKhuyu, VAI_X, VAI_Y} from './khuyu';
 import type {KieuAo, Vai} from './vai';
 
 type Ben = -1 | 1;

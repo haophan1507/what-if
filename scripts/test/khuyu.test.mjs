@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {tinhKhuyu} from '../../src/hinh/nguoi/tay.ts';
+import {tinhKhuyu} from '../../src/hinh/nguoi/khuyu.ts';
 
 const gan = (a, b, e = 0.1) => assert.ok(Math.abs(a - b) < e, `${a} khác ${b}`);
 test('tay buông mặc định, bên phải', () => {

@@ -5,7 +5,7 @@ import {Nhom} from '../co-so';
 import {Ao} from './Ao';
 import {Chan} from './Chan';
 import {Mat, TocSau} from './Mat';
-import {BanTay, TayAo} from './Tay.tsx';   // ghi đuôi vì ổ đĩa macOS không phân biệt với tay.ts
+import {BanTay, TayAo} from './Tay';
 import {DOAN, type KieuAo} from './vai';
 
 export type DangTay = 'nam' | 'xoe' | 'chi';

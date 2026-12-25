@@ -6,6 +6,7 @@ import {BONG, MAU, SANG} from '../mau';
 import type {KieuAo, Vai} from './vai';
 
 const THAN = 'M-16 70L-57 84Q-71 88 -69 112L-59 193L-65 259H-7L1 238L10 259H65L60 190L70 111Q71 88 57 84L16 70Z';
+const THAN_AO_THUN = THAN.replace('H-7L1 238L10 259H65', 'H65');   // gấu áo thun liền một đường, không xẻ
 export const BLOUSE_VIEN = '#DDD8C6';
 
 export const mauAo = (vai: Vai, kieuAo: KieuAo) => (kieuAo === 'blouse' ? MAU.da : vai.ao);
@@ -110,7 +111,7 @@ export function Ao({vai, kieuAo}: {vai: Vai; kieuAo: KieuAo}) {
     <>
       <Hop x={-17} y={38} w={35} h={61} mau={vai.da} r={8} />
       <Duong d="M-17 49L18 50V71L-17 62Z" mau={BONG} />
-      <Duong d={THAN} mau={mauAo(vai, kieuAo)} />
+      <Duong d={kieuAo === 'aoThun' ? THAN_AO_THUN : THAN} mau={mauAo(vai, kieuAo)} />
       <Kieu vai={vai} />
     </>
   );
