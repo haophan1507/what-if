@@ -4,7 +4,7 @@
 // Bậc thềm (BacThem.tsx) chuyển nguyên từ mẫu, chỉ xem nội bộ ở bảng duyệt, không khai ở đây.
 import type {TenGoi} from '../goi.ts';
 import type {KieuAo} from '../nguoi/vai.ts';
-import type {BoCuc, Gio} from './gio.ts';
+import {CAC_GIO, type BoCuc, type Gio} from './gio.ts';
 
 export type VungChu = {x: [number, number]; y: [number, number]; ta: string};   // ta: "tường trái", "trời giữa"…
 export type ChoDung = {y: number; s: number; ta?: string};                        // ta: "vỉa hè", "sau quầy"…
@@ -26,27 +26,43 @@ export const DIA_DIEM = {
     ghiChu: 'Nền một màu, khai thêm mau.',
   },
   'phong-ngu': {
-    goi: 'nha', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'nha', gio: CAC_GIO, boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau giường'}],
-    chu: {thuong: {x: [0, 650], y: [0, 700], ta: 'tường trái'}},
+    chu: {
+      thuong: {x: [0, 650], y: [0, 700], ta: 'tường trái'},
+      rong: {x: [60, 1170], y: [60, 700], ta: 'tường trái và giữa'},
+    },
+    // mau.x cũng là chỗ đặt giường (GIUONG) trong cảnh: đừng đổi chỉ để dời người ở bảng duyệt.
     mau: {x: 1080, ao: 'doNgu'},
   },
   'phong-khach': {
-    goi: 'nha', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'nha', gio: CAC_GIO, boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau sofa'}],
-    chu: {thuong: {x: [560, 1220], y: [60, 560], ta: 'tường giữa'}},
+    chu: {
+      thuong: {x: [560, 1220], y: [60, 560], ta: 'tường giữa'},
+      rong: {x: [60, 1320], y: [60, 700], ta: 'tường trái và giữa'},
+    },
+    // mau.x cũng là chỗ đặt sofa (CHO_SOFA) trong cảnh: đừng đổi chỉ để dời người ở bảng duyệt.
     mau: {x: 900},
   },
   'van-phong': {
-    goi: 'van-phong', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'van-phong', gio: CAC_GIO, boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4}, {y: 1000, s: 1.4, ta: 'sau bàn'}],
-    chu: {thuong: {x: [0, 1080], y: [0, 530], ta: 'tường trái'}},
+    chu: {
+      thuong: {x: [0, 1080], y: [0, 530], ta: 'tường trái'},
+      rong: {x: [60, 1300], y: [60, 660], ta: 'tường trái và giữa'},
+    },
+    // mau.x cũng là chỗ đặt bàn làm (BanLam) trong cảnh: đừng đổi chỉ để dời người ở bảng duyệt.
     mau: {x: 960},
   },
   'lop-hoc': {
-    goi: 'truong-hoc', gio: ['ngay', 'dem'], boCuc: ['thuong'],
+    goi: 'truong-hoc', gio: CAC_GIO, boCuc: ['thuong', 'rong'],
     chan: [{y: 1010, s: 1.4}],
-    chu: {thuong: {x: [620, 1480], y: [60, 640], ta: 'tường giữa'}},
+    chu: {
+      thuong: {x: [620, 1480], y: [60, 640], ta: 'tường giữa'},
+      rong: {x: [60, 1240], y: [60, 660], ta: 'tường trái và giữa'},
+    },
+    // mau.x là chỗ người đứng, giữa vùng chữ nơi các cảnh treo bang-den: đừng đổi.
     mau: {x: 1050},
     ghiChu: 'Vùng chữ cũng là chỗ treo bang-den.',
   },
