@@ -2,8 +2,8 @@
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {BLOUSE_VIEN, mauAo} from './Ao';
-import type {Tay} from './Nguoi';
 import {tinhKhuyu, VAI_X, VAI_Y} from './khuyu';
+import type {Tay} from './kieu';
 import type {KieuAo, Vai} from './vai';
 
 type Ben = -1 | 1;
@@ -47,7 +47,8 @@ export function TayAo({vai, kieuAo, ben, tay}: {vai: Vai; kieuAo: KieuAo; ben: B
   );
 }
 
-export function BanTay({vai, ben, tay, r}: {vai: Vai; ben: Ben; tay: Tay; r: number}) {
+export function BanTay({vai, ben, tay, r, chiHuong}: {vai: Vai; ben: Ben; tay: Tay; r: number; chiHuong: 1 | -1}) {
+  const ngon = ben * chiHuong;   // nhân ben để bù phép lật của nhóm dưới
   return (
     <Nhom x={tay.x} y={tay.y} s={r / 30}>
       <g transform={`scale(${ben} 1)`}>
@@ -55,7 +56,7 @@ export function BanTay({vai, ben, tay, r}: {vai: Vai; ben: Ben; tay: Tay; r: num
           <Duong d="M-24 -7Q-20 -20 -5 -13L1 -22Q9 -29 15 -20L14 -10L37 -13Q54 -11 43 3Q23 24 1 20Q-22 17 -24 -7Z" mau={vai.da} />
         ) : (
           <>
-            {tay.dang === 'chi' && <Net x1={4 * ben} y1={-9} x2={51 * ben} y2={-25} mau={vai.da} day={14} />}
+            {tay.dang === 'chi' && <Net x1={4 * ngon} y1={-9} x2={51 * ngon} y2={-25} mau={vai.da} day={14} />}
             <Oval x={0} y={0} rx={31} ry={31} mau={vai.da} />
             <Duong d="M-28 12Q-10 28 13 22Q27 18 30 6Q26 30 1 31Q-21 31 -28 12Z" mau="#68322D18" />
           </>

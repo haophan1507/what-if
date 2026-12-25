@@ -30,7 +30,9 @@ Cách kiểm: `npm run so-svg` chạy mã Canvas của mẫu (bản lưu trong `
 
 Khác biệt đo được rõ nhất là **chữ nghiêng**: vài chữ cái xê dịch chưa tới một điểm ảnh nên mép chữ lệch màu. Trong hai cảnh, chỉ chữ trên tờ phiếu bị nghiêng. Phóng to 5 lần mới nhận ra.
 
-Phần thân và mặt nhân vật không nằm trong bảng trên, vì màu và tóc cố ý khác mẫu.
+**Nhân vật chỉ được so bằng mắt.** Phần thân và mặt không nằm trong bảng trên, vì màu và tóc cố ý khác mẫu, nên không có số đo nào cho phần này.
+
+**Phép so chữ chỉ dùng phông Arial.** Chưa so Be Vietnam Pro, phông thật của kênh, giữa Canvas và SVG, nên hai dòng chữ trong bảng không nói gì về phông đó.
 
 Khi phóng to 5 đến 10 lần hai ảnh ghép, mép hình bên mẫu hơi gợn hơn bên ta. Nguyên nhân là ảnh mẫu chụp bằng Chrome thường, còn hình của ta xuất bằng trình duyệt của Remotion.
 

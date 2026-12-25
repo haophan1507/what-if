@@ -46,6 +46,9 @@ function useVuaKhung() {
   };
 }
 
+// Tâm chữ hoa và chữ số nằm trên đường chân chữ 0,35 cỡ chữ.
+const CHAN_DEN_TAM = 0.35;
+
 type ThuocTinhChu = {
   chu: string;
   x: number;
@@ -56,24 +59,25 @@ type ThuocTinhChu = {
   can?: 'start' | 'middle' | 'end';
   bong?: boolean;
   rongToiDa?: number;
+  giua?: boolean;   // đúng thì y là tâm dọc của chữ, kể cả khi bị thu cỡ; bỏ trống thì y là đường chân chữ
 };
 
-const VeChu: React.FC<Omit<ThuocTinhChu, 'rongToiDa'>> = ({chu, x, y, co, mau = MAU.muc, net = 800, can = 'start', bong}) => {
+const VeChu: React.FC<Omit<ThuocTinhChu, 'rongToiDa'>> = ({chu, x, y, co, mau = MAU.muc, net = 800, can = 'start', bong, giua}) => {
+  const chan = giua ? y + co * CHAN_DEN_TAM : y;
   const lech = co * 0.06;
   const kieu = {fontFamily, fontWeight: net, fontSize: co, textAnchor: can};
   return (
     <>
-      {bong ? <text {...kieu} x={x + lech} y={y + lech} fill={BONG}>{chu}</text> : null}
-      <text {...kieu} x={x} y={y} fill={mau}>{chu}</text>
+      {bong ? <text {...kieu} x={x + lech} y={chan + lech} fill={BONG}>{chu}</text> : null}
+      <text {...kieu} x={x} y={chan} fill={mau}>{chu}</text>
     </>
   );
 };
 
 // Tách riêng để Chu không có rongToiDa thì không giữ khung hình và không đo.
-// giuaDong: chữ bị thu vẫn nằm giữa dòng cũ (dời đường chân chữ lên 0,35 phần cỡ đã giảm).
-const ChuVua: React.FC<ThuocTinhChu & {rongToiDa: number; giuaDong?: boolean}> = ({rongToiDa, giuaDong, ...p}) => {
+const ChuVua: React.FC<ThuocTinhChu & {rongToiDa: number}> = ({rongToiDa, ...p}) => {
   const vua = useVuaKhung()(p.chu, p.co, p.net ?? 800, rongToiDa);
-  return <VeChu {...p} y={giuaDong ? p.y - (p.co - vua.co) * 0.35 : p.y} co={vua.co} />;
+  return <VeChu {...p} co={vua.co} />;
 };
 
 export const Chu: React.FC<ThuocTinhChu> = ({rongToiDa, ...p}) =>
@@ -92,9 +96,9 @@ export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nh
     {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => (
       <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
     ))}
-    {/* y là đường chân chữ, chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu. */}
-    <ChuVua chu={nhan} x={90} y={41} co={23} mau={CHU_THE} rongToiDa={196} giuaDong />
-    <ChuVua chu={giaTri} x={90} y={89} co={48} mau={CHU_THE} net={900} rongToiDa={196} giuaDong />
+    {/* y chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu. */}
+    <Chu chu={nhan} x={90} y={32.95} co={23} mau={CHU_THE} rongToiDa={196} giua />
+    <Chu chu={giaTri} x={90} y={72.2} co={48} mau={CHU_THE} net={900} rongToiDa={196} giua />
   </Nhom>
 );
 
@@ -144,8 +148,7 @@ export const PhuDe: React.FC<{chu: string}> = ({chu}) => {
         <rect x={x - rong / 2} y={y - cao / 2} width={rong} height={cao} rx={16}
           fill="#0A0E17D6" stroke="#FACC1573" strokeWidth={1.5} />
       ) : null}
-      {/* Dời đường chân chữ xuống 0,35 cỡ chữ để chữ nằm giữa nền. */}
-      <Chu chu={chu} x={x} y={y + vua.co * 0.35} co={vua.co} mau={MAU.trang} can="middle" />
+      <Chu chu={chu} x={x} y={y} co={vua.co} mau={MAU.trang} can="middle" giua />
     </g>
   );
 };

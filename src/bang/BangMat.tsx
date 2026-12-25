@@ -3,7 +3,8 @@ import {Fragment} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Hop} from '../hinh/co-so';
 import {MAU} from '../hinh/mau';
-import {DAU_DEN_DAT, Nguoi, type May, type NguoiProps} from '../hinh/nguoi/Nguoi';
+import type {May} from '../hinh/nguoi/kieu';
+import {DAU_DEN_DAT, Nguoi, type NguoiProps} from '../hinh/nguoi/Nguoi';
 import {FPS} from '../types';
 import {KhungBang, Nhan} from './khung';
 

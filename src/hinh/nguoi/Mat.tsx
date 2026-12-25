@@ -3,7 +3,7 @@ import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {chopMat, moMieng} from '../dong';
 import {MAU, SANG} from '../mau';
-import type {May} from './Nguoi';
+import type {May} from './kieu';
 import type {Vai} from './vai';
 
 // Phần tóc xõa sau lưng: Nguoi vẽ trước thân áo.

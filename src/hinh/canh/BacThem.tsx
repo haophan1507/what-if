@@ -2,10 +2,13 @@
 // trong tham-khao/explainer-video/demo/index.html.
 import {Fragment} from 'react';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
+import {DU} from '../khung-hinh';
 import {BONG, MAU} from '../mau';
 
 const W = 1920;
 const H = 1080;
+const DAY = H + DU;         // mép dưới của phần vẽ dư
+const RONG = W + 2 * DU;
 const MAI = -46;            // mép dưới của mái, nằm trên mép khung
 const GIUA = W * 0.54;      // trục cửa chính
 const KHUNG_CUA = '#515267';
@@ -81,9 +84,9 @@ function CuaChinh({nen}: {nen: number}) {
 function Mai() {
   return (
     <>
-      <Hop x={-60} y={MAI - 49} w={W + 120} h={58} mau="#E5E3DA" />
-      <Hop x={-60} y={MAI - 58} w={W + 120} h={20} mau={MAU.trang} />
-      <Hop x={-60} y={MAI + 8} w={W + 120} h={14} mau={BONG} />
+      <Hop x={-DU} y={MAI - 49} w={RONG} h={58} mau="#E5E3DA" />
+      <Hop x={-DU} y={MAI - 58} w={RONG} h={20} mau={MAU.trang} />
+      <Hop x={-DU} y={MAI + 8} w={RONG} h={14} mau={BONG} />
       <Nhom x={GIUA} y={MAI - 57}>
         <Duong d="M-810 0L0 -263L810 0Z" mau={MAU.trang} />
         <Duong d="M-657 -19L0 -229L657 -19Z" mau="#E5E3DA" />
@@ -99,7 +102,9 @@ function Mai() {
 }
 
 function BuiCay({nen}: {nen: number}) {
-  return Array.from({length: 16}, (_, i) => {
+  // Bắt đầu từ -2 để hai bụi đầu lấp phần vẽ dư bên trái.
+  return Array.from({length: 18}, (_, k) => {
+    const i = k - 2;
     const x = i * 140;
     if (Math.abs(GIUA - x) < 586) return null;   // chừa chỗ cho bậc thềm
     return (
@@ -111,24 +116,27 @@ function BuiCay({nen}: {nen: number}) {
   });
 }
 
+// Mép dải cỏ gần: đường thẳng của mẫu qua (-40, 988) và (1980, 939), kéo dài sang hai bên.
+const docCo = (x: number) => H - 92 - ((x + 40) * 49) / 2020;
+
 // matCo: tung độ mặt cỏ, cũng là chỗ bậc thềm cuối chạm đất.
 export const BacThem: React.FC<{matCo?: number}> = ({matCo = 791}) => {
   const nen = matCo - 85;
   return (
     <>
-      <Hop x={-90} y={-90} w={W + 180} h={H + 180} mau={MAU.troi} />
-      <Hop x={-80} y={MAI} w={W + 160} h={nen - MAI} mau="#F6F4E9" />
+      <Hop x={-DU} y={-DU} w={RONG} h={H + 2 * DU} mau={MAU.troi} />
+      <Hop x={-DU} y={MAI} w={RONG} h={nen - MAI} mau="#F6F4E9" />
       <Hop x={GIUA - 507} y={MAI} w={1014} h={nen - MAI} mau="#D3D2CD" />
       {[-3, -2, -1, 0, 1, 2, 3].map((k) => <CuaSo key={k} k={k} nen={nen} />)}
       <CuaChinh nen={nen} />
       <Mai />
-      <Hop x={-50} y={nen} w={W + 100} h={H - nen} mau="#73B453" />
+      <Hop x={-DU} y={nen} w={RONG} h={DAY - nen} mau="#73B453" />
       <BuiCay nen={nen} />
       {[0, 1, 2, 3].map((i) => (
         <Hop key={i} x={GIUA - 416 - 48 * i} y={nen + i * 26} w={832 + 96 * i} h={26} mau={i % 2 ? '#C6C7C2' : '#E3E2DE'} />
       ))}
-      <Hop x={-50} y={matCo + 8} w={W + 100} h={H - matCo} mau={MAU.co} />
-      <Duong d={`M-40 ${H - 92}L${W + 60} ${H - 141}V${H + 60}H-40Z`} mau="#B7CD60" />
+      <Hop x={-DU} y={matCo + 8} w={RONG} h={DAY - matCo - 8} mau={MAU.co} />
+      <Duong d={`M${-DU} ${docCo(-DU)}L${W + DU} ${docCo(W + DU)}V${DAY}H${-DU}Z`} mau="#B7CD60" />
     </>
   );
 };

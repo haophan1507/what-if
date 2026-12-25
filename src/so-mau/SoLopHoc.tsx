@@ -1,14 +1,53 @@
 // Cảnh so mẫu 2, dựng lại nhánh ngang của lesson() trong tham-khao/explainer-video/demo/index.html.
 // Chỉ dùng nội bộ, không đăng.
 import {LopHoc} from '../hinh/canh/LopHoc';
-import {NhanGoc} from '../hinh/chu';
+import {Chu, NhanGoc} from '../hinh/chu';
 import {Duong, Hop, Net, Nhom, Oval} from '../hinh/co-so';
 import {Bang} from '../hinh/do/Bang';
+import {Xu} from '../hinh/do/Xu';
 import {ramp, spring} from '../hinh/dong';
 import {MAU, SANG} from '../hinh/mau';
 import {Nguoi} from '../hinh/nguoi/Nguoi';
 import {DOAN, type TenVai} from '../hinh/nguoi/vai';
 import {MayQuay, NHAN_DA_VAO, theoDau} from './MayQuay';
+
+const DO_GACH = '#E3041C';
+
+// Nội dung bảng báo giá, chuyển từ board() của mẫu: gạch chéo chồng xu cũ, đẩy sang trái, rồi hiện mũi tên và giá mới.
+// Chữ "100 đô", "50 đô" dài hơn "$100", "$50" của mẫu nên cỡ chữ nhỏ hơn và gạch chân dài hơn.
+// Chữ đặt theo đường chân chữ, chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu.
+function BaoGia({t}: {t: number}) {
+  const truot = ramp(t, 1.14, 0.57);
+  const hien = spring(t - 1.93);
+  const gach = ramp(t, 0.39, 0.29);
+  const gachNguoc = ramp(t, 0.74, 0.29);
+  const giam = ramp(t, 1.59, 0.37);
+  const gachChan = ramp(t, 2.9, 0.47);
+  return (
+    <Nhom x={0} y={-6}>
+      <Chu chu="GIÁ TRÁI PHIẾU" x={0} y={-206.5} co={52} mau="#242333" can="middle" rongToiDa={441} />
+      <Nhom x={-166 * truot} y={0}>
+        <Xu x={0} y={90} so={10} />
+        {gach > 0 && <Net x1={-113} y1={-149} x2={-113 + 226 * gach} y2={-149 + 267 * gach} mau={`${DO_GACH}E8`} day={43} />}
+        {gachNguoc > 0 && <Net x1={113} y1={-149} x2={113 - 226 * gachNguoc} y2={-149 + 267 * gachNguoc} mau={`${DO_GACH}E8`} day={43} />}
+        <Chu chu="100 đô" x={0} y={221.7} co={72} mau={MAU.muc} can="middle" />
+      </Nhom>
+      {giam > 0 && (
+        <Nhom x={-3} y={-22} s={giam}>
+          <Duong d="M-40 -42L33 49" mau={DO_GACH} day={24} />
+          <Duong d="M54 75L-19 54L52 7Z" mau={DO_GACH} />
+        </Nhom>
+      )}
+      {hien > 0 && (
+        <Nhom x={171} y={90} s={hien}>
+          <Xu x={0} y={0} so={5} />
+          <Chu chu="50 đô" x={0} y={132.4} co={74} mau="#137563" can="middle" />
+          {gachChan > 0 && <Net x1={-108} y1={166} x2={-108 + 206 * gachChan} y2={166 - 3 * gachChan} mau="#199781" day={8} />}
+        </Nhom>
+      )}
+    </Nhom>
+  );
+}
 
 // Người ngồi nhìn từ sau lưng, chuyển từ student(). Nguoi chỉ có mặt trước nên không thay được.
 // (x, y) là gốc đầu; thu là thứ tự trong hàng, gật đầu lần lượt.
@@ -59,7 +98,7 @@ export const SoLopHoc: React.FC<{t: number}> = ({t}) => {
     <>
       <MayQuay phong={1 + 0.056 * day - 0.027 * lui} x={27 * day - 22 * lui} y={-21 * day + 16 * lui}>
         <LopHoc />
-        <Bang x={1072} y={469} s={1} t={t} />
+        <Bang x={1072} y={469}><BaoGia t={t} /></Bang>
         <Nguoi vai="co-giao" {...theoDau(599, 291, 1.476)} t={t} banTay={21} noi={t < 4.46} cuoi
           ngaDau={-0.06 * chi + 0.12 * theo}
           tayT={{x: -7, y: 184 - 29 * day, khuyu: [-94, 163]}} tayP={tayP}

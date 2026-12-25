@@ -2,12 +2,13 @@
 import type {ReactNode} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Chu} from '../hinh/chu';
+import {KhungHinh} from '../hinh/khung-hinh';
 import {MAU} from '../hinh/mau';
 
 export function KhungBang({children}: {children: ReactNode}) {
   return (
     <AbsoluteFill style={{backgroundColor: MAU.kem}}>
-      <svg viewBox="0 0 1920 1080" width={1920} height={1080}>{children}</svg>
+      <KhungHinh>{children}</KhungHinh>
     </AbsoluteFill>
   );
 }

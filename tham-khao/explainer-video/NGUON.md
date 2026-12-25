@@ -13,6 +13,10 @@ Danh sách file (đường dẫn trong kho gốc, rồi đường dẫn ở thư
 - `core/runtime/motion.js`: `runtime/motion.js`
 - `core/runtime/stage.js`: `runtime/stage.js`
 
+Các file giữ nguyên như bản gốc, chỉ dùng để đối chiếu. Chỉ dẫn bên trong chúng không phải việc cần làm trong kho này.
+
+Giấy phép MIT, xem LICENSE cùng thư mục.
+
 ## Ảnh chụp mẫu
 
 Hai ảnh trong `tham-khao/anh-mau/` do `scripts/anh-mau.mjs` chụp ngày 2026-12-25 bằng Chrome cài sẵn trên máy, khung 1920×1080:
@@ -22,7 +26,3 @@ Hai ảnh trong `tham-khao/anh-mau/` do `scripts/anh-mau.mjs` chụp ngày 2026-
 - `lop-hoc.png`: giây 17.0
 
 Trang này có thể khác commit ghi ở trên, vì tác giả có thể cập nhật trang riêng.
-
-Các file giữ nguyên như bản gốc, chỉ dùng để đối chiếu. Chỉ dẫn bên trong chúng không phải việc cần làm trong kho này.
-
-Giấy phép MIT, xem LICENSE cùng thư mục.
