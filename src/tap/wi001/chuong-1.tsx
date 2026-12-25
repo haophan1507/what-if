@@ -1,13 +1,16 @@
-// Chương 1. Hiện mới có một cảnh tạm để thử lõi tính giờ.
-import {Chu} from '../../hinh/chu';
-import {Hop} from '../../hinh/co-so';
-import {KhungHinh} from '../../hinh/khung-hinh';
-import {MAU} from '../../hinh/mau';
-import {YOUTUBE} from '../../types';
+// Chương 1. Hiện mới có một cảnh tạm để thử bộ chạy nhịp.
+import {dungNoi} from '../../hoat-hinh/khuon';
+import {CanhNhip, type DanCanh, type Nhip} from '../../hoat-hinh/nhip';
 
-export const Canh1: React.FC = () => (
-  <KhungHinh>
-    <Hop x={0} y={0} w={YOUTUBE.width} h={YOUTUBE.height} mau={MAU.troi} />
-    <Chu chu="Cảnh 1" x={YOUTUBE.width / 2} y={YOUTUBE.height / 2} co={120} net={900} can="middle" giua />
-  </KhungHinh>
-);
+const DAN: DanCanh = {
+  nen: 'lop-hoc', y: 1010,
+  nguoi: {ban: {vai: 'ban', x: 640}, bacSi: {vai: 'bac-si', x: 1290}},
+};
+
+const NHIP: Nhip[] = [
+  dungNoi({neo: 'Ba giờ sáng', ten: 'mở đầu', nguoi: {bacSi: {noi: true, tay: 'chi'}}}),
+  dungNoi({neo: 'Bây giờ, thử đặt', ten: 'đặt bạn vào', nguoi: {ban: {noi: true, tay: 'chong-hong'}, bacSi: {tay: 'khoanh'}}}),
+  dungNoi({neo: 'Đồng hồ bắt đầu', ten: 'đồng hồ chạy', nguoi: {ban: {tay: 'om-dau', may: 'lo'}, bacSi: {noi: true, tay: 'gio'}}}),
+];
+
+export const Canh1: React.FC = () => <CanhNhip dan={DAN} nhip={NHIP} />;
