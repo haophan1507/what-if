@@ -1,7 +1,7 @@
 // Chữ và các phần thông tin. Mọi component đều là phần tử SVG, đặt trong <svg> 1920×1080.
 import {loadFont} from '@remotion/google-fonts/BeVietnamPro';
 import {useEffect, useState} from 'react';
-import {continueRender, delayRender} from 'remotion';
+import {cancelRender, continueRender, delayRender} from 'remotion';
 import {YOUTUBE} from '../types';
 import {Hop, Nhom} from './co-so';
 import {spring} from './dong';
@@ -19,13 +19,16 @@ type Net = 700 | 800 | 900;
 // Vùng an toàn khung ngang, theo runtime/stage.js của mẫu.
 const AN_TOAN = {trai: 96, tren: 72, duoi: 92};
 
+// Một canvas dùng chung để đo chữ, chỉ tạo khi cần đo lần đầu.
+let butDo: CanvasRenderingContext2D | undefined;
+
 // Chỉ đo chữ sau khi phông nạp xong, nếu không sẽ đo nhầm phông hệ thống.
 // Trả về hàm thu cỡ chữ cho vừa bề rộng.
 function useVuaKhung() {
   const [san, setSan] = useState(false);
   const [cho] = useState(() => delayRender('Chờ phông Be Vietnam Pro để đo chữ'));
   useEffect(() => {
-    waitUntilDone().then(() => setSan(true));
+    waitUntilDone().then(() => setSan(true)).catch(cancelRender);
   }, []);
   useEffect(() => {
     if (san) continueRender(cho);
@@ -34,7 +37,7 @@ function useVuaKhung() {
 
   return (chu: string, co: number, net: Net, rongToiDa?: number): {co: number; rong: number} => {
     if (!san) return {co, rong: 0};
-    const but = document.createElement('canvas').getContext('2d')!;
+    const but = (butDo ??= document.createElement('canvas').getContext('2d')!);
     but.font = `${net} ${co}px "${fontFamily}"`;
     const rong = but.measureText(chu).width;
     const tiLe = rongToiDa && rong > rongToiDa ? rongToiDa / rong : 1;
@@ -42,20 +45,21 @@ function useVuaKhung() {
   };
 }
 
-export const Chu: React.FC<{
+type ThuocTinhChu = {
   chu: string;
   x: number;
   y: number;
   co: number;
   mau?: string;
-  net?: 700 | 800 | 900;
+  net?: Net;
   can?: 'start' | 'middle' | 'end';
   bong?: boolean;
   rongToiDa?: number;
-}> = ({chu, x, y, co, mau = MAU.muc, net = 800, can = 'start', bong, rongToiDa}) => {
-  const vua = useVuaKhung()(chu, co, net, rongToiDa);
-  const lech = vua.co * 0.06;
-  const kieu = {fontFamily, fontWeight: net, fontSize: vua.co, textAnchor: can};
+};
+
+const VeChu: React.FC<Omit<ThuocTinhChu, 'rongToiDa'>> = ({chu, x, y, co, mau = MAU.muc, net = 800, can = 'start', bong}) => {
+  const lech = co * 0.06;
+  const kieu = {fontFamily, fontWeight: net, fontSize: co, textAnchor: can};
   return (
     <>
       {bong ? <text {...kieu} x={x + lech} y={y + lech} fill={BONG}>{chu}</text> : null}
@@ -63,6 +67,15 @@ export const Chu: React.FC<{
     </>
   );
 };
+
+// Tách riêng để Chu không có rongToiDa thì không giữ khung hình và không đo.
+const ChuVua: React.FC<ThuocTinhChu & {rongToiDa: number}> = ({rongToiDa, ...p}) => {
+  const vua = useVuaKhung()(p.chu, p.co, p.net ?? 800, rongToiDa);
+  return <VeChu {...p} co={vua.co} />;
+};
+
+export const Chu: React.FC<ThuocTinhChu> = ({rongToiDa, ...p}) =>
+  rongToiDa ? <ChuVua {...p} rongToiDa={rongToiDa} /> : <VeChu {...p} />;
 
 // Thẻ lịch trắng thò ra từ mép trái, theo priceSlug() của mẫu. Trượt vào khi t = 0.
 export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nhan, giaTri, t}) => (
