@@ -1,17 +1,20 @@
 // node scripts/xem-nhip.mjs <mã> <1-7|1,3> [--tai=0.5]
 // Bảng xem nhịp: mỗi nhịp một ảnh tĩnh, chụp ở giữa nhịp (--tai=0.5), ghép thành out/<mã>/nhip/canh-NN.png, mỗi cảnh một bảng.
-// Mỗi ô ghi số nhịp, giây bắt đầu tính từ đầu audio, độ dài, tên nhịp.
-// Nhịp đọc từ src/tap/<mã>/*.tsx: cảnh mở bằng dòng `// @@canh N`, nhịp viết `neo: '…', [lech: n,] ten: '…'` (lib/canh.mjs).
+// Mỗi ô ghi số nhịp, giây bắt đầu tính từ đầu audio, độ dài, tên nhịp; dòng dưới là neo.
+// Số nhịp, khung, tên và neo đều lấy từ xepNhip của bộ chạy (props.khoang của HoatHinh), không dò trong mã.
 import fs from 'node:fs';
 import path from 'node:path';
 import {openBrowser, renderStill} from '@remotion/renderer';
 import sharp from 'sharp';
-import {chonCanh, docNhip, docThamSo, moTap, xepNhipMa} from './lib/canh.mjs';
+import {chonCanh, docThamSo, moTap} from './lib/canh.mjs';
 import {GL_MAC_DINH} from './lib/may.mjs';
 import {ROOT} from './lib/paths.mjs';
 
-const COT = 3, W = 640, H = 360, NHAN = 40;
+const COT = 3, W = 640, H = 360, NHAN = 64;
 const LUONG = 4;
+// cắt theo số chữ, vừa bề ngang một ô
+const cat = (s, toiDa) => (s.length > toiDa ? `${s.slice(0, toiDa - 1).trimEnd()}…` : s);
+const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const chay = async () => {
   const {tu: [ma, chuoi], opt} = docThamSo(process.argv.slice(2), ['tai']);
@@ -19,14 +22,13 @@ const chay = async () => {
   const tai = Number(opt.tai || 0.5);
   if (!(tai >= 0 && tai <= 1)) throw new Error('--tai cần số từ 0 đến 1');
   const chromiumOptions = {gl: GL_MAC_DINH};
-  const {serveUrl, cau, khoang, fps, chon} = await moTap(ma, chromiumOptions);
+  const {serveUrl, khoang, fps, chon} = await moTap(ma, chromiumOptions);
 
-  // xếp nhịp của mọi cảnh trước khi chụp, để lỗi khai báo hiện ra ngay
-  const thuMuc = path.join(ROOT, 'src', 'tap', ma);
-  const nhip = docNhip(fs.readdirSync(thuMuc).filter((f) => f.endsWith('.tsx')).map((f) => fs.readFileSync(path.join(thuMuc, f), 'utf8')));
+  // soát nhịp của mọi cảnh trước khi chụp, để lỗi khai báo hiện ra ngay
   const viec = chonCanh(chuoi, khoang).map((k) => {
-    if (!nhip.get(k.id)?.length) throw new Error(`Cảnh ${k.id}: không thấy nhịp nào dưới dòng "// @@canh ${k.id}" trong src/tap/${ma}/`);
-    return {k, ds: xepNhipMa(k, nhip.get(k.id), cau, fps)};
+    if (typeof k.nhip === 'string') throw new Error(k.nhip);
+    if (!k.nhip.length) throw new Error(`Cảnh ${k.id}: không có nhịp nào`);
+    return {k, ds: k.nhip.map((n, i) => ({...n, so: i + 1}))};
   });
 
   const ra = path.join(ROOT, 'out', ma, 'nhip');
@@ -45,8 +47,8 @@ const chay = async () => {
             anh = (await renderStill({serveUrl, composition: comp, inputProps, frame, scale: W / comp.width, imageFormat: 'png',
               puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds: 120000})).buffer;
           } catch (e) { throw new Error(`Cảnh ${k.id}, nhịp ${n.so} (${n.ten}) chụp lỗi: ${e.message}`); }
-          const chu = `#${n.so} · ${((k.tu + n.tu) / fps).toFixed(1)}s · dài ${(n.dai / fps).toFixed(1)}s · ${n.ten}`.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-          const nhan = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${NHAN}"><text x="10" y="27" font-size="21" fill="#FFFAE3" font-family="Be Vietnam Pro, Arial, sans-serif">${chu}</text></svg>`);
+          const chu = cat(`#${n.so} · ${((k.tu + n.tu) / fps).toFixed(1)}s · dài ${(n.dai / fps).toFixed(1)}s · ${n.ten}`, 56);
+          const nhan = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${NHAN}"><text x="10" y="27" font-size="21" fill="#FFFAE3" font-family="Be Vietnam Pro, Arial, sans-serif">${xml(chu)}</text><text x="10" y="53" font-size="18" fill="#97CED1" font-family="Be Vietnam Pro, Arial, sans-serif">${xml(cat(`neo: ${n.neo}`, 64))}</text></svg>`);
           const left = ((n.so - 1) % COT) * W, top = Math.floor((n.so - 1) / COT) * (H + NHAN);
           o.push({input: nhan, left, top}, {input: anh, left, top: top + NHAN});
         }

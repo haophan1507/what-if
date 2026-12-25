@@ -1,19 +1,21 @@
 // node scripts/render-canh.mjs <mã> [--canh=1-7] [--lai] [--chi-noi] [--giong=<file trong public/>] [--gl=angle] [--concurrency=N]
 // Remotion xuất từng cảnh (không tiếng) ra out/<mã>/canh/canh-NN.mp4, rồi ffmpeg nối các cảnh của mỗi chương và ghép tiếng,
-// ra out/<mã>/chuong-N.mp4. Chỉ chọn một phần chương (--canh) thì ra out/<mã>/chuong-N-canh-A-B.mp4, không đè bản cả chương.
+// ra out/<mã>/chuong-N.mp4. Chỉ chọn một phần chương (--canh) thì không đè bản cả chương:
+// out/<mã>/chuong-N-canh-A-B.mp4 cho các cảnh liền nhau từ A đến B, chuong-N-canh-A.mp4 cho một cảnh, chuong-N-canh-A+C.mp4 cho các cảnh rời.
 // Danh sách cảnh lấy từ TAP[mã].canh, giờ từng cảnh từ public/<mã>/cau.json, cả hai do composition HoatHinh trả về (lib/canh.mjs).
-// canh-NN.json cạnh clip ghi dấu vân của cau.json và mã cảnh; dấu vân khác thì cảnh được xuất lại.
+// canh-NN.json cạnh clip ghi dấu vân của cau.json và mã cảnh, cách nén, khoảng khung; khác một thứ thì cảnh được xuất lại.
 //   --lai      xuất lại dù dấu vân còn khớp
 //   --chi-noi  chỉ nối và ghép tiếng, dùng sau khi trộn lại tiếng; clip thiếu hoặc cũ thì dừng
-// Tiếng mặc định: public/<mã>/tron.wav (tron-am), rồi giong.wav, rồi giong-tam.wav (moc-cau).
+// Tiếng mặc định: public/<mã>/tron.wav (tron-am), rồi giong.wav, rồi giong-tam.wav (moc-cau). tron.wav cũ hơn cau.json thì dừng.
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {renderMedia} from '@remotion/renderer';
-import {chonCanh, docThamSo, moTap} from './lib/canh.mjs';
+import {chonCanh, docThamSo, moTap, tenPhan} from './lib/canh.mjs';
 import {GL_MAC_DINH, LUONG_MAC_DINH} from './lib/may.mjs';
 import {ROOT} from './lib/paths.mjs';
 
+const NEN = {codec: 'h264', crf: 18, colorSpace: 'bt709', imageFormat: 'png'};
 const HZ = 48000;
 const LECH_TOI_DA = 0.1; // giây, giữa hình và tiếng
 
@@ -33,6 +35,9 @@ const chay = async () => {
   const giong = opt.giong ?? ['tron.wav', 'giong.wav', 'giong-tam.wav'].map((f) => `${ma}/${f}`).find((f) => fs.existsSync(path.join(PUB, f)));
   if (!giong || !fs.existsSync(path.join(PUB, giong))) throw new Error(`Không có file tiếng ${giong ? `public/${giong}` : `trong public/${ma}/`}: chạy moc-cau rồi tron-am`);
   const fileGiong = path.join(PUB, giong);
+  if (!opt.giong && giong.endsWith('/tron.wav') && fs.statSync(fileGiong).mtimeMs < fs.statSync(path.join(PUB, ma, 'cau.json')).mtimeMs) {
+    throw new Error(`public/${giong} cũ hơn cau.json, tiếng có thể lệch hình: chạy tron-am (node scripts/tron-am.mjs ${ma}) rồi xuất lại`);
+  }
   const daiGiong = Number(doFile(fileGiong).format.duration);
   const cuoi = Math.max(...ds.map((k) => k.den)) / fps;
   if (daiGiong < cuoi - LECH_TOI_DA) throw new Error(`public/${giong} dài ${daiGiong.toFixed(2)} giây, cảnh cuối kết thúc ở ${cuoi.toFixed(2)} giây: tiếng cũ hơn cau.json, chạy lại tron-am`);
@@ -43,29 +48,27 @@ const chay = async () => {
   const ten = (id) => `canh-${String(id).padStart(2, '0')}`;
   const clip = (id) => path.join(thuMuc, `${ten(id)}.mp4`);
   const phieu = (id) => path.join(thuMuc, `${ten(id)}.json`);
-  const conKhop = (id) => {
-    if (!fs.existsSync(clip(id)) || !fs.existsSync(phieu(id))) return false;
-    try { return JSON.parse(fs.readFileSync(phieu(id), 'utf8')).dauVan === van; } catch { return false; }
-  };
+  const noiPhieu = (k) => JSON.stringify({dauVan: van, nen: NEN, tu: k.tu, den: k.den}) + '\n';
+  const conKhop = (k) => fs.existsSync(clip(k.id)) && fs.existsSync(phieu(k.id)) && fs.readFileSync(phieu(k.id), 'utf8') === noiPhieu(k);
   if ('chi-noi' in opt) {
-    const cu = ds.filter((k) => !conKhop(k.id));
+    const cu = ds.filter((k) => !conKhop(k));
     if (cu.length) throw new Error(`--chi-noi: clip cảnh ${cu.map((k) => k.id).join(', ')} thiếu hoặc cũ hơn mã và cau.json. Chạy lại không có --chi-noi`);
   }
   for (const k of ds) {
-    if (!('lai' in opt) && conKhop(k.id)) { console.log(`cảnh ${k.id}: còn khớp, bỏ qua`); continue; }
+    if (!('lai' in opt) && conKhop(k)) { console.log(`cảnh ${k.id}: còn khớp, bỏ qua`); continue; }
     const t0 = performance.now(), khung = k.den - k.tu;
     try {
       fs.rmSync(phieu(k.id), {force: true}); // dừng giữa chừng thì lần sau xuất lại
       const {comp, inputProps} = await chon([k.id]);
       if (comp.durationInFrames !== khung) throw new Error(`composition dài ${comp.durationInFrames} khung, cần ${khung}`);
-      await renderMedia({serveUrl, composition: comp, inputProps, codec: 'h264', crf: 18, colorSpace: 'bt709', imageFormat: 'png', muted: true,
+      await renderMedia({serveUrl, composition: comp, inputProps, ...NEN, muted: true,
         outputLocation: clip(k.id), overwrite: true, timeoutInMilliseconds: 120000, chromiumOptions,
         concurrency: Number(opt.concurrency) || LUONG_MAC_DINH,
         onProgress: ({progress}) => { if (process.stdout.isTTY) process.stdout.write(`\rcảnh ${k.id}: ${Math.round(progress * 100)}%  `); }});
     } catch (e) {
       throw new Error(`Cảnh ${k.id} (${k.ten}) xuất lỗi: ${e.message}`);
     }
-    fs.writeFileSync(phieu(k.id), JSON.stringify({dauVan: van, tu: k.tu, den: k.den}) + '\n');
+    fs.writeFileSync(phieu(k.id), noiPhieu(k));
     const s = (performance.now() - t0) / 1000;
     console.log(`${process.stdout.isTTY ? '\r' : ''}cảnh ${k.id}: ${(khung / fps).toFixed(1)} giây phim, xuất ${s.toFixed(0)} giây (${(khung / s).toFixed(1)} khung/giây)`);
   }
@@ -90,7 +93,7 @@ const chay = async () => {
       ...phan.map((k, i) => `[v${i}]atrim=start_sample=${k.tu * mau}:end_sample=${k.den * mau},asetpts=PTS-STARTPTS[c${i}]`),
       `${phan.map((_, i) => `[c${i}]`).join('')}concat=n=${phan.length}:v=0:a=1,apad=whole_len=${tong * mau}[a]`,
     ].join(';');
-    const ra = path.join(out, `chuong-${ch}${du ? '' : `-canh-${phan.map((k) => k.id).join('-')}`}.mp4`);
+    const ra = path.join(out, `chuong-${ch}${du ? '' : `-canh-${tenPhan(phan, ca)}`}.mp4`);
     const tam = path.join(thuMuc, `noi-${ch}.mp4`);
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', danhSach, '-i', fileGiong, '-filter_complex', loc,
       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tam], {stdio: ['ignore', 'inherit', 'inherit']});

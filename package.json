@@ -8,6 +8,7 @@
     "test": "node --test scripts/test/*.test.mjs",
     "so-svg": "node scripts/so-svg.mjs",
     "cong-1": "node scripts/so-sanh.mjs",
+    "tap": "node scripts/tap.mjs",
     "xuat": "node scripts/render-canh.mjs",
     "xem-nhip": "node scripts/xem-nhip.mjs"
   },

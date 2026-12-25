@@ -1,7 +1,7 @@
-// Phần chung của render-canh và xem-nhip: đọc tham số, mở tập qua bundle Remotion, chọn cảnh, đọc nhịp từ mã cảnh.
+// Phần chung của render-canh và xem-nhip: đọc tham số, mở tập qua bundle Remotion, chọn cảnh.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import {timCau} from '../../src/hoat-hinh/cau.ts';
 import {dauVan} from './dau-van.mjs';
 import {duongTap, ROOT} from './paths.mjs';
 
@@ -30,29 +30,40 @@ export const chonCanh = (chuoi, khoang) => {
   return khoang.filter((k) => so.has(k.id));
 };
 
+/** Tên phần chương: "5" một cảnh, "1-3" các cảnh liền nhau trong chương, "1+3" các cảnh rời. */
+export const tenPhan = (phan, caChuong) => {
+  const id = phan.map((k) => k.id);
+  if (id.length === 1) return String(id[0]);
+  const lien = caChuong.indexOf(phan.at(-1)) - caChuong.indexOf(phan[0]) === phan.length - 1;
+  return lien ? `${id[0]}-${id.at(-1)}` : id.join('+');
+};
+
 /**
  * Đóng gói mã rồi hỏi chính composition HoatHinh danh sách cảnh (props.khoang, tính từ TAP[ma].canh).
- * Trả {serveUrl, cau, khoang, fps, van, props(id)}; van là dấu vân của đúng bản mã đã đóng gói.
+ * Trả {serveUrl, cau, khoang, fps, van, chon(canh)}; van là dấu vân của đúng bản mã đã đóng gói.
  */
 export const moTap = async (ma, chromiumOptions) => {
   const {bundle} = await import('@remotion/bundler');
   const {selectComposition} = await import('@remotion/renderer');
   const E = duongTap(ma);
   if (!fs.existsSync(E.cau)) throw new Error(`Thiếu public/${ma}/cau.json: chạy node scripts/moc-cau.mjs ${ma} --giong-tam`);
-  const nguon = [E.cau, ...[`src/tap/${ma}`, 'src/hoat-hinh', 'src/hinh'].map((p) => path.join(ROOT, p))];
+  const nguon = [E.cau, ...[`src/tap/${ma}`, 'src/tap/index.ts', 'src/hoat-hinh', 'src/hinh', 'src/types.ts'].map((p) => path.join(ROOT, p))];
 
   // Mã sửa đúng lúc đang đóng gói thì dấu vân không còn ứng với bundle: đóng gói lại.
-  let serveUrl, cauText, van;
-  const xoa = () => { if (serveUrl) fs.rmSync(serveUrl, {recursive: true, force: true}); };
+  // Thư mục bundle tạo sẵn để xóa được cả khi dừng giữa lúc đóng gói (Ctrl-C).
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'what-if-bundle-'));
+  const xoa = () => fs.rmSync(outDir, {recursive: true, force: true});
   process.on('exit', xoa);
+  process.on('SIGINT', () => process.exit(130));
+  process.on('SIGTERM', () => process.exit(143));
+  let serveUrl, cauText, van;
   for (let lan = 1; ; lan++) {
     van = dauVan(nguon);
     cauText = fs.readFileSync(E.cau, 'utf8');
     // public/ chỉ trỏ tới, không chép
-    serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, symlinkPublicDir: true})
+    serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true})
       .catch((e) => { throw new Error(`Không đóng gói được mã trong src/: ${e?.message ?? 'xem lỗi biên dịch ở trên'}`); });
     if (dauVan(nguon) === van) break;
-    xoa();
     if (lan === 5) throw new Error('Mã nguồn hoặc cau.json đang bị sửa liên tục, chưa đóng gói được bản ổn định. Chạy lại sau');
   }
 
@@ -76,45 +87,4 @@ export const moTap = async (ma, chromiumOptions) => {
   const rong = khoang.filter((k) => k.den <= k.tu);
   if (rong.length) throw new Error(`Cảnh ${rong.map((k) => k.id).join(', ')} dài 0 khung: neo trùng câu với cảnh sau`);
   return {serveUrl, cau, khoang, fps: comp.fps, van, chon};
-};
-
-// ---------------------------------------------------------------- nhịp trong mã cảnh
-const NHIP_RE = /\bneo: '([^']+)',\s*(?:lech: (-?[\d.]+),\s*)?ten: '([^']+)'/g;
-const boGhiChu = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
-
-/**
- * Đọc nhịp từ nội dung các file cảnh: mỗi cảnh mở bằng dòng `// @@canh N`, mỗi nhịp viết `neo: '…', [lech: n,] ten: '…'`.
- * Nhịp viết khác lối, hay nằm ngoài mọi cảnh, thì ném lỗi thay vì vắng mặt trong bảng.
- */
-export const docNhip = (noiDung) => {
-  const ra = new Map();
-  for (const s of noiDung) {
-    const [dau, ...khoi] = s.split(/^\/\/ @@canh (?=\d)/m);
-    const ngoai = boGhiChu(dau).match(/\bneo:.*/);
-    if (ngoai) throw new Error(`Nhịp nằm ngoài mọi cảnh, thiếu dòng "// @@canh N" ở trên nó: ${ngoai[0]}`);
-    for (const k of khoi) {
-      const id = Number(k.match(/^\d+/)[0]);
-      if (ra.has(id)) throw new Error(`Cảnh ${id}: dấu "// @@canh ${id}" xuất hiện hai lần`);
-      const ma = boGhiChu(k.slice(k.indexOf('\n')));
-      const ds = [...ma.matchAll(NHIP_RE)].map((m) => ({neo: m[1], lech: Number(m[2] ?? 0), ten: m[3]}));
-      const so = ma.match(/\bneo:/g)?.length ?? 0;
-      if (so !== ds.length) throw new Error(`Cảnh ${id}: có ${so} chỗ ghi neo nhưng chỉ đọc được ${ds.length} nhịp. Viết mỗi nhịp mở đầu bằng neo: '…', [lech: n,] ten: '…'`);
-      ra.set(id, ds);
-    }
-  }
-  return ra;
-};
-
-/** Khung bắt đầu (tính từ đầu cảnh) và độ dài từng nhịp, cùng cách tính với xepNhip trong src/hoat-hinh/dien.ts. */
-export const xepNhipMa = (canh, nhip, cau, fps) => {
-  let i = cau.findIndex((c) => Math.round(c.start * fps) === canh.tu);
-  const tu = nhip.map((n, k) => {
-    i = timCau(cau, n.neo, i);
-    return k === 0 ? 0 : Math.round((cau[i].start + n.lech) * fps) - canh.tu;
-  });
-  return nhip.map((n, k) => {
-    const dai = (tu[k + 1] ?? canh.den - canh.tu) - tu[k];
-    if (dai <= 0) throw new Error(`Cảnh ${canh.id}, nhịp "${n.ten}": dài ${dai} khung`);
-    return {...n, so: k + 1, tu: tu[k], dai};
-  });
 };

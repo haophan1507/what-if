@@ -1,10 +1,13 @@
 // Composition "HoatHinh": dựng các cảnh của một tập theo mốc câu. Mỗi lần render chỉ một vài cảnh (props canh),
 // lệnh xuất nối các clip và ghép audio.
+import {Children, isValidElement, type ComponentProps, type ReactNode} from 'react';
 import {AbsoluteFill, Sequence, staticFile, type CalculateMetadataFunction} from 'remotion';
 import {Audio} from '@remotion/media';
 import {TAP} from '../tap';
 import {FPS} from '../types';
 import {CanhCtx, chiaCanh, type Cau} from './cau';
+import {xepNhip} from './dien';
+import {CanhNhip} from './nhip';
 
 export type HoatHinhProps = {
   ma: string;
@@ -13,14 +16,33 @@ export type HoatHinhProps = {
   amThanh: boolean; // false khi render từng cảnh (audio ghép sau)
   cau: Cau[]; // rỗng thì calculateMetadata đọc public/<mã>/cau.json
   // calculateMetadata điền: các cảnh được chọn, ch là chương, tu và den là khung tính từ đầu audio. Lệnh xuất đọc danh sách này.
-  khoang?: {id: number; ten: string; ch: number; tu: number; den: number}[];
+  // nhip: cách bộ chạy xếp nhịp (tu tính từ đầu cảnh), hoặc câu báo lỗi nếu không đọc được. Bảng xem nhịp dùng.
+  khoang?: {id: number; ten: string; ch: number; tu: number; den: number; nhip: NhipXem[] | string}[];
 };
+export type NhipXem = {neo: string; ten: string; tu: number; dai: number};
 
 const chon = (p: HoatHinhProps, fps: number) => {
   const tap = TAP[p.ma];
   if (!tap) throw new Error(`Chưa có dữ liệu cảnh cho ${p.ma} trong src/tap/`);
   const khoang = chiaCanh(p.cau, tap.canh, fps);
   return khoang.map((k, j) => ({...k, def: tap.canh[j]})).filter((k) => !p.canh.length || p.canh.includes(k.id));
+};
+
+const timCanhNhip = (n: ReactNode): ComponentProps<typeof CanhNhip>[] => Children.toArray(n).flatMap((e) => {
+  if (!isValidElement<{children?: ReactNode}>(e)) return [];
+  return e.type === CanhNhip ? [e.props as unknown as ComponentProps<typeof CanhNhip>] : timCanhNhip(e.props.children);
+});
+
+// Lỗi trả thành chữ, không ném: cảnh đang dựng dở không chặn việc xuất các cảnh khác.
+const docNhip = (k: ReturnType<typeof chon>[number], cau: Cau[]): NhipXem[] | string => {
+  try {
+    const [c, ...thua] = timCanhNhip((k.def.C as (p: object) => ReactNode)({}));
+    if (!c || thua.length) return `Cảnh ${k.id}: cần đúng một CanhNhip trong component của cảnh`;
+    return xepNhip({cau, id: k.id, i0: k.i0, tu: k.tu, dur: k.den - k.tu, fps: FPS}, c.dan, c.nhip)
+      .map((d) => ({neo: d.nhip.neo, ten: d.nhip.ten, tu: d.tu, dai: d.dur}));
+  } catch (loi) {
+    return `Cảnh ${k.id}: không đọc được nhịp: ${(loi as Error).message}`;
+  }
 };
 
 export const tinhHoatHinh: CalculateMetadataFunction<HoatHinhProps> = async ({props}) => {
@@ -33,7 +55,7 @@ export const tinhHoatHinh: CalculateMetadataFunction<HoatHinhProps> = async ({pr
   }
   const ds = chon({...props, cau}, FPS);
   const dai = ds.reduce((a, k) => a + k.den - k.tu, 0);
-  const khoang = ds.map((k) => ({id: k.id, ten: k.def.ten, ch: cau[k.i0].ch, tu: k.tu, den: k.den}));
+  const khoang = ds.map((k) => ({id: k.id, ten: k.def.ten, ch: cau[k.i0].ch, tu: k.tu, den: k.den, nhip: docNhip(k, cau)}));
   return {props: {...props, cau, khoang}, durationInFrames: Math.max(1, dai)};
 };
 
