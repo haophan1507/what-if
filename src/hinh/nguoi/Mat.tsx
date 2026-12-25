@@ -158,6 +158,8 @@ export function Mat({vai, t, nhin, quay, ngaDau, noi, cuoi, may}: {
         <Oval x={-48} y={9} rx={13} ry={15} mau={vai.da} />
         <Oval x={-48} y={10} rx={6} ry={8} mau={vai.ma} />
         <TocTruoc vai={vai} />
+        {/* Chòm râu cằm dính vào hàm nên không trượt theo quay; chỉ ria mép trượt. */}
+        {vai.phuKien === 'rau' && <Duong d="M-9 48Q6 54 23 46L19 63L8 69L-4 63Z" mau={vai.toc} />}
         {vai.phuKien === 'khuyenTai' && (
           <>
             <Oval x={-48} y={27} rx={6} ry={8} mau={vai.nhan} />
@@ -179,7 +181,6 @@ export function Mat({vai, t, nhin, quay, ngaDau, noi, cuoi, may}: {
           })}
           <Duong d={`M13 3l${7 * quay} 12l${-8 * quay} 1`} mau={vai.ma} day={2.6} />
           {(vai.phuKien === 'kinh' || vai.phuKien === 'kinhDen') && <MatKinh den={vai.phuKien === 'kinhDen'} />}
-          {vai.phuKien === 'rau' && <Duong d="M-9 48Q6 54 23 46L19 63L8 69L-4 63Z" mau={vai.toc} />}
           <Mieng mo={mo} cuoi={cuoi} buon={mayLech !== 0} />
           {vai.phuKien === 'rau' && <Duong d="M-7 29Q-4 20 12 22Q26 19 33 29Z" mau={vai.toc} />}
         </g>
