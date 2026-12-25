@@ -2,14 +2,16 @@
 // với <nhóm> là một nhóm chung hoặc một gói địa điểm khai trong ../goi.ts.
 import type {FC} from 'react';
 import {BanTayLon, DauCat, LuoiThatNut, Nao} from './do-co-the';
-import {BienCam} from './do-ky-hieu';
+import {BienCam, DauHoi, DauTich, MuiTen} from './do-ky-hieu';
 import {Cay, GheDa} from './do-cong-vien';
 import {AnhKhoChiu, AoChoang, BongLa, CanhCua, DenRoi, MatTroi, NuiLua, SongDang} from './do-minh-hoa';
 import {BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-nha';
-import {BienBao, XeHoi} from './do-pho';
+import {LoThuoc, OngNghe} from './do-phong-kham';
+import {BienBao, DenGiaoThong, XeHoi} from './do-pho';
 import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-quan-nuoc';
 import {BanDo, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
 import {BanHoc, BangDen} from './do-truong-hoc';
+import {MayTinh, TapHoSo} from './do-van-phong';
 import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-thoi-gian';
 
 const DS = {
@@ -37,6 +39,14 @@ const DS = {
   'ban-hoc': BanHoc,
   'ghe-da': GheDa,
   'cay': Cay,
+  'mui-ten': MuiTen,
+  'dau-hoi': DauHoi,
+  'dau-tich': DauTich,
+  'may-tinh': MayTinh,
+  'tap-ho-so': TapHoSo,
+  'ong-nghe': OngNghe,
+  'lo-thuoc': LoThuoc,
+  'den-giao-thong': DenGiaoThong,
   'bieu-do': BieuDo,
   'ao-choang': AoChoang,
   'khoai': Khoai,

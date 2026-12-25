@@ -1,4 +1,4 @@
-// Gói pho: biển báo, xe hơi.
+// Gói pho: biển báo, xe hơi, đèn giao thông.
 import {Fragment} from 'react';
 import {Chu} from '../chu';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
@@ -96,6 +96,28 @@ export const XeHoi: React.FC<DoProps & {quang?: number; thuoc?: number; chu?: st
           ))}
           <Oval x={0} y={0} rx={8} ry={8} mau={COT} />
         </Nhom>
+      </Fragment>
+    ))}
+  </Nhom>
+);
+
+// Tên bóng, màu khi sáng, màu khi tắt, tâm theo chiều dọc.
+const DEN = [['do', '#ED3450', '#6E2433', -340], ['vang', MAU.vang, '#7A6630', -250], ['xanh', MAU.ngoc, '#1F6E66', -160]] as const;
+
+// Gốc: chân cột, trên mặt đất. Cao 480, hộp đèn rộng 116. den: bóng đang sáng ('do', 'vang' hoặc 'xanh'); hai bóng kia tối.
+export const DenGiaoThong: React.FC<DoProps & {den?: 'do' | 'vang' | 'xanh'}> = ({x, y, s, xoay, den = 'do'}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Oval x={0} y={2} rx={62} ry={10} mau={BONG} />
+    <Hop x={-34} y={-18} w={68} h={18} mau={COT} r={6} />
+    <Hop x={-9} y={-130} w={18} h={120} mau={COT} />
+    <Hop x={-58} y={-400} w={116} h={300} mau={MAU.thanToi} r={22} />
+    <Hop x={18} y={-400} w={40} h={300} mau={BONG} r={22} />
+    <Hop x={-40} y={-430} w={80} h={36} mau={MAU.thanToi} r={10} />
+    {DEN.map(([ten, sang, tat, cy]) => (
+      <Fragment key={ten}>
+        {ten === den ? <Oval x={0} y={cy} rx={52} ry={52} mau={SANG} /> : null}
+        <Oval x={0} y={cy} rx={36} ry={36} mau={ten === den ? sang : tat} />
+        {ten === den ? <Oval x={-12} y={cy - 12} rx={10} ry={10} mau={SANG} /> : null}
       </Fragment>
     ))}
   </Nhom>

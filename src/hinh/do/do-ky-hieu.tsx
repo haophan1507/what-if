@@ -1,7 +1,7 @@
 // Nhóm ky-hieu: biển cấm cầm tay và các dấu hiệu dùng ở mọi cảnh.
 import {Chu} from '../chu';
-import {Duong, Hop, Nhom} from '../co-so';
-import {TAU} from '../dong';
+import {Duong, Hop, Nhom, Oval} from '../co-so';
+import {clamp, TAU} from '../dong';
 import {BONG, MAU, SANG} from '../mau';
 import type {DoProps} from './chung';
 
@@ -25,3 +25,68 @@ export const BienCam: React.FC<DoProps & {chu1?: string; chu2?: string}> = ({x, 
     </Nhom>
   </Nhom>
 );
+
+// Gốc: đuôi mũi tên; mũi chỉ sang phải, dùng xoay để đổi hướng. dai: chiều dài cả mũi tên (mặc định 300), thân dày 28.
+// ve: 0 (chưa vẽ) đến 1 (vẽ hết); thân dài dần ra, đầu nhọn đi theo. mau: màu mũi tên.
+export const MuiTen: React.FC<DoProps & {dai?: number; mau?: string; ve?: number}> = ({x, y, s, xoay, dai = 300, mau = MAU.muc, ve = 1}) => {
+  const den = Math.max(dai, 90) * clamp(ve, 0, 1);
+  if (den < 6) return null;
+  const dau = Math.min(70, den);
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Nhom x={5} y={8}>
+        <Hop x={0} y={-14} w={den - dau + 2} h={28} mau={BONG} r={14} />
+        <Duong d={`M${den - dau} -46L${den} 0L${den - dau} 46Z`} mau={BONG} />
+      </Nhom>
+      <Hop x={0} y={-14} w={den - dau + 2} h={28} mau={mau} r={14} />
+      <Duong d={`M${den - dau} -46L${den} 0L${den - dau} 46Z`} mau={mau} />
+    </Nhom>
+  );
+};
+
+// Gốc: tâm huy hiệu tròn, bán kính 110. mau: màu nền huy hiệu. nay: 0 (chưa hiện) đến 1 (hiện hẳn), giữa chừng dấu hỏi phóng to và nảy lên.
+export const DauHoi: React.FC<DoProps & {mau?: string; nay?: number}> = ({x, y, s, xoay, mau = MAU.vang, nay: nayVao = 1}) => {
+  const nay = clamp(nayVao, 0, 1);
+  if (nay === 0) return null;
+  const bat = Math.sin(Math.PI * nay);
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Nhom x={0} y={-46 * bat} s={nay * (1 + 0.2 * bat)}>
+        <Oval x={6} y={9} rx={110} ry={110} mau={BONG} />
+        <Oval x={0} y={0} rx={110} ry={110} mau={mau} />
+        <Duong d="M-110 0A110 110 0 0 1 0 -110L-40 -110L-110 -40Z" mau={SANG} />
+        <Chu chu="?" x={0} y={2} co={170} net={900} mau={MAU.muc} can="middle" giua />
+      </Nhom>
+    </Nhom>
+  );
+};
+
+// Gốc: tâm huy hiệu tròn, bán kính 100. kieu: 'tich' là dấu tích trên nền ngọc, 'cheo' là dấu chéo trên nền đỏ.
+// ve: 0 (chỉ có nền) đến 1 (nét trắng vẽ xong).
+export const DauTich: React.FC<DoProps & {kieu?: 'tich' | 'cheo'; ve?: number}> = ({x, y, s, xoay, kieu = 'tich', ve = 1}) => {
+  const con = 1 - clamp(ve, 0, 1);
+  const net = (d: string, tre: number) => {
+    // Hai nét của dấu chéo vẽ nối nhau: nét sau đợi nét trước xong nửa đường.
+    const lui = clamp(con * 2 - tre, 0, 1);
+    return lui >= 1 ? null : (
+      <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={lui} fill="none" stroke={MAU.trang} strokeWidth={30}
+        strokeLinecap="round" strokeLinejoin="round" />
+    );
+  };
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={6} y={9} rx={100} ry={100} mau={BONG} />
+      <Oval x={0} y={0} rx={100} ry={100} mau={kieu === 'tich' ? MAU.ngoc : MAU.do} />
+      <Duong d="M-100 0A100 100 0 0 1 0 -100L-36 -100L-100 -36Z" mau={SANG} />
+      {kieu === 'tich' ? (
+        <path d="M-48 4L-14 40L52 -36" pathLength={1} strokeDasharray={1} strokeDashoffset={con} fill="none" stroke={MAU.trang}
+          strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" opacity={con >= 1 ? 0 : 1} />
+      ) : (
+        <>
+          {net('M-40 -40L40 40', 1)}
+          {net('M40 -40L-40 40', 0)}
+        </>
+      )}
+    </Nhom>
+  );
+};

@@ -122,3 +122,16 @@ test('gói nha, cong-vien, quan-nuoc: mỗi gói có bối cảnh riêng, mảnh
   assert.deepEqual([d('cay').nhom, d('cay').thamSo], ['cong-vien', ['lac']]);
   assert.ok(dm.goi.every((g) => dm.boiCanh.some((b) => b.goi === g.ten)), 'gói nào cũng có ít nhất một bối cảnh');
 });
+
+test('đạo cụ ký hiệu và đồ của văn phòng, phòng khám, phố: đúng nhóm, đúng tham số; gói nào cũng có đạo cụ', () => {
+  const d = (ten) => dm.do.find((x) => x.ten === ten) ?? {};
+  const mong = {
+    'mui-ten': ['ky-hieu', ['dai', 'mau', 've']], 'dau-hoi': ['ky-hieu', ['mau', 'nay']], 'dau-tich': ['ky-hieu', ['kieu', 've']],
+    'may-tinh': ['van-phong', ['bat']], 'tap-ho-so': ['van-phong', ['cao']],
+    'ong-nghe': ['phong-kham', []], 'lo-thuoc': ['phong-kham', ['chu']], 'den-giao-thong': ['pho', ['den']],
+  };
+  for (const [ten, [nhom, thamSo]] of Object.entries(mong)) assert.deepEqual([d(ten).nhom, d(ten).thamSo], [nhom, thamSo], ten);
+  for (const g of dm.goi) assert.ok(dm.do.some((x) => x.nhom === g.ten), `gói ${g.ten} chưa có đạo cụ`);
+  for (const n of dm.nhomChung) assert.ok(dm.do.some((x) => x.nhom === n), `nhóm ${n} chưa có đạo cụ`);
+  assert.doesNotMatch(veDanhMuc(dm), /Đạo cụ: chưa có|Chưa có đạo cụ|Bối cảnh: chưa có/);
+});

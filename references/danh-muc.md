@@ -21,6 +21,9 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 | Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
 |---|---|---|---|---|
 | `bien-cam` | `BienCam` | `chu1`, `chu2` | Gốc: chỗ nắm trên cán. Biển rộng 222, tâm biển ở y = -196; cán thò xuống dưới tay 44. | `do-ky-hieu.tsx` |
+| `mui-ten` | `MuiTen` | `dai`, `mau`, `ve` | Gốc: đuôi mũi tên; mũi chỉ sang phải, dùng xoay để đổi hướng. dai: chiều dài cả mũi tên (mặc định 300), thân dày 28. ve: 0 (chưa vẽ) đến 1 (vẽ hết); thân dài dần ra, đầu nhọn đi theo. mau: màu mũi tên. | `do-ky-hieu.tsx` |
+| `dau-hoi` | `DauHoi` | `mau`, `nay` | Gốc: tâm huy hiệu tròn, bán kính 110. mau: màu nền huy hiệu. nay: 0 (chưa hiện) đến 1 (hiện hẳn), giữa chừng dấu hỏi phóng to và nảy lên. | `do-ky-hieu.tsx` |
+| `dau-tich` | `DauTich` | `kieu`, `ve` | Gốc: tâm huy hiệu tròn, bán kính 100. kieu: 'tich' là dấu tích trên nền ngọc, 'cheo' là dấu chéo trên nền đỏ. ve: 0 (chỉ có nền) đến 1 (nét trắng vẽ xong). | `do-ky-hieu.tsx` |
 
 ### so-lieu
 
@@ -90,7 +93,11 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 - Bối cảnh `van-phong`. Chân: 1010; sau bàn 1000. Chữ: tường trái, x 0–1080, y 0–530.
 - Mảnh che `BanLam` (đè lên người, `src/hinh/canh/VanPhong.tsx`). che: <BanLam x={…} y={1016} />. Bàn làm việc; bối cảnh không vẽ sẵn.
 - Tiếng nền: chưa có.
-- Đạo cụ: chưa có.
+
+| Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
+|---|---|---|---|---|
+| `may-tinh` | `MayTinh` | `bat` | Gốc: giữa đáy máy, trên mặt bàn. Máy tính xách tay mở, màn hình quay về người xem: rộng 320, cao 214. bat: 0 (màn hình tắt) đến 1 (sáng, có vài dòng nội dung không chữ). | `do-van-phong.tsx` |
+| `tap-ho-so` | `TapHoSo` | `cao` | Gốc: giữa đáy chồng, trên mặt bàn. Mỗi tập rộng 280, dày 36. cao: số tập chồng lên nhau, 1 đến 6 (số lẻ thì làm tròn). | `do-van-phong.tsx` |
 
 ### truong-hoc (hien-dai)
 
@@ -107,7 +114,11 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 - Bối cảnh `phong-kham`. Chân: 1010; sau quầy 1000. Chữ: tường trái, x 0–800, y 0–340.
 - Mảnh che `Quay` (đè lên người, `src/hinh/canh/PhongKham.tsx`). che: <Quay {...CHO_QUAY} />. Quầy; vẽ lại đúng chỗ để che người đứng sau.
 - Tiếng nền: chưa có.
-- Đạo cụ: chưa có.
+
+| Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
+|---|---|---|---|---|
+| `ong-nghe` | `OngNghe` | (không) | Gốc: tâm món đồ. Ống nghe đặt nằm: rộng 220, cao 300, hai tai nghe ở trên, mặt nghe tròn ở dưới bên phải. | `do-phong-kham.tsx` |
+| `lo-thuoc` | `LoThuoc` | `chu` | Gốc: giữa đáy lọ, trên mặt bàn. Rộng 120, cao 190 kể cả nắp. chu: chữ trên nhãn, tự thu cỡ cho vừa; bỏ trống thì nhãn có dấu cộng và hai vạch. | `do-phong-kham.tsx` |
 
 ### pho (hien-dai)
 
@@ -118,6 +129,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`. Mỗi người t
 |---|---|---|---|---|
 | `bien-bao` | `BienBao` | `bongNguoi`, `chu` | Gốc: chân cột, trên mặt đất. Cao 470, rộng 164, dáng gần bằng một người. bongNguoi: 0 đến 1, bóng đổ trên đất (dài khoảng 400 về bên trái) đổi từ hình biển sang hình người đang vẫy tay. | `do-pho.tsx` |
 | `xe-hoi` | `XeHoi` | `quang`, `thuoc`, `chu`, `mau` | Gốc: giữa hai bánh, trên mặt đường. Dài 630, cao 258, đầu xe quay sang phải. quang: quãng xe đã đi (đơn vị hình), chỉ để quay bánh. thuoc: chiều dài thước dây kéo ra sau đuôi xe (đơn vị hình), từ 240 trở lên thì hiện chu (số đo ghi trên thước), nếu có. | `do-pho.tsx` |
+| `den-giao-thong` | `DenGiaoThong` | `den` | Gốc: chân cột, trên mặt đất. Cao 480, hộp đèn rộng 116. den: bóng đang sáng ('do', 'vang' hoặc 'xanh'); hai bóng kia tối. | `do-pho.tsx` |
 
 ### cong-vien (hien-dai)
 

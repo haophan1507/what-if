@@ -65,6 +65,14 @@ const TRANG: O[][] = [
     {ten: 'Bàn học', do: 'ban-hoc', s: 0.8, mon: [{x: 0, y: 120}]},
     {ten: 'Ghế đá', do: 'ghe-da', s: 0.66, mon: [{x: 0, y: 110}]},
     {ten: 'Cây', do: 'cay', s: 0.38, mon: [{x: -90, y: 128}, {x: 90, y: 128, lac: 1}]},
+    {ten: 'Mũi tên', do: 'mui-ten', s: 0.7, mon: [{x: -120, y: -70}, {x: -120, y: 20, ve: 0.5, mau: MAU.doTuoi}, {x: 60, y: 110, xoay: -0.9, dai: 160, mau: MAU.ngoc}]},
+    {ten: 'Dấu hỏi', do: 'dau-hoi', s: 0.7, mon: [{x: -88, y: 20}, {x: 88, y: 20, nay: 0.5, mau: MAU.ngoc}]},
+    {ten: 'Dấu tích, dấu chéo', do: 'dau-tich', s: 0.62, mon: [{x: -88, y: -62}, {x: 88, y: -62, kieu: 'cheo'}, {x: -88, y: 74, ve: 0.5}, {x: 88, y: 74, kieu: 'cheo', ve: 0.6}]},
+    {ten: 'Máy tính', do: 'may-tinh', s: 0.52, mon: [{x: -90, y: 60}, {x: 90, y: 60, bat: 0}]},
+    {ten: 'Tập hồ sơ', do: 'tap-ho-so', s: 0.52, mon: [{x: -90, y: 110}, {x: 90, y: 110, cao: 6}]},
+    {ten: 'Ống nghe', do: 'ong-nghe', s: 0.74, mon: [{x: 0, y: 14}]},
+    {ten: 'Lọ thuốc', do: 'lo-thuoc', s: 0.9, mon: [{x: -80, y: 100}, {x: 80, y: 100, chu: 'VITAMIN'}]},
+    {ten: 'Đèn giao thông', do: 'den-giao-thong', s: 0.5, mon: [{x: -110, y: 128}, {x: 0, y: 128, den: 'vang'}, {x: 110, y: 128, den: 'xanh'}]},
   ],
 ];
 
