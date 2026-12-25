@@ -20,7 +20,11 @@ export type HoatHinhProps = {
   khoang?: {id: number; ten: string; ch: number; tu: number; den: number; nhip: NhipXem[] | string}[];
 };
 // chu: các dòng chữ và nhãn góc khai trong `them`, dai là số khung thật sự hiện.
-export type NhipXem = {neo: string; ten: string; tu: number; dai: number; chu: ChuHien[]};
+// vang: nhịp không vẽ người (cận vật, màn con số). may: máy như KHAI trong mã, cho lệnh kiểm soát chỗ nối nhịp.
+export type MayXem = {mat?: true; coDinh?: true; phong?: [number, number]; tam?: [number, number]};
+export type NhipXem = {neo: string; ten: string; tu: number; dai: number; chu: ChuHien[]; vang: boolean; may: MayXem};
+const mayXem = (m: ComponentProps<typeof CanhNhip>['nhip'][number]['may']): MayXem =>
+  Array.isArray(m) ? {coDinh: true} : 'mat' in m ? {mat: true} : {phong: m.phong, tam: m.tam};
 
 const chon = (p: HoatHinhProps, fps: number) => {
   const tap = TAP[p.ma];
@@ -38,7 +42,7 @@ const docNhip = (k: ReturnType<typeof chon>[number], cau: Cau[]): NhipXem[] | st
     const c = e.props as ComponentProps<typeof CanhNhip>;
     const ctx = {cau, id: k.id, i0: k.i0, tu: k.tu, dur: k.den - k.tu, fps: FPS};
     return xepNhip(ctx, c.dan, c.nhip)
-      .map((d) => ({neo: d.nhip.neo, ten: d.nhip.ten, tu: d.tu, dai: d.dur, chu: chuHien(ctx, d)}));
+      .map((d) => ({neo: d.nhip.neo, ten: d.nhip.ten, tu: d.tu, dai: d.dur, chu: chuHien(ctx, d), vang: !!d.nhip.vang, may: mayXem(d.nhip.may)}));
   } catch (loi) {
     return `Cảnh ${k.id}: không đọc được nhịp: ${(loi as Error).message}`;
   }

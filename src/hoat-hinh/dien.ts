@@ -151,12 +151,13 @@ export const xepNhip = (c: Ctx, dan: DanCanh, nhip: Nhip[]): NhipDaXep[] => {
 };
 
 // Chữ và nhãn góc của một nhịp, với số khung thật sự hiện trong nhịp (0 là không kịp hiện). Cùng điều kiện với veThem của khuon.tsx.
-export type ChuHien = {chu: string; dai: number};
+// tu, den: khung trong nhịp mà chữ bắt đầu và thôi hiện; lệnh kiểm dùng để soát chỗ nối nhịp.
+export type ChuHien = {chu: string; dai: number; tu: number; den: number};
 export const chuHien = (c: Ctx, d: NhipDaXep): ChuHien[] => (d.nhip.them ?? []).flatMap((t) => {
   if (t.loai !== 'chu' && t.loai !== 'nhan') return [];
   const tu = Math.max(0, t.tu === undefined ? 0 : khungTai(c, d, t.tu));
   const den = Math.min(d.dur, t.den === undefined ? d.dur : khungTai(c, d, t.den));
-  return [{chu: t.loai === 'chu' ? t.chu : `${t.nhan} ${t.giaTri}`, dai: Math.max(0, den - tu)}];
+  return [{chu: t.loai === 'chu' ? t.chu : `${t.nhan} ${t.giaTri}`, dai: Math.max(0, den - tu), tu, den}];
 });
 
 export const dangAn = (d: NhipDaXep, ten: string): boolean => d.nhip.nguoi?.[ten]?.an ?? d.dan.nguoi[ten].an ?? false;

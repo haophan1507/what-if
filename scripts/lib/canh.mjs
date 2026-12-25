@@ -50,6 +50,9 @@ export const vanTap = (E, ma) =>
 const NHIP_NGAN = 1.5, CHU_NGAN = 1; // giây
 const giayViet = (khung, fps) => `${(khung / fps).toFixed(2).replace('.', ',')} giây`;
 
+// Số khung một dòng chữ đã hiện ở nhịp trước, nếu nó hiện tới hết nhịp đó và có sẵn từ khung 0 của nhịp này (chữ nối qua chỗ nối nhịp).
+const daHien = (truoc, c) => (c.tu === 0 ? truoc?.chu.find((x) => x.chu === c.chu && x.den >= truoc.dai - 1)?.dai ?? 0 : 0);
+
 /** Câu nhắc cho mỗi nhịp và mỗi dòng chữ, nhãn hiện quá ngắn. khoang: props.khoang của HoatHinh. */
 export const canhBaoNhip = (khoang, fps) => khoang.flatMap((k) => {
   if (typeof k.nhip === 'string') return [k.nhip];
@@ -57,7 +60,7 @@ export const canhBaoNhip = (khoang, fps) => khoang.flatMap((k) => {
     const cho = `cảnh ${k.id}, nhịp ${i + 1} "${n.ten}" (${((k.tu + n.tu) / fps).toFixed(1).replace('.', ',')}s)`;
     return [
       ...(n.dai < NHIP_NGAN * fps ? [`${cho}: nhịp dài ${giayViet(n.dai, fps)}, dưới 1,5 giây`] : []),
-      ...n.chu.filter((c) => c.dai < CHU_NGAN * fps).map((c) => c.dai > 0
+      ...n.chu.filter((c) => c.dai + daHien(k.nhip[i - 1], c) < CHU_NGAN * fps).map((c) => c.dai > 0
         ? `${cho}: "${c.chu}" chỉ hiện ${giayViet(c.dai, fps)}, dưới 1 giây`
         : `${cho}: "${c.chu}" không kịp hiện`),
     ];

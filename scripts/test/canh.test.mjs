@@ -57,3 +57,12 @@ test('tập chưa có src/tap/<mã> thì báo cách làm, không ném ENOENT', (
   assert.throws(() => soatMaCanh('wi998'), /wi998 chưa có cảnh.*src\/tap\/wi998/);
   assert.doesNotThrow(() => soatMaCanh('wi001'));
 });
+test('canhBaoNhip: chữ nối từ nhịp trước sang (hiện sẵn từ khung 0) được tính cả phần đã hiện ở nhịp trước', () => {
+  const nhip = (chu2) => [{id: 1, tu: 0, den: 150, nhip: [
+    {ten: 'a', tu: 0, dai: 60, chu: [{chu: '03:00', tu: 5, den: 60, dai: 55}]},
+    {ten: 'b', tu: 60, dai: 90, chu: [chu2]},
+  ]}];
+  assert.deepEqual(canhBaoNhip(nhip({chu: '03:00', tu: 0, den: 27, dai: 27}), 30), []);
+  assert.equal(canhBaoNhip(nhip({chu: 'KHÁC', tu: 0, den: 27, dai: 27}), 30).length, 1);
+  assert.equal(canhBaoNhip(nhip({chu: '03:00', tu: 3, den: 27, dai: 24}), 30).length, 1);
+});
