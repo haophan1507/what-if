@@ -5,7 +5,7 @@
 
 | Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
 |---|---|---|---|---|---|---|
-| `quan-nuoc` | `ngay`, `dem` | `thuong` | 1010, cỡ 1,4; sau quầy 1000, cỡ 1,4 | thuong: tường giữa, x 620–1260, y 190–640 | ngay: muc; dem: trang |  |
+| `quan-nuoc` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4; sau quầy 1000, cỡ 1,4 | thuong: tường giữa, x 620–1260, y 190–640; rong: tường giữa, x 410–1530, y 160–690 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
 ## Mảnh che
 

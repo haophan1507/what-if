@@ -5,8 +5,8 @@
 
 | Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
 |---|---|---|---|---|---|---|
-| `phong-ngu` | `ngay`, `dem` | `thuong` | 1010, cỡ 1,4; sau giường 1000, cỡ 1,4 | thuong: tường trái, x 0–650, y 0–700 | ngay: muc; dem: trang |  |
-| `phong-khach` | `ngay`, `dem` | `thuong` | 1010, cỡ 1,4; sau sofa 1000, cỡ 1,4 | thuong: tường giữa, x 560–1220, y 60–560 | ngay: muc; dem: trang |  |
+| `phong-ngu` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4; sau giường 1000, cỡ 1,4 | thuong: tường trái, x 0–650, y 0–700; rong: tường trái và giữa, x 60–1170, y 60–700 | ngay: muc; hoang-hon: muc; dem: trang |  |
+| `phong-khach` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4; sau sofa 1000, cỡ 1,4 | thuong: tường giữa, x 560–1220, y 60–560; rong: tường trái và giữa, x 60–1320, y 60–700 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
 ## Mảnh che
 

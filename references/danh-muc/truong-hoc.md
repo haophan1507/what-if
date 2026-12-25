@@ -5,7 +5,7 @@
 
 | Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
 |---|---|---|---|---|---|---|
-| `lop-hoc` | `ngay`, `dem` | `thuong` | 1010, cỡ 1,4 | thuong: tường giữa, x 620–1480, y 60–640 | ngay: muc; dem: trang | Vùng chữ cũng là chỗ treo bang-den. |
+| `lop-hoc` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4 | thuong: tường giữa, x 620–1480, y 60–640; rong: tường trái và giữa, x 60–1240, y 60–660 | ngay: muc; hoang-hon: muc; dem: trang | Vùng chữ cũng là chỗ treo bang-den. |
 
 ## Đạo cụ
 

@@ -5,7 +5,7 @@
 
 | Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
 |---|---|---|---|---|---|---|
-| `pho` | `ngay`, `dem` | `thuong` | vỉa hè 866, cỡ 1,2; lòng đường 1010, cỡ 1,4 | thuong: trời giữa, x 480–1080, y 0–480 | ngay: muc; dem: trang |  |
+| `pho` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | vỉa hè 866, cỡ 1,2; lòng đường 1010, cỡ 1,4 | thuong: trời giữa, x 480–1080, y 0–480; rong: trời giữa, x 260–1370, y 0–530 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
 ## Đạo cụ
 

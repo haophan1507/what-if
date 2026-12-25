@@ -5,7 +5,7 @@
 
 | Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
 |---|---|---|---|---|---|---|
-| `van-phong` | `ngay`, `dem` | `thuong` | 1010, cỡ 1,4; sau bàn 1000, cỡ 1,4 | thuong: tường trái, x 0–1080, y 0–530 | ngay: muc; dem: trang |  |
+| `van-phong` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4; sau bàn 1000, cỡ 1,4 | thuong: tường trái, x 0–1080, y 0–530; rong: tường trái và giữa, x 60–1300, y 60–660 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
 ## Mảnh che
 

@@ -29,7 +29,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 
 Chi tiết: `danh-muc/nha.md`.
 
-- Địa điểm: `phong-ngu` (ngay, dem), `phong-khach` (ngay, dem).
+- Địa điểm: `phong-ngu` (3 giờ, có rong), `phong-khach` (3 giờ, có rong).
 - Mảnh che: `GiuongSau`, `Sofa`, `Chan`.
 - Đạo cụ: `goi`, `cong-tac`, `tu-lanh`, `bong-bau-duc`, `tivi`, `ghe`, `chau-cay`.
 - Tiếng nền: chưa có.
@@ -38,7 +38,7 @@ Chi tiết: `danh-muc/nha.md`.
 
 Chi tiết: `danh-muc/van-phong.md`.
 
-- Địa điểm: `van-phong` (ngay, dem).
+- Địa điểm: `van-phong` (3 giờ, có rong).
 - Mảnh che: `BanLam`.
 - Đạo cụ: `may-tinh`, `tap-ho-so`.
 - Tiếng nền: chưa có.
@@ -47,7 +47,7 @@ Chi tiết: `danh-muc/van-phong.md`.
 
 Chi tiết: `danh-muc/truong-hoc.md`.
 
-- Địa điểm: `lop-hoc` (ngay, dem).
+- Địa điểm: `lop-hoc` (3 giờ, có rong).
 - Đạo cụ: `bang-den`, `ban-hoc`.
 - Tiếng nền: chưa có.
 
@@ -55,7 +55,7 @@ Chi tiết: `danh-muc/truong-hoc.md`.
 
 Chi tiết: `danh-muc/phong-kham.md`.
 
-- Địa điểm: `phong-kham` (ngay, dem).
+- Địa điểm: `phong-kham` (3 giờ, có rong).
 - Mảnh che: `Quay`.
 - Đạo cụ: `ong-nghe`, `lo-thuoc`.
 - Tiếng nền: chưa có.
@@ -64,7 +64,7 @@ Chi tiết: `danh-muc/phong-kham.md`.
 
 Chi tiết: `danh-muc/pho.md`.
 
-- Địa điểm: `pho` (ngay, dem).
+- Địa điểm: `pho` (3 giờ, có rong).
 - Đạo cụ: `bien-bao`, `xe-hoi`, `den-giao-thong`.
 - Tiếng nền: chưa có.
 
@@ -72,7 +72,7 @@ Chi tiết: `danh-muc/pho.md`.
 
 Chi tiết: `danh-muc/cong-vien.md`.
 
-- Địa điểm: `cong-vien` (ngay, dem).
+- Địa điểm: `cong-vien` (3 giờ, có rong).
 - Đạo cụ: `ghe-da`, `cay`.
 - Tiếng nền: chưa có.
 
@@ -80,7 +80,7 @@ Chi tiết: `danh-muc/cong-vien.md`.
 
 Chi tiết: `danh-muc/quan-nuoc.md`.
 
-- Địa điểm: `quan-nuoc` (ngay, dem).
+- Địa điểm: `quan-nuoc` (3 giờ, có rong).
 - Mảnh che: `BanQuan`.
 - Đạo cụ: `coc-ca-phe`, `chuong`, `ly-nuoc`, `khoai`.
 - Tiếng nền: chưa có.

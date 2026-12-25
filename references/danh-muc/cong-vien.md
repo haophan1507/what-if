@@ -5,7 +5,7 @@
 
 | Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
 |---|---|---|---|---|---|---|
-| `cong-vien` | `ngay`, `dem` | `thuong` | lối đi 1010, cỡ 1,4 | thuong: trời giữa, x 420–1420, y 40–440 | ngay: muc; dem: trang |  |
+| `cong-vien` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | lối đi 1010, cỡ 1,4 | thuong: trời giữa, x 420–1420, y 40–440; rong: trời giữa, x 400–1600, y 0–530 | ngay: muc; hoang-hon: muc; dem: trang |  |
 
 ## Đạo cụ
 
