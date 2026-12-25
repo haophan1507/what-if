@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, mauChuTren, mocGiua, nhinTai, rongChu, tamMay, tuTheTai, xepNhip, xTai, yChu,
+  chuHien, DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, mauChuTren, mocGiua, nhinTai, rongChu, tamMay, tuTheTai, xepNhip, xTai, yChu,
 } from '../../src/hoat-hinh/dien.ts';
 import {kiemMay, mayTai} from '../../src/hoat-hinh/may.ts';
 
@@ -202,4 +202,15 @@ test('màu chữ theo độ sáng của nền', () => {
   assert.equal(mauChuTren('#fff'), mauChuTren('#FFFFFF'));
   assert.equal(mauChuTren('#AD3131'), '#FFFFFF');
   assert.equal(mauChuTren('#0D0C2B'), '#FFFFFF');
+});
+
+test('chuHien: số khung chữ và nhãn thật sự hiện, cắt theo hai đầu nhịp', () => {
+  const chu = (o) => ({loai: 'chu', chu: 'A', x: 960, y: 500, co: 90, ...o});
+  const ds = xepNhip(C, DAN, [N('Câu một', {them: [
+    chu({}), chu({tu: 2.5}), chu({tu: -1, den: 0.5}), chu({tu: 4}), chu({tu: 'Câu một', den: {e: 'Câu một'}}),
+    {loai: 'nhan', nhan: 'THỨ HAI', giaTri: '07:00', tu: 1}, {loai: 'vat', C: null, tu: 2.9},
+  ]}), N('Câu hai')]);
+  assert.deepEqual(chuHien(C, ds[0]).map((x) => x.dai), [90, 15, 15, 0, 60, 60]);
+  assert.equal(chuHien(C, ds[0])[5].chu, 'THỨ HAI 07:00');
+  assert.deepEqual(chuHien(C, ds[1]), []);
 });

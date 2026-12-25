@@ -26,13 +26,16 @@ const timCauCanh = (cau: Cau[], neo: string, tu: number, id: number) => {
 };
 
 // Một cảnh của tập: neo là câu mở cảnh. Cảnh kéo tới câu mở cảnh sau. Cảnh cuối đã dựng kéo tới hết chương của nó
-// (dựng dở tập vẫn render được), hoặc hết câu cuối nếu là chương cuối.
+// (dựng dở tập vẫn render được), hoặc hết câu cuối cộng DUOI_CUOI giây nếu là chương cuối.
 export type DinhNghiaCanh = {id: number; ten: string; neo: string; C: FC};
 export type KhoangCanh = {id: number; i0: number; tu: number; den: number}; // tu, den: khung hình tính từ đầu audio
 
+// Giây giữ hình sau câu cuối của phim, để không cắt ngay sau tiếng cuối. scripts/lib/giong.mjs có cùng số này cho phần tiếng.
+export const DUOI_CUOI = 1.5;
+
 const hetChuong = (cau: Cau[], i: number) => {
   const sau = cau.findIndex((c, k) => k > i && c.ch !== cau[i].ch);
-  return sau >= 0 ? cau[sau].start : cau[cau.length - 1].end;
+  return sau >= 0 ? cau[sau].start : cau[cau.length - 1].end + DUOI_CUOI;
 };
 
 export const chiaCanh = (cau: Cau[], canh: DinhNghiaCanh[], fps: number): KhoangCanh[] => {

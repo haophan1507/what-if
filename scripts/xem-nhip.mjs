@@ -1,12 +1,13 @@
 // node scripts/xem-nhip.mjs <mã> <1-7|1,3> [--tai=0.5]
 // Bảng xem nhịp: mỗi nhịp một ảnh tĩnh, chụp ở giữa nhịp (--tai=0.5), ghép thành out/<mã>/nhip/canh-NN.png, mỗi cảnh một bảng.
 // Mỗi ô ghi số nhịp, giây bắt đầu tính từ đầu audio, độ dài, tên nhịp; dòng dưới là neo.
+// Cuối cùng in danh sách nhịp ngắn hơn 1,5 giây và chữ hiện dưới 1 giây; chỉ nhắc, không dừng.
 // Số nhịp, khung, tên và neo đều lấy từ xepNhip của bộ chạy (props.khoang của HoatHinh), không dò trong mã.
 import fs from 'node:fs';
 import path from 'node:path';
 import {openBrowser, renderStill} from '@remotion/renderer';
 import sharp from 'sharp';
-import {chonCanh, docThamSo, moTap} from './lib/canh.mjs';
+import {canhBaoNhip, chonCanh, docThamSo, inCanhBao, moTap} from './lib/canh.mjs';
 import {GL_MAC_DINH} from './lib/may.mjs';
 import {ROOT} from './lib/paths.mjs';
 
@@ -59,6 +60,7 @@ const chay = async () => {
       console.log(`cảnh ${k.id} (${k.ten}): ${ds.length} nhịp, ${path.relative(ROOT, file)}`);
     }
   } finally { await browser.close({silent: true}); }
+  inCanhBao(canhBaoNhip(viec.map(({k}) => k), fps));
 };
 
 try { await chay(); } catch (e) { console.error(`\n${e.message}`); process.exit(1); }

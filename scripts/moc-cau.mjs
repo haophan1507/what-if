@@ -5,6 +5,7 @@
 //   --giong-tam  đọc từng câu bằng giọng macOS "Linh" (say), ghép thành public/<mã>/giong-tam.wav, lấy mốc thật của giọng tạm
 //   --giong-that chương có audio/chNN.mp3 (gen-voice) thì dùng giọng thật, tăng tempo theo episode.json, dò khoảng lặng
 //                (ffmpeg silencedetect) rồi khớp với ranh giới câu; chương chưa có thì đọc bằng giọng tạm. Ghi public/<mã>/giong.wav.
+//                Giọng thu từ bản kịch bản khác (theo voice-meta.json của gen-voice) thì dừng.
 // File giọng đã đo ghi vào public/<mã>/giong.json (lib/giong.mjs) để tron-am và render-canh dùng đúng file đó.
 // Mốc hiệu ứng [tên giây] trong kịch bản (scripts/lib/moc-am.mjs) thành một câu "[tên]" dài chừng ấy giây, giọng im lặng ở đó.
 import fs from 'node:fs';
@@ -13,8 +14,10 @@ import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {WORDS_PER_MIN} from './normalize-vi.mjs';
-import {tachMoc} from './lib/moc-am.mjs';
+import {boMoc, tachMoc} from './lib/moc-am.mjs';
 import {ghiGiong} from './lib/giong.mjs';
+import {GIONG_TAM, soatGiongMay} from './lib/giong-may.mjs';
+import {loiGiongCu, readVoiceMeta} from './lib/voice.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
 const run = promisify(execFile);
@@ -27,6 +30,15 @@ const E = duongTap(ma);
 const dir = path.dirname(E.script(1));
 let chuong = fs.readdirSync(dir).map((f) => f.match(/^ch(\d+)\.tts\.txt$/)).filter(Boolean).map((m) => Number(m[1])).sort((a, b) => a - b);
 if (opt.chuong) { const [a, b = a] = opt.chuong.split('-').map(Number); chuong = chuong.filter((c) => c >= a && c <= b); }
+
+// Soát giọng trước khi đọc hay ghi bất cứ thứ gì.
+try {
+  const coMp3 = 'giong-that' in opt ? chuong.filter((ch) => fs.existsSync(E.audio(ch))) : [];
+  const meta = readVoiceMeta(path.dirname(E.audio(1)));
+  const cu = coMp3.map((ch) => loiGiongCu(meta, path.basename(E.audio(ch)), boMoc(fs.readFileSync(E.script(ch), 'utf8')))).filter(Boolean);
+  if (cu.length) throw new Error(cu.join('\n'));
+  if ('giong-tam' in opt || ('giong-that' in opt && coMp3.length < chuong.length)) soatGiongMay();
+} catch (e) { console.error(e.message); process.exit(1); }
 
 // Khoảng nghỉ sau câu, sau đoạn, sau chương (giây). Giọng thật khác, mốc chỉ dùng để dựng thử.
 const NGHI = {cau: 0.3, doan: 0.7, chuong: 1.6};
@@ -58,7 +70,7 @@ if ('giong-that' in opt) {
       await Promise.all(cs.map(async (c, k) => {
         if (c.moc) { c.pcm = im(c.moc); return; }
         const f = path.join(tmp, `t${ch}-${k}.wav`);
-        await run('say', ['-v', 'Linh', '-r', opt.toc ?? '260', '-o', f, `--data-format=LEI16@${RATE}`, c.text]);
+        await run('say', ['-v', GIONG_TAM, '-r', opt.toc ?? '260', '-o', f, `--data-format=LEI16@${RATE}`, c.text]);
         c.pcm = docWav(f);
       }));
       for (const c of cs) { c.start = +t.toFixed(3); t += c.pcm.length / 2 / RATE; c.end = +t.toFixed(3); phan.push(c.pcm, im(c.nghi)); t += c.nghi; delete c.pcm; }
@@ -112,7 +124,7 @@ if ('giong-that' in opt) {
   const lam = async (c, k) => {
     if (c.moc) { c.pcm = im(c.moc); return; }
     const f = path.join(tmp, `${k}.wav`);
-    await run('say', ['-v', 'Linh', '-r', toc, '-o', f, `--data-format=LEI16@${RATE}`, c.text]);
+    await run('say', ['-v', GIONG_TAM, '-r', toc, '-o', f, `--data-format=LEI16@${RATE}`, c.text]);
     const buf = fs.readFileSync(f);
     const d = buf.indexOf('data');
     c.pcm = buf.subarray(d + 8, d + 8 + buf.readUInt32LE(d + 4));

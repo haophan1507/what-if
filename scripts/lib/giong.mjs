@@ -3,6 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+/** Giây hình còn giữ sau câu cuối của phim; bằng DUOI_CUOI trong src/hoat-hinh/cau.ts. */
+export const DUOI_CUOI = 1.5;
+
 const phieu = (E) => path.join(E.public, 'giong.json');
 
 /** Báo lỗi nếu tập chưa có mốc câu. */
@@ -11,6 +14,11 @@ export const soatCau = (E, ma) => {
 };
 
 export const ghiGiong = (E, giong) => fs.writeFileSync(phieu(E), JSON.stringify({giong}) + '\n');
+
+/** Tên file giọng ghi ở giong.json; null khi chưa có phiếu hoặc mốc chỉ ước theo số chữ. */
+export const docGiong = (E) => {
+  try { return JSON.parse(fs.readFileSync(phieu(E), 'utf8')).giong ?? null; } catch { return null; }
+};
 
 /** Đường dẫn (trong public/) của file giọng mà cau.json được đo từ đó. */
 export const giongCuaCau = (E, ma) => {

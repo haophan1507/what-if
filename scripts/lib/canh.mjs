@@ -31,6 +31,43 @@ export const chonCanh = (chuoi, khoang) => {
   return khoang.filter((k) => so.has(k.id));
 };
 
+/** Cách nén clip của render-canh; ghi trong phiếu canh-NN.json cùng dấu vân. */
+export const NEN = {codec: 'h264', crf: 18, colorSpace: 'bt709', imageFormat: 'png'};
+
+const thuMucCanh = (ma, root = ROOT) => path.join(root, 'src/tap', ma);
+
+/** Báo lỗi nếu tập chưa có mã cảnh. */
+export const soatMaCanh = (ma, root = ROOT) => {
+  if (!fs.existsSync(thuMucCanh(ma, root))) {
+    throw new Error(`Tập ${ma} chưa có cảnh: dựng cảnh trong src/tap/${ma}/ và khai vào src/tap/index.ts trước (xem src/tap/wi001/)`);
+  }
+};
+
+/** Dấu vân của mốc câu và mọi mã vẽ của tập. Không cần đóng gói Remotion, nên status cũng gọi được. */
+export const vanTap = (E, ma) =>
+  dauVan([E.cau, thuMucCanh(ma), ...['src/tap/index.ts', 'src/hoat-hinh', 'src/hinh', 'src/types.ts'].map((p) => path.join(ROOT, p))]);
+
+const NHIP_NGAN = 1.5, CHU_NGAN = 1; // giây
+const giayViet = (khung, fps) => `${(khung / fps).toFixed(2).replace('.', ',')} giây`;
+
+/** Câu nhắc cho mỗi nhịp và mỗi dòng chữ, nhãn hiện quá ngắn. khoang: props.khoang của HoatHinh. */
+export const canhBaoNhip = (khoang, fps) => khoang.flatMap((k) => {
+  if (typeof k.nhip === 'string') return [k.nhip];
+  return k.nhip.flatMap((n, i) => {
+    const cho = `cảnh ${k.id}, nhịp ${i + 1} "${n.ten}" (${((k.tu + n.tu) / fps).toFixed(1).replace('.', ',')}s)`;
+    return [
+      ...(n.dai < NHIP_NGAN * fps ? [`${cho}: nhịp dài ${giayViet(n.dai, fps)}, dưới 1,5 giây`] : []),
+      ...n.chu.filter((c) => c.dai < CHU_NGAN * fps).map((c) => c.dai > 0
+        ? `${cho}: "${c.chu}" chỉ hiện ${giayViet(c.dai, fps)}, dưới 1 giây`
+        : `${cho}: "${c.chu}" không kịp hiện`),
+    ];
+  });
+});
+
+export const inCanhBao = (ds) => {
+  if (ds.length) console.warn(`CHÚ Ý: ${ds.length} chỗ hiện quá ngắn, xem lại giờ trong src/tap/:\n${ds.map((x) => `  ${x}`).join('\n')}`);
+};
+
 /** Tên phần chương: "5" một cảnh, "1-3" các cảnh liền nhau trong chương, "1+3" các cảnh rời. */
 export const tenPhan = (phan, caChuong) => {
   const id = phan.map((k) => k.id);
@@ -58,11 +95,11 @@ export const dongGoiOnDinh = async (outDir, layVan, goi) => {
  * Trả {serveUrl, cau, khoang, fps, van, chon(canh)}; van là dấu vân của đúng bản mã đã đóng gói.
  */
 export const moTap = async (ma, chromiumOptions) => {
+  const E = duongTap(ma);
+  soatMaCanh(ma);
+  soatCau(E, ma);
   const {bundle} = await import('@remotion/bundler');
   const {selectComposition} = await import('@remotion/renderer');
-  const E = duongTap(ma);
-  soatCau(E, ma);
-  const nguon = [E.cau, ...[`src/tap/${ma}`, 'src/tap/index.ts', 'src/hoat-hinh', 'src/hinh', 'src/types.ts'].map((p) => path.join(ROOT, p))];
 
   // Thư mục bundle tạo sẵn để xóa được cả khi dừng giữa lúc đóng gói (Ctrl-C).
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'what-if-bundle-'));
@@ -70,7 +107,7 @@ export const moTap = async (ma, chromiumOptions) => {
   process.on('exit', xoa);
   process.on('SIGINT', () => process.exit(130));
   process.on('SIGTERM', () => process.exit(143));
-  const {van, kq: {serveUrl, cauText}} = await dongGoiOnDinh(outDir, () => dauVan(nguon), async () => {
+  const {van, kq: {serveUrl, cauText}} = await dongGoiOnDinh(outDir, () => vanTap(E, ma), async () => {
     const cauText = fs.readFileSync(E.cau, 'utf8');
     // public/ chỉ trỏ tới, không chép
     const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true})

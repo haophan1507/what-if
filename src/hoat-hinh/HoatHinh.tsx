@@ -6,7 +6,7 @@ import {Audio} from '@remotion/media';
 import {TAP} from '../tap';
 import {FPS} from '../types';
 import {CanhCtx, chiaCanh, type Cau} from './cau';
-import {xepNhip} from './dien';
+import {chuHien, xepNhip, type ChuHien} from './dien';
 import {CanhNhip} from './nhip';
 
 export type HoatHinhProps = {
@@ -19,7 +19,8 @@ export type HoatHinhProps = {
   // nhip: cách bộ chạy xếp nhịp (tu tính từ đầu cảnh), hoặc câu báo lỗi nếu không đọc được. Bảng xem nhịp dùng.
   khoang?: {id: number; ten: string; ch: number; tu: number; den: number; nhip: NhipXem[] | string}[];
 };
-export type NhipXem = {neo: string; ten: string; tu: number; dai: number};
+// chu: các dòng chữ và nhãn góc khai trong `them`, dai là số khung thật sự hiện.
+export type NhipXem = {neo: string; ten: string; tu: number; dai: number; chu: ChuHien[]};
 
 const chon = (p: HoatHinhProps, fps: number) => {
   const tap = TAP[p.ma];
@@ -35,8 +36,9 @@ const docNhip = (k: ReturnType<typeof chon>[number], cau: Cau[]): NhipXem[] | st
     // Bọc thêm (Sequence, context) có thể dời giờ mà ở đây không thấy, nên chỉ nhận CanhNhip trần.
     if (!isValidElement(e) || e.type !== CanhNhip) return `Cảnh ${k.id}: component của cảnh phải trả thẳng <CanhNhip …/>, không bọc trong thẻ khác`;
     const c = e.props as ComponentProps<typeof CanhNhip>;
-    return xepNhip({cau, id: k.id, i0: k.i0, tu: k.tu, dur: k.den - k.tu, fps: FPS}, c.dan, c.nhip)
-      .map((d) => ({neo: d.nhip.neo, ten: d.nhip.ten, tu: d.tu, dai: d.dur}));
+    const ctx = {cau, id: k.id, i0: k.i0, tu: k.tu, dur: k.den - k.tu, fps: FPS};
+    return xepNhip(ctx, c.dan, c.nhip)
+      .map((d) => ({neo: d.nhip.neo, ten: d.nhip.ten, tu: d.tu, dai: d.dur, chu: chuHien(ctx, d)}));
   } catch (loi) {
     return `Cảnh ${k.id}: không đọc được nhịp: ${(loi as Error).message}`;
   }
@@ -47,7 +49,7 @@ export const tinhHoatHinh: CalculateMetadataFunction<HoatHinhProps> = async ({pr
   let cau: Cau[] = props.cau ?? [];
   if (!cau.length) {
     const r = await fetch(staticFile(`${props.ma}/cau.json`));
-    if (!r.ok) throw new Error(`Thiếu public/${props.ma}/cau.json: chạy node scripts/moc-cau.mjs ${props.ma}`);
+    if (!r.ok) throw new Error(`Thiếu public/${props.ma}/cau.json: chạy node scripts/moc-cau.mjs ${props.ma} --giong-tam (giọng máy, miễn phí), hoặc --giong-that nếu đã có giọng thật trong episodes/<tập>/audio/`);
     cau = await r.json();
   }
   const ds = chon({...props, cau}, FPS);

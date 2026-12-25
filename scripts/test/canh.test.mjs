@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {docThamSo, chonCanh, dongGoiOnDinh, tenPhan} from '../lib/canh.mjs';
+import {canhBaoNhip, docThamSo, chonCanh, dongGoiOnDinh, soatMaCanh, tenPhan} from '../lib/canh.mjs';
 
 const KHOANG = [1, 2, 4].map((id) => ({id, ten: 'c', ch: 1, tu: id * 30, den: id * 30 + 30}));
 
@@ -38,4 +38,22 @@ test('mã đổi giữa lúc đóng gói thì đóng gói lại trên thư mục
   assert.deepEqual(await dongGoiOnDinh(outDir, () => van.shift(), goi), {van: 'b', kq: 2});
   let dem = 0;
   await assert.rejects(dongGoiOnDinh(outDir, () => dem++, goi), /sửa liên tục/);
+});
+
+test('canhBaoNhip nêu nhịp dưới 1,5 giây và chữ hiện dưới 1 giây; đúng ngưỡng thì thôi', () => {
+  const khoang = [
+    {id: 1, tu: 0, den: 90, nhip: [{ten: 'đủ', tu: 0, dai: 45, chu: [{chu: 'VỪA', dai: 30}]}, {ten: 'ngắn', tu: 45, dai: 44, chu: []}]},
+    {id: 7, tu: 90, den: 180, nhip: [{ten: 'chữ', tu: 30, dai: 60, chu: [{chu: 'VỤT', dai: 29}, {chu: 'MẤT', dai: 0}]}]},
+    {id: 8, tu: 180, den: 200, nhip: 'Cảnh 8: không đọc được nhịp'},
+  ];
+  const ds = canhBaoNhip(khoang, 30);
+  assert.equal(ds.length, 4);
+  assert.match(ds[0], /cảnh 1, nhịp 2 "ngắn" \(1,5s\): nhịp dài 1,47 giây/);
+  assert.match(ds[1], /cảnh 7, nhịp 1 "chữ" \(4,0s\): "VỤT" chỉ hiện 0,97 giây/);
+  assert.match(ds[2], /"MẤT" không kịp hiện/);
+  assert.match(ds[3], /Cảnh 8/);
+});
+test('tập chưa có src/tap/<mã> thì báo cách làm, không ném ENOENT', () => {
+  assert.throws(() => soatMaCanh('wi998'), /wi998 chưa có cảnh.*src\/tap\/wi998/);
+  assert.doesNotThrow(() => soatMaCanh('wi001'));
 });

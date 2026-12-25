@@ -10,12 +10,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {chonCanh, docThamSo, moTap, tenPhan} from './lib/canh.mjs';
+import {canhBaoNhip, chonCanh, docThamSo, inCanhBao, moTap, NEN, tenPhan} from './lib/canh.mjs';
 import {tiengXuat} from './lib/giong.mjs';
 import {GL_MAC_DINH, LUONG_MAC_DINH} from './lib/may.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
-const NEN = {codec: 'h264', crf: 18, colorSpace: 'bt709', imageFormat: 'png'};
 const HZ = 48000;
 const LECH_TOI_DA = 0.1; // giây, giữa hình và tiếng
 
@@ -37,9 +36,12 @@ const chay = async () => {
   const {serveUrl, cau, khoang, fps, van, chon} = await moTap(ma, chromiumOptions);
   const ds = 'canh' in opt ? chonCanh(opt.canh, khoang) : khoang;
 
+  inCanhBao(canhBaoNhip(ds, fps));
+
   const daiGiong = Number(doFile(fileGiong).format.duration);
-  const cuoi = Math.max(...ds.map((k) => k.den)) / fps;
-  if (daiGiong < cuoi - LECH_TOI_DA) throw new Error(`public/${giong} dài ${daiGiong.toFixed(2)} giây, cảnh cuối kết thúc ở ${cuoi.toFixed(2)} giây: tiếng cũ hơn cau.json, chạy lại tron-am`);
+  // phần hình sau câu cuối không có lời, tiếng thiếu ở đó thì đệm im lặng lúc nối
+  const cuoi = Math.min(Math.max(...ds.map((k) => k.den)) / fps, cau.at(-1).end);
+  if (daiGiong < cuoi - LECH_TOI_DA) throw new Error(`public/${giong} dài ${daiGiong.toFixed(2)} giây, lời kể cần tới ${cuoi.toFixed(2)} giây: tiếng cũ hơn cau.json, chạy lại tron-am`);
 
   // ---- xuất từng cảnh
   const out = path.join(ROOT, 'out', ma), thuMuc = path.join(out, 'canh');

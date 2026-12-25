@@ -25,7 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {giongCuaCau} from './lib/giong.mjs';
+import {DUOI_CUOI, giongCuaCau} from './lib/giong.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
 const args = process.argv.slice(2);
@@ -83,7 +83,9 @@ if (opt['liet-ke']) process.exit(0);
 
 // Dựng filter ffmpeg
 const vao = ['-i', path.join(PUB, giong)];
-const loc = ['[0:a]aresample=48000,aformat=channel_layouts=stereo' + (khai.giongDb ? `,volume=${khai.giongDb}dB` : '') + '[giong]'];
+// giọng ngắn hơn hình thì đệm im lặng cho đủ phần đuôi sau câu cuối
+const daiHinh = (cau.at(-1).end + DUOI_CUOI).toFixed(3);
+const loc = [`[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=${daiHinh}` + (khai.giongDb ? `,volume=${khai.giongDb}dB` : '') + '[giong]'];
 const nen = [], nhan = [];
 ds.forEach((q, i) => {
   const n = i + 1, t = Math.max(0, q.t), ms = Math.round(t * 1000);
@@ -130,9 +132,14 @@ loc.push(`${tron.join('')}amix=inputs=${tron.length}:normalize=0:duration=first[
 const ra = path.join(E.public, 'tron.wav');
 const tam = path.join(ROOT, '.tmp', `tron-${ma}.wav`);
 fs.mkdirSync(path.dirname(tam), {recursive: true});
+const soatFfmpeg = (kq) => {
+  if (kq.status === 0) return;
+  console.error(`ffmpeg không trộn được tiếng: ${kq.error?.message ?? kq.signal ?? `mã thoát ${kq.status}`}${kq.error?.code === 'ENOENT' ? '. Cài bằng: brew install ffmpeg' : ''}`);
+  process.exit(kq.status || 1);
+};
 // trộn ra số thực (không vỡ tiếng khi cộng lớp), đo độ to, rồi nâng hạ đều cả bài về -14 LUFS và chặn đỉnh -1,5 dB
 const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-stats', ...vao, '-filter_complex', loc.join(';'), '-map', '[ra]', '-c:a', 'pcm_f32le', '-ar', '48000', tam], {stdio: 'inherit'});
-if (r.status !== 0) process.exit(r.status ?? 1);
+soatFfmpeg(r);
 const doLuong = (f, dinh = true) => { // dinh: đo cả đỉnh thật (chậm gấp nhiều lần); chỉ cần độ to thì bỏ
   const d = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', dinh ? 'ebur128=peak=true' : 'ebur128', '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 1 << 30}).stderr;
   const tom = d.slice(d.lastIndexOf('Summary:'));
@@ -142,7 +149,7 @@ const truoc = doLuong(tam, false);
 const tang = -14 - truoc.I;
 const r2 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', tam, '-af', `volume=${tang.toFixed(2)}dB,alimiter=limit=0.76:level=false:attack=2:release=60`,
   '-c:a', 'pcm_s16le', '-ar', '48000', ra], {stdio: 'inherit'});
-if (r2.status !== 0) process.exit(r2.status ?? 1);
+soatFfmpeg(r2);
 fs.rmSync(tam, {force: true});
 console.log(`đã ghi ${path.relative(ROOT, ra)} (giọng ${giong}, bản trộn ${truoc.I} LUFS, nâng ${tang.toFixed(1)} dB)`);
 if (opt.do) for (const f of [path.join(PUB, giong), ra]) { const m = doLuong(f); console.log(`${path.basename(f)}: ${m.I} LUFS, đỉnh thật ${m.TP} dBTP`); }

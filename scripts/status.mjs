@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, ID_RE, duongTap} from './lib/paths.mjs';
 import {tepSoat, tinhTrangSoat} from './lib/cho-gen.mjs';
+import {NEN, vanTap} from './lib/canh.mjs';
+import {docGiong} from './lib/giong.mjs';
 
 const mtime = (f) => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
 const ls = (dir, re) => { try { return fs.readdirSync(dir).filter((f) => re.test(f)).sort(); } catch { return []; } };
@@ -33,7 +35,7 @@ const tinhTrang = (ma) => {
   them('soát', duoc ? '✓' : mtime(path.join(E.goc, 'soat.md')) ? '◐' : '○', ghiChu.replace(/^soát: /, ''));
 
   const moi = so.filter((n) => mtime(E.audio(n)) >= mtime(E.script(n))).length;
-  const tam = !moi && mtime(path.join(E.public, 'giong-tam.wav')) ? ', đang dùng giọng tạm' : '';
+  const tam = docGiong(E) === 'giong-tam.wav' ? ', đang dùng giọng tạm' : '';
   them('giọng', !moi ? '○' : moi < so.length ? '◐' : '✓', `${moi}/${so.length} chương có mp3 mới nhất${tam}`);
 
   const giongThat = so.map((n) => E.audio(n)).filter(mtime);
@@ -45,9 +47,23 @@ const tinhTrang = (ma) => {
   const out = path.join(ROOT, 'out', ma);
   const canh = ls(path.join(out, 'canh'), /^canh-\d+\.mp4$/);
   const ghep = so.filter((n) => mtime(path.join(out, `chuong-${n}.mp4`)));
-  const cu = ghep.filter((n) => mtime(path.join(out, `chuong-${n}.mp4`)) < mtime(tron));
-  them('cảnh đã xuất', !canh.length && !ghep.length ? '○' : so.length && ghep.length === so.length && !cu.length ? '✓' : '◐',
-    `${canh.length} cảnh, ${ghep.length}/${so.length} chương đã nối${cu.length ? `, chương ${cu.join(', ')} cũ hơn tron.wav` : ''}`);
+  const moiNhat = Math.max(mtime(tron), ...canh.map((f) => mtime(path.join(out, 'canh', f))));
+  const cu = ghep.filter((n) => mtime(path.join(out, `chuong-${n}.mp4`)) < moiNhat);
+  // clip còn khớp khi phiếu canh-NN.json ghi đúng dấu vân hiện tại của cau.json và mã cảnh
+  let van = null;
+  try { van = vanTap(E, ma); } catch {} // thiếu cau.json hoặc src/tap/<mã>: không clip nào khớp
+  const khop = (f) => {
+    try {
+      const p = JSON.parse(fs.readFileSync(path.join(out, 'canh', f.replace('.mp4', '.json')), 'utf8'));
+      return van !== null && p.dauVan === van && JSON.stringify(p.nen) === JSON.stringify(NEN);
+    } catch { return false; }
+  };
+  const lech = canh.filter((f) => !khop(f)).map((f) => Number(f.match(/\d+/)[0]));
+  const xong = so.length && ghep.length === so.length && canh.length && !cu.length && !lech.length;
+  them('cảnh đã xuất', !canh.length && !ghep.length ? '○' : xong ? '✓' : '◐',
+    [`${canh.length} cảnh, ${ghep.length}/${so.length} chương đã nối`,
+      lech.length && `cảnh ${lech.join(', ')} cũ hơn mã hoặc mốc câu`,
+      cu.length && `chương ${cu.join(', ')} cũ hơn tron.wav hoặc clip cảnh`].filter(Boolean).join('; '));
   return {ten: path.basename(E.goc), cot};
 };
 

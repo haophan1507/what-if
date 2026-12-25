@@ -14,5 +14,15 @@ export const readVoiceMeta = (dir) => {
   try { return JSON.parse(fs.readFileSync(path.join(dir, META_FILE), 'utf8')); } catch { return {}; }
 };
 
+/**
+ * Câu báo lỗi nếu file giọng không thu từ đúng chữ này, null nếu khớp. text: chữ đã bỏ mốc hiệu ứng như gen-voice.
+ * Chỉ so chữ: băm lại với cài đặt ghi trong meta, nên không cần .env.
+ */
+export const loiGiongCu = (meta, ten, text) => {
+  const m = meta[ten];
+  if (!m) return `${ten}: không có trong ${META_FILE} nên không biết giọng thu từ bản kịch bản nào — chạy lại gen-voice với --force`;
+  return m.hash === voiceHash(text, m) ? null : `${ten}: giọng thu từ bản kịch bản cũ — chạy lại gen-voice`;
+};
+
 export const writeVoiceMeta = (dir, meta) =>
   fs.writeFileSync(path.join(dir, META_FILE), JSON.stringify(meta, null, 2) + '\n');

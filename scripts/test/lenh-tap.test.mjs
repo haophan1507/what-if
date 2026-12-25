@@ -22,6 +22,13 @@ const khoTam = (t, tep = TEP) => {
   const chay = (lenh, ...co) => spawnSync(process.execPath, [path.join(goc, `scripts/${lenh}.mjs`), ...co], {encoding: 'utf8', env});
   return {goc, dir, chay, soat: path.join(dir, 'soat.md')};
 };
+// Bản chép đã có mã cảnh của wi999, đủ cho các chốt chỉ đọc đĩa.
+const themCanh = (k) => {
+  for (const f of ['src/tap/wi999/index.ts', 'src/tap/index.ts', 'src/hoat-hinh/a.ts', 'src/hinh/a.ts', 'src/types.ts']) {
+    fs.mkdirSync(path.dirname(path.join(k.goc, f)), {recursive: true});
+    fs.writeFileSync(path.join(k.goc, f), 'x');
+  }
+};
 const sua = (f, ham) => fs.writeFileSync(f, ham(fs.readFileSync(f, 'utf8')));
 
 test('soat-kich-ban: chưa có chữ nào trong script/ thì thoát mã 1, không ghi gì', (t) => {
@@ -56,9 +63,14 @@ test('soat-kich-ban --chot từ chối khi lời kể còn chữ số', (t) => {
 });
 test('gen-voice từ chối tới khi soat.md đã đọc và đã chốt; sửa kịch bản thì từ chối lại', (t) => {
   const k = khoTam(t);
-  const gen = () => k.chay('gen-voice', 'wi999');
+  const gen = (...co) => k.chay('gen-voice', 'wi999', ...co);
   const tuChoi = (mau) => { const kq = gen(); assert.equal(kq.status, 1); assert.match(kq.stderr, mau); };
   tuChoi(/chưa có soat\.md/);
+  // không có đường tắt, và lời từ chối không mách đường nào
+  const tat = gen('--bo-qua-soat');
+  assert.equal(tat.status, 1);
+  assert.match(tat.stderr, /chưa có soat\.md/);
+  assert.doesNotMatch(tat.stderr, /--bo-qua|mien|miễn/);
   k.chay('soat-kich-ban', 'wi999', '--ghi');
   sua(k.soat, (s) => s.replace('chưa chạy', 'cả tập'));
   tuChoi(/chưa chốt/);
@@ -149,9 +161,68 @@ test('tap: không có giọng thật thì từ chối và nêu hai lựa chọn;
   assert.match(kq.stderr, /chương 1[^]*--giong-tam[^]*gen-voice/);
   assert.doesNotMatch(kq.stdout, /→/);
   fs.mkdirSync(path.join(k.dir, 'audio'));
+  themCanh(k);
   fs.writeFileSync(path.join(k.dir, 'audio/ch01.mp3'), 'không phải mp3');
   const hong = k.chay('tap', 'wi999');
   assert.equal(hong.status, 1);
   assert.match(hong.stderr, /Dừng ở bước moc-cau/);
   assert.deepEqual(hong.stdout.match(/→ \S+/g), ['→ moc-cau.mjs']);
+});
+test('moc-cau --giong-that từ chối giọng thu từ bản kịch bản khác, không ghi đè mốc câu', async (t) => {
+  const {voiceHash, writeVoiceMeta} = await import('../lib/voice.mjs');
+  const k = coMoc(t, 'giong-tam.wav', {'giong-tam.wav': 1000});
+  const audio = path.join(k.dir, 'audio'), cau = path.join(k.pub, 'cau.json'), goc = fs.readFileSync(cau, 'utf8');
+  fs.mkdirSync(audio);
+  fs.writeFileSync(path.join(audio, 'ch01.mp3'), 'không phải mp3');
+  const chay = () => k.chay('moc-cau', 'wi999', '--giong-that');
+  const thieu = chay();
+  assert.equal(thieu.status, 1);
+  assert.match(thieu.stderr, /ch01\.mp3: không có trong voice-meta\.json/);
+  const s = {provider: 'minimax', model: 'm', voice: 'thu', speed: 1, lang: 'Vietnamese'};
+  writeVoiceMeta(audio, {'ch01.mp3': {hash: voiceHash('Cậu thức ba ngày.', s), ...s}});
+  // chữ khớp (mốc hiệu ứng không tính): qua chốt, dừng ở ffmpeg vì mp3 giả
+  fs.writeFileSync(path.join(k.dir, 'script/ch01.tts.txt'), '[ho-khan 1] Cậu thức ba ngày.\n');
+  assert.doesNotMatch(chay().stderr, /bản kịch bản/);
+  fs.writeFileSync(path.join(k.dir, 'script/ch01.tts.txt'), 'Cậu thức bốn ngày.\n');
+  const cu = chay();
+  assert.equal(cu.status, 1);
+  assert.match(cu.stderr, /ch01\.mp3: giọng thu từ bản kịch bản cũ — chạy lại gen-voice/);
+  assert.equal(fs.readFileSync(cau, 'utf8'), goc);
+});
+test('tap --giong-tam dừng trước bước giọng khi kịch bản trống hoặc chưa có cảnh', (t) => {
+  const k = khoTam(t);
+  const chua = k.chay('tap', 'wi999', '--giong-tam');
+  assert.equal(chua.status, 1);
+  assert.match(chua.stderr, /wi999 chưa có cảnh/);
+  themCanh(k);
+  fs.writeFileSync(path.join(k.dir, 'script/ch01.tts.txt'), ' \n');
+  const trong = k.chay('tap', 'wi999', '--giong-tam');
+  assert.equal(trong.status, 1);
+  assert.match(trong.stderr, /Kịch bản còn trống: ch01\.tts\.txt/);
+  assert.doesNotMatch(chua.stdout + trong.stdout, /→/);
+});
+test('tron-am không có ffmpeg thì nói rõ lý do', (t) => {
+  const k = coMoc(t, 'giong-tam.wav', {'giong-tam.wav': 1000});
+  const kq = spawnSync(process.execPath, [path.join(k.goc, 'scripts/tron-am.mjs'), 'wi999'], {encoding: 'utf8', env: {PATH: k.goc}});
+  assert.equal(kq.status, 1);
+  assert.match(kq.stderr, /ffmpeg không trộn được tiếng: .*ENOENT/);
+});
+test('status: clip khớp dấu vân thì ✓, mã cảnh đổi thì ◐; giọng tạm theo giong.json', async (t) => {
+  const k = coMoc(t, 'giong-tam.wav', {'giong-tam.wav': 1000, 'tron.wav': 1100});
+  themCanh(k);
+  const {vanTap, NEN} = await import(path.join(k.goc, 'scripts/lib/canh.mjs'));
+  const {duongTap} = await import(path.join(k.goc, 'scripts/lib/paths.mjs'));
+  const out = path.join(k.goc, 'out/wi999');
+  fs.mkdirSync(path.join(out, 'canh'), {recursive: true});
+  fs.writeFileSync(path.join(out, 'canh/canh-01.mp4'), 'x');
+  fs.writeFileSync(path.join(out, 'canh/canh-01.json'), JSON.stringify({dauVan: vanTap(duongTap('wi999'), 'wi999'), nen: NEN, tu: 0, den: 30}));
+  fs.writeFileSync(path.join(out, 'chuong-1.mp4'), 'x');
+  const xem = () => k.chay('status', 'wi999').stdout;
+  assert.match(xem(), /✓ cảnh đã xuất/);
+  assert.match(xem(), /đang dùng giọng tạm/);
+  fs.writeFileSync(path.join(k.goc, 'src/tap/wi999/index.ts'), 'khác');
+  assert.match(xem(), /◐ cảnh đã xuất: .*cảnh 1 cũ hơn mã hoặc mốc câu/);
+  // còn file giong-tam.wav nhưng mốc câu đã đo từ giọng thật
+  fs.writeFileSync(path.join(k.pub, 'giong.json'), '{"giong":"giong.wav"}');
+  assert.doesNotMatch(xem(), /giọng tạm/);
 });

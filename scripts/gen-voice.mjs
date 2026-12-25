@@ -2,9 +2,8 @@
 // Gen giọng hàng loạt qua API GenMax (https://genmax.io/docs).
 // Dùng: node scripts/gen-voice.mjs wi001 [--only 1,3] [--force] [--dry-run]
 //        [--speed 1.2] [--voice <voice_id>] [--provider minimax|elevenlabs|capcut] [--model <model_id>] [--lang Vietnamese]
-//        [--bo-qua-soat]
 // Chốt chặn: tập chưa soát và chốt (soat.md, references/soat-truoc-giong.md) thì không gen, để khỏi tốn credit cho kịch bản
-// còn lỗi. Bỏ qua khi episode.json có "soat": "mien" hoặc thêm --bo-qua-soat. --dry-run chỉ cảnh báo rồi liệt kê tiếp.
+// còn lỗi. --dry-run chỉ cảnh báo rồi liệt kê tiếp.
 // Cài đặt giọng lấy theo thứ tự: tham số dòng lệnh > "voice" trong episode.json
 //   > VOICE_ID trong .env và mặc định (minimax, speech-2.8-hd, tốc độ 1.0).
 // Đọc episodes/<tập>/script/chNN.tts.txt, ghi episodes/<tập>/audio/chNN.mp3.
@@ -30,17 +29,15 @@ const opt = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? arg
 const force = args.includes("--force");
 const dryRun = args.includes("--dry-run");
 const only = opt("only")?.split(",").map(Number);
-if (!tap) { console.error("Dùng: node scripts/gen-voice.mjs <mã tập> [--speed 1.2] [--only 1,3] [--force] [--dry-run] [--bo-qua-soat]"); process.exit(1); }
+if (!tap) { console.error("Dùng: node scripts/gen-voice.mjs <mã tập> [--speed 1.2] [--only 1,3] [--force] [--dry-run]"); process.exit(1); }
 
 const E = duongTap(tap);
 const savedJson = JSON.parse(await readFile(path.join(E.goc, "episode.json"), "utf8"));
 // Chốt chặn phải đứng trước mọi lời gọi API.
-if (!args.includes("--bo-qua-soat")) {
-  const {duoc, lyDo} = tinhTrangSoat(E, savedJson);
-  if (!duoc) {
-    console.error(`Chưa gen giọng: ${lyDo}. Chạy bước soát (references/soat-truoc-giong.md) hoặc thêm --bo-qua-soat.`);
-    if (!dryRun) process.exit(1);
-  }
+const {duoc, lyDo} = tinhTrangSoat(E, savedJson);
+if (!duoc) {
+  console.error(`Chưa gen giọng: ${lyDo}. Chạy bước soát (references/soat-truoc-giong.md).`);
+  if (!dryRun) process.exit(1);
 }
 const saved = savedJson.voice ?? {};
 
