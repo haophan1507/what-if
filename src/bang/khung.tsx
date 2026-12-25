@@ -1,7 +1,7 @@
 // Nền kem và nhãn dùng chung cho các bảng duyệt.
 import type {ReactNode} from 'react';
 import {AbsoluteFill} from 'remotion';
-import {PHONG} from '../hinh/chu';
+import {Chu} from '../hinh/chu';
 import {MAU} from '../hinh/mau';
 
 export function KhungBang({children}: {children: ReactNode}) {
@@ -13,9 +13,5 @@ export function KhungBang({children}: {children: ReactNode}) {
 }
 
 export function Nhan({x, y, co = 30, children}: {x: number; y: number; co?: number; children: string}) {
-  return (
-    <text x={x} y={y} textAnchor="middle" fontFamily={PHONG} fontWeight={800} fontSize={co} fill={MAU.muc}>
-      {children}
-    </text>
-  );
+  return <Chu chu={children} x={x} y={y} co={co} can="middle" />;
 }

@@ -6,7 +6,7 @@ import {Ao} from './Ao';
 import {Chan} from './Chan';
 import {Mat, TocSau} from './Mat';
 import {BanTay, TayAo} from './Tay';
-import {DOAN, type KieuAo} from './vai';
+import {DOAN, type KieuAo, type TenVai, type Vai} from './vai';
 
 export const DAU_DEN_DAT = 494;   // từ tâm đầu xuống mặt đất, trong hệ người
 
@@ -14,8 +14,10 @@ export type DangTay = 'nam' | 'xoe' | 'chi';
 export type Tay = {x: number; y: number; dang?: DangTay; khuyu?: [number, number]};   // tọa độ trong hệ người, gốc ở tâm đầu
 export type May = 'thuong' | 'lo' | 'gian';
 export type NguoiProps = {
-  vai: string; x: number; y: number; s?: number; t: number;   // (x, y): điểm giữa hai bàn chân trên khung hình; t: giây
-  nhin?: -1 | 1; quay?: number; ngaDau?: number; nghieng?: number; goi?: number;
+  vai: TenVai; x: number; y: number; s?: number; t: number;   // (x, y): điểm giữa hai bàn chân trên khung hình; t: giây
+  nhin?: -1 | 1;
+  quay?: number;                                              // độ xoay mặt, từ -1 đến 1: 1 là bình thường; nhỏ hơn thì mắt, mũi, miệng trượt về phía gáy
+  ngaDau?: number; nghieng?: number; goi?: number;
   tayT?: Tay; tayP?: Tay; banTay?: number;
   noi?: boolean; cuoi?: boolean; may?: May; nuaNguoi?: boolean;
   ao?: KieuAo;                                                // đè kiểu áo của vai
@@ -27,8 +29,7 @@ export const Nguoi: FC<NguoiProps> = ({
   tayT = {x: -71, y: 257}, tayP = {x: 71, y: 257}, banTay = 32,
   noi = false, cuoi = false, may = 'thuong', nuaNguoi = false, ao, doCam,
 }) => {
-  const vai = DOAN[ten];
-  if (!vai) throw new Error(`Không có vai "${ten}" trong DOAN`);
+  const vai: Vai = DOAN[ten];
   const kieuAo = ao ?? vai.kieuAo;
   const tho = Math.sin(3 * t + vai.pha) * 1.9;
   return (

@@ -2,7 +2,7 @@
 import {Fragment} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Nguoi} from '../hinh/nguoi/Nguoi';
-import {DOAN} from '../hinh/nguoi/vai';
+import {DOAN, type TenVai} from '../hinh/nguoi/vai';
 import {FPS} from '../types';
 import {KhungBang, Nhan} from './khung';
 
@@ -10,7 +10,7 @@ export const BangDoan = () => {
   const t = useCurrentFrame() / FPS;
   return (
     <KhungBang>
-      {Object.keys(DOAN).map((vai, i) => {
+      {(Object.keys(DOAN) as TenVai[]).map((vai, i) => {
         const x = 134 + i * 236;
         return (
           <Fragment key={vai}>

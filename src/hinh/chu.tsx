@@ -14,7 +14,8 @@ const {fontFamily, waitUntilDone} = loadFont('normal', {
 
 export const PHONG = fontFamily;
 
-type Net = 700 | 800 | 900;
+// Nét 700 có trong giao diện của kế hoạch, dù chữ trong hình chỉ dùng 800 hoặc 900.
+type NetChu = 700 | 800 | 900;
 
 // Vùng an toàn khung ngang, theo runtime/stage.js của mẫu.
 const AN_TOAN = {trai: 96, tren: 72, duoi: 92};
@@ -35,7 +36,7 @@ function useVuaKhung() {
     return () => continueRender(cho);
   }, [san, cho]);
 
-  return (chu: string, co: number, net: Net, rongToiDa?: number): {co: number; rong: number} => {
+  return (chu: string, co: number, net: NetChu, rongToiDa?: number): {co: number; rong: number} => {
     if (!san) return {co, rong: 0};
     const but = (butDo ??= document.createElement('canvas').getContext('2d')!);
     but.font = `${net} ${co}px "${fontFamily}"`;
@@ -51,7 +52,7 @@ type ThuocTinhChu = {
   y: number;
   co: number;
   mau?: string;
-  net?: Net;
+  net?: NetChu;
   can?: 'start' | 'middle' | 'end';
   bong?: boolean;
   rongToiDa?: number;

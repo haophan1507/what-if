@@ -7,12 +7,12 @@ import {Bang} from '../hinh/do/Bang';
 import {ramp, spring} from '../hinh/dong';
 import {MAU, SANG} from '../hinh/mau';
 import {Nguoi} from '../hinh/nguoi/Nguoi';
-import {DOAN} from '../hinh/nguoi/vai';
+import {DOAN, type TenVai} from '../hinh/nguoi/vai';
 import {MayQuay, NHAN_DA_VAO, theoDau} from './MayQuay';
 
 // Người ngồi nhìn từ sau lưng, chuyển từ student(). Nguoi chỉ có mặt trước nên không thay được.
 // (x, y) là gốc đầu; thu là thứ tự trong hàng, gật đầu lần lượt.
-function HocSinh({vai: ten, x, y, s, t, thu}: {vai: string; x: number; y: number; s: number; t: number; thu: number}) {
+function HocSinh({vai: ten, x, y, s, t, thu}: {vai: TenVai; x: number; y: number; s: number; t: number; thu: number}) {
   const {da, toc} = DOAN[ten];
   const ao = thu === 1 ? '#373442' : '#282936';
   const gat = ramp(t, 1.83 + thu * 0.17, 0.24) - ramp(t, 2.17 + thu * 0.17, 0.45);
@@ -41,7 +41,7 @@ function HocSinh({vai: ten, x, y, s, t, thu}: {vai: string; x: number; y: number
 }
 
 // Xếp từ sau ra trước: người ngoài cùng bên phải vẽ trước.
-const HANG_GHE = [
+const HANG_GHE: {vai: TenVai; x: number; thu: number}[] = [
   {vai: 'dong-nghiep', x: 1945, thu: 2},
   {vai: 'nguoi-la', x: 1715, thu: 1},
   {vai: 'ban', x: 1480, thu: 0},

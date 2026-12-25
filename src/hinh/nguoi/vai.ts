@@ -5,11 +5,11 @@ export type KieuAo = 'vest' | 'aoThun' | 'doNgu' | 'blouse';
 export type PhuKien = 'kinh' | 'kinhDen' | 'rau' | 'khuyenTai' | 'no';
 
 // da: màu da; ma: má, tai trong và mũi; vien: ve áo, cổ áo, nẹp; nhan: cà vạt, nơ, sọc, cúc, dây buộc tóc;
-// pha: lệch nhịp thở, chớp mắt, nói giữa các vai.
+// pha: lệch nhịp thở, chớp mắt, nói giữa các vai; con số tùy ý, chỉ để các vai không cử động cùng lúc (năm vai trong cảnh bậc thềm lấy theo mẫu).
 export type Vai = {da: string; ma: string; toc: string; ao: string; vien: string; nhan: string;
   kieuToc: KieuToc; kieuAo: KieuAo; phuKien?: PhuKien; nu?: boolean; pha: number};
 
-export const DOAN: Record<string, Vai> = {
+export const DOAN = {
   'ban': {da: '#F8C39C', ma: '#DF8A68', toc: '#4A2A1E', ao: '#E4633A', vien: '#B9472A', nhan: '#FFE0A3',
     kieuToc: 'reNgoi', kieuAo: 'aoThun', pha: 0},
   'bac-si': {da: '#E3A078', ma: '#BF7352', toc: '#2B1A20', ao: '#2F8F9D', vien: '#DDD8C6', nhan: '#EF334F',
@@ -26,4 +26,6 @@ export const DOAN: Record<string, Vai> = {
     kieuToc: 'duoiNgua', kieuAo: 'aoThun', nu: true, pha: 6},
   'nguoi-la': {da: '#D6966C', ma: '#AF6A48', toc: '#4B4A54', ao: '#3E4A78', vien: '#56639A', nhan: '#0D0C2B',
     kieuToc: 'hoaRam', kieuAo: 'vest', phuKien: 'kinhDen', pha: 7},
-};
+} as const satisfies Record<string, Vai>;
+
+export type TenVai = keyof typeof DOAN;
