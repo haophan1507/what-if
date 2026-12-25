@@ -1,11 +1,13 @@
-// Dựng gói cổng 1 vào out/cong-1/: hai ảnh ghép với mẫu, bốn bảng duyệt, đoạn so mẫu 8 giây và bản ghi khác biệt.
+// node scripts/so-sanh.mjs [thư mục ra]
+// Dựng gói cổng 1 vào out/cong-1/ (hoặc thư mục khác, khi muốn so lại mà giữ gói đã duyệt): hai ảnh ghép với mẫu, bốn bảng duyệt, đoạn so mẫu 8 giây và bản ghi khác biệt.
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, rm } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const goc = fileURLToPath(new URL('../', import.meta.url));
-const ra = `${goc}out/cong-1/`;
+const ra = process.argv[2] ? `${resolve(process.argv[2])}/` : `${goc}out/cong-1/`;
 const tam = `${goc}.tmp/so-sanh/`;
 
 const RONG = 1920;
@@ -18,7 +20,7 @@ const CANH = [
   { ten: 'bac-them', khung: 96 },
   { ten: 'lop-hoc', khung: 210 },
 ];
-// Khung 20: cả tám vai đang mở mắt, cột "noi" của bảng nét mặt đang mở miệng.
+// Khung 20: cả mười hai vai đang mở mắt, cột "noi" của bảng nét mặt đang mở miệng.
 const BANG = [
   { ten: 'bang-doan', id: 'BangDoan', khung: 20 },
   { ten: 'bang-ao', id: 'BangAo', khung: 20 },

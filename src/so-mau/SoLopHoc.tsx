@@ -112,7 +112,7 @@ export const SoLopHoc: React.FC<{t: number}> = ({t}) => {
           <HocSinh key={vai} vai={vai} x={x} y={468 - thu * 12} s={1.47} t={t} thu={thu} />
         ))}
       </MayQuay>
-      <NhanGoc nhan="PHIẾU LÃI" giaTri="4 đô/năm" t={NHAN_DA_VAO} />
+      <NhanGoc nhan="PHIẾU LÃI" giaTri="4 đô/năm" t={NHAN_DA_VAO} co="mau" />
     </>
   );
 };

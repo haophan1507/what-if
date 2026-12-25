@@ -85,24 +85,36 @@ export const Chu: React.FC<ThuocTinhChu> = ({rongToiDa, ...p}) =>
 
 const CHU_THE = '#1C1C21';
 
+// 'mau': đúng cỡ của mẫu, cho các cảnh so mẫu và bảng chữ của cổng 1; y của chữ chỉnh theo ảnh để tâm chữ hoa và chữ số trùng mẫu.
+// 'lon': cho các tập, cỡ chữ chọn để đọc được trên màn hình điện thoại.
+const CO_NHAN = {
+  mau: {truot: 420, y: 4, w: 387, h: 116, lich: {x: 0, y: 0, s: 1}, rong: 196,
+    nhan: {x: 90, y: 32.95, co: 23}, giaTri: {x: 90, y: 72.2, co: 48}},
+  lon: {truot: 520, y: -12, w: 464, h: 150, lich: {x: 2, y: 8, s: 1.15}, rong: 250,
+    nhan: {x: 104, y: 42, co: 40}, giaTri: {x: 104, y: 98, co: 64}},
+};
+type CoNhan = keyof typeof CO_NHAN;
+
 // Thẻ lịch trắng thò ra từ mép trái, theo priceSlug() của mẫu. Trượt vào khi t = 0.
-export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number}> = ({nhan, giaTri, t}) => (
-  <Nhom x={AN_TOAN.trai - 26 - (1 - spring(t)) * 520} y={AN_TOAN.tren - 12}>
-    <Hop x={-90} y={8} w={464} h={150} mau={BONG} r={6} />
-    <Hop x={-90} y={0} w={464} h={150} mau={MAU.trang} r={6} />
-    <Nhom x={2} y={8} s={1.15}>
-      <Hop x={-13} y={29} w={82} h={65} mau="#DE9D28" r={6} />
-      <Hop x={-7} y={48} w={70} h={40} mau={MAU.trang} />
-      {[4, 46].map((k) => <Hop key={k} x={k} y={20} w={7} h={19} mau="#BC831C" r={3} />)}
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => (
-        <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
-      ))}
+export const NhanGoc: React.FC<{nhan: string; giaTri: string; t: number; co?: CoNhan}> = ({nhan, giaTri, t, co = 'lon'}) => {
+  const c = CO_NHAN[co];
+  return (
+    <Nhom x={AN_TOAN.trai - 26 - (1 - spring(t)) * c.truot} y={AN_TOAN.tren + c.y}>
+      <Hop x={-90} y={8} w={c.w} h={c.h} mau={BONG} r={6} />
+      <Hop x={-90} y={0} w={c.w} h={c.h} mau={MAU.trang} r={6} />
+      <Nhom {...c.lich}>
+        <Hop x={-13} y={29} w={82} h={65} mau="#DE9D28" r={6} />
+        <Hop x={-7} y={48} w={70} h={40} mau={MAU.trang} />
+        {[4, 46].map((k) => <Hop key={k} x={k} y={20} w={7} h={19} mau="#BC831C" r={3} />)}
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => (
+          <Hop key={j} x={-3 + (j % 4) * 17} y={53 + Math.floor(j / 4) * 16} w={11} h={11} mau="#F3C348" r={1} />
+        ))}
+      </Nhom>
+      <Chu chu={nhan} {...c.nhan} mau={CHU_THE} rongToiDa={c.rong} giua />
+      <Chu chu={giaTri} {...c.giaTri} mau={CHU_THE} net={900} rongToiDa={c.rong} giua />
     </Nhom>
-    {/* Cỡ chữ chọn để đọc được trên màn hình điện thoại. */}
-    <Chu chu={nhan} x={104} y={42} co={40} mau={CHU_THE} rongToiDa={250} giua />
-    <Chu chu={giaTri} x={104} y={98} co={64} mau={CHU_THE} net={900} rongToiDa={250} giua />
-  </Nhom>
-);
+  );
+};
 
 // Thẻ thước đo; (x, y) là góc trái trên, rộng 420, cao 128.
 export const ThuocDo: React.FC<{x: number; y: number; ten: string; phanTram: number}> = ({x, y, ten, phanTram}) => {

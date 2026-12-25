@@ -8,7 +8,7 @@ export function BangChu() {
   return (
     <KhungBang>
       {/* t cố định 2 giây: bảng đứng yên, nhãn đã trượt vào xong. */}
-      <NhanGoc nhan="NGÀY THỨ BẢY" giaTri="168 giờ" t={2} />
+      <NhanGoc nhan="NGÀY THỨ BẢY" giaTri="168 giờ" t={2} co="mau" />
       <ThuocDo x={1404} y={76} ten="TỈNH TÁO" phanTram={35} />
       <Hop x={260} y={240} w={1400} h={520} mau={MAU.troi} r={24} />
       {['ĐỖ QUYÊN ƯỚT ĐẪM', 'NGHỈ NGƠI', 'KỶ LỤC THẾ GIỚI'].map((chu, i) => (

@@ -44,7 +44,7 @@ export const SoBacThem: React.FC<{t: number}> = ({t}) => {
               dong1="4 đô" dong2="MỖI NĂM" />
           )} />
       </MayQuay>
-      <NhanGoc nhan="GIÁ TRÁI PHIẾU" giaTri="100 đô" t={NHAN_DA_VAO} />
+      <NhanGoc nhan="GIÁ TRÁI PHIẾU" giaTri="100 đô" t={NHAN_DA_VAO} co="mau" />
     </>
   );
 };
