@@ -61,8 +61,8 @@ export type Them =
   | {loai: 'thuoc'; nhan: string; phanTram: [Tg, number][]; x?: number; y?: number}   // (x, y): góc trái trên, thẻ 420 × 128
   | {loai: 'vat'; C: Hinh; lop?: 'sau' | 'truoc'; tu?: Tg; den?: Tg}
   | {loai: 'C'; C: FC; lop?: 'may' | 'man'};
-// tam: điểm cần nhìn, tọa độ cảnh; bỏ trống thì khuôn tự chọn. mat: bám mặt một người, phong bỏ trống thì theo cỡ người.
-export type MayNhip = MocMay[] | {phong: [number, number]; tam?: [number, number]} | {mat: string; phong?: [number, number]};
+// tam: điểm cần nhìn, tọa độ cảnh; bỏ trống thì khuôn tự chọn. Bỏ trống cả phong và tam thì nối tiếp khung của nhịp trước. mat: bám mặt một người, phong bỏ trống thì theo cỡ người.
+export type MayNhip = MocMay[] | {phong?: [number, number]; tam?: [number, number]} | {mat: string; phong?: [number, number]};
 export type NhipProps = {dan: DanCanh; nhip: Nhip; mo: [boolean, boolean]};
 export type Nhip = {
   neo: string; lech?: number; ten: string;

@@ -10,7 +10,9 @@ import {DAU_DEN_DAT, Nguoi, type NguoiProps} from '../hinh/nguoi/Nguoi';
 import {
   SanKhau, useNhip, veHinh, type ChiTiet, type DanCanh, type Hinh, type Nhip, type NhipNay, type NhipProps, type Them,
 } from './nhip';
-import {dangAn, nhinTai, rongChu, tamMay, trongKhoang, tuTheTai, xTai} from './dien';
+import {
+  dangAn, dauCuoiMay, huongChi, mocGiua, nhinTai, rongChu, tamMay, trongKhoang, tuTheTai, xTai, type NhipDaXep,
+} from './dien';
 import type {MocMay} from './may';
 
 const CO_NGUOI = 1.4;   // cỡ người khi dàn cảnh không khai s
@@ -24,12 +26,11 @@ const ve = (n: NhipNay, ten: string): NguoiProps => {
   const st = d.dan.nguoi[ten];
   const ct: ChiTiet = d.nhip.nguoi?.[ten] ?? {};
   const {tayT, tayP, ...than} = tuTheTai(canh, ds, k, ten, khung);
-  const nhin = nhinTai(canh, d, ten, khung);
   const doCam = veHinh(ct.doCam !== undefined ? ct.doCam : st.doCam, n);
   const tayCam = (ct.tayCam ?? st.tayCam) === 'T' ? tayT : tayP;
   return {
     vai: st.vai, x: xTai(canh, d, ten, khung), y: st.y ?? d.dan.y, s: coCua(d.dan, ten), t: n.tCanh,
-    nhin, ...than, tayT, tayP, chiHuong: ct.chiHuong ?? st.chiHuong ?? nhin,
+    nhin: nhinTai(canh, d, ten, khung), ...than, tayT, tayP, chiHuong: huongChi(canh, d, ten),
     noi: n.noi(ct.noi ?? st.noi), cuoi: trongKhoang(canh, d, ct.cuoi ?? st.cuoi, khung), may: ct.may ?? st.may,
     nuaNguoi: st.nuaNguoi, ao: st.ao,
     doCam: doCam ? <Nhom x={tayCam.x} y={tayCam.y}>{doCam}</Nhom> : undefined,
@@ -83,8 +84,7 @@ export const LopThem: FC<{them?: Them[]; lop: LopVe}> = ({them = [], lop}) => {
 // ---------------------------------------------------------------- máy quay
 // Tâm mặc định: những người có nói trong nhịp; không ai nói thì mọi người đang hiện.
 // Phóng gần 1 thì nhắm giữa thân để thấy cả người, phóng càng lớn nhắm càng cao để đầu không bị cắt.
-const diemNhin = (n: NhipNay, khung: number, s: number): [number, number] => {
-  const d = n.ds[n.k];
+const diemNhin = (canh: NhipNay['canh'], d: NhipDaXep, khung: number, s: number): [number, number] => {
   const hien = Object.keys(d.dan.nguoi).filter((ten) => !dangAn(d, ten));
   const noi = hien.filter((ten) => d.nhip.nguoi?.[ten]?.noi ?? d.dan.nguoi[ten].noi);
   const ai = noi.length ? noi : hien;
@@ -92,7 +92,7 @@ const diemNhin = (n: NhipNay, khung: number, s: number): [number, number] => {
   const cao = 0.5 + 0.35 * clamp((s - 1) / 0.4);
   const tb = (lay: (ten: string) => number) => ai.reduce((a, ten) => a + lay(ten), 0) / ai.length;
   return [
-    tb((ten) => xTai(n.canh, d, ten, khung)),
+    tb((ten) => xTai(canh, d, ten, khung)),
     tb((ten) => (d.dan.nguoi[ten].y ?? d.dan.y) - cao * DAU_DEN_DAT * coCua(d.dan, ten)),
   ];
 };
@@ -121,8 +121,8 @@ const mayCua = (n: NhipNay): MocMay[] => {
     const ti = CO_NGUOI / coCua(n.ds[n.k].dan, may.mat);
     return [tamMay(may.phong ?? [CAN_MAT[0] * ti, CAN_MAT[1] * ti], diem, diem, n.khung / n.dur, true)];
   }
-  const {phong, tam} = may;
-  return [tamMay(phong, tam ?? diemNhin(n, 0, phong[0]), tam ?? diemNhin(n, n.dur, phong[1]), n.khung / n.dur, !!tam)];
+  const [dau, cuoi] = dauCuoiMay(n.ds, n.k, (d, f, s) => diemNhin(n.canh, d, f, s));
+  return [mocGiua(dau, cuoi, n.khung / n.dur)];
 };
 
 // ---------------------------------------------------------------- khuôn
@@ -161,8 +161,8 @@ const NenTron: FC<Pick<NhipProps, 'nhip' | 'mo'> & {mau: string; children: React
 type Khai = Omit<Nhip, 'may' | 'C' | 'vang'>;
 type KhaiVat = Omit<Khai, 'nguoi'>;
 
-// Người đứng trong khung rộng, máy đẩy chậm.
-export const dungNoi = ({phong = [1, 1.06], tam, ...o}: Khai & {phong?: [number, number]; tam?: [number, number]}): Nhip =>
+// Người đứng trong khung rộng. Không khai phong, tam thì máy trôi chậm 1 → 1,06 rồi 1,06 → 1, nối liền qua các nhịp.
+export const dungNoi = ({phong, tam, ...o}: Khai & {phong?: [number, number]; tam?: [number, number]}): Nhip =>
   ({...o, may: {phong, tam}, C: CoNguoi});
 
 // Cận mặt người `ai`, cùng bối cảnh; máy bám theo khi người đó đi.

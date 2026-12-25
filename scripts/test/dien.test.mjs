@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DANG_TAY, dienTay, rongChu, tamMay, tuTheTai, xepNhip, xTai} from '../../src/hoat-hinh/dien.ts';
+import {
+  DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, nhinTai, rongChu, tamMay, tuTheTai, xepNhip, xTai,
+} from '../../src/hoat-hinh/dien.ts';
 import {kiemMay, mayTai} from '../../src/hoat-hinh/may.ts';
 
 const gan = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} khác ${b}`);
@@ -106,4 +108,57 @@ test('chữ: bề rộng tối đa không vượt lề an toàn, kể cả khi k
 test('nhịp trước không có người thì không chuyển dáng ở đầu nhịp', () => {
   const ds = xepNhip(C, DAN, [N('Câu một', {vang: true}), N('Câu hai', {nguoi: {a: {tay: 'om-dau'}}})]);
   assert.equal(tuTheTai(C, ds, 1, 'a', 0).tayP.y, DANG_TAY['om-dau'].P.y);
+});
+
+// Câu một 0–2, câu hai 3–5, câu ba 6–8 (giây)
+test('noi: true chỉ mấp máy khi có câu kể, nghỉ ở quãng lặng', () => {
+  const [d] = xepNhip(C, DAN, [N('Câu một')]);
+  assert.deepEqual([0, 59, 60, 89, 90].map((f) => dangNoi(C, d, true, f)), [true, true, false, false, true]);
+  assert.equal(dangNoi(C, d, [['Câu hai', 'Câu ba']], 60), false);
+  assert.equal(dangNoi(C, d, undefined, 0), false);
+});
+test('{e, lech}: tính từ lúc câu kết thúc, theo khung của nhịp', () => {
+  const ds = xepNhip(C, DAN, [N('Câu một'), N('Câu hai')]);
+  assert.deepEqual([khungTai(C, ds[1], {e: 'Câu hai'}), khungTai(C, ds[1], {e: 'Câu hai', lech: 0.5})], [60, 75]);
+});
+test('hai nhịp cùng một câu, nhịp sau lệch', () => {
+  const ds = xepNhip(C, DAN, [N('Câu một'), N('Câu hai'), N('Câu hai', {lech: 1})]);
+  assert.deepEqual(ds.map((d) => [d.i0, d.tu, d.dur]), [[0, 0, 90], [1, 90, 30], [1, 120, 120]]);
+});
+test('chuyển dáng ra khỏi nhịp có mốc tay: bắt đầu từ mốc cuối', () => {
+  const ds = xepNhip(C, DAN, [N('Câu một', {nguoi: {a: {tayP: [[0, 70, 200], [1, 150, 60]]}}}), N('Câu hai')]);
+  const {x, y} = tuTheTai(C, ds, 1, 'a', 0).tayP;
+  assert.deepEqual([x, y], [150, 60]);
+});
+test('đi ngang qua người khác: hướng nhìn đổi nhưng tay giơ không đổi bên giữa nhịp', () => {
+  const dan = {...DAN, nguoi: {a: {vai: 'ban', x: 500}, b: {vai: 'bac-si', x: 900}}};
+  const ds = xepNhip(C, dan, [N('Câu một', {nguoi: {a: {tay: 'chi', x: [[0, 500], [3, 1300]]}}})]);
+  assert.deepEqual([nhinTai(C, ds[0], 'a', 0), nhinTai(C, ds[0], 'a', 200)], [1, -1]);
+  for (let f = 0; f < 240; f++) assert.equal(tuTheTai(C, ds, 0, 'a', f).tayP.x, DANG_TAY.chi.P.x);
+});
+test('mọi neo trong nhịp được soát ngay khi xếp', () => {
+  const sai = [['sai neo', 0], {e: 'Câu một'}];
+  for (const them of [
+    {nguoi: {a: {noi: [sai]}}}, {nguoi: {a: {cuoi: [sai]}}},
+    {nguoi: {a: {tayT: [['sai neo', 0, 0]]}}}, {nguoi: {a: {tayP: [['sai neo', 0, 0]]}}},
+    {them: [{loai: 'chu', tu: 'sai neo'}]}, {them: [{loai: 'nhan', den: 'sai neo'}]},
+    {them: [{loai: 'thuoc', phanTram: [['sai neo', 1]]}]},
+  ]) assert.throws(() => xepNhip(C, DAN, [N('Câu một'), N('Câu hai', them)]), /Cảnh 4, nhịp "nhip Câu hai".*sai neo/);
+  const dan = {...DAN, nguoi: {...DAN.nguoi, a: {...DAN.nguoi.a, noi: [sai]}}};
+  assert.throws(() => xepNhip(C, dan, [N('Câu một')]), /Cảnh 4.*sai neo/);
+});
+test('nhịp đầu phải mở ở câu mở cảnh và không có lech', () => {
+  assert.throws(() => xepNhip(C, DAN, [N('Câu hai')]), /Cảnh 4, nhịp "nhip Câu hai".*câu mở cảnh/);
+  assert.throws(() => xepNhip(C, DAN, [N('Câu một', {lech: 0.5})]), /Cảnh 4.*lech/);
+});
+test('máy mặc định nối liền qua chỗ cắt và đổi chiều; khai phong hoặc tam thì cắt', () => {
+  const md = {may: {}};
+  const giua = () => [700, 600];
+  const ds = xepNhip(C, DAN, [N('Câu một', md), N('Câu hai', md), N('Câu ba', md)]);
+  const m = [0, 1, 2].map((k) => dauCuoiMay(ds, k, giua));
+  assert.deepEqual(m.map(([a, b]) => [a.s, b.s]), [[1, 1.06], [1.06, 1], [1, 1.06]]);
+  assert.deepEqual([m[1][0], m[2][0]], [m[0][1], m[1][1]]);
+  const cat = xepNhip(C, DAN, [N('Câu một', md), N('Câu hai', {may: {phong: [1.2, 1.3]}}), N('Câu ba', {vang: true}), N('Câu ba', {lech: 1, ...md})]);
+  assert.equal(dauCuoiMay(cat, 1, giua)[0].s, 1.2);
+  assert.equal(dauCuoiMay(cat, 3, giua)[0].s, 1);   // sau nhịp không người thì mở khung mới
 });

@@ -4,7 +4,7 @@ import {tinhKhuyu, type Diem} from '../hinh/nguoi/khuyu.ts';
 import type {DangTay, Tay} from '../hinh/nguoi/kieu.ts';
 import {DU, YOUTUBE} from '../types.ts';
 import {timCau, type Ctx} from './cau.ts';
-import {GIUA_X, GIUA_Y, lopTai, type MocMay} from './may.ts';
+import {GIUA_X, GIUA_Y, lopTai, mayTai, type May, type MocMay} from './may.ts';
 import {ease, theoMoc, type Moc} from './moc.ts';
 import type {ChiTiet, DanCanh, Nhip} from './nhip.tsx';
 
@@ -86,9 +86,34 @@ const ketNhip = (c: Ctx, d: NhipDaXep): DanCanh => {
   return {...d.dan, nguoi};
 };
 
+// Tính thử mọi Tg khai trong nhịp, để neo sai lộ ra ngay từ khung đầu của cảnh.
+// Tg nằm trong hàm vẽ (Hinh, C) thì không thấy được ở đây, chỉ báo lỗi khi vẽ tới.
+const soatNeo = (c: Ctx, d: NhipDaXep) => {
+  const tgs: Tg[] = [];
+  for (const [ten, st] of Object.entries(d.dan.nguoi)) {
+    const ct: ChiTiet = d.nhip.nguoi?.[ten] ?? {};
+    for (const k of [ct.noi ?? st.noi, ct.cuoi ?? st.cuoi]) if (Array.isArray(k)) tgs.push(...k.flat());
+    for (const o of ['tayT', 'tayP'] as const) {
+      const tay = ct[o] ?? ct.tay ?? st[o];
+      if (Array.isArray(tay)) tgs.push(...tay.map((m) => m[0]));
+    }
+    tgs.push(...(ct.x ?? []).map((m) => m[0]));
+  }
+  for (const t of d.nhip.them ?? []) {
+    if ('tu' in t && t.tu !== undefined) tgs.push(t.tu);
+    if ('den' in t && t.den !== undefined) tgs.push(t.den);
+    if (t.loai === 'thuoc') tgs.push(...t.phanTram.map((m) => m[0]));
+  }
+  for (const tg of tgs) khungTai(c, d, tg);
+};
+
 export const xepNhip = (c: Ctx, dan: DanCanh, nhip: Nhip[]): NhipDaXep[] => {
   let i = c.i0;
   const i0 = nhip.map((n) => (i = timTrongNhip(c, n, n.neo, i)));
+  if (nhip.length && i0[0] !== c.i0) {
+    loiNhip(c.id, nhip[0], `nhịp đầu phải neo vào câu mở cảnh ("${c.cau[c.i0].text}")`);
+  }
+  if (nhip[0]?.lech) loiNhip(c.id, nhip[0], 'nhịp đầu luôn bắt đầu cùng cảnh nên không dùng được lech');
   const tu = nhip.map((n, k) => (k === 0 ? 0 : Math.round((c.cau[i0[k]].start + (n.lech ?? 0)) * c.fps) - c.tu));
   const ds: NhipDaXep[] = [];
   let hienTai = dan;
@@ -97,6 +122,7 @@ export const xepNhip = (c: Ctx, dan: DanCanh, nhip: Nhip[]): NhipDaXep[] => {
     const dur = (k + 1 < nhip.length ? tu[k + 1] : c.dur) - tu[k];
     if (dur <= 0) loiNhip(c.id, n, `dài ${dur} khung. Neo của nhịp sau phải muộn hơn, và mọi nhịp phải bắt đầu trước khi hết cảnh`);
     const d: NhipDaXep = {nhip: n, dan: apDoi(hienTai, n), i0: i0[k], tu: tu[k], dur};
+    soatNeo(c, d);
     ds.push(d);
     hienTai = ketNhip(c, d);
   });
@@ -114,6 +140,10 @@ export const nhinTai = (c: Ctx, d: NhipDaXep, ten: string, f: number): 1 | -1 =>
     .map((k) => xTai(c, d, k, f) - x).sort((a, b) => Math.abs(a) - Math.abs(b));
   return lech.length && lech[0] < 0 ? -1 : 1;
 };
+
+// Hướng chỉ, cũng là bên của tay giơ trong dáng một tay. Chốt một lần ở đầu nhịp để tay không đổi bên khi người đi ngang nhau.
+export const huongChi = (c: Ctx, d: NhipDaXep, ten: string): 1 | -1 =>
+  d.nhip.nguoi?.[ten]?.chiHuong ?? d.dan.nguoi[ten].chiHuong ?? nhinTai(c, d, ten, 0);
 
 // ---------------------------------------------------------------- tay
 // Cổ tay trong hệ người (gốc ở tâm đầu, vai ở (±51, 105), cạp quần 246), có thể kèm khuỷu.
@@ -165,8 +195,7 @@ const tayCua = (c: Ctx, d: NhipDaXep, ten: string, ben: -1 | 1, f: number): Tay 
   if (Array.isArray(khai)) return {...dienTay(khai, f, (tg) => khungTai(c, d, tg), ben), dang: dangRieng};
   // Dáng một tay ghi qua `tay` thì tay kia buông; ghi thẳng tayT, tayP thì đúng tay đó.
   const quaTay = !(ct[o] ?? (ct.tay ? undefined : st[o]));
-  const phia = ct.chiHuong ?? st.chiHuong ?? nhinTai(c, d, ten, f);
-  const dung: TenTay = quaTay && DANG_TAY[khai].motTay && phia !== ben ? 'buong' : khai;
+  const dung: TenTay = quaTay && DANG_TAY[khai].motTay && huongChi(c, d, ten) !== ben ? 'buong' : khai;
   const tay = layDang(dung, ben);
   return {
     ...tay,
@@ -213,22 +242,52 @@ const DU_PHONG = 0.5;   // chừa nửa đơn vị cho sai số làm tròn
 const doiToiDa = (s: number, giua: number) =>
   Math.max(0, Math.min(...LOP.map((d) => (giua + DU - giua / lopTai({s, x: 0, y: 0}, d).s) / d)) - DU_PHONG);
 
-// Mốc máy ở tiến độ p (0..1) của một cú phóng từ phong[0] tới phong[1], nhắm từ diem0 tới diem1 (tọa độ cảnh).
+// Máy ở độ phóng s nhắm vào một điểm của cảnh, kẹp trong giới hạn bối cảnh.
 // ro: tâm do người viết đặt, đưa hẳn vào giữa khung; không thì chỉ kéo nhẹ, phóng càng lớn kéo càng nhiều, từ 1,3 là hẳn giữa.
-// Quá giới hạn bối cảnh thì kẹp lại. Trả về một mốc cho đúng khung đang vẽ, vì nội suy tâm của MocMay
-// giữa hai độ phóng khác nhau làm điểm nhắm vọt ra ngoài đường thẳng.
-export const tamMay = (phong: [number, number], diem0: Diem, diem1: Diem, p: number, ro: boolean): MocMay => {
-  const doi = (s: number, diem: number, giua: number) => {
-    const keo = ro ? 1 : Math.min(1, Math.max(0, s - 1) / 0.3);
+const nhamMay = (s: number, [x, y]: Diem, ro: boolean): May => {
+  const keo = ro ? 1 : Math.min(1, Math.max(0, s - 1) / 0.3);
+  const doi = (lech: number, giua: number) => {
     const xa = doiToiDa(s, giua);
-    return Math.max(-xa, Math.min(xa, (diem - giua) * keo));
+    return Math.max(-xa, Math.min(xa, lech * keo));
   };
+  return {s, x: doi(x - GIUA_X, GIUA_X), y: doi(y - GIUA_Y, GIUA_Y)};
+};
+
+// Mốc máy ở tiến độ p (0..1) trên đường từ a tới b. Trả về một mốc cho đúng khung đang vẽ, vì nội suy tâm của MocMay
+// giữa hai độ phóng khác nhau làm điểm nhắm vọt ra ngoài đường thẳng.
+export const mocGiua = (a: May, b: May, p: number): MocMay => {
   const e = ease(p);
-  let s = tron(phong[0], phong[1], e);
+  let s = tron(a.s, b.s, e);
   if (Math.abs(s - 1) < 1e-4) s = 1.0001;   // ở đúng 1 thì MocMay không dời được
-  const tam = (truc: 0 | 1, giua: number) =>
-    giua + (tron(doi(phong[0], diem0[truc], giua), doi(phong[1], diem1[truc], giua), e) * s) / (s - 1);
-  return [0, s, tam(0, GIUA_X), tam(1, GIUA_Y)];
+  const tam = (doi: number, giua: number) => giua + (doi * s) / (s - 1);
+  return [0, s, tam(tron(a.x, b.x, e), GIUA_X), tam(tron(a.y, b.y, e), GIUA_Y)];
+};
+
+// Cú phóng từ phong[0] tới phong[1], nhắm từ diem0 tới diem1 (tọa độ cảnh).
+export const tamMay = (phong: [number, number], diem0: Diem, diem1: Diem, p: number, ro: boolean): MocMay =>
+  mocGiua(nhamMay(phong[0], diem0, ro), nhamMay(phong[1], diem1, ro), p);
+
+const PHONG: [number, number] = [1, 1.06];
+
+// Máy ở đầu và cuối một nhịp khung rộng. Nhịp không khai phong, tam thì đi tiếp từ khung cuối của nhịp khung rộng liền trước
+// rồi trôi theo chiều ngược lại; khai một trong hai, hoặc đứng sau cận mặt, cận vật, màn con số, thì mở khung mới.
+// diemNhin: điểm nhìn mặc định của một nhịp ở khung f, độ phóng s.
+export const dauCuoiMay = (
+  ds: NhipDaXep[], k: number, diemNhin: (d: NhipDaXep, f: number, s: number) => Diem,
+): [May, May] => {
+  const d = ds[k];
+  const {may} = d.nhip;
+  if (Array.isArray(may)) return [mayTai(may, 0), mayTai(may, d.dur)];
+  if ('mat' in may) throw new Error('dauCuoiMay chỉ dùng cho nhịp khung rộng');
+  const {phong, tam} = may;
+  const nham = (s: number, f: number) => nhamMay(s, tam ?? diemNhin(d, f, s), !!tam);
+  const truoc = ds[k - 1]?.nhip;
+  if (!phong && !tam && truoc && !truoc.vang && !('mat' in truoc.may)) {
+    const dau = dauCuoiMay(ds, k - 1, diemNhin)[1];
+    return [dau, nham(dau.s > (PHONG[0] + PHONG[1]) / 2 ? PHONG[0] : PHONG[1], d.dur)];
+  }
+  const [s0, s1] = phong ?? PHONG;
+  return [nham(s0, 0), nham(s1, d.dur)];
 };
 
 // ---------------------------------------------------------------- chữ trên màn hình
