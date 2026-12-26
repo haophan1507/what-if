@@ -15,15 +15,12 @@ const NGAY = {
   soc: [MAU.do, MAU.kem], via: '#E3E2DE', le: '#C6C7C2', duong: MAU.xanhReu, vach: MAU.trang,
 };
 type Mau = typeof NGAY;
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#FDE5D1', dem: '#7C84C2'};
+// Chỉ thứ phát sáng mới chọn tay.
 const DE: Partial<Record<Gio, Partial<Mau>>> = {
-  'hoang-hon': {
-    tiem: '#C9705C', nha: '#E0A052', kinh: '#FFD98C', kinhToi: '#F9BE6E', vien: '#FFE9D2', cua: '#6B3F38',
-    soc: ['#B23A3A', '#FFE9C4'], via: '#EBCDB8', le: '#CBA798', duong: '#85706F', vach: '#FFEBD6',
-  },
-  dem: {
-    tiem: '#5C4A7C', nha: '#4A5288', kinh: MAU.vang, kinhToi: '#F2B83A', vien: '#6F78AC', cua: '#4B3650',
-    soc: ['#8C2F4C', '#B9B4D2'], via: '#7F86AE', le: '#666D98', duong: '#363B60', vach: '#C9CDE4',
-  },
+  'hoang-hon': {kinh: '#FFD98C', kinhToi: '#F9BE6E'},
+  dem: {kinh: MAU.vang, kinhToi: '#F2B83A'},
 };
 
 // Cửa sổ mặt tiền nhìn từ ngoài phố, (x, y) là góc trái trên của khung.
@@ -102,7 +99,7 @@ function NhaPhai({mau, gio}: {mau: Mau; gio: Gio}) {
 
 // Chỗ chân đứng: vỉa hè y = 866; lòng đường (bánh xe, người qua đường) y = 1010.
 export const Pho: React.FC<CanhProps> = ({t, gio = 'ngay', boCuc = 'thuong'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   const rong = boCuc === 'rong';
   // Mặt trời lặn sau dãy nhà xa, ngoài vùng chữ. Trăng: bố cục thường ở trên cao, cách quầng đèn đường;
   // bố cục rộng mới mọc, nằm lọt giữa hai tòa nhà xa ngay dưới vùng chữ.

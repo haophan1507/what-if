@@ -15,17 +15,13 @@ const NGAY = {
   tuong: '#F1C8A6', chanTuong: MAU.trang, san: '#B9825A', vanSan: '#AB764F', tham: '#E9DDC4', vienTham: MAU.ngoc, rem: '#E07A5F',
   sofa: '#4F7F94', sofaSang: '#6396AB', sofaToi: '#3F6A7D', goi: MAU.vang, goi2: MAU.kem, chanSofa: MAU.nauToi,
 };
-const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
-  'hoang-hon': {tuong: '#EBA98A', chanTuong: '#FBE0CB', san: '#A0644A', vanSan: '#925840', tham: '#F0CDA8', vienTham: '#4FA596', rem: '#C95A50',
-    sofa: '#5A6E82', sofaSang: '#718497', sofaToi: '#485A6E', goi: '#FFC25A', goi2: '#FFE6CB', chanSofa: '#4A2A1E'},
-  dem: {tuong: '#5E4F78', chanTuong: '#8C86AE', san: '#4F3B52', vanSan: '#463449', tham: '#6E6A8E', vienTham: '#2D7F7F', rem: '#8A4A5E',
-    sofa: '#35566F', sofaSang: '#436A84', sofaToi: '#2A465C', goi: '#B99A3E', goi2: '#A9A6C4', chanSofa: '#2A1C22'},
-};
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#F4DAD5', dem: '#6C6AA8'};
 
 // (x, y): điểm giữa chân sofa, trên mặt sàn. Rộng 800, lưng ghế cao 330 (ngang thắt lưng người đứng cỡ 1,4).
 // Mảnh truoc: che: <Sofa {...CHO_SOFA} gio=… />. Sofa nhìn từ phía trước; người đứng sau lưng ghế, sofa che thân dưới.
 export const Sofa: React.FC<{x: number; y: number; gio?: Gio}> = ({x, y, gio = 'ngay'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, undefined, ANH);
   return (
     <Nhom x={x} y={y}>
       <Hop x={-390} y={-6} w={780} h={16} mau={BONG} r={8} />
@@ -59,7 +55,7 @@ function Tham({x, mau}: {x: number; mau: typeof NGAY}) {
 
 // Mặt sàn chỗ chân đứng: y = 1010; đứng sau sofa thì 1000.
 export const PhongKhach: React.FC<CanhProps> = ({gio = 'ngay', boCuc = 'thuong'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, undefined, ANH);
   const rong = boCuc === 'rong';
   return (
     <>

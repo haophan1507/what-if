@@ -15,19 +15,19 @@ const NGAY = {
   sang: '#83B7CE', man: '#343149', manSang: '#454764', nhan: '#525978',
   ban: '#C9825A', oBan: '#B8724D', matBan: '#E6AF8E', giay: MAU.trang, giay2: '#E6E5DE', bia: MAU.ngoc,
 };
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#EDDED1', dem: '#7472C8'};
+// Chỉ thứ phát sáng mới chọn tay.
 const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
-  'hoang-hon': {tuong: '#E7BD78', vach: '#B97F70', nepVach: '#D99A80', oVach: '#AB7265', chanTuong: '#8F5850', san: '#6F4244', vanSan: '#7D4F4E',
-    sang: '#F3C6A0', man: '#3A2C40', manSang: '#54405A', nhan: '#6B5570', ban: '#B96D4C', oBan: '#A65E42', matBan: '#E59E78', giay: '#FFEBD8', giay2: '#EBCFB4', bia: '#3FA79A'},
-  dem: {tuong: '#6F5568', vach: '#5D5070', nepVach: '#7C6A88', oVach: '#514564', chanTuong: '#3E3552', san: '#352E4E', vanSan: '#433B60',
-    sang: '#BFE6EA', man: '#262343', manSang: '#4B4C74', nhan: '#6A70A0',
-    ban: '#96604A', oBan: '#87533F', matBan: '#B98570', giay: '#D3D7EA', giay2: '#B4B9D6', bia: '#239C99'},
+  'hoang-hon': {sang: '#F3C6A0'},
+  dem: {sang: '#BFE6EA'},
 };
 type Mau = typeof NGAY;
 
 // (x, y): điểm giữa chân bàn, trên mặt sàn. Rộng 820, mặt bàn cao 336.
 // Mảnh truoc: che: <BanLam x={…} y={1016} gio=… />. Bàn làm việc; bối cảnh không vẽ sẵn.
 export const BanLam: React.FC<{x: number; y: number; gio?: Gio}> = ({x, y, gio = 'ngay'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   return (
     <Nhom x={x} y={y}>
       <Hop x={-400} y={-4} w={800} h={14} mau={BONG} r={7} />
@@ -76,7 +76,7 @@ function VachNgan({mau}: {mau: Mau}) {
 
 // Mặt sàn chỗ chân đứng: y = 1010; đứng sau bàn thì 1000.
 export const VanPhong: React.FC<CanhProps> = ({gio = 'ngay', boCuc = 'thuong'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   const rong = boCuc === 'rong';
   return (
     <>

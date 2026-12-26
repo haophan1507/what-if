@@ -14,14 +14,12 @@ const NGAY = {
   nha: '#EBC98A', mai: MAU.do, o: MAU.trang, oSang: MAU.trang, ke: MAU.go, chup: MAU.ngoc,
   sach: [MAU.do, MAU.ngoc, MAU.vangDat, MAU.trang, '#5B7FA6'], bien: '#5FA8C4', dat: '#8CC06A', de: MAU.vangDat,
 };
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#EFD7C5', dem: '#686EA8'};
+// Chọn tay: ô cửa sáng đèn; và ke ban đêm phải rất tối vì KeDo tự phủ hai lớp sáng lên khung.
 const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
-  'hoang-hon': {tuong: '#E8BC80', op: '#7E8069', nep: '#A29E80', chan: '#615F50', san: '#B77B55', vanSan: '#A86E4A', khung: '#FBE6D2',
-    nha: '#D99A72', mai: '#9C3B3B', o: '#F6CDA6', oSang: '#FFE39A', chup: '#3FA79A', bien: '#6F93A6', dat: '#A9A25C',
-    ke: '#9A6248', sach: ['#A63A34', '#4FA596', '#DCA048', '#FFEBD8', '#6B7A96'], de: '#D9A047'},
-  // ke rất tối vì KeDo tự phủ hai lớp sáng lên khung ban đêm.
-  dem: {tuong: '#5A5C85', op: '#3B4A63', nep: '#4C5D77', chan: '#2D3950', san: '#5E4A58', vanSan: '#54414F', khung: '#C9CDE4',
-    nha: '#3A4178', mai: '#4A3A63', o: '#2B3268', oSang: MAU.vang, ke: '#26121C', chup: '#2A8C8A',
-    sach: ['#7A3A4C', '#357A7A', '#8C7846', '#8F94B8', '#435E88'], bien: '#466F96', dat: '#5F8F72', de: '#B99A3E'},
+  'hoang-hon': {oSang: '#FFE39A'},
+  dem: {oSang: MAU.vang, ke: '#26121C'},
 };
 type Mau = typeof NGAY;
 
@@ -62,7 +60,7 @@ function QuaDiaCau({x, y, mau}: {x: number; y: number; mau: Mau}) {
 
 // Mặt sàn chỗ chân đứng: y = 1010.
 export const LopHoc: React.FC<CanhProps> = ({gio = 'ngay', boCuc = 'thuong'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   const rong = boCuc === 'rong';
   return (
     <>

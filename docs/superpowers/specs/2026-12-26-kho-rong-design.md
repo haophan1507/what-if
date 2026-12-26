@@ -102,9 +102,10 @@ Chi tiết đặc trưng của từng địa điểm (quầy thuốc, băng chuy
 
 Hiện mỗi bối cảnh có hai bảng màu chọn tay. Với ba giờ và 50 địa điểm, chọn tay 150 bảng là không giữ đều được. Thay bằng:
 
-- Mỗi địa điểm chỉ khai **bảng màu ban ngày**.
-- Hàm `theoGio(mau, gio)` trong `src/hinh/canh/gio.ts` suy ra màu đêm (trộn về xanh chàm, giảm sáng) và màu hoàng hôn (trộn về cam hồng, giữ sáng). Hàm thuần túy, có test với vài cặp màu cố định.
-- Địa điểm được khai đè một màu ở một giờ khi kết quả suy ra không đẹp (ví dụ ô cửa sổ sáng đèn ban đêm phải là vàng, không phải vàng bị làm tối).
+- Mỗi địa điểm khai **bảng màu ban ngày** và **một ánh cho mỗi giờ** (hằng `ANH` ở đầu tệp): màu mà vật trắng ngả sang ở giờ đó. Không khai thì dùng ánh chung.
+- `theoGio(mau, gio, anh?)` và `bangTheoGio(ngay, gio, de?, anh?)` trong `src/hinh/canh/gio.ts` nhân màu ngày với ánh; ban đêm màu bớt rực trước khi nhân. Hàm thuần túy, có test.
+- Ghi đè chỉ dành cho thứ phát sáng (đèn, kính sáng, màn hình) và vài màu có ghi lý do cạnh màu, tối đa 3 màu mỗi bảng mỗi giờ. Khi tám nơi đầu chuyển sang cách này, số màu ghi đè giảm từ 317 xuống 19 trên 346; test giữ mức đó. Xem bằng `node scripts/do-mau-gio.mjs`.
+- Trời và chân trời (`manh/troi.tsx`) vẫn chọn tay cho cả ba giờ.
 
 Chữ trên nền: màu chữ là dữ liệu của địa điểm theo từng giờ (xem 4.7). Mặc định ngày và hoàng hôn chữ mực, đêm chữ trắng; nơi nền tối cả khi sáng đèn (`vu-tru`, `day-bien`) khai chữ trắng ở mọi giờ.
 
@@ -239,7 +240,7 @@ Chạy thử cuối: một tập thử dùng một địa điểm mới ở gi�
 ## 10. Để người thi công quyết
 
 - Tên chính xác và tham số của từng mảnh ghép, từng món, từng kiểu tóc, kiểu áo.
-- Công thức trộn màu trong `theoGio`.
+- Công thức trộn màu trong `theoGio` (đã chốt, xem 4.4).
 - Cách chia lô trong đợt 3 và đợt 4.
 - Thay một ứng viên bằng món khác cùng nhóm khi món đó khó vẽ cho ra hồn trong lối hình phẳng; phải ghi lại.
 
@@ -247,6 +248,6 @@ Chạy thử cuối: một tập thử dùng một địa điểm mới ở gi�
 
 - **Nhạt.** Làm hàng loạt dễ ra hình không có nét. Chặn bằng luật hai chi tiết đặc trưng, bảng duyệt theo lô, và người dùng được trả lại cả lô.
 - **Vẽ lại tám bối cảnh cũ ra hình kém hơn bản vẽ tay.** Chặn bằng bảng so sánh cũ và mới do người dùng duyệt; nơi nào không đạt thì sửa mảnh hoặc thêm chi tiết riêng cho tới khi đạt.
-- **Hoàng hôn suy ra tự động không đẹp ở vài nơi.** Có đường khai đè từng màu.
+- **Hoàng hôn suy ra tự động không đẹp ở vài nơi.** Chỉnh ánh của nơi đó trước, rồi mới khai đè từng màu.
 - **Bản thu CC0 có lời nói rõ hoặc nhạc.** Chỉ dùng đoạn đã nghe và cắt; người dùng là người duyệt cuối.
 - **Khối lượng.** Khoảng 152 món, 42 địa điểm, 36 vai là nhiều lượt làm việc; chia đợt để mỗi đợt dùng được ngay, dừng giữa chừng kho vẫn nguyên vẹn.

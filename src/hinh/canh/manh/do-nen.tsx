@@ -5,6 +5,9 @@ import {BONG, MAU, SANG} from '../../mau';
 import {bangTheoGio, type Gio} from '../gio.ts';
 import {day} from './rai.ts';
 
+// Đồ treo tường và chậu cây dùng chung cho mọi nơi: ánh đêm sáng hơn tường một bậc để còn đọc được.
+const ANH = {dem: '#A0A4CA'};
+
 const O_KE = 112;   // chiều cao một tầng kệ
 const VAN = 14;     // bề dày tấm ván
 
@@ -118,11 +121,10 @@ export const KeDo: React.FC<{
 
 const TRANH = {khung: MAU.go, nen: MAU.kem, troi: '#F6D58A', nui: MAU.xanhReu, nuiGan: '#4F6B68', cam: '#E07A5F', ngoc: MAU.ngoc, vang: MAU.vangDat};
 
-const DE_TRANH = {'hoang-hon': {khung: '#96613F', nen: '#FBE8CB', troi: '#F4C67C'}, dem: {khung: '#6B5566', nen: '#8C86AE', troi: '#8F7A6A', nui: '#3B4A63', nuiGan: '#2C3850', cam: '#8A4A5E', ngoc: '#2D7F7F', vang: '#B99A3E'}} as const;
 
 // Tranh treo tường. (x, y): góc trái trên của khung. nui: núi và mặt trời; tron: hai hình tròn chồng nhau; ke: các dải ngang.
 export const KhungTranh: React.FC<{x: number; y: number; w: number; h: number; gio: Gio; kieu?: 'nui' | 'tron' | 'ke'}> = ({x, y, w, h, gio, kieu = 'nui'}) => {
-  const mau = bangTheoGio(TRANH, gio, DE_TRANH);
+  const mau = bangTheoGio(TRANH, gio, undefined, ANH);
   const k = Math.min(16, Math.max(6, Math.min(w, h) * 0.07));
   const [a, b] = [w - 2 * k, h - 2 * k];
   const r = Math.min(a, b);
@@ -155,10 +157,6 @@ export const KhungTranh: React.FC<{x: number; y: number; w: number; h: number; g
 
 const BANG_TREO = {go: MAU.go, ban: '#C9925E', bang: '#3E6B5E', phan: MAU.kem, ghim: MAU.doTuoi,
   giay: [MAU.trang, MAU.vang, MAU.ngoc, '#F2A7A0']};
-const DE_TREO = {
-  'hoang-hon': {go: '#96613F', ban: '#C08850', bang: '#4E6A58', giay: ['#FFF0D8', '#F5C250', '#5FAE98', '#EFB287']},
-  dem: {go: '#54414F', ban: '#7A6370', bang: '#27444F', phan: '#B9C3DE', ghim: '#B03A5C', giay: ['#B9BDD6', '#B5A36A', '#3F8F8B', '#A07A86']},
-};
 
 function GiayGhim({w, h, mau}: {w: number; h: number; mau: typeof BANG_TREO}) {
   const cot = Math.max(1, Math.round(w / 135));
@@ -199,7 +197,7 @@ function NetPhan({w, h, mau}: {w: number; h: number; mau: string}) {
 
 // Bảng treo tường, không chữ. (x, y): góc trái trên của khung. ban: bảng tin bằng bần ghim giấy; phan: bảng phấn có máng.
 export const BangTreo: React.FC<{x: number; y: number; w: number; h: number; gio: Gio; kieu?: 'ban' | 'phan'}> = ({x, y, w, h, gio, kieu = 'ban'}) => {
-  const mau = bangTheoGio(BANG_TREO, gio, DE_TREO);
+  const mau = bangTheoGio(BANG_TREO, gio, undefined, ANH);
   const k = Math.min(16, Math.max(7, Math.min(w, h) * 0.05));
   const [a, b] = [w - 2 * k, h - 2 * k];
   return (
@@ -224,11 +222,10 @@ export const BangTreo: React.FC<{x: number; y: number; w: number; h: number; gio
 };
 
 const CAY = {la: '#519748', laSang: '#68AB49', chau: MAU.da, vien: MAU.trang, dat: '#7A5240', hoa: [MAU.doTuoi, MAU.vang, MAU.trang]};
-const DE_CAY = {'hoang-hon': {chau: '#EDD9B8', vien: '#FBEBD0'}, dem: {la: '#24514F', laSang: '#2E655C', chau: '#9CA1C6', vien: '#B9BDD6', hoa: ['#B0406A', '#CDA843', '#B9BDD6']}};
 
 // Chậu cây lá to đứng trên sàn, cao khoảng 455 × s. (x, y): điểm giữa đáy chậu.
 export const ChauCayNen: React.FC<{x: number; y: number; gio: Gio; s?: number}> = ({x, y, gio, s = 1}) => {
-  const mau = bangTheoGio(CAY, gio, DE_CAY);
+  const mau = bangTheoGio(CAY, gio, undefined, ANH);
   return (
     <Nhom x={x} y={y} s={s}>
       <Hop x={-78} y={-5} w={156} h={13} mau={BONG} r={6} />
@@ -248,7 +245,7 @@ export const ChauCayNen: React.FC<{x: number; y: number; gio: Gio; s?: number}> 
 
 // Bụi cây ngoài trời, rộng khoảng 250 × s, cao 112 × s. (x, y): điểm giữa chân bụi. hoa: điểm hoa ba màu.
 export const BuiCay: React.FC<{x: number; y: number; gio: Gio; hoa?: boolean; s?: number}> = ({x, y, gio, hoa = false, s = 1}) => {
-  const mau = bangTheoGio(CAY, gio, DE_CAY);
+  const mau = bangTheoGio(CAY, gio, undefined, ANH);
   return (
     <Nhom x={x} y={y} s={s}>
       <Oval x={0} y={0} rx={130} ry={11} mau={BONG} />

@@ -11,20 +11,11 @@ const NGAY = {
   lo: [MAU.vangDat, MAU.do, MAU.trang, '#5B86A6'], ong: [MAU.do, MAU.vang, '#5B86A6'], hoSo: [MAU.vangDat, MAU.kem, MAU.do],
 };
 export type Mau = typeof NGAY;
-const DE: Partial<Record<Gio, Partial<Mau>>> = {
-  'hoang-hon': {
-    tuong: '#EBC9A6', op: '#5FA893', nep: '#FFEBD3', chanTuong: '#3F7F72', san: '#F3DDC2', tu: '#FFF0DE', trongTu: '#F3DCC0', thap: '#2F8C7C',
-    quay: '#FFEFDC', soc: '#5FA893', chanQuay: '#D2B8A2', matQuay: '#8A7A6C', thuyTinh: '#FBEFE2', rem: '#FFE7CB', nem: '#E8954C', dich: '#A3C0BC',
-    thep: '#94857F', thepToi: '#6E5F5E', lo: ['#DB9A40', '#B23A3A', '#FFF6EA', '#7A7F9C'], hoSo: ['#DB9A40', '#FFF0D2', '#B23A3A'],
-  },
-  dem: {
-    tuong: '#2F6F72', op: '#23595F', nep: '#5F9C9A', chanTuong: '#18444B', san: '#5E8587', tu: '#C9DAD6', trongTu: '#8FB6B2', thap: '#1F8E82',
-    quay: '#B4CBC8', soc: '#239C90', chanQuay: '#86A3A1', matQuay: '#48686A', gia: '#A9745A', thuyTinh: '#C9DEDF', dich: '#6FAFCB',
-    thep: '#8FA9B4', thepToi: '#6B8794', nap: '#3B5B60', rem: '#7FA9A8', nem: '#B98A56',
-    lo: ['#C29A4C', '#9A3440', '#D5E2E0', '#4C769A'], ong: ['#A8343F', '#E0B848', '#4C769A'], hoSo: ['#B8924A', '#D9D6C4', '#9A3440'],
-  },
-};
-export const bang = (gio: Gio): Mau => bangTheoGio(NGAY, gio, DE);
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#FFE7D5', dem: '#789FAA'};
+// Tường và ốp ngày nhạt gần bằng tủ, quầy trắng: cùng một ánh thì đêm chìm vào nhau, nên hai màu tường chọn tay cho tối hẳn.
+const DE = {dem: {tuong: '#2F6F72', op: '#23595F'}};
+export const bang = (gio: Gio): Mau => bangTheoGio(NGAY, gio, DE, ANH);
 
 export function TuThuoc({mau}: {mau: Mau}) {
   // Sáu lọ một tầng: [x, chiều cao]; màu lấy theo thứ tự trong mauLo, tầng dưới lệch đi hai lọ cho khỏi trùng tầng trên.

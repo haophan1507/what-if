@@ -22,19 +22,9 @@ const NGAY = {
   quay: '#A8714E', oQuay: '#93603F', mat: '#F0E4CC', may: MAU.thep,
 };
 type Mau = typeof NGAY;
-const DE: Partial<Record<Gio, Partial<Mau>>> = {
-  'hoang-hon': {
-    tuong: '#D2836F', op: '#84493F', nep: '#A96452', chan: '#63342D', san: '#F0C9A0', oSan: '#DDAF86',
-    khung: '#4A2620', bang: '#3F2C40', phan: '#FFE9C9', ke: '#97583D', ly: ['#FFEBD6', '#3FAF98', '#FFE2B4', '#FFC044'], den: '#43293A',
-    quay: '#A3603F', oQuay: '#8B4E33', mat: '#FBDDB8', may: '#5A4A5A',
-  },
-  dem: {
-    tuong: '#6F4A5C', op: '#4A3040', nep: '#5E4052', chan: '#38232F', san: '#6C6684', oSan: '#5E5876',
-    khung: '#2A1C22', bang: '#26243A', phan: '#C2BEDA', ke: '#7A5866', ly: ['#B4B1CE', '#2F8A89', '#A7A1B4', '#C2A344'], den: '#2B2840',
-    quay: '#6A4654', oQuay: '#5A3A47', mat: '#A6A0B2', may: '#454762',
-  },
-};
-const bang = (gio: Gio): Mau => bangTheoGio(NGAY, gio, DE);
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#F8E6E2', dem: '#7C78B0'};
+const bang = (gio: Gio): Mau => bangTheoGio(NGAY, gio, undefined, ANH);
 
 // (x, y): điểm giữa chân quầy, trên mặt sàn. Rộng 900, mặt quầy cao 340 (ngang thắt lưng người đứng cỡ 1,4).
 // Mảnh truoc: che: <BanQuan {...CHO_BAN_QUAN} gio=… />. Quầy pha chế; người đứng sau quầy, quầy che thân dưới.

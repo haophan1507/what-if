@@ -43,11 +43,10 @@ for (const [ten, n] of Object.entries(NOI)) {
     for (const m of [...n.manh, ...n.hang]) assert.match(ma(n.tep), new RegExp(`^export const ${m}\\b`, 'm'));
     assert.deepEqual(dm.manh.filter((m) => m.tep.endsWith(n.tep)).map((m) => m.ten).sort(), [...n.manh].sort());
   });
-  test(`${ten}: vẽ bằng mảnh chung, một bảng màu ngày, không quá 140 dòng`, () => {
+  test(`${ten}: vẽ bằng mảnh chung, màu suy theo giờ, không quá 140 dòng`, () => {
     const chu = ma(n.tep);
     assert.match(chu, /from '\.\/manh'/);
     assert.match(chu, /bangTheoGio\(/);
-    assert.doesNotMatch(chu, /const \w+ = \{\s*ngay:/);
     assert.doesNotMatch(chu, /gioCu/);
     assert.ok(chu.trimEnd().split('\n').length <= 140, `${chu.trimEnd().split('\n').length} dòng`);
   });

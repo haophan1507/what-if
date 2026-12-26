@@ -4,17 +4,15 @@
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {BONG, MAU, SANG} from '../mau';
 import {Dai, type CanhProps} from './dai';
-import {bangTheoGio, type Gio} from './gio.ts';
+import {bangTheoGio} from './gio.ts';
 import {BuiCay, ChanTroi, CotDen, San, Troi} from './manh';
 
 const LOI = 930;      // mép trên lối đi
 
 const NGAY = {co: MAU.co, loi: '#EFE3C0', mepLoi: '#D9C99A', ho: '#7FC4CC', hoSang: '#B5E1E4', bo: '#A9BF58', say: '#6E9F48'};
 type Mau = typeof NGAY;
-const DE: Partial<Record<Gio, Partial<Mau>>> = {
-  'hoang-hon': {co: '#D9B65C', loi: '#F2CFA6', mepLoi: '#D3A57E', ho: '#E79A86', hoSang: '#FFDDA8', bo: '#B98F48', say: '#8E7A3C'},
-  dem: {co: '#3F6A55', loi: '#7F86AE', mepLoi: '#666D98', ho: '#2F4A80', hoSang: '#6F8AC6', bo: '#305445', say: '#23483F'},
-};
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#FFD0BE', dem: '#5A7CB6'};
 
 // (x, y): tâm mặt hồ, rộng 600 × s. anh: chỗ mặt trời hay trăng soi xuống, tính từ tâm hồ; bỏ trống thì không có.
 function HoNuoc({x, y, s, mau, anh}: {x: number; y: number; s: number; mau: Mau; anh?: number}) {
@@ -39,7 +37,7 @@ function HoNuoc({x, y, s, mau, anh}: {x: number; y: number; s: number; mau: Mau;
 
 // Lối đi chỗ chân đứng: y = 1010. Vùng chữ: xem dia-diem.ts.
 export const CongVien: React.FC<CanhProps> = ({gio = 'ngay', boCuc = 'thuong'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, undefined, ANH);
   const rong = boCuc === 'rong';
   const co = rong ? 716 : 600;   // mép trên bãi cỏ
   const maTroi: [number, number] = gio === 'hoang-hon' ? [rong ? 330 : 300, co - 150] : [rong ? 1770 : 1640, 150];

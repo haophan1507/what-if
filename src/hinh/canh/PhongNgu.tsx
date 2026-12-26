@@ -17,13 +17,12 @@ const NGAY = {
   tham: '#F3E6D0', vienTham: '#F2A98F', rem: '#F2C879', chup: MAU.kem, chanDen: '#EDE5D1', num: MAU.vang,
   go: '#A8714E', goSang: '#BF8862', chan: MAU.ngoc, vai: MAU.trang, goi: MAU.kem, nepGoi: MAU.trang,
 };
+// Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
+const ANH = {'hoang-hon': '#FBDED0', dem: '#8A96CE'};
+// Chọn tay: chụp đèn sáng; và hai màu tường đêm, vì ánh đủ sáng để thấy rõ giường thì tường nhạt sẽ không ra đêm.
 const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
-  'hoang-hon': {tuong: '#E6B9A8', op: '#CF9A90', nep: '#F3D0BC', chanTuong: '#B27C78', san: '#C98F6A', vanSan: '#BC815D',
-    tham: '#F4D9BC', vienTham: '#D9776A', rem: '#F0AE5C', chup: '#FFE39A', num: '#FFD070', chan: '#3FA79A', vai: '#FFEBD8', goi: '#FBDDBE', nepGoi: '#FFF3E2',
-    chanDen: '#F3DFC0', go: '#9A6248', goSang: '#B37A59'},
-  dem: {tuong: '#35477A', op: '#2C3C69', nep: '#43568C', chanTuong: '#222F55', san: '#4C5C8C', vanSan: '#435280',
-    tham: '#6C7AAC', vienTham: '#8A6A94', rem: '#B98A4A', chup: MAU.vang, chanDen: '#C9CDE4', num: MAU.vang,
-    go: '#7A5668', goSang: '#8F687A', chan: '#239C99', vai: '#C3CCE6', goi: '#AEB9DB', nepGoi: '#C3CCE6'},
+  'hoang-hon': {chup: '#FFE39A'},
+  dem: {chup: MAU.vang, tuong: '#35477A', op: '#2C3C69'},
 };
 
 type MonProps = {x: number; y: number; gio?: Gio};
@@ -32,7 +31,7 @@ type MonProps = {x: number; y: number; gio?: Gio};
 // Đầu giường và gối, vẽ TRƯỚC người (nằm sau lưng người).
 // Mảnh sau: sauNguoi: <GiuongSau {...GIUONG} gio=… />. Đầu giường và gối, luôn đi cùng Chan.
 export const GiuongSau: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   return (
     <Nhom x={x} y={y}>
       <Hop x={-404} y={-560} w={808} h={530} mau={mau.go} r={64} />
@@ -50,7 +49,7 @@ export const GiuongSau: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
 // Chăn và thành giường, vẽ SAU người để che thân dưới. Rộng 840, cao 366.
 // Mảnh truoc: che: <Chan {...GIUONG} gio=… />. Chăn và thành giường, che thân dưới.
 export const Chan: React.FC<MonProps> = ({x, y, gio = 'ngay'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   return (
     <Nhom x={x} y={y}>
       <Hop x={-420} y={-4} w={840} h={14} mau={BONG} r={7} />
@@ -92,7 +91,7 @@ function TuDauGiuong({x, gio, mau}: {x: number; gio: Gio; mau: typeof NGAY}) {
 
 // Mặt sàn chỗ chân đứng: y = 1010; đứng sau giường thì 1000.
 export const PhongNgu: React.FC<CanhProps> = ({gio = 'ngay', boCuc = 'thuong'}) => {
-  const mau = bangTheoGio(NGAY, gio, DE);
+  const mau = bangTheoGio(NGAY, gio, DE, ANH);
   const rong = boCuc === 'rong';
   const xGiuong = rong ? 1840 : GIUONG.x;
   return (

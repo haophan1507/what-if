@@ -9,16 +9,14 @@ import {BauTroi, ChanTroi} from './troi';
 type Ngoai = 'troi' | 'nha' | 'cay' | 'bien';
 
 const BANG = {khung: MAU.trang, rem: '#E07A5F', go: '#8A5A41', thanh: MAU.go, cua: MAU.nauToi, tan: '#519748', tanSang: '#68AB49', than: '#8A5B3C'};
-const DE = {
-  'hoang-hon': {khung: '#FBE6D2'},
-  dem: {khung: '#C9CDE4', rem: '#8A4A5E', go: '#6A4E60', thanh: '#6B5566', cua: '#3A2A3E', tan: '#24514F', tanSang: '#2E655C'},
-} as const;
+// Khung cửa là vật trắng, không phát sáng: ánh đêm sáng hơn tường để khung nổi, nhưng ít rực.
+const ANH = {dem: '#A6ACD0'};
 
 const kep = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 // Cảnh ngoài ô kính w × h, gốc ở góc trái trên. che: mép trên bị rèm lá che, nên trăng hạ thấp và bớt mây.
 function CanhNgoai({gio, w, h, ngoai, che = false}: {gio: Gio; w: number; h: number; ngoai: Ngoai; che?: boolean}) {
-  const mau = bangTheoGio(BANG, gio, DE);
+  const mau = bangTheoGio(BANG, gio, undefined, ANH);
   const s = kep(Math.min(w, h) / 480, 0.2, 1);
   // Cỡ cảnh xa: theo chiều cao ô, nhưng luôn đủ phủ hết bề ngang.
   const xa = Math.max(kep(h / 480, 0.2, 1.15), w / 2200);
@@ -97,7 +95,7 @@ export const CuaSo: React.FC<{
   x: number; y: number; w: number; h: number; gio: Gio; kieu?: 'chu-thap' | 'kinh-lon' | 'rem-vai' | 'rem-la' | 'tron';
   ngoai?: Ngoai; khung?: string; rem?: string;
 }> = ({x, y, w, h, gio, kieu = 'chu-thap', ngoai = 'troi', khung: khungVao, rem}) => {
-  const mau = bangTheoGio(BANG, gio, DE);
+  const mau = bangTheoGio(BANG, gio, undefined, ANH);
   const khung = khungVao ?? mau.khung;
   const k = kep(Math.min(w, h) * 0.05, 7, 20);
   if (kieu === 'tron') {
@@ -140,7 +138,7 @@ export const CuaSo: React.FC<{
 export const CuaRaVao: React.FC<{x: number; y: number; w?: number; h?: number; gio: Gio; kieu?: 'go' | 'kinh'; mau?: string}> = ({
   x, y, w = 340, h = 760, gio, kieu = 'go', mau: mauVao,
 }) => {
-  const bang = bangTheoGio(BANG, gio, DE);
+  const bang = bangTheoGio(BANG, gio, undefined, ANH);
   const mau = mauVao ?? (kieu === 'go' ? bang.go : bang.cua);
   const k = kep(w * 0.06, 9, 22);
   const tay = gio === 'dem' ? '#B99A3E' : MAU.vang;
