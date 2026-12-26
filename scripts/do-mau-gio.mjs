@@ -1,5 +1,5 @@
 // node scripts/do-mau-gio.mjs   đo công thức màu theo giờ với màu chọn tay, từng nơi và từng giờ.
-// "suy" là ΔE (OKLab × 100) giữa màu thuần công thức và màu chọn tay, "vẽ" là giữa màu đang vẽ và màu chọn tay.
+// "suy" là ΔE-OK2 × 100 giữa màu thuần công thức và màu chọn tay, "vẽ" là giữa màu đang vẽ và màu chọn tay.
 // Mốc màu chọn tay: scripts/test/moc-mau-gio.json; nơi chưa có mốc thì so với chính màu nó đang vẽ.
 import {demGhiDe, doBang, docBang, docMoc, HAI_GIO, NGUONG} from './lib/mau-gio.mjs';
 

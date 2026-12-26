@@ -1,11 +1,14 @@
-// Đo công thức màu theo giờ (gio.ts) với các bảng màu trong mã bối cảnh: đọc bảng từ mã nguồn, so bằng ΔE trên OKLab.
+// Đo công thức màu theo giờ (gio.ts) với các bảng màu trong mã bối cảnh: đọc bảng từ mã nguồn, so bằng ΔE-OK2.
 import fs from 'node:fs';
 import path from 'node:path';
 import {bangTheoGio} from '../../src/hinh/canh/gio.ts';
 import {MAU} from '../../src/hinh/mau.ts';
 import {ROOT} from './paths.mjs';
 
-/** ΔE (khoảng cách OKLab × 100) từ đây trở xuống là đủ gần: đặt trên hình phẳng, xem trước rồi xem sau, mắt khó nhận ra. */
+/**
+ * ΔE-OK2 × 100 từ đây trở xuống coi là gần. Đã xem ảnh thử: ở 4 cỏ, vỉa hè, sàn quán đổi sắc thấy rõ;
+ * ở 3 vẫn còn nhận ra ở mảng lớn (cỏ công viên, ghế sofa) khi đặt cạnh ảnh cũ. Muốn mắt không thấy thì phải khoảng 2.
+ */
 export const NGUONG = 3;
 export const HAI_GIO = ['hoang-hon', 'dem'];
 
@@ -28,10 +31,13 @@ const oklab = (mau) => {
     0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
   ];
 };
-/** Khoảng cách màu trong OKLab, nhân 100. Bỏ qua độ trong. */
+/**
+ * ΔE-OK2 nhân 100: khoảng cách trong OKLab, hai trục sắc a, b nhân đôi. Bỏ qua độ trong.
+ * Không dùng OKLab thường: ở đó cỏ vàng ngả xanh hay mặt đường tím ngả ô liu chỉ cách 3, mà nhìn hình thấy rõ.
+ */
 export const deltaE = (a, b) => {
   const [x, y] = [oklab(a), oklab(b)];
-  return 100 * Math.hypot(...x.map((v, i) => v - y[i]));
+  return 100 * Math.hypot(x[0] - y[0], 2 * (x[1] - y[1]), 2 * (x[2] - y[2]));
 };
 
 const THU_MUC = 'src/hinh/canh';
