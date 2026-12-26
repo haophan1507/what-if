@@ -10,7 +10,7 @@ export const HAI_GIO = ['hoang-hon', 'dem'];
 /** Thứ phát sáng: được chọn tay vì công thức chỉ biết làm tối. */
 export const PHAT_SANG = {
   'PhongNgu.tsx:NGAY': ['chup'], 'VanPhong.tsx:NGAY': ['sang'], 'LopHoc.tsx:NGAY': ['oSang'],
-  'Pho.tsx:NGAY': ['kinh', 'kinhToi'], 'manh/den.tsx:BANG': ['chup'],
+  'Pho.tsx:NGAY': ['kinh', 'kinhToi'], 'manh/den.tsx:BANG': ['chup'], 'phong-kham-do.tsx:NGAY': ['bien'],
 };
 
 const rgb = (m) => [1, 3, 5].map((i) => parseInt(m.slice(i, i + 2), 16));

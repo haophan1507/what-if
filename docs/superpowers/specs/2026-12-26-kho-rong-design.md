@@ -103,8 +103,10 @@ Chi tiết đặc trưng của từng địa điểm (quầy thuốc, băng chuy
 Hiện mỗi bối cảnh có hai bảng màu chọn tay. Với ba giờ và 50 địa điểm, chọn tay 150 bảng là không giữ đều được. Thay bằng:
 
 - Mỗi địa điểm khai **bảng màu ban ngày** và **một ánh cho mỗi giờ** (hằng `ANH` ở đầu tệp): màu mà vật trắng ngả sang ở giờ đó. Không khai thì dùng ánh chung.
-- `theoGio(mau, gio, anh?)` và `bangTheoGio(ngay, gio, de?, anh?)` trong `src/hinh/canh/gio.ts` nhân màu ngày với ánh; ban đêm màu bớt rực trước khi nhân. Hàm thuần túy, có test.
-- Ghi đè chỉ dành cho thứ phát sáng (đèn, kính sáng, màn hình) và vài màu có ghi lý do cạnh màu, tối đa 3 màu mỗi bảng mỗi giờ. Khi tám nơi đầu chuyển sang cách này, số màu ghi đè giảm từ 317 xuống 19 trên 346; test giữ mức đó. Xem bằng `node scripts/do-mau-gio.mjs`.
+- `theoGio(mau, gio, anh?)` và `bangTheoGio(ngay, gio, de?, anh?)` trong `src/hinh/canh/gio.ts` nhân màu ngày với ánh; ban đêm màu bớt rực một chút, màu vàng và cam bớt lục, trước khi nhân. Hàm thuần túy, có test.
+- Ghi đè chỉ dành cho thứ phát sáng (đèn, kính sáng, màn hình) và vài màu có ghi lý do cạnh màu, tối đa 3 màu mỗi bảng mỗi giờ. Khi tám nơi đầu chuyển sang cách này, số màu ghi đè giảm từ 317 trên 346 xuống 22 trên 352; test giữ mức đó. Xem bằng `node scripts/do-mau-gio.mjs`.
+- Nơi ngoài trời có cỏ nên khai ánh đêm ngả lam lục, ví dụ `#5A7CB6` của công viên; dưới ánh chung cỏ chỉ còn hơi xanh. Mảnh chung trong `manh/` có ánh riêng, không theo ánh của nơi.
+- Hai mảng nằm sát nhau dễ nhập vào nhau ban đêm; cặp nào từng dính thì khai trong `SAT_NHAU` của `scripts/test/mau-gio.test.mjs`.
 - Trời và chân trời (`manh/troi.tsx`) vẫn chọn tay cho cả ba giờ.
 
 Chữ trên nền: màu chữ là dữ liệu của địa điểm theo từng giờ (xem 4.7). Mặc định ngày và hoàng hôn chữ mực, đêm chữ trắng; nơi nền tối cả khi sáng đèn (`vu-tru`, `day-bien`) khai chữ trắng ở mọi giờ.

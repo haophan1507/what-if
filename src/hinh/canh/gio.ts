@@ -11,14 +11,16 @@ type Rgb = [number, number, number];
 
 // Ánh của một giờ: màu mà vật trắng ngả sang ở giờ đó. Đêm ở phòng ngủ ngả chàm, ở quán nước ngả tím, nên mỗi nơi chọn được ánh riêng.
 export type Anh = Partial<Record<Gio, string>>;
-// Ánh chung cho nơi không khai: hoàng hôn kem hồng, đêm chàm.
-export const ANH_CHUNG = {'hoang-hon': '#FEE4D3', dem: '#7E84B4'} as const;
+// Ánh chung cho nơi không khai: hoàng hôn kem hồng, đêm chàm. Nơi ngoài trời có cỏ nên khai ánh đêm ngả lam lục hơn,
+// ví dụ '#5A7CB6' của công viên. Mảnh chung trong manh/ có ánh riêng, không theo ánh của nơi.
+export const ANH_CHUNG = {'hoang-hon': '#FEE4D3', dem: '#7A88B6'} as const;
 
 // Màu = ánh × (nen + (1 − nen) × màu ngày), từng kênh, sau khi màu ngày bớt rực đi một phần (bac).
-// nen: phần ánh còn lại trên vật đen. bac: đêm mắt thấy màu nhạt đi; thiếu nó thì tường vàng dưới ánh chàm ra nâu ô liu.
-const SUY: Record<'hoang-hon' | 'dem', {nen: Rgb; bac: number}> = {
-  'hoang-hon': {nen: [0.08, 0.01, 0.05], bac: 0},
-  dem: {nen: [0.08, 0.08, 0.11], bac: 0.35},
+// nen: phần ánh còn lại trên vật đen. bac: đêm mắt thấy màu nhạt đi.
+// am: phần lục bớt ở màu vàng và cam (đỏ > lục > lam); thiếu nó thì chúng dưới ánh chàm ra nâu ô liu.
+const SUY: Record<'hoang-hon' | 'dem', {nen: Rgb; bac: number; am: number}> = {
+  'hoang-hon': {nen: [0.08, 0.01, 0.05], bac: 0, am: 0},
+  dem: {nen: [0.08, 0.08, 0.11], bac: 0.1, am: 0.4},
 };
 
 const docRgb = (mau: string) => [1, 3, 5].map((i) => parseInt(mau.slice(i, i + 2), 16)) as Rgb;
@@ -30,10 +32,12 @@ export function theoGio(mau: string, gio: Gio, anh?: string): string {
   if (anh !== undefined && !/^#[0-9a-f]{6}$/i.test(anh)) throw new Error(`Ánh phải là màu #RRGGBB: "${anh}"`);
   if (gio === 'ngay') return mau.toUpperCase();
   if (!Object.hasOwn(SUY, gio)) throw new Error(`Không có giờ "${gio}", chỉ có: ${CAC_GIO.join(', ')}`);
-  const [sang, {nen, bac}] = [docRgb(anh ?? ANH_CHUNG[gio]), SUY[gio]];
+  const [sang, {nen, bac, am}] = [docRgb(anh ?? ANH_CHUNG[gio]), SUY[gio]];
   const rgb = docRgb(mau);
   const xam = 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2];
-  const doi = rgb.map((v, i) => sang[i]! * (nen[i]! + ((1 - nen[i]!) * (v + (xam - v) * bac)) / 255));
+  const nhat = rgb.map((v) => v + (xam - v) * bac) as Rgb;
+  nhat[1] -= am * Math.max(0, Math.min(nhat[0] - nhat[1], nhat[1] - nhat[2]));
+  const doi = nhat.map((v, i) => sang[i]! * (nen[i]! + ((1 - nen[i]!) * v) / 255));
   return `#${doi.map(haiChuSo).join('')}${mau.slice(7)}`.toUpperCase();
 }
 

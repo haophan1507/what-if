@@ -16,11 +16,11 @@ const NGAY = {
   ban: '#C9825A', oBan: '#B8724D', matBan: '#E6AF8E', giay: MAU.trang, giay2: '#E6E5DE', bia: MAU.ngoc,
 };
 // Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
-const ANH = {'hoang-hon': '#EDDED1', dem: '#7472C8'};
-// Chỉ thứ phát sáng mới chọn tay.
+const ANH = {'hoang-hon': '#EDDED1', dem: '#6A72CE'};
+// Chọn tay: màn hình sáng. Ban đêm thêm matBan, vì ngày nó gần bằng nẹp vách phía sau, cùng một ánh thì mất mép bàn.
 const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
   'hoang-hon': {sang: '#F3C6A0'},
-  dem: {sang: '#BFE6EA'},
+  dem: {sang: '#BFE6EA', matBan: '#8F6A78'},
 };
 type Mau = typeof NGAY;
 

@@ -6,7 +6,7 @@ import {bangTheoGio, type Gio} from './gio.ts';
 
 const NGAY = {
   tuong: '#A9E3D8', op: MAU.ngoc, nep: MAU.trang, chanTuong: '#1F9E8E', san: MAU.da, tu: MAU.trang, trongTu: '#D3EFEA', thap: '#1F9E8E',
-  quay: MAU.trang, soc: MAU.ngoc, chanQuay: '#B9C9C6', matQuay: MAU.xanhReu, gia: '#C98A5E', thuyTinh: '#E9F5F4', dich: '#8CC7DD',
+  bien: MAU.trang, quay: MAU.trang, soc: MAU.ngoc, chanQuay: '#B9C9C6', matQuay: MAU.xanhReu, gia: '#C98A5E', thuyTinh: '#E9F5F4', dich: '#8CC7DD',
   thep: '#7C8F9C', thepToi: '#58697A', nap: '#4C6A68', rem: '#F1FAF7', nem: '#F2B05E',
   lo: [MAU.vangDat, MAU.do, MAU.trang, '#5B86A6'], ong: [MAU.do, MAU.vang, '#5B86A6'], hoSo: [MAU.vangDat, MAU.kem, MAU.do],
 };
@@ -14,7 +14,8 @@ export type Mau = typeof NGAY;
 // Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
 const ANH = {'hoang-hon': '#FFE7D5', dem: '#789FAA'};
 // Tường và ốp ngày nhạt gần bằng tủ, quầy trắng: cùng một ánh thì đêm chìm vào nhau, nên hai màu tường chọn tay cho tối hẳn.
-const DE = {dem: {tuong: '#2F6F72', op: '#23595F'}};
+// bien: mặt biển chữ thập phát sáng ban đêm.
+const DE = {dem: {tuong: '#2F6F72', op: '#23595F', bien: '#C9DAD6'}};
 export const bang = (gio: Gio): Mau => bangTheoGio(NGAY, gio, DE, ANH);
 
 export function TuThuoc({mau}: {mau: Mau}) {
@@ -55,7 +56,7 @@ export function BienChuThap({mau, gio, x, y, s = 1}: {mau: Mau; gio: Gio; x: num
     <Nhom x={x} y={y} s={s}>
       {gio === 'dem' ? [140, 112].map((r) => <Oval key={r} x={0} y={0} rx={r} ry={r} mau={SANG} />) : null}
       <Oval x={4} y={8} rx={84} ry={84} mau={BONG} />
-      <Oval x={0} y={0} rx={84} ry={84} mau={mau.tu} />
+      <Oval x={0} y={0} rx={84} ry={84} mau={mau.bien} />
       <Hop x={-18} y={-54} w={36} h={108} mau={mau.thap} r={4} />
       <Hop x={-54} y={-18} w={108} h={36} mau={mau.thap} r={4} />
     </Nhom>

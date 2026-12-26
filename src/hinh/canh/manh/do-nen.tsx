@@ -221,7 +221,10 @@ export const BangTreo: React.FC<{x: number; y: number; w: number; h: number; gio
   );
 };
 
-const CAY = {la: '#519748', laSang: '#68AB49', chau: MAU.da, vien: MAU.trang, dat: '#7A5240', hoa: [MAU.doTuoi, MAU.vang, MAU.trang]};
+const CAY = {la: '#519748', laSang: '#68AB49', chau: MAU.da, vien: MAU.trang, dat: '#7A5240'};
+// Bụi cây nằm trên cỏ: ánh đêm tối hơn chậu cây để bụi tách khỏi cỏ.
+const BUI = {la: '#519748', laSang: '#68AB49', hoa: [MAU.doTuoi, MAU.vang, MAU.trang]};
+const ANH_BUI = {dem: '#6E84A4'};
 
 // Chậu cây lá to đứng trên sàn, cao khoảng 455 × s. (x, y): điểm giữa đáy chậu.
 export const ChauCayNen: React.FC<{x: number; y: number; gio: Gio; s?: number}> = ({x, y, gio, s = 1}) => {
@@ -245,7 +248,7 @@ export const ChauCayNen: React.FC<{x: number; y: number; gio: Gio; s?: number}> 
 
 // Bụi cây ngoài trời, rộng khoảng 250 × s, cao 112 × s. (x, y): điểm giữa chân bụi. hoa: điểm hoa ba màu.
 export const BuiCay: React.FC<{x: number; y: number; gio: Gio; hoa?: boolean; s?: number}> = ({x, y, gio, hoa = false, s = 1}) => {
-  const mau = bangTheoGio(CAY, gio, undefined, ANH);
+  const mau = bangTheoGio(BUI, gio, undefined, ANH_BUI);
   return (
     <Nhom x={x} y={y} s={s}>
       <Oval x={0} y={0} rx={130} ry={11} mau={BONG} />

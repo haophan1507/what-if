@@ -15,11 +15,12 @@ const NGAY = {
   sach: [MAU.do, MAU.ngoc, MAU.vangDat, MAU.trang, '#5B7FA6'], bien: '#5FA8C4', dat: '#8CC06A', de: MAU.vangDat,
 };
 // Ánh: màu vật trắng ngả sang ở từng giờ; màu ngày nhân với ánh ra màu của giờ đó (gio.ts).
-const ANH = {'hoang-hon': '#EFD7C5', dem: '#686EA8'};
-// Chọn tay: ô cửa sáng đèn; và ke ban đêm phải rất tối vì KeDo tự phủ hai lớp sáng lên khung.
+const ANH = {'hoang-hon': '#EFD7C5', dem: '#7076B0'};
+// Chọn tay: ô cửa sáng đèn. Ban đêm thêm ke, phải rất tối vì KeDo tự phủ hai lớp sáng lên khung,
+// và o, ô cửa tắt đèn: ngày là màu trắng nên suy ra sẽ sáng hơn tường, trông như bật đèn.
 const DE: Partial<Record<Gio, Partial<typeof NGAY>>> = {
   'hoang-hon': {oSang: '#FFE39A'},
-  dem: {oSang: MAU.vang, ke: '#26121C'},
+  dem: {oSang: MAU.vang, ke: '#26121C', o: '#2B3268'},
 };
 type Mau = typeof NGAY;
 

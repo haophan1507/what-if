@@ -14,7 +14,6 @@ test('theoGio ban ngày giữ màu, trả chữ hoa', () => {
   assert.equal(theoGio('#97CED1', 'ngay'), '#97CED1');
   assert.equal(theoGio('#97ced1', 'ngay'), '#97CED1');
 });
-// Màu ấm (vàng, kem) vẫn được giữ ấm một phần, vì các bảng đã duyệt giữ gối và rèm vàng ban đêm.
 test('đêm tối hẳn và ngả xanh so với ban ngày', () => {
   for (const m of MAU_DAU) {
     const d = theoGio(m, 'dem');
@@ -79,9 +78,15 @@ test('giờ lạ thì ném lỗi nêu giờ đó', () => {
   assert.throws(() => theoGio('#97CED1', 'toString'), /toString/);
   assert.throws(() => bangTheoGio({a: '#97CED1'}, 'trua'), /trua/);
 });
-test('tường vàng ban đêm không ra nâu ô liu: lam không thua xa đỏ và lục', () => {
-  const [r, g, b] = rgb(theoGio('#D9A947', 'dem'));
-  assert.ok(b >= 0.8 * r && b >= 0.8 * g, theoGio('#D9A947', 'dem'));
+test('màu vàng ban đêm còn ấm: đỏ trội lục (không ô liu) và trội lam (không xám)', () => {
+  for (const m of ['#D9A947', '#FFCE44', '#E3B565']) {
+    const [r, g, b] = rgb(theoGio(m, 'dem'));
+    assert.ok(r >= 1.15 * g && r >= 1.15 * b, `${m} → ${theoGio(m, 'dem')}`);
+  }
+});
+test('cỏ ban đêm dưới ánh chung còn là cỏ: lục trội đỏ và lam', () => {
+  const [r, g, b] = rgb(theoGio('#CADB73', 'dem'));
+  assert.ok(g >= r + 15 && g >= b + 15, theoGio('#CADB73', 'dem'));
 });
 test('bangTheoGio nhận ánh theo giờ, giờ không khai thì dùng ánh chung, ghi đè vẫn thắng', () => {
   const ngay = {a: '#97CED1', b: '#FFFFFF', ds: ['#FF0000']};

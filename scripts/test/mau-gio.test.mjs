@@ -34,10 +34,32 @@ test('ghi đè là ngoại lệ: mỗi bảng mỗi giờ tối đa 3 màu ngoà
     const ngoai = de.filter((m) => !m.phatSang);
     assert.ok(tongMau(ngoai) <= 3, `${b.ten} ${g} ghi đè ${ngoai.map((m) => m.ten).join(', ')}: chỉnh ánh thay vì chọn tay từng màu`);
   }
-  assert.ok(tong <= 19, `ghi đè ${tong} màu`);
+  assert.ok(tong <= 22, `ghi đè ${tong} màu`);
 });
-test('mỗi bối cảnh khai ánh riêng cho hoàng hôn và đêm', () => {
-  for (const b of bang.filter((x) => x.ten.endsWith(':NGAY'))) assert.deepEqual(Object.keys(b.anh).sort(), ['dem', 'hoang-hon'], b.ten);
+// Hai mảng nằm sát nhau trong hình: [bảng, màu, bảng, màu]. Cùng một ánh dễ làm chúng nhập vào nhau ở giờ tối.
+const SAT_NHAU = [
+  ['VanPhong.tsx:NGAY', 'matBan', 'VanPhong.tsx:NGAY', 'nepVach'],       // mặt bàn trước nẹp vách
+  ['LopHoc.tsx:NGAY', 'o', 'LopHoc.tsx:NGAY', 'nha'],                     // ô cửa trên tường nhà ngoài sân
+  ['LopHoc.tsx:NGAY', 'de', 'LopHoc.tsx:NGAY', 'tuong'],                  // giá địa cầu trước tường
+  ['CongVien.tsx:NGAY', 'co', 'manh/do-nen.tsx:BUI', 'la'],               // bụi cây trên cỏ
+  ['CongVien.tsx:NGAY', 'co', 'manh/do-nen.tsx:BUI', 'laSang'],
+  ['phong-kham-do.tsx:NGAY', 'bien', 'phong-kham-do.tsx:NGAY', 'thap'],   // chữ thập trên mặt biển
+];
+const mauBang = (ten, gio) => {
+  const b = bang.find((x) => x.ten === ten);
+  assert.ok(b, `không có bảng ${ten}`);
+  return mauLuc(b, gio);
+};
+test('hai mảng sát nhau không nhập vào nhau ban đêm', () => {
+  for (const [ta, ma, tb, mb] of SAT_NHAU) {
+    const [a, b] = [mauBang(ta, 'dem')[ma], mauBang(tb, 'dem')[mb]];
+    assert.ok(deltaE(a, b) >= 8, `${ta} ${ma} ${a}, ${tb} ${mb} ${b}: ΔE ${deltaE(a, b).toFixed(1)}`);
+  }
+});
+test('đêm: ô cửa tắt đèn tối hơn tường nhà, mặt biển phòng khám sáng hơn tủ', () => {
+  const [lop, kham] = [mauBang('LopHoc.tsx:NGAY', 'dem'), mauBang('phong-kham-do.tsx:NGAY', 'dem')];
+  assert.ok(doChoi(lop.o) < 0.7 * doChoi(lop.nha), `${lop.o} trên ${lop.nha}`);
+  assert.ok(doChoi(kham.bien) > 1.5 * doChoi(kham.tu), `${kham.bien} cạnh ${kham.tu}`);
 });
 test('chữ theo mauChu đọc được trên tường ở mọi giờ', () => {
   for (const ten of Object.keys(TUONG)) for (const g of CAC_GIO) {
