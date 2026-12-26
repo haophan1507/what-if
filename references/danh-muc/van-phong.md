@@ -1,0 +1,21 @@
+<!-- sinh tự động bởi npm run danh-muc; đừng sửa tay -->
+# van-phong
+
+## Địa điểm
+
+| Địa điểm | Giờ | Bố cục | Chân người (y, cỡ) | Vùng chữ | Màu chữ | Ghi chú |
+|---|---|---|---|---|---|---|
+| `van-phong` | `ngay`, `hoang-hon`, `dem` | `thuong`, `rong` | 1010, cỡ 1,4; sau bàn 1000, cỡ 1,4 | thuong: tường trái, x 0–1080, y 0–530; rong: tường trái và giữa, x 60–1300, y 60–660 | ngay: muc; hoang-hon: muc; dem: trang |  |
+
+## Mảnh che
+
+- `BanLam` (đè lên người, `src/hinh/canh/VanPhong.tsx`). che: <BanLam x={…} y={1016} gio=… />. Bàn làm việc; bối cảnh không vẽ sẵn.
+
+## Đạo cụ
+
+Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng.
+
+| Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
+|---|---|---|---|---|
+| `may-tinh` | `MayTinh` | `bat` | Gốc: giữa đáy máy, trên mặt bàn. Máy tính xách tay mở, màn hình quay về người xem: rộng 320, cao 214. bat: 0 (màn hình tắt) đến 1 (sáng, có vài dòng nội dung không chữ). | `do-van-phong.tsx` |
+| `tap-ho-so` | `TapHoSo` | `cao` | Gốc: giữa đáy chồng, trên mặt bàn. Mỗi tập rộng 280, dày 36. cao: số tập chồng lên nhau, 1 đến 6 (số lẻ thì làm tròn). | `do-van-phong.tsx` |

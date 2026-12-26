@@ -93,6 +93,22 @@ export const dongGoiOnDinh = async (outDir, layVan, goi) => {
   throw new Error('Mã nguồn hoặc cau.json đang bị sửa liên tục, chưa đóng gói được bản ổn định. Chạy lại sau');
 };
 
+/** Thư mục tạm cho bundle. Tạo sẵn để xóa được cả khi dừng giữa lúc đóng gói (Ctrl-C). */
+export const thuMucBundle = () => {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'what-if-bundle-'));
+  process.on('exit', () => fs.rmSync(outDir, {recursive: true, force: true}));
+  process.on('SIGINT', () => process.exit(130));
+  process.on('SIGTERM', () => process.exit(143));
+  return outDir;
+};
+
+/** Đóng gói src/ vào outDir, trả serveUrl. public/ chỉ trỏ tới, không chép. */
+export const dongGoi = async (outDir) => {
+  const {bundle} = await import('@remotion/bundler');
+  return bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true})
+    .catch((e) => { throw new Error(`Không đóng gói được mã trong src/: ${e?.message ?? 'xem lỗi biên dịch ở trên'}`); });
+};
+
 /**
  * Đóng gói mã rồi hỏi chính composition HoatHinh danh sách cảnh (props.khoang, tính từ TAP[ma].canh).
  * Trả {serveUrl, cau, khoang, fps, van, chon(canh)}; van là dấu vân của đúng bản mã đã đóng gói.
@@ -101,20 +117,12 @@ export const moTap = async (ma, chromiumOptions) => {
   const E = duongTap(ma);
   soatMaCanh(ma);
   soatCau(E, ma);
-  const {bundle} = await import('@remotion/bundler');
   const {selectComposition} = await import('@remotion/renderer');
 
-  // Thư mục bundle tạo sẵn để xóa được cả khi dừng giữa lúc đóng gói (Ctrl-C).
-  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'what-if-bundle-'));
-  const xoa = () => fs.rmSync(outDir, {recursive: true, force: true});
-  process.on('exit', xoa);
-  process.on('SIGINT', () => process.exit(130));
-  process.on('SIGTERM', () => process.exit(143));
+  const outDir = thuMucBundle();
   const {van, kq: {serveUrl, cauText}} = await dongGoiOnDinh(outDir, () => vanTap(E, ma), async () => {
     const cauText = fs.readFileSync(E.cau, 'utf8');
-    // public/ chỉ trỏ tới, không chép
-    const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), rootDir: ROOT, outDir, symlinkPublicDir: true})
-      .catch((e) => { throw new Error(`Không đóng gói được mã trong src/: ${e?.message ?? 'xem lỗi biên dịch ở trên'}`); });
+    const serveUrl = await dongGoi(outDir);
     return {serveUrl, cauText};
   });
 

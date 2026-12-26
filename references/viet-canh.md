@@ -1,6 +1,6 @@
 # Viết cảnh
 
-Đọc tệp này và `references/danh-muc.md` là đủ để điền cảnh. Không cần mở mã bộ máy (`src/hoat-hinh/`) hay các tập cũ.
+Đọc tệp này, mục lục `references/danh-muc.md` và trang `references/danh-muc/<gói hoặc nhóm>.md` của các gói, nhóm mà chương dùng là đủ để điền cảnh. Không cần mở mã bộ máy (`src/hoat-hinh/`) hay các tập cũ.
 
 ## 1. Một cảnh trông thế nào
 
@@ -39,7 +39,8 @@ export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 
 | Mục | Ý nghĩa |
 |---|---|
-| `nen`, `gio` | tên bối cảnh trong danh mục; `'ngay'` (mặc định) hoặc `'dem'` |
+| `nen`, `gio` | tên bối cảnh trong danh mục; `'ngay'` (mặc định), `'hoang-hon'` hoặc `'dem'` |
+| `boCuc` | `'thuong'` (mặc định) hoặc `'rong'`; chỉ dùng giờ và bố cục mà địa điểm có trong danh mục |
 | `y`, `s` | mặt đất và cỡ người mặc định (`s` bỏ trống là 1,4) |
 | `nguoi` | `{tên: {vai, x, y?, s?, ao?, nhin?, nuaNguoi?}}` |
 | `sauNguoi`, `che` | đồ vẽ ngay sau lưng người và đồ đè lên người (xem mục 7) |
@@ -52,6 +53,8 @@ export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 | `canMat` | cận mặt một người của dàn cảnh | `ai: 'tên'`; mặc định 2,6 tới 2,75 |
 | `canVat` | một món đồ hoặc hình minh họa trên nền một màu | `nen` (mã màu, mặc định kem), `vat`, `phong` mặc định `[1, 1.08]` |
 | `conSo` | con số chiếm cả khung | `so`, `nhan`, `mau` (phải đậm, chữ trắng) |
+
+Giờ và bố cục không phải tham số của khuôn: khai ở dàn cảnh (mục 2), mọi nhịp `dungNoi` và `canMat` dùng chung. Với `boCuc: 'rong'` không dùng mảnh che (mục 7).
 
 Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` nhận thêm `nguoi`. `canVat` không có lớp người: muốn có người thì đặt `<Dv …/>` trong `vat` (mục 6).
 
@@ -97,7 +100,8 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 | `quan-nuoc` | 1010 | `che: <BanQuan {...CHO_BAN_QUAN} gio=… />` | tường giữa, x 620–1260, y 190–640 (phần trên đầu người đứng sau quầy) |
 | `Phang` (trong `canVat`) | 1010 | không có | cả tường |
 
-- Bảng này chép từ `references/danh-muc.md`; hai bên lệch nhau thì danh mục đúng. Mảnh che nào cũng nhận `gio`, phải cùng `gio` với cảnh.
+- Bảng này chép từ trang của từng gói trong `references/danh-muc/`; hai bên lệch nhau thì danh mục đúng. Mảnh che nào cũng nhận `gio` (`'ngay'`, `'hoang-hon'`, `'dem'`), phải cùng `gio` với cảnh.
+- Bố cục `rong` (`boCuc: 'rong'` ở dàn cảnh) không dùng mảnh che: bỏ cả `sauNguoi` và `che` của bối cảnh. Cột vùng trống ở bảng trên là của bố cục `thuong`; vùng chữ của `rong` tra ở `references/danh-muc/<gói>.md`.
 - Người đứng sau giường, sofa, bàn, quầy: `y: 1000`, để bóng giày không thò ra dưới chân đồ. Giường luôn cần cả `GiuongSau` lẫn `Chan`, cùng `gio` với cảnh.
 - Trang phục và giờ phải khớp nhau giữa các nhịp liền kề: đang đêm, mặc đồ ngủ thì nhịp sau không thể là ban ngày, áo sơ mi, nếu lời không nói thời gian đã trôi.
 
@@ -124,7 +128,7 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 - `<Phang tuong san />`: tường và sàn hai màu cho `canVat` có người đứng (chân người ở y 1010).
 - `GanDau`: vẽ thứ gắn theo đầu một người, `<GanDau vai x y s t nhin>…</GanDau>` với đúng `x, y, s` của người đó; dải băng trán là `<Hop x={-50} y={-34} w={100} h={12} />`.
 - Chữ ở nhịp `canMat`: đặt bên phải mặt, quanh x 1500, y 300; câu dài thì tách hai dòng.
-- Bối cảnh `pho` đã có sẵn một cột đèn đường (đầu đèn quanh x 1195, y 70) và mặt trăng (quanh x 1000, y 135): đừng vẽ thêm đèn, đừng đặt chữ lên trăng.
+- Bối cảnh `pho` đã có sẵn một cột đèn đường, ban đêm thêm mặt trăng: đừng vẽ thêm đèn, đừng đặt chữ lên trăng. Bố cục `thuong`: đầu đèn quanh x 1180, y 85, trăng quanh x 940, y 150 (trong vùng chữ). Bố cục `rong`: đầu đèn quanh x 1460, y 85, trăng quanh x 877, y 606 (dưới vùng chữ, giữa hai tòa nhà xa).
 
 Vẽ đạo cụ mới (mỗi món là khoản tốn nhất, nên giữ thật đơn giản):
 

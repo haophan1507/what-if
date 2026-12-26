@@ -76,3 +76,34 @@ test('khung cảnh: so với mã đã có, báo câu chưa có nhịp và neo kh
 test('khung cảnh: hai câu giống hệt nhau thì báo lỗi nêu câu', () => {
   assert.throws(() => sinhKhung(ch, ['Lặp lại.', 'Lặp lại.', 'Ba.', 'Bốn.'], {ma: 'wi777', chuong: 2, dm}), /câu 1.*giống hệt/);
 });
+
+test('khung cảnh: giờ, bố cục, chỗ đặt chân và cỡ người lấy theo dữ liệu địa điểm', () => {
+  const gia = {vai: ['ban'], do: [], boiCanh: [
+    {ten: 'pho', gio: ['ngay', 'dem', 'hoang-hon'], boCuc: ['thuong', 'rong'], chan: [{y: 866, s: 1.2}]},
+    {ten: 'thang', gio: ['ngay', 'dem'], boCuc: ['thuong'], chan: [{y: 1010, s: 1.4}]},
+  ]};
+  const sinh = (o) => {
+    const [c] = docBangCanh(`## Chương 1\n\n### Cảnh 1: Thử\n\n| 1 | dungNoi | ${o} | ban | - | | Đứng |\n`);
+    return sinhKhung(c, ['Một câu.'], {ma: 'wi777', chuong: 1, dm: gia}).match(/const DAN1: DanCanh = .*/)[0];
+  };
+  const pho = sinh('pho hoang-hon rong');
+  for (const doan of ["gio: 'hoang-hon'", "boCuc: 'rong'", 'y: 866', 's: 1.2']) assert.ok(pho.includes(doan), `thiếu ${doan}: ${pho}`);
+  for (const o of ['thang', 'thang ngay']) {
+    const thang = sinh(o);
+    assert.match(thang, /\{nen: 'thang', y: 1010, nguoi:/);
+    assert.doesNotMatch(thang, /gio:|boCuc:|\bs: /);
+  }
+});
+
+test('khung cảnh: bố cục rộng có đúng một người thì đứng ở mauRong của địa điểm', () => {
+  const noi = (ten, them) => ({ten, gio: ['ngay'], boCuc: ['thuong', 'rong'], chan: [{y: 1010, s: 1.4}], ...them});
+  const gia = {vai: ['ban', 'me'], do: [], boiCanh: [noi('co', {mauRong: {x: 560}}), noi('khong')]};
+  const x = (o, vai = 'ban') => {
+    const [c] = docBangCanh(`## Chương 1\n\n### Cảnh 1: Thử\n\n| 1 | dungNoi | ${o} | ${vai} | - | | Đứng |\n`);
+    return [...sinhKhung(c, ['Một câu.'], {ma: 'wi777', chuong: 1, dm: gia}).match(/const DAN1: DanCanh = .*/)[0].matchAll(/x: (\d+)/g)].map((m) => Number(m[1]));
+  };
+  assert.deepEqual(x('co ngay rong'), [560]);
+  assert.deepEqual(x('co ngay'), [960]);
+  assert.deepEqual(x('khong ngay rong'), [960]);
+  assert.deepEqual(x('co ngay rong', 'ban, me'), [520, 1400]);
+});

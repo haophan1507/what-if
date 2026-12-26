@@ -4,6 +4,7 @@
 import {createContext, useContext, useMemo, type ComponentProps, type FC, type ReactNode} from 'react';
 import {Sequence, useCurrentFrame} from 'remotion';
 import type {TenCanh} from '../hinh/canh/ds-canh';
+import type {BoCuc, Gio} from '../hinh/canh/gio.ts';
 import type {DangTay, May} from '../hinh/nguoi/kieu';
 import type {KieuAo, TenVai} from '../hinh/nguoi/vai';
 import {Canh} from './Canh';
@@ -45,7 +46,7 @@ export type ChiTiet = {
 // Người trong dàn cảnh: chỗ đứng, cỡ, và mặc định cho mọi mục của ChiTiet.
 export type NguoiDan = {vai: TenVai; x: number; y?: number; s?: number; ao?: KieuAo; nuaNguoi?: boolean} & Omit<ChiTiet, 'x'>;
 export type DanCanh = {
-  nen: TenCanh; gio?: 'ngay' | 'dem'; mau?: string;
+  nen: TenCanh; gio?: Gio; boCuc?: BoCuc; mau?: string;
   y: number; s?: number;                         // mặt đất và cỡ người mặc định
   nguoi: Record<string, NguoiDan>;
   sau?: ReactNode; truoc?: ReactNode;            // hai lớp trôi lệch của Canh

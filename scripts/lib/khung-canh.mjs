@@ -19,12 +19,10 @@ export const neoCuaCau = (cau) => cau.map((c, i) => {
   throw new Error(`câu ${i + 1} giống hệt hoặc là phần đầu của câu ${j + 1}; sửa lời cho khác nhau`);
 });
 
-const CHAN = {pho: {y: 866, s: 1.2}};
-
 /** Nội dung src/tap/<mã>/chuong-N.tsx cho một chương của bảng cảnh ({chuong, dong}); cau: các câu của chương đó. */
 export const sinhKhung = (ch, cau, {ma, chuong, dm}) => {
   const neo = neoCuaCau(cau);
-  const coVai = new Set(dm.vai), coNen = new Set(dm.boiCanh.map((b) => b.ten)), coDo = new Map(dm.do.map((d) => [d.ten, d]));
+  const coVai = new Set(dm.vai), coNen = new Map(dm.boiCanh.map((b) => [b.ten, b])), coDo = new Map(dm.do.map((d) => [d.ten, d]));
   const dungDo = new Map(), dungKhuon = new Set();
   let coMau = false;
   const canh = [];
@@ -35,13 +33,22 @@ export const sinhKhung = (ch, cau, {ma, chuong, dm}) => {
 
   const khoi = canh.map((c) => {
     const dau = c.dong.find((d) => d.boiCanh && coNen.has(d.boiCanh));
-    const nen = dau?.boiCanh ?? 'tron', chan = CHAN[nen] ?? {y: 1010};
+    const nen = dau?.boiCanh ?? 'tron', chan = coNen.get(nen).chan[0];
     const vai = [...new Set(c.dong.filter((d) => ['dungNoi', 'canMat'].includes(d.khung)).flatMap((d) => d.vai).filter((v) => coVai.has(v)))];
     const nguoi = vai.map((v, i) => {
-      const x = vai.length === 1 ? 960 : Math.round(520 + (i * 880) / (vai.length - 1));
+      // Một người trong bố cục rộng đứng ở chỗ trống gợi ý của địa điểm, nếu có.
+      const motMinh = (dau?.boCuc === 'rong' && coNen.get(nen).mauRong?.x) || 960;
+      const x = vai.length === 1 ? motMinh : Math.round(520 + (i * 880) / (vai.length - 1));
       return `${khoa(v)}: {vai: ${q(v)}, x: ${x}, nhin: ${x <= 960 ? 1 : -1}}`;
     });
-    const dan = `const DAN${c.id}: DanCanh = {nen: ${q(nen)},${dau?.gio === 'dem' ? " gio: 'dem'," : ''} y: ${chan.y},${chan.s ? ` s: ${chan.s},` : ''} nguoi: {${nguoi.join(', ')}}};`;
+    // Chỉ ghi giá trị khác mặc định: giờ ngày, bố cục thường, cỡ người 1,4.
+    const rieng = [
+      dau?.gio && dau.gio !== 'ngay' ? ` gio: ${q(dau.gio)},` : '',
+      dau?.boCuc ? ` boCuc: ${q(dau.boCuc)},` : '',
+      ` y: ${chan.y},`,
+      chan.s !== 1.4 ? ` s: ${chan.s},` : '',
+    ].join('');
+    const dan = `const DAN${c.id}: DanCanh = {nen: ${q(nen)},${rieng} nguoi: {${nguoi.join(', ')}}};`;
     const nhip = c.dong.map((d) => {
       const k = daGap.get(d.cau[0]) ?? 0, n = soLan.get(d.cau[0]);
       daGap.set(d.cau[0], k + 1);

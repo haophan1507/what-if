@@ -1,9 +1,10 @@
-// Phần dùng chung của bốn bối cảnh phòng ngủ, văn phòng, phố, phòng khám.
+// Phần dùng chung của mọi bối cảnh: tham số, mép vẽ, dải ngang.
 import {YOUTUBE} from '../../types';
 import {Hop} from '../co-so';
 import {DU} from '../khung-hinh';
+import type {BoCuc, Gio} from './gio.ts';
 
-export type CanhProps = {t: number; gio?: 'ngay' | 'dem'};
+export type CanhProps = {t: number; gio?: Gio; boCuc?: BoCuc};
 
 export const TRAI = -DU;
 export const PHAI = YOUTUBE.width + DU;

@@ -3,6 +3,7 @@
 import type {ReactNode} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {BOI_CANH, type TenCanh} from '../hinh/canh/ds-canh';
+import type {BoCuc, Gio} from '../hinh/canh/gio.ts';
 import {KhungHinh} from '../hinh/khung-hinh';
 import {FPS} from '../types';
 import {useCanh} from './cau';
@@ -24,14 +25,15 @@ const Lop: React.FC<{d: number; may: May; children: ReactNode}> = ({d, may, chil
 
 export const Canh: React.FC<{
   nen: TenCanh;
-  gio?: 'ngay' | 'dem';
+  gio?: Gio;
+  boCuc?: BoCuc;
   mau?: string;               // màu của nền 'tron'
   may: MocMay[];              // khung tính từ đầu Sequence chứa Canh
   mo?: [boolean, boolean];    // mờ dần vào, ra; mặc định cắt thẳng
   sau?: ReactNode;
   truoc?: ReactNode;
   children: ReactNode;
-}> = ({nen, gio, mau, may, mo = [false, false], sau, truoc, children}) => {
+}> = ({nen, gio, boCuc, mau, may, mo = [false, false], sau, truoc, children}) => {
   const frame = useCurrentFrame();
   const {dur} = useCanh();
   // Chỉ soát lớp có nội dung: lớp càng gần càng chặt khi máy lùi.
@@ -43,7 +45,7 @@ export const Canh: React.FC<{
   return (
     <AbsoluteFill style={{backgroundColor: '#000', overflow: 'hidden'}}>
       <AbsoluteFill style={{opacity: Math.min(vao, ra)}}>
-        <Lop d={SAU.nen} may={m}><Nen t={frame / FPS} gio={gio} mau={mau} /></Lop>
+        <Lop d={SAU.nen} may={m}><Nen t={frame / FPS} gio={gio} boCuc={boCuc} mau={mau} /></Lop>
         {sau ? <Lop d={SAU.sau} may={m}>{sau}</Lop> : null}
         <Lop d={SAU.nguoi} may={m}>{children}</Lop>
         {truoc ? <Lop d={SAU.truoc} may={m}>{truoc}</Lop> : null}

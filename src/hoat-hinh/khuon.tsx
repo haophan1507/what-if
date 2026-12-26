@@ -1,6 +1,7 @@
 // Khuôn hình của một nhịp. Mỗi khuôn là một hàm ngắn để khai nhịp (dungNoi) và một component vẽ nó (DungNoi).
 import {Fragment, type FC, type ReactNode} from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
+import {mauChuCua} from '../hinh/canh/dia-diem.ts';
 import {Chu, ConSo, NhanGoc, ThuocDo} from '../hinh/chu';
 import {Nhom} from '../hinh/co-so';
 import {clamp, ramp} from '../hinh/dong';
@@ -54,10 +55,10 @@ const THUOC = {x: 1404, y: 76, cach: 160};   // góc phải trên; thẻ thứ h
 const lopCua = (t: Them): LopVe =>
   t.loai === 'vat' ? t.lop ?? 'truoc' : t.loai === 'C' && t.lop !== 'man' ? 'truoc' : 'man';
 
-// Màu chữ khi người viết không khai: ban đêm chữ trắng, còn lại chữ mực.
-const mauChuCua = ({nen, mau, gio}: DanCanh): string => {
+// Màu chữ khi người viết không khai: nền 'tron' theo màu nền, nơi khác theo dữ liệu địa điểm.
+const mauChuDan = ({nen, mau, gio = 'ngay'}: DanCanh): string => {
   if (nen === 'tron') return mauChuTren(mau ?? MAU.kem);
-  return gio === 'dem' ? MAU.trang : MAU.muc;
+  return MAU[mauChuCua(nen, gio)];
 };
 
 const veThem = (t: Them, thu: number, n: NhipNay, mauChu: string) => {
@@ -80,7 +81,7 @@ const veThem = (t: Them, thu: number, n: NhipNay, mauChu: string) => {
 // mauChu: màu mặc định của 'chu'; bỏ trống thì theo bối cảnh của dàn cảnh.
 export const LopThem: FC<{them?: Them[]; lop: LopVe; mauChu?: string}> = ({them = [], lop, mauChu}) => {
   const n = useNhip();
-  const mau = mauChu ?? mauChuCua(n.ds[n.k].dan);
+  const mau = mauChu ?? mauChuDan(n.ds[n.k].dan);
   const thuoc = them.filter((t) => t.loai === 'thuoc');
   return them.map((t, i) => (lopCua(t) === lop
     ? <Fragment key={i}>{veThem(t, t.loai === 'thuoc' ? thuoc.indexOf(t) : 0, n, mau)}</Fragment> : null));
@@ -148,7 +149,7 @@ const CoNguoi: FC<NhipProps> = ({dan, nhip, mo}) => {
   const n = useNhip();
   return (
     <>
-      <SanKhau nen={dan.nen} gio={dan.gio} mau={dan.mau} may={mayCua(n)} mo={mo} sau={dan.sau} truoc={dan.truoc}>
+      <SanKhau nen={dan.nen} gio={dan.gio} boCuc={dan.boCuc} mau={dan.mau} may={mayCua(n)} mo={mo} sau={dan.sau} truoc={dan.truoc}>
         {veHinh(dan.sauNguoi, n)}
         <LopThem them={nhip.them} lop="sau" />
         <CacNguoi />
