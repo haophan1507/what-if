@@ -1,0 +1,54 @@
+{
+"CongVien.tsx:NGAY": {
+  "hoang-hon": {"co":"#D9B65C","loi":"#F2CFA6","mepLoi":"#D3A57E","ho":"#E79A86","hoSang":"#FFDDA8","bo":"#B98F48","say":"#8E7A3C"},
+  "dem": {"co":"#3F6A55","loi":"#7F86AE","mepLoi":"#666D98","ho":"#2F4A80","hoSang":"#6F8AC6","bo":"#305445","say":"#23483F"}
+},
+"LopHoc.tsx:NGAY": {
+  "hoang-hon": {"tuong":"#E8BC80","op":"#7E8069","nep":"#A29E80","chan":"#615F50","san":"#B77B55","vanSan":"#A86E4A","khung":"#FBE6D2","nha":"#D99A72","mai":"#9C3B3B","o":"#F6CDA6","oSang":"#FFE39A","ke":"#9A6248","chup":"#3FA79A","sach":["#A63A34","#4FA596","#DCA048","#FFEBD8","#6B7A96"],"bien":"#6F93A6","dat":"#A9A25C","de":"#D9A047"},
+  "dem": {"tuong":"#5A5C85","op":"#3B4A63","nep":"#4C5D77","chan":"#2D3950","san":"#5E4A58","vanSan":"#54414F","khung":"#C9CDE4","nha":"#3A4178","mai":"#4A3A63","o":"#2B3268","oSang":"#FFCE44","ke":"#26121C","chup":"#2A8C8A","sach":["#7A3A4C","#357A7A","#8C7846","#8F94B8","#435E88"],"bien":"#466F96","dat":"#5F8F72","de":"#B99A3E"}
+},
+"Pho.tsx:NGAY": {
+  "hoang-hon": {"tiem":"#C9705C","nha":"#E0A052","kinh":"#FFD98C","kinhToi":"#F9BE6E","vien":"#FFE9D2","cua":"#6B3F38","soc":["#B23A3A","#FFE9C4"],"via":"#EBCDB8","le":"#CBA798","duong":"#85706F","vach":"#FFEBD6"},
+  "dem": {"tiem":"#5C4A7C","nha":"#4A5288","kinh":"#FFCE44","kinhToi":"#F2B83A","vien":"#6F78AC","cua":"#4B3650","soc":["#8C2F4C","#B9B4D2"],"via":"#7F86AE","le":"#666D98","duong":"#363B60","vach":"#C9CDE4"}
+},
+"PhongKhach.tsx:NGAY": {
+  "hoang-hon": {"tuong":"#EBA98A","chanTuong":"#FBE0CB","san":"#A0644A","vanSan":"#925840","tham":"#F0CDA8","vienTham":"#4FA596","rem":"#C95A50","sofa":"#5A6E82","sofaSang":"#718497","sofaToi":"#485A6E","goi":"#FFC25A","goi2":"#FFE6CB","chanSofa":"#4A2A1E"},
+  "dem": {"tuong":"#5E4F78","chanTuong":"#8C86AE","san":"#4F3B52","vanSan":"#463449","tham":"#6E6A8E","vienTham":"#2D7F7F","rem":"#8A4A5E","sofa":"#35566F","sofaSang":"#436A84","sofaToi":"#2A465C","goi":"#B99A3E","goi2":"#A9A6C4","chanSofa":"#2A1C22"}
+},
+"PhongNgu.tsx:NGAY": {
+  "hoang-hon": {"tuong":"#E6B9A8","op":"#CF9A90","nep":"#F3D0BC","chanTuong":"#B27C78","san":"#C98F6A","vanSan":"#BC815D","tham":"#F4D9BC","vienTham":"#D9776A","rem":"#F0AE5C","chup":"#FFE39A","chanDen":"#F3DFC0","num":"#FFD070","go":"#9A6248","goSang":"#B37A59","chan":"#3FA79A","vai":"#FFEBD8","goi":"#FBDDBE","nepGoi":"#FFF3E2"},
+  "dem": {"tuong":"#35477A","op":"#2C3C69","nep":"#43568C","chanTuong":"#222F55","san":"#4C5C8C","vanSan":"#435280","tham":"#6C7AAC","vienTham":"#8A6A94","rem":"#B98A4A","chup":"#FFCE44","chanDen":"#C9CDE4","num":"#FFCE44","go":"#7A5668","goSang":"#8F687A","chan":"#239C99","vai":"#C3CCE6","goi":"#AEB9DB","nepGoi":"#C3CCE6"}
+},
+"QuanNuoc.tsx:NGAY": {
+  "hoang-hon": {"tuong":"#D2836F","op":"#84493F","nep":"#A96452","chan":"#63342D","san":"#F0C9A0","oSan":"#DDAF86","khung":"#4A2620","bang":"#3F2C40","phan":"#FFE9C9","ke":"#97583D","ly":["#FFEBD6","#3FAF98","#FFE2B4","#FFC044"],"den":"#43293A","quay":"#A3603F","oQuay":"#8B4E33","mat":"#FBDDB8","may":"#5A4A5A"},
+  "dem": {"tuong":"#6F4A5C","op":"#4A3040","nep":"#5E4052","chan":"#38232F","san":"#6C6684","oSan":"#5E5876","khung":"#2A1C22","bang":"#26243A","phan":"#C2BEDA","ke":"#7A5866","ly":["#B4B1CE","#2F8A89","#A7A1B4","#C2A344"],"den":"#2B2840","quay":"#6A4654","oQuay":"#5A3A47","mat":"#A6A0B2","may":"#454762"}
+},
+"VanPhong.tsx:NGAY": {
+  "hoang-hon": {"tuong":"#E7BD78","vach":"#B97F70","nepVach":"#D99A80","oVach":"#AB7265","chanTuong":"#8F5850","san":"#6F4244","vanSan":"#7D4F4E","sang":"#F3C6A0","man":"#3A2C40","manSang":"#54405A","nhan":"#6B5570","ban":"#B96D4C","oBan":"#A65E42","matBan":"#E59E78","giay":"#FFEBD8","giay2":"#EBCFB4","bia":"#3FA79A"},
+  "dem": {"tuong":"#6F5568","vach":"#5D5070","nepVach":"#7C6A88","oVach":"#514564","chanTuong":"#3E3552","san":"#352E4E","vanSan":"#433B60","sang":"#BFE6EA","man":"#262343","manSang":"#4B4C74","nhan":"#6A70A0","ban":"#96604A","oBan":"#87533F","matBan":"#B98570","giay":"#D3D7EA","giay2":"#B4B9D6","bia":"#239C99"}
+},
+"manh/cua.tsx:BANG": {
+  "hoang-hon": {"khung":"#FBE6D2","rem":"#EC6856","go":"#974F41","thanh":"#B5614A","cua":"#592928","tan":"#5F7F46","tanSang":"#768F47","than":"#97503D"},
+  "dem": {"khung":"#C9CDE4","rem":"#8A4A5E","go":"#6A4E60","thanh":"#6B5566","cua":"#3A2A3E","tan":"#24514F","tanSang":"#2E655C","than":"#383353"}
+},
+"manh/den.tsx:BANG": {
+  "hoang-hon": {"than":"#6A495C","thanSang":"#845D70","chup":"#FFE39A"},
+  "dem": {"than":"#8790C0","thanSang":"#A9B2DC","chup":"#FFCE44"}
+},
+"manh/do-nen.tsx:TRANH": {
+  "hoang-hon": {"khung":"#96613F","nen":"#FBE8CB","troi":"#F4C67C","nui":"#857370","nuiGan":"#6A5D5D","cam":"#EC6856","ngoc":"#7FA793","vang":"#E58E45"},
+  "dem": {"khung":"#6B5566","nen":"#8C86AE","troi":"#8F7A6A","nui":"#3B4A63","nuiGan":"#2C3850","cam":"#8A4A5E","ngoc":"#2D7F7F","vang":"#B99A3E"}
+},
+"manh/do-nen.tsx:BANG_TREO": {
+  "hoang-hon": {"go":"#96613F","ban":"#C08850","bang":"#4E6A58","phan":"#FFCEB5","ghim":"#F8314C","giay":["#FFF0D8","#F5C250","#5FAE98","#EFB287"]},
+  "dem": {"go":"#54414F","ban":"#7A6370","bang":"#27444F","phan":"#B9C3DE","ghim":"#B03A5C","giay":["#B9BDD6","#B5A36A","#3F8F8B","#A07A86"]}
+},
+"manh/do-nen.tsx:CAY": {
+  "hoang-hon": {"la":"#5F7F46","laSang":"#768F47","chau":"#EDD9B8","vien":"#FBEBD0","dat":"#884940","hoa":["#F8314C","#FFAB43","#FFD1CA"]},
+  "dem": {"la":"#24514F","laSang":"#2E655C","chau":"#9CA1C6","vien":"#B9BDD6","dat":"#343154","hoa":["#B0406A","#CDA843","#B9BDD6"]}
+},
+"phong-kham-do.tsx:NGAY": {
+  "hoang-hon": {"tuong":"#EBC9A6","op":"#5FA893","nep":"#FFEBD3","chanTuong":"#3F7F72","san":"#F3DDC2","tu":"#FFF0DE","trongTu":"#F3DCC0","thap":"#2F8C7C","quay":"#FFEFDC","soc":"#5FA893","chanQuay":"#D2B8A2","matQuay":"#8A7A6C","gia":"#D57556","thuyTinh":"#FBEFE2","dich":"#A3C0BC","thep":"#94857F","thepToi":"#6E5F5E","nap":"#685C5D","rem":"#FFE7CB","nem":"#E8954C","lo":["#DB9A40","#B23A3A","#FFF6EA","#7A7F9C"],"ong":["#BA2F35","#FFAB43","#8F728A"],"hoSo":["#DB9A40","#FFF0D2","#B23A3A"]},
+  "dem": {"tuong":"#2F6F72","op":"#23595F","nep":"#5F9C9A","chanTuong":"#18444B","san":"#5E8587","tu":"#C9DAD6","trongTu":"#8FB6B2","thap":"#1F8E82","quay":"#B4CBC8","soc":"#239C90","chanQuay":"#86A3A1","matQuay":"#48686A","gia":"#A9745A","thuyTinh":"#C9DEDF","dich":"#6FAFCB","thep":"#8FA9B4","thepToi":"#6B8794","nap":"#3B5B60","rem":"#7FA9A8","nem":"#B98A56","lo":["#C29A4C","#9A3440","#D5E2E0","#4C769A"],"ong":["#A8343F","#E0B848","#4C769A"],"hoSo":["#B8924A","#D9D6C4","#9A3440"]}
+}
+}
