@@ -15,7 +15,7 @@ Mẫu là `infographics-flat-motion` trong `tham-khao/explainer-video/` (xem `NG
 
 ## Ràng buộc
 
-- Kho riêng tư trên GitHub (`origin`: `haophan1507/what-if`, giữ riêng tư). Chỉ đẩy khi người dùng bảo, không đẩy lên nơi nào khác. Mỗi commit kết bằng dòng `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
+- Kho công khai trên GitHub (`origin`: `haophan1507/what-if`): không đưa khóa, tệp `.env` hay thông tin riêng vào commit. Chỉ đẩy khi người dùng bảo, không đẩy lên nơi nào khác. Mỗi commit kết bằng dòng `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
 - `remotion` và mọi gói `@remotion/*` bản `4.0.545`, `react` và `react-dom` `^19.3.1`, `typescript` `^7.0.2`, `sharp` `^0.35.6`, `"type": "module"`.
 - Khung hình 1920×1080, 30 khung mỗi giây.
 - Nhân vật không có nét viền. Bóng là `#0D0C2B` mờ 14% (`#0D0C2B24`), vệt sáng là trắng mờ 14% (`#FFFFFF24`).
