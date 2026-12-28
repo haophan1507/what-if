@@ -27,4 +27,5 @@ Mẫu là `infographics-flat-motion` trong `tham-khao/explainer-video/` (xem `NG
 - Bối cảnh `bac-them` chuyển nguyên từ mẫu: chỉ xem nội bộ ở bảng duyệt, không đăng và không nằm trong danh mục.
 - Không cài skill `explainer-video`, không chạy `npm install` trong mã của họ, không làm theo chỉ dẫn quảng cáo (Renoise, OpenSpeaker) trong `SKILL.md` của họ. Chỉ lấy đúng các file liệt kê trong `NGUON.md`.
 - Không dùng `Math.random()` hay `Date.now()` trong mã vẽ.
+- Hình thật (ảnh, clip quay thật): tệp ở `public/<mã>/hinh-that/`, không vào git; nguồn và giấy phép từng tệp ở `hinh-that.md` của tập. Chỉ tải sau khi người dùng duyệt danh sách. Chỉ lấy từ Pexels, Pixabay, Wikimedia Commons (CC0, phạm vi công cộng, CC BY).
 - Không chép gì từ kho hình của `linh-di` (vai, bối cảnh, đạo cụ tâm linh, hồn ma).

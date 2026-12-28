@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Mở tập mới: tạo episodes/<mã>-<slug>/ (episode.json, script/ch01.tts.txt, nhap-ch01.md,
-// nguon.md, bang-canh.md, sfx-moc.json), mở src/tap/<mã>/index.ts và đăng ký tập trong src/tap/index.ts.
+// nguon.md, bang-canh.md, hinh-that.md, sfx-moc.json), mở src/tap/<mã>/index.ts và đăng ký tập trong src/tap/index.ts.
 // Mã đã có tập thì dừng, không ghi đè.
 // Dùng: node scripts/new-episode.mjs wi002 khong-uong-nuoc-7-ngay "Nếu bạn không uống nước 7 ngày"
 import fs from 'node:fs';
 import path from 'node:path';
 import {MAU_BANG_CANH} from './lib/bang-canh.mjs';
+import {MAU_HINH_THAT} from './lib/hinh-that.mjs';
 import {ROOT, ID_RE} from './lib/paths.mjs';
 
 const dung = (loi) => { console.error(loi); process.exit(1); };
@@ -49,6 +50,7 @@ Số \`[n]\` sau mỗi câu nằm trong \`nhap-chNN.md\`, mục "Lời kể".
 ## Điểm còn bỏ ngỏ
 `,
   'bang-canh.md': MAU_BANG_CANH,
+  'hinh-that.md': MAU_HINH_THAT,
 };
 const dir = path.join(base, `${ma}-${slug}`);
 fs.mkdirSync(path.join(dir, 'script'), {recursive: true});

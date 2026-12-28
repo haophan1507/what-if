@@ -146,6 +146,31 @@ export const TuLanh: React.FC<DoProps & {mo?: number}> = ({x, y, s, xoay, mo = 0
 - Dòng chú thích `// Gốc: …` ngay trên là bắt buộc: danh mục đọc từ đó.
 - Thêm tên vào bảng `DS` trong `src/hinh/do/ds-do.tsx`, chạy `npm run danh-muc`, rồi bỏ dấu `+` trong bảng cảnh.
 
+## 8c. Hình thật
+
+Ảnh hoặc clip quay thật, dùng cho khoảng 15 đến 20% số nhịp của một chương; phần còn lại vẫn là hình phẳng.
+Tệp ở `public/<mã>/hinh-that/<tên>` (không vào git), trong mã viết `'<mã>/hinh-that/<tên>'`. Mỗi tệp một dòng nguồn trong `hinh-that.md` của tập; `npm run kiem` báo lỗi khi thiếu tệp, thiếu dòng nguồn, hoặc dòng nguồn thiếu trang gốc hay giấy phép.
+
+```tsx
+import {HinhThat} from '../../hinh/hinh-that';
+import {hinhThatKin} from '../../hoat-hinh/phu';
+
+// Trong mặt kính của đồ vật (phần lớn hình thật nên ở dạng này): MayTinh và Tivi nhận `man`.
+canVat({neo: '…', ten: 'màn hình', vat: (n) => <MayTinh x={960} y={760} s={2.4} man={{tep: 'wi999/hinh-that/sao.jpg'}} />}),
+canVat({neo: '…', ten: 'tivi', vat: (n) => <Tivi x={960} y={860} s={2} man={{tep: 'wi999/hinh-that/pho.mp4', giay: 2 + n.khung / n.fps}} />}),
+// Kín khung (vài điểm nhấn mỗi chương): nền mực, chữ của nhịp đè lên được.
+canVat({neo: '…', ten: 'phố sáng', nen: MAU.muc, vat: hinhThatKin('wi999/hinh-that/pho.mp4', {tu: 2, doPhu: 0.35}),
+  them: [{loai: 'chu', chu: 'BUỔI SÁNG', tu: 0.3, x: 960, y: 540, co: 140}]}),
+// Một ô bất kỳ trong cảnh (khung ảnh, tờ báo, ô chia ba): (x, y) là góc trái trên.
+{loai: 'vat', C: (n) => <HinhThat tep="wi999/hinh-that/sach.jpg" x={120} y={200} w={520} h={680} r={24} />}
+```
+
+- Hình luôn phủ kín ô và bị cắt cho vừa: chọn ảnh có chủ thể ở giữa.
+- Clip không tự chạy: `giay` là giây trong clip, do cảnh truyền vào (`n.khung / n.fps` là giây từ đầu nhịp). `hinhThatKin` tự tính, `tu` là giây bắt đầu. Clip ngắn hơn nhịp thì đứng ở khung cuối. Clip luôn tắt tiếng.
+- `doPhu` (0 đến 1) phủ một lớp màu `phu` (mặc định mực) lên hình: dùng khoảng 0,3 đến 0,5 khi có chữ trắng đè lên, hoặc để hình bớt chói so với hình phẳng.
+- Chữ trên nhịp kín khung nền mực tự là màu trắng.
+- Không lấy ảnh có logo, giao diện sản phẩm thật hay mặt người nổi tiếng làm trọng tâm.
+
 ## 9. Các lỗi đã gặp
 
 1. **Chỗ cắt nhảy nhẹ.** Hai nhịp cùng bối cảnh, khung gần giống nhau mà lệch chút ít. Nối liền theo mục 5, hoặc cắt khác hẳn.

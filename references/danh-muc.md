@@ -90,4 +90,4 @@ Chi tiết: `danh-muc/quan-nuoc.md`.
 
 - Dáng tay: `buong`, `chong-hong`, `gio`, `chi`, `khoanh`, `om-dau`.
 - Khuôn nhịp (`src/hoat-hinh/khuon.tsx`): `dungNoi`, `canMat`, `canVat`, `conSo`.
-- Đồ phụ dùng chung (`src/hoat-hinh/phu.tsx`): `DEM`, `RONG`, `GanDau`, `HAI_MAT`, `MiMat`, `MiCua`, `dang`, `doiDang`, `Dv`, `CAN`, `SaoQuay`, `The`, `BongThoai`, `Phang`, `Khoi`.
+- Đồ phụ dùng chung (`src/hoat-hinh/phu.tsx`): `DEM`, `RONG`, `GanDau`, `HAI_MAT`, `MiMat`, `MiCua`, `dang`, `doiDang`, `Dv`, `CAN`, `SaoQuay`, `The`, `BongThoai`, `Phang`, `Khoi`, `hinhThatKin`.

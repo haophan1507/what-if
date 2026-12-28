@@ -2,12 +2,13 @@
 import {interpolateColors} from 'remotion';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {clamp} from '../dong';
+import {HinhThat, type ManHinh} from '../hinh-that';
 import {BONG, MAU, SANG} from '../mau';
 import type {DoProps} from './chung';
 
 // Gốc: giữa đáy máy, trên mặt bàn. Máy tính xách tay mở, màn hình quay về người xem: rộng 320, cao 214.
-// bat: 0 (màn hình tắt) đến 1 (sáng, có vài dòng nội dung không chữ).
-export const MayTinh: React.FC<DoProps & {bat?: number}> = ({x, y, s, xoay, bat: batVao = 1}) => {
+// bat: 0 (màn hình tắt) đến 1 (sáng, có vài dòng nội dung không chữ). man: hình thật phủ kín màn hình (252×164) thay cho nội dung vẽ.
+export const MayTinh: React.FC<DoProps & {bat?: number; man?: ManHinh}> = ({x, y, s, xoay, bat: batVao = 1, man}) => {
   const bat = clamp(batVao, 0, 1);
   return (
     <Nhom x={x} y={y} s={s} xoay={xoay}>
@@ -15,9 +16,13 @@ export const MayTinh: React.FC<DoProps & {bat?: number}> = ({x, y, s, xoay, bat:
       <Hop x={-140} y={-214} w={280} h={196} mau={MAU.thep} r={14} />
       <Hop x={-126} y={-200} w={252} h={164} mau={interpolateColors(bat, [0, 1], [MAU.thanToi, '#BFE6EA'])} r={4} />
       <g opacity={bat}>
-        <Hop x={-108} y={-182} w={96} h={14} mau={MAU.ngoc} r={7} />
-        {[0, 1, 2].map((i) => <Hop key={i} x={-108} y={-152 + i * 26} w={150 - i * 34} h={10} mau={MAU.trang} r={5} />)}
-        <Hop x={52} y={-156} w={56} h={86} mau={MAU.vang} r={6} />
+        {man ? <HinhThat tep={man.tep} giay={man.giay} x={-126} y={-200} w={252} h={164} r={4} /> : (
+          <>
+            <Hop x={-108} y={-182} w={96} h={14} mau={MAU.ngoc} r={7} />
+            {[0, 1, 2].map((i) => <Hop key={i} x={-108} y={-152 + i * 26} w={150 - i * 34} h={10} mau={MAU.trang} r={5} />)}
+            <Hop x={52} y={-156} w={56} h={86} mau={MAU.vang} r={6} />
+          </>
+        )}
       </g>
       <Duong d="M10 -200H90L10 -36H-70Z" mau={SANG} />
       <Duong d="M-160 -20H160L172 -6Q174 0 166 0H-166Q-174 0 -172 -6Z" mau="#8B8DA6" />

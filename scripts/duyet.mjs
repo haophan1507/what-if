@@ -4,6 +4,7 @@ import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {WORDS_PER_MIN} from './normalize-vi.mjs';
+import {canHinhThat} from './lib/hinh-that.mjs';
 import {ROOT} from './lib/paths.mjs';
 import {soatTap} from './soat-bang-canh.mjs';
 
@@ -19,6 +20,8 @@ const gia = fs.existsSync(tepGia) ? JSON.parse(fs.readFileSync(tepGia, 'utf8')) 
 const tien = gia?.creditMoiKyTu ? `khoảng ${Math.round(soKyTu * gia.creditMoiKyTu)} credit GenMax (${soKyTu} ký tự, giọng ${gia.voiceId ?? 'chưa chọn'})` : `chưa có đơn giá (${soKyTu} ký tự); xem channel/giong.json`;
 const soat = spawnSync('node', [path.join(ROOT, 'scripts/soat-kich-ban.mjs'), ma], {encoding: 'utf8'});
 const o = (s) => s.replaceAll('|', '\\|');
+const hinhThat = canHinhThat(bang);
+const soCau = (c) => (c[0] === c[1] ? `${c[0]}` : `${c[0]}–${c[1]}`);
 const TEN_GIO = {ngay: 'ngày', dem: 'đêm', 'hoang-hon': 'hoàng hôn'};
 const gioVaBoCuc = (d) => [d.gio && (TEN_GIO[d.gio] ?? d.gio), d.boCuc && 'bố cục rộng'].filter(Boolean).join(', ');
 
@@ -33,9 +36,16 @@ const ra = [
   `| Tiền giọng ước tính | ${tien} |`,
   `| Số nhịp hình | ${bang.reduce((a, c) => a + c.dong.length, 0)} |`,
   `| Cần vẽ mới | ${kq.canVe.length ? kq.canVe.join('; ') : 'không có'} |`,
+  `| Hình thật cần tìm | ${hinhThat.length ? `${hinhThat.length} nhịp` : 'không có'} |`,
   '',
   ...(kq.loi.length ? ['## Lỗi của bảng cảnh (phải sửa trước khi duyệt)', '', ...kq.loi.map((l) => `- ${l}`), ''] : []),
   ...(kq.canhBao.length ? ['## Chú ý của bảng cảnh', '', ...kq.canhBao.map((l) => `- ${l}`), ''] : []),
+  ...(hinhThat.length ? [
+    '## Hình thật cần tìm', '',
+    'Ảnh hoặc clip quay thật. Trợ lý đưa đường dẫn từng tệp để duyệt trước khi tải; nguồn ghi ở hinh-that.md của tập.', '',
+    '| Chương | Câu | Cần tìm |', '|---|---|---|',
+    ...hinhThat.map((h) => `| ${h.chuong} | ${soCau(h.cau)} | ${o(h.moTa)} |`), '',
+  ] : []),
   '## Soát lời (con số, nguồn, từ nhạy cảm)',
   '',
   '```',
@@ -62,5 +72,5 @@ ra.push('## Quyết định', '', '- [ ] Duyệt lời', '- [ ] Duyệt hình (k
 const tep = path.join(ROOT, 'out', ma, 'duyet.md');
 fs.mkdirSync(path.dirname(tep), {recursive: true});
 fs.writeFileSync(tep, ra.join('\n'));
-console.log(`đã ghi ${path.relative(ROOT, tep)}: ${tatCa.length} câu, ${soTu} từ, ${kq.loi.length} lỗi bảng cảnh, ${kq.canVe.length} thứ cần vẽ mới`);
+console.log(`đã ghi ${path.relative(ROOT, tep)}: ${tatCa.length} câu, ${soTu} từ, ${kq.loi.length} lỗi bảng cảnh, ${kq.canVe.length} thứ cần vẽ mới, ${hinhThat.length} nhịp hình thật`);
 process.exit(kq.loi.length ? 1 : 0);

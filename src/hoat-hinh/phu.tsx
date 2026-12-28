@@ -3,6 +3,7 @@ import {type ReactNode} from 'react';
 import {Chu} from '../hinh/chu';
 import {Duong, Hop, Nhom, Oval} from '../hinh/co-so';
 import {clamp, spring, TAU} from '../hinh/dong';
+import {HinhThat} from '../hinh/hinh-that';
 import {DU} from '../hinh/khung-hinh';
 import {BONG, MAU} from '../hinh/mau';
 import {tinhKhuyu} from '../hinh/nguoi/khuyu';
@@ -154,4 +155,10 @@ export const Khoi: React.FC<{t: number}> = ({t}) => (
       return <Oval key={i} x={(i % 2 ? 1 : -1) * (12 + 26 * k)} y={-64 - 70 * k} rx={(9 + 15 * k) * Math.min(1, (1 - k) * 3)} ry={(8 + 13 * k) * Math.min(1, (1 - k) * 3)} mau={i % 3 ? '#E6E5DE' : MAU.trang} />;
     })}
   </>
+);
+
+// Hình thật phủ kín khung, làm `vat` của canVat: canVat({neo, ten, nen: MAU.muc, vat: hinhThatKin('<mã>/hinh-that/pho.mp4', {tu: 3})}).
+// tu: giây trong clip ứng với đầu nhịp. phu, doPhu: lớp màu phủ (mặc định mực, không phủ) để chữ trắng đè lên vẫn đọc được.
+export const hinhThatKin = (tep: string, o: {tu?: number; phu?: string; doPhu?: number} = {}) => (n: NhipNay) => (
+  <HinhThat tep={tep} x={0} y={0} w={1920} h={1080} giay={(o.tu ?? 0) + n.khung / n.fps} phu={o.phu} doPhu={o.doPhu} />
 );

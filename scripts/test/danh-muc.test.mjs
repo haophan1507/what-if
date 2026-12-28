@@ -175,7 +175,7 @@ test('đạo cụ ký hiệu và đồ của văn phòng, phòng khám, phố: �
   const d = (ten) => dm.do.find((x) => x.ten === ten) ?? {};
   const mong = {
     'mui-ten': ['ky-hieu', ['dai', 'mau', 've']], 'dau-hoi': ['ky-hieu', ['mau', 'nay']], 'dau-tich': ['ky-hieu', ['kieu', 've']],
-    'may-tinh': ['van-phong', ['bat']], 'tap-ho-so': ['van-phong', ['cao']],
+    'may-tinh': ['van-phong', ['bat', 'man']], 'tap-ho-so': ['van-phong', ['cao']],
     'ong-nghe': ['phong-kham', []], 'lo-thuoc': ['phong-kham', ['chu']], 'den-giao-thong': ['pho', ['den']],
   };
   for (const [ten, [nhom, thamSo]] of Object.entries(mong)) assert.deepEqual([d(ten).nhom, d(ten).thamSo], [nhom, thamSo], ten);

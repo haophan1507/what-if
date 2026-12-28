@@ -10,7 +10,7 @@ Luật chung cho cả bốn bước:
   `references/viet-canh.md` hoặc danh mục (`references/danh-muc.md`, `references/danh-muc/`): bổ sung vào đó (danh mục sinh từ mã,
   nên bổ sung ở chú thích trong mã rồi chạy `npm run danh-muc`), đừng đi đọc nguồn mỗi lần.
 - Không gọi GenMax khi người dùng chưa đồng ý tiền giọng cho đúng lần gọi đó. Không đẩy, không gộp nhánh khi chưa được bảo.
-- Người dùng chỉ dừng ở hai chỗ: duyệt kịch bản (cuối bước 1) và xem video (cuối bước 4).
+- Người dùng chỉ dừng ở hai chỗ: duyệt kịch bản (cuối bước 1) và xem video (cuối bước 4); chương có hình thật thì thêm một chỗ: duyệt danh sách tệp trước khi tải (đầu bước 2).
 
 Tập mới: `node scripts/new-episode.mjs <mã> <slug> "<tên tập>"`. Chương mới của tập đã có: thêm `{"n": N, "ten": "…"}` vào
 `chapters` của `episode.json` và thêm `## Chương N` vào `bang-canh.md`.
@@ -30,6 +30,8 @@ Danh mục có hai lớp: chọn nơi diễn ra cảnh trong "Gói địa điể
    Chỉ dùng tên có trong danh mục. Thứ thật sự cần mà chưa có thì viết `+tên`; mỗi chương tối đa ba thứ như vậy, vì mỗi món vẽ mới
    là khoản tốn nhất của cả quy trình. Mỗi người trong truyện một vai riêng.
    Một cảnh chỉ một bối cảnh, giờ và bố cục: các dòng có ghi ô Bối cảnh trong cùng cảnh phải trùng nhau, đổi thì mở cảnh mới.
+   Nhịp dùng hình thật (ảnh, clip quay thật): khung `canVat`, ô Diễn tả mở bằng `hình thật:` rồi tả thứ cần tìm và cách hiện
+   ("toàn khung", hoặc nằm trong đồ vật nào). Khoảng 15 đến 20% số nhịp, phần lớn nằm trong đồ vật. Bản duyệt gom chúng vào mục "Hình thật cần tìm".
 3. Chạy `npm run duyet -- <mã>`, sửa cho tới khi không còn lỗi.
 4. **Dừng.** Đưa người dùng `out/<mã>/duyet.md` và nói rõ ba điều họ đang duyệt: lời, hình (kể cả các thứ cần vẽ mới), tiền giọng.
 
@@ -42,6 +44,9 @@ dùng (mục lục cho biết tên nào thuộc đâu), và tệp khung vừa si
 
 1. `node scripts/moc-cau.mjs <mã> --giong-tam` (mốc câu bằng giọng máy, không tốn tiền), rồi `npm run khung-canh -- <mã> <chương>`.
    Lệnh in ra dòng cần thêm vào `src/tap/<mã>/index.ts`; thêm nó.
+   Chương có nhịp hình thật: tìm tệp ở Pexels, Pixabay hoặc Wikimedia Commons (với Wikimedia chỉ nhận CC0, phạm vi công cộng, CC BY),
+   đưa người dùng danh sách kèm đường dẫn trang gốc và **chờ họ đồng ý rồi mới tải** về `public/<mã>/hinh-that/`; mỗi tệp ghi một dòng
+   vào `hinh-that.md` của tập. Cách đặt vào cảnh: mục 8c của `viet-canh.md`.
 2. Vẽ các thứ `+tên` trước: mỗi món một thành phần trong `src/hinh/do/`, có dòng chú thích `// Gốc: …` ngay trên, thêm vào bảng `DS`
    của `ds-do.tsx`, rồi `npm run danh-muc`. Xem món mới bằng một nhịp `canVat` trong chính cảnh dùng nó, không dựng trang thử riêng.
 3. Thay từng nhịp mang dấu `CHUA_DIEN` (bỏ luôn dấu). Khung đã đặt sẵn đạo cụ và chữ ở giữa: chỉnh vị trí, cỡ, thời điểm, dáng người.

@@ -1,10 +1,11 @@
 // npm run kiem -- <mã> [--khong-anh] [--canh=8-12]: mọi phép kiểm tự động của một tập trước khi xuất video.
-// Thứ tự: kiểm kiểu, bài thử, bảng cảnh, mã cảnh (nhịp chưa điền, câu chưa có nhịp), bố cục (chỗ cắt nhảy nhẹ, chữ mất ở chỗ nối,
+// Thứ tự: kiểm kiểu, bài thử, bảng cảnh, mã cảnh (nhịp chưa điền, câu chưa có nhịp), hình thật (có tệp, có nguồn), bố cục (chỗ cắt nhảy nhẹ, chữ mất ở chỗ nối,
 // ba nhịp cùng khung, nhịp và chữ quá ngắn), rồi chụp bảng xem nhịp hai lượt cho từng cảnh. Thoát 1 khi có lỗi; cảnh báo chỉ in ra.
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {canhBaoNhip, docThamSo, moTap} from './lib/canh.mjs';
+import {docNguonHinh, kiemHinhThat, tepTrongMa} from './lib/hinh-that.mjs';
 import {kiemBoCuc, kiemMa} from './lib/kiem.mjs';
 import {GL_MAC_DINH} from './lib/may.mjs';
 import {ROOT} from './lib/paths.mjs';
@@ -32,6 +33,13 @@ try {
   const chuong = Object.fromEntries(Object.entries(tap.cau).map(([n, cau]) =>
     [n, {cau, dauDong: [...new Set((tap.bang.find((b) => b.chuong === Number(n))?.dong ?? []).map((d) => d.cau[0]))]}]));
   loi.push(...kiemMa(cacTep, chuong));
+  // Hình thật: mọi tệp mã cảnh dùng phải có trong public/ và có nguồn trong hinh-that.md của tập.
+  const tepNguon = path.join(tap.E.goc, 'hinh-that.md');
+  loi.push(...kiemHinhThat({
+    tepDung: tepTrongMa(Object.values(cacTep).join('\n')),
+    nguon: docNguonHinh(fs.existsSync(tepNguon) ? fs.readFileSync(tepNguon, 'utf8') : ''),
+    coTep: (t) => fs.existsSync(path.join(ROOT, 'public', t)),
+  }));
 
   let khoang = null;
   if (!loi.some((l) => l.startsWith('kiểm kiểu'))) {

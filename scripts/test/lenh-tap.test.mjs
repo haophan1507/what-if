@@ -90,7 +90,7 @@ test('new-episode tạo đúng khuôn thư mục, không ghi đè tập đã có
   assert.equal(tao('wi002', 'khong-uong-nuoc', 'Nếu bạn không uống nước').status, 0);
   const dir = path.join(k.goc, 'episodes/wi002-khong-uong-nuoc');
   assert.deepEqual(fs.readdirSync(dir, {recursive: true}).sort(), [
-    'bang-canh.md', 'episode.json', 'nguon.md', 'nhap-ch01.md', 'script', 'script/ch01.tts.txt', 'sfx-moc.json',
+    'bang-canh.md', 'episode.json', 'hinh-that.md', 'nguon.md', 'nhap-ch01.md', 'script', 'script/ch01.tts.txt', 'sfx-moc.json',
   ]);
   const ep = JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8'));
   assert.equal(ep.ma, 'wi002');
@@ -260,4 +260,22 @@ test('status nói rõ vì sao không tính được bước tiếp theo, không 
   const kq = k.chay('status', 'wi999');
   assert.equal(kq.status, 0);
   assert.match(kq.stdout, /Bước tiếp theo: không tính được \(/);
+});
+
+test('duyet liệt kê các nhịp cần hình thật của bảng cảnh; không có thì ghi "không có"', (t) => {
+  const bang = (dienTa) => `## Chương 1\n\n### Cảnh 1: Thử\n\n| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |\n|---|---|---|---|---|---|---|\n| 1 | canVat | - | - | - | - | ${dienTa} |\n`;
+  const k = khoTam(t, {...TEP, 'bang-canh.md': bang('hình thật: toàn khung, clip mặt hồ buổi sớm')});
+  for (const f of ['src/hinh', 'src/hoat-hinh', 'public/sfx']) fs.cpSync(path.join(GOC, f), path.join(k.goc, f), {recursive: true});
+  const kq = k.chay('duyet', 'wi999');
+  assert.equal(kq.status, 0, kq.stdout + kq.stderr);
+  assert.match(kq.stdout, /1 nhịp hình thật/);
+  const tep = path.join(k.goc, 'out/wi999/duyet.md');
+  const trang = fs.readFileSync(tep, 'utf8');
+  assert.match(trang, /\| Hình thật cần tìm \| 1 nhịp \|/);
+  assert.match(trang, /## Hình thật cần tìm[\s\S]*\| 1 \| 1 \| toàn khung, clip mặt hồ buổi sớm \|/);
+  fs.writeFileSync(path.join(k.dir, 'bang-canh.md'), bang('Tờ lịch lật'));
+  assert.equal(k.chay('duyet', 'wi999').status, 0);
+  const sau = fs.readFileSync(tep, 'utf8');
+  assert.match(sau, /\| Hình thật cần tìm \| không có \|/);
+  assert.doesNotMatch(sau, /## Hình thật cần tìm/);
 });

@@ -17,5 +17,5 @@ Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng
 
 | Tên | Thành phần | Tham số | Gốc tọa độ và ý nghĩa tham số | Tệp |
 |---|---|---|---|---|
-| `may-tinh` | `MayTinh` | `bat` | Gốc: giữa đáy máy, trên mặt bàn. Máy tính xách tay mở, màn hình quay về người xem: rộng 320, cao 214. bat: 0 (màn hình tắt) đến 1 (sáng, có vài dòng nội dung không chữ). | `do-van-phong.tsx` |
+| `may-tinh` | `MayTinh` | `bat`, `man` | Gốc: giữa đáy máy, trên mặt bàn. Máy tính xách tay mở, màn hình quay về người xem: rộng 320, cao 214. bat: 0 (màn hình tắt) đến 1 (sáng, có vài dòng nội dung không chữ). man: hình thật phủ kín màn hình (252×164) thay cho nội dung vẽ. | `do-van-phong.tsx` |
 | `tap-ho-so` | `TapHoSo` | `cao` | Gốc: giữa đáy chồng, trên mặt bàn. Mỗi tập rộng 280, dày 36. cao: số tập chồng lên nhau, 1 đến 6 (số lẻ thì làm tròn). | `do-van-phong.tsx` |

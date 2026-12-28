@@ -3,6 +3,7 @@ import {Fragment, useId} from 'react';
 import {Chu} from '../chu';
 import {Duong, Hop, Net, Nhom, Oval} from '../co-so';
 import {clamp} from '../dong';
+import {HinhThat, type ManHinh} from '../hinh-that';
 import {BONG, MAU, SANG} from '../mau';
 import type {DoProps} from './chung';
 
@@ -80,8 +81,8 @@ export const CongTac: React.FC<DoProps & {bat?: number}> = ({x, y, s, xoay, bat 
 };
 
 // Gốc: giữa bốn chân, trên mặt sàn. Rộng 360, thân cao 306, cần ăng ten tới 392.
-// bat: 0 (tắt) đến 1 (hình phủ kín màn), ở giữa là vệt sáng co lại. nhieu: 0 đến 1, độ đậm của sọc nhiễu.
-export const Tivi: React.FC<DoProps & {bat?: number; nhieu?: number}> = ({x, y, s, xoay, t = 0, bat = 1, nhieu = 0}) => {
+// bat: 0 (tắt) đến 1 (hình phủ kín màn), ở giữa là vệt sáng co lại. nhieu: 0 đến 1, độ đậm của sọc nhiễu. man: hình thật phủ kín màn (216×176) thay cho hình vẽ.
+export const Tivi: React.FC<DoProps & {bat?: number; nhieu?: number; man?: ManHinh}> = ({x, y, s, xoay, t = 0, bat = 1, nhieu = 0, man}) => {
   const id = useId();
   const b = clamp(bat);
   const troi = (t * 60) % 32;
@@ -102,10 +103,14 @@ export const Tivi: React.FC<DoProps & {bat?: number; nhieu?: number}> = ({x, y, 
       <g clipPath={`url(#${id})`}>
         {b > 0 ? (
           <g transform={`translate(-40 -180) scale(1 ${Math.max(0.03, b)}) translate(40 180)`}>
-            <Hop x={-148} y={-268} w={216} h={176} mau="#8FD0EA" />
-            <Oval x={26} y={-228} rx={20} ry={20} mau={MAU.vang} />
-            <Oval x={-96} y={-90} rx={92} ry={62} mau="#68AB49" />
-            <Oval x={36} y={-84} rx={84} ry={46} mau="#519748" />
+            {man ? <HinhThat tep={man.tep} giay={man.giay} x={-148} y={-268} w={216} h={176} /> : (
+              <>
+                <Hop x={-148} y={-268} w={216} h={176} mau="#8FD0EA" />
+                <Oval x={26} y={-228} rx={20} ry={20} mau={MAU.vang} />
+                <Oval x={-96} y={-90} rx={92} ry={62} mau="#68AB49" />
+                <Oval x={36} y={-84} rx={84} ry={46} mau="#519748" />
+              </>
+            )}
             {nhieu > 0 ? (
               <g opacity={clamp(nhieu)}>
                 <Hop x={-148} y={-268} w={216} h={176} mau="#C9CDD6" />
