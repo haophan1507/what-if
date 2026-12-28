@@ -234,7 +234,9 @@ test('status: clip khớp dấu vân thì ✓, mã cảnh đổi thì ◐; giọ
 test('new-episode tạo bảng cảnh mẫu soát được, lấy giọng của kênh, mở sẵn thư mục cảnh và đăng ký tập', (t) => {
   const k = khoTam(t, null);
   fs.mkdirSync(path.join(k.goc, 'src/tap'), {recursive: true});
-  fs.copyFileSync(path.join(GOC, 'src/tap/index.ts'), path.join(k.goc, 'src/tap/index.ts'));
+  // Tệp đăng ký ở dạng chưa có tập nào: không chép tệp thật, vì kho thật có tập thì test không được đổi theo.
+  fs.writeFileSync(path.join(k.goc, 'src/tap/index.ts'),
+    "import type {DinhNghiaCanh} from '../hoat-hinh/cau';\n\nexport const TAP: Record<string, {canh: DinhNghiaCanh[]}> = {};\n");
   fs.writeFileSync(path.join(k.goc, 'channel/giong.json'), '{"voiceId": "giong-kenh", "creditMoiKyTu": 1}');
   assert.equal(k.chay('new-episode', 'wi002', 'khong-uong-nuoc', 'Nếu bạn không uống nước').status, 0);
   const dir = path.join(k.goc, 'episodes/wi002-khong-uong-nuoc');

@@ -1,0 +1,18 @@
+{
+  "ma": "wi001",
+  "ten": "Nếu mai thức dậy, AI chưa từng tồn tại",
+  "voice": {
+    "provider": "genmax",
+    "model": "speech-2.8-hd",
+    "voiceId": null,
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1
+  },
+  "chapters": [
+    {
+      "n": 1,
+      "ten": "Buổi sáng lạ"
+    }
+  ]
+}
