@@ -227,8 +227,8 @@ const NHIP7: Nhip[] = [
     ),
     them: [{loai: 'chu', chu: 'VUA CỦA', tu: 0.5, x: 420, y: 470, co: 100}, {loai: 'chu', chu: 'MỌI NGHỀ', tu: 0.8, x: 420, y: 590, co: 100, mau: MAU.do}]}),
   canVat({neo: 'Cho tới buổi chiều.', ten: 'kim quay sang chiều', nen: MAU.vangDat,
-    vat: (n) => <DongHoTreo x={960} y={480} s={2.3} gio={n.gt([[0, 9], [1.3, 16]])} />,
-    them: [{loai: 'chu', chu: 'BUỔI CHIỀU', tu: 0.6, x: 960, y: 940, co: 110, mau: MAU.trang}]}),
+    vat: (n) => <DongHoTreo x={960} y={480} s={2.3} gio={n.gt([[0, 9], [1.0, 16]])} />,
+    them: [{loai: 'chu', chu: 'BUỔI CHIỀU', tu: 0.15, x: 960, y: 940, co: 110, mau: MAU.trang}]}),
   canVat({neo: 'Buổi chiều, chương trình', ten: 'chương trình báo lỗi', nen: MAU.kem,
     vat: (n) => (
       <>
