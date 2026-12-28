@@ -53,6 +53,27 @@ export const dangNoi = (c: Ctx, d: NhipDaXep, k: Khoang | undefined, f: number):
   return c.cau.some((x) => giay >= x.start && giay < x.end);
 };
 
+// Độ mở miệng (0..1) ở giây `giay` của bản tiếng khi người nói theo giọng kể: mỗi tiếng của câu đang đọc là một lần mở,
+// tiếng có a, o, e mở rộng hơn tiếng chỉ có i, u; sau dấu phẩy, chấm phẩy, hai chấm thì ngậm lại một quãng. Ngoài câu thì 0.
+const MO_RONG = /[aăâeêoôơàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệòóỏõọồốổỗộờớởỡợ]/i;
+export const moTheoCau = (cau: Ctx['cau'], giay: number): number => {
+  const c = cau.find((x) => giay >= x.start && giay < x.end);
+  if (!c) return 0;
+  const o: {dai: number; mo: number}[] = [];
+  for (const tieng of c.text.split(/\s+/)) {
+    if (!/\p{L}|\p{N}/u.test(tieng)) continue;
+    o.push({dai: 1, mo: MO_RONG.test(tieng) ? 1 : 0.55});
+    if (/[,;:]$/.test(tieng)) o.push({dai: 0.7, mo: 0});
+  }
+  const tong = o.reduce((a, x) => a + x.dai, 0);
+  let p = ((giay - c.start) / (c.end - c.start)) * tong;
+  for (const x of o) {
+    if (p < x.dai) return x.mo * Math.sin(Math.PI * (p / x.dai)) ** 0.8;
+    p -= x.dai;
+  }
+  return 0;
+};
+
 // ---------------------------------------------------------------- trạng thái qua các nhịp
 const soatTen = (c: Ctx, n: Nhip, dan: DanCanh) => {
   for (const [muc, ds] of [['doi', n.doi], ['nguoi', n.nguoi]] as const) {
@@ -209,10 +230,39 @@ export const dienTay = (
     return {f: at(tg), x, y, khuyu: khai ?? (ben && tinhKhuyu(ben, [x, y]).khuyu)};
   }).sort((a, b) => a.f - b.f);
   const cot = (lay: (d: typeof ds[number]) => number) => theoMoc(khungTrongNhip, ds.map((d): Moc[number] => [d.f, lay(d)]));
+  if (ben) {
+    // Có `ben`: đi giữa hai mốc theo góc vai và góc khuỷu, để cánh tay quay quanh khớp chứ không co giãn.
+    const vt = theoMoc(khungTrongNhip, ds.map((d, i): Moc[number] => [d.f, i]));
+    const i = Math.min(ds.length - 1, Math.floor(vt));
+    const a = ds[i], b = ds[Math.min(ds.length - 1, i + 1)];
+    const {x, y, khuyu} = tronTay({x: a.x, y: a.y, khuyu: a.khuyu}, {x: b.x, y: b.y, khuyu: b.khuyu}, vt - i, ben);
+    return {x, y, khuyu};
+  }
   const kq = {x: cot((d) => d.x), y: cot((d) => d.y)};
   // Mốc thiếu khuỷu mượn khuỷu của mốc có khai.
   const muon = ds.find((d) => d.khuyu)?.khuyu;
   return muon ? {...kq, khuyu: [cot((d) => (d.khuyu ?? muon)[0]), cot((d) => (d.khuyu ?? muon)[1])]} : kq;
+};
+
+// Cánh tay theo hai khớp: góc và độ dài đốt trên (vai tới khuỷu), góc gập và độ dài đốt dưới (khuỷu tới cổ tay).
+const VAI: Diem = [51, 105];
+const haiKhop = (t: Tay, ben: -1 | 1) => {
+  const [kx, ky] = t.khuyu ?? tinhKhuyu(ben, [t.x, t.y]).khuyu;
+  const g1 = Math.atan2(ky - VAI[1], kx - VAI[0] * ben);
+  return {g1, d1: Math.hypot(kx - VAI[0] * ben, ky - VAI[1]), gap: Math.atan2(t.y - ky, t.x - kx) - g1, d2: Math.hypot(t.x - kx, t.y - ky)};
+};
+const gocGan = (g: number) => Math.atan2(Math.sin(g), Math.cos(g));   // đưa hiệu hai góc về (-π, π]
+// Dáng tay ở giữa a và b (k từ 0 đến 1): nội suy góc vai và góc gập khuỷu, nên tay vung thành cung và hai đốt giữ độ dài.
+// Đi thẳng cổ tay và khuỷu từ điểm này sang điểm kia thì giữa đường cánh tay ngắn lại rồi dài ra.
+export const tronTay = (a: Tay, b: Tay, k: number, ben: -1 | 1): Tay => {
+  const dang = (k < 0.5 ? a : b).dang;
+  if (k <= 0) return {...a, khuyu: a.khuyu ?? tinhKhuyu(ben, [a.x, a.y]).khuyu, dang};
+  if (k >= 1) return {...b, khuyu: b.khuyu ?? tinhKhuyu(ben, [b.x, b.y]).khuyu, dang};
+  const p = haiKhop(a, ben), q = haiKhop(b, ben);
+  const g1 = p.g1 + gocGan(q.g1 - p.g1) * k, g2 = g1 + p.gap + gocGan(q.gap - p.gap) * k;
+  const d1 = tron(p.d1, q.d1, k), d2 = tron(p.d2, q.d2, k);
+  const kx = VAI[0] * ben + d1 * Math.cos(g1), ky = VAI[1] + d1 * Math.sin(g1);
+  return {x: kx + d2 * Math.cos(g2), y: ky + d2 * Math.sin(g2), khuyu: [kx, ky], dang};
 };
 
 export type TuThe = {tayT: Tay; tayP: Tay; quay: number; ngaDau: number; nghieng: number; goi: number};
@@ -237,11 +287,6 @@ const tayCua = (c: Ctx, d: NhipDaXep, ten: string, ben: -1 | 1, f: number): Tay 
 
 const CHUYEN = 0.3;   // giây chuyển dáng ở đầu nhịp
 const tron = (a: number, b: number, k: number) => a + (b - a) * k;
-const tronTay = (a: Tay, b: Tay, k: number): Tay => ({
-  x: tron(a.x, b.x, k), y: tron(a.y, b.y, k),
-  khuyu: a.khuyu && b.khuyu && [tron(a.khuyu[0], b.khuyu[0], k), tron(a.khuyu[1], b.khuyu[1], k)],
-  dang: (k < 0.5 ? a : b).dang,
-});
 
 // Dáng của một người ở khung f của nhịp k. Đầu nhịp thì chuyển mềm từ dáng cuối nhịp trước.
 export const tuTheTai = (c: Ctx, ds: NhipDaXep[], k: number, ten: string, f: number): TuThe => {
@@ -259,7 +304,7 @@ export const tuTheTai = (c: Ctx, ds: NhipDaXep[], k: number, ten: string, f: num
   const e = ease(p);
   const so = (o: 'quay' | 'ngaDau' | 'nghieng' | 'goi') => tron(cu[o], moi[o], e);
   return {
-    tayT: tronTay(cu.tayT, moi.tayT, e), tayP: tronTay(cu.tayP, moi.tayP, e),
+    tayT: tronTay(cu.tayT, moi.tayT, e, -1), tayP: tronTay(cu.tayP, moi.tayP, e, 1),
     quay: so('quay'), ngaDau: so('ngaDau'), nghieng: so('nghieng'), goi: so('goi'),
   };
 };
@@ -302,7 +347,7 @@ export const mocGiua = (a: May, b: May, p: number): MocMay => {
 export const tamMay = (phong: [number, number], diem0: Diem, diem1: Diem, p: number, ro: boolean): MocMay =>
   mocGiua(nhamMay(phong[0], diem0, ro), nhamMay(phong[1], diem1, ro), p);
 
-const TROI = 0.06;   // độ phóng thay đổi trong một nhịp mặc định
+const TROI = 0;   // nhịp mặc định đứng máy; muốn máy đi thì khai phong (đẩy, lùi) hoặc tamDen (lướt)
 
 // Máy ở đầu và cuối một nhịp khung rộng. Nhịp không khai phong, tam thì đi tiếp từ khung cuối của nhịp khung rộng liền trước
 // giữ nguyên độ phóng và chỗ nhắm, chỉ trôi thêm TROI: ra nếu đang phóng từ 1,06 trở lên, vào nếu chưa tới.
@@ -315,8 +360,8 @@ export const dauCuoiMay = (
   const {may} = d.nhip;
   if (Array.isArray(may)) return [mayTai(may, 0), mayTai(may, d.dur)];
   if ('mat' in may) throw new Error('dauCuoiMay chỉ dùng cho nhịp khung rộng');
-  const {phong, tam} = may;
-  const nham = (s: number, f: number) => nhamMay(s, tam ?? diemNhin(d, f, s), !!tam);
+  const {phong, tam, tamDen} = may;
+  const nham = (s: number, f: number) => nhamMay(s, (f > 0 ? tamDen : undefined) ?? tam ?? diemNhin(d, f, s), !!tam);
   const truoc = ds[k - 1]?.nhip;
   if (!phong && !tam && truoc && !truoc.vang && !('mat' in truoc.may)) {
     const dau = dauCuoiMay(ds, k - 1, diemNhin)[1];

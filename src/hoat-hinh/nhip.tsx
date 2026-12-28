@@ -31,7 +31,8 @@ export const veHinh = (h: Hinh, n: NhipNay): ReactNode => (typeof h === 'functio
 
 // Phần của một người thay đổi trong một nhịp. Góc (ngaDau, nghieng) tính bằng radian như Nguoi.
 export type ChiTiet = {
-  noi?: Khoang;                                  // true: nói theo giọng kể, nghỉ ở quãng lặng giữa các câu
+  noi?: Khoang;                                  // đang nói: miệng mở theo từng tiếng của câu kể đang đọc, ngậm ở quãng lặng
+  mieng?: [Tg, number][];                        // độ mở miệng 0..1 theo mốc, cho lúc không theo lời kể (ngáp, há hốc); thắng `noi`
   nhin?: 1 | -1;                                 // bỏ trống thì nhìn sang người đứng gần nhất
   quay?: number; ngaDau?: number; nghieng?: number; goi?: number;
   may?: May; cuoi?: Khoang;
@@ -63,7 +64,7 @@ export type Them =
   | {loai: 'vat'; C: Hinh; lop?: 'sau' | 'truoc'; tu?: Tg; den?: Tg}
   | {loai: 'C'; C: FC; lop?: 'may' | 'man'};
 // tam: điểm cần nhìn, tọa độ cảnh; bỏ trống thì khuôn tự chọn. Bỏ trống cả phong và tam thì nối tiếp khung của nhịp trước. mat: bám mặt một người, phong bỏ trống thì theo cỡ người.
-export type MayNhip = MocMay[] | {phong?: [number, number]; tam?: [number, number]} | {mat: string; phong?: [number, number]};
+export type MayNhip = MocMay[] | {phong?: [number, number]; tam?: [number, number]; tamDen?: [number, number]} | {mat: string; phong?: [number, number]};
 export type NhipProps = {dan: DanCanh; nhip: Nhip; mo: [boolean, boolean]};
 export type Nhip = {
   neo: string; lech?: number; ten: string;

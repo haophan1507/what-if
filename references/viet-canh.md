@@ -49,9 +49,9 @@ export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 
 | Khuôn | Dùng khi | Tham số riêng |
 |---|---|---|
-| `dungNoi` | khung rộng, người trong bối cảnh | `phong: [đầu, cuối]`, `tam: [x, y]` |
-| `canMat` | cận mặt một người của dàn cảnh | `ai: 'tên'`; mặc định 2,6 tới 2,75 |
-| `canVat` | một món đồ hoặc hình minh họa trên nền một màu | `nen` (mã màu, mặc định kem), `vat`, `phong` mặc định `[1, 1.08]` |
+| `dungNoi` | khung rộng, người trong bối cảnh | `phong: [đầu, cuối]`, `tam: [x, y]`, `tamDen: [x, y]` |
+| `canMat` | cận mặt một người của dàn cảnh | `ai: 'tên'`; mặc định đứng máy ở 2,6 |
+| `canVat` | một món đồ hoặc hình minh họa trên nền một màu | `nen` (mã màu, mặc định kem), `vat`, `phong` mặc định `[1, 1]`, `tamDen` |
 | `conSo` | con số chiếm cả khung | `so`, `nhan`, `mau` (phải đậm, chữ trắng) |
 
 Giờ và bố cục không phải tham số của khuôn: khai ở dàn cảnh (mục 2), mọi nhịp `dungNoi` và `canMat` dùng chung. Với `boCuc: 'rong'` không dùng mảnh che (mục 7).
@@ -67,10 +67,14 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 
 ## 5. Máy quay
 
-- Nhịp không khai `phong`, `tam` **giữ nguyên khung của nhịp trước** và trôi thêm 0,06. Đây là cách nối hai nhịp liền mạch.
+- **Mặc định là đứng máy.** Khung tĩnh, nhân vật và đồ vật cử động, như cách dàn cảnh của phim hoạt hình. Máy chỉ đi ở nhịp có lý do, và cả chương chỉ nên có vài nhịp như vậy (đừng để hai nhịp liền nhau cùng đi máy):
+  - đẩy vào hoặc lùi ra: `phong: [1.8, 2.6]` (lúc nhân vật vỡ lẽ, câu chốt);
+  - lướt ngang, lướt dọc: `tam` và `tamDen` khác nhau, cùng với `phong` từ 1,3 trở lên để có chỗ lướt (giới thiệu một nơi, soi dọc một vật dài);
+  - mốc viết tay `may: [[khung, phóng, tâm x, tâm y], …]` cho đường đi khác.
+- Nhịp không khai `phong`, `tam` **giữ nguyên khung của nhịp trước**. Đây là cách nối hai nhịp liền mạch.
 - Khai `phong` hoặc `tam` là **cắt** sang khung mới. Cắt thì phải khác hẳn: độ gần lệch từ 0,3 trở lên, hoặc đổi khuôn. Lệch chút ít (1,06 sang 1,08, tâm lệch vài chục điểm) trông như hình bị giật.
-- Muốn nối liền mà vẫn đẩy máy: khai `phong` bắt đầu đúng số kết thúc của nhịp trước và giữ nguyên `tam`, ví dụ nhịp trước `[1, 1.06]` thì nhịp sau `[1.06, 1.14]`.
-- Về lại toàn cảnh sau một khung chặt: ghi rõ `phong: [1, 1.06]`.
+- Muốn nối liền mà vẫn đẩy máy: khai `phong` bắt đầu đúng số kết thúc của nhịp trước và giữ nguyên `tam`, ví dụ nhịp trước `[1, 1]` thì nhịp sau `[1, 1.15]`.
+- Về lại toàn cảnh sau một khung chặt: ghi rõ `phong: [1, 1]`.
 - `tam` là điểm của cảnh muốn đưa vào giữa. Ở độ gần nhỏ, `tam` bị kẹp để không lộ mép nền; với `canVat` cứ đặt đồ quanh (960, 540).
 - Không để ba nhịp liền nhau cùng khuôn và cùng độ gần.
 
@@ -84,7 +88,10 @@ Mọi khuôn nhận `neo`, `ten`, `lech`, `them`, `doi`. `dungNoi` và `canMat` 
 - `Dv` (trong `src/hoat-hinh/phu.tsx`): người đứng ngoài dàn cảnh, cho `canVat`. `<Dv vai="ban" ao="doNgu" x={960} y={1010} t={n.tCanh} nhin={1} trai="buong" phai="gio" mi={0.4} tham />`. `mi` 0 tới 1 là mí sụp, `tham` là quầng thâm. Cận mặt dựng tay: `{...CAN}` (cỡ 3,64, y 2229).
 - Đổi dáng tay giữa nhịp: `{...doiDang(n, 'buong', 'om-dau', 1.0, 0.55)}` (từ giây 1,0, trong 0,55 giây, vào chậm ra chậm). Không đổi tên dáng bằng điều kiện `t > …`: tay sẽ nhảy.
 - Mí mắt cho người của dàn cảnh: `{loai: 'vat', C: (n) => MiCua(n, 'tên', 0.5)}` trong `them`.
-- Miệng: mặc định khép. `noi` làm miệng mấp máy, trông như cười; nhân vật đang khó chịu thì đừng khai `noi` hay `cuoi`.
+- Miệng: mặc định khép. `noi` làm miệng mở theo từng tiếng của câu kể đang đọc (ngậm ở dấu phẩy và quãng lặng), nên chỉ khai cho đúng đoạn nhân vật nói: câu kể có lời thoại ở cuối thì khai khoảng, ví dụ `noi: [[2.2, 9]]`. Người kể đang kể về nhân vật thì không khai `noi`. Ngáp, há hốc: `mieng: [[Tg, độ mở 0..1], …]`.
+- Lông mày đứng yên theo `may`; không có rung tự động.
+- Tay đi từ dáng này sang dáng khác bằng cách quay quanh vai và khuỷu (hai đốt giữ độ dài), kể cả giữa các mốc của `tayT`, `tayP`. Mốc nên là những dáng tay với tới được; cổ tay cách vai quá 178 đơn vị thì tay bị kéo dài.
+- Tay chạm mặt (dụi mắt, che miệng): hai mắt ở hoành độ `HAI_MAT` nhân 0,82 và nhân `nhin`, tung độ 3, trong hệ người; đặt cổ tay đúng đó thì nắm tay che kín mắt. `MiCua(n, tên, mi, tham, [mắt])` chỉ vẽ mí cho mắt không bị tay che, vì mí vẽ đè lên tay.
 
 ## 7. Bối cảnh và chân người
 

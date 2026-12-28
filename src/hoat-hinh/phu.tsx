@@ -6,11 +6,10 @@ import {clamp, spring, TAU} from '../hinh/dong';
 import {HinhThat} from '../hinh/hinh-that';
 import {DU} from '../hinh/khung-hinh';
 import {BONG, MAU} from '../hinh/mau';
-import {tinhKhuyu} from '../hinh/nguoi/khuyu';
 import type {Tay} from '../hinh/nguoi/kieu';
 import {DAU_DEN_DAT, Nguoi, type NguoiProps} from '../hinh/nguoi/Nguoi';
 import {DOAN, type TenVai, type Vai} from '../hinh/nguoi/vai';
-import {DANG_TAY, nhinTai, tuTheTai, xTai, type TenTay} from './dien';
+import {DANG_TAY, nhinTai, tronTay, tuTheTai, xTai, type TenTay} from './dien';
 import type {NhipNay} from './nhip';
 import {YOUTUBE} from '../types';
 
@@ -58,13 +57,14 @@ export const MiMat: React.FC<DauProps & {mi?: number; tham?: boolean; mat?: numb
 };
 
 // Mí mắt cho một người của dàn cảnh, bám theo dáng khuôn đang vẽ.
-export const MiCua = (n: NhipNay, ten: string, mi: number, tham = true) => {
+// mat: chỉ vẽ cho những mắt này (hoành độ lấy từ HAI_MAT), để bỏ mắt đang bị tay che.
+export const MiCua = (n: NhipNay, ten: string, mi: number, tham = true, mat?: number[]) => {
   const d = n.ds[n.k];
   const st = d.dan.nguoi[ten];
   const {ngaDau, nghieng} = tuTheTai(n.canh, n.ds, n.k, ten, n.khung);
   return (
     <MiMat vai={st.vai} x={xTai(n.canh, d, ten, n.khung)} y={st.y ?? d.dan.y} s={st.s ?? d.dan.s ?? 1.4} t={n.tCanh}
-      nhin={nhinTai(n.canh, d, ten, n.khung)} ngaDau={ngaDau} nghieng={nghieng} mi={mi} tham={tham} />
+      nhin={nhinTai(n.canh, d, ten, n.khung)} ngaDau={ngaDau} nghieng={nghieng} mi={mi} tham={tham} mat={mat} />
   );
 };
 
@@ -79,12 +79,7 @@ export const dang = (ten: TenTay, ben: 1 | -1): Tay => {
 export const doiDang = (n: NhipNay, a: TenTay, b: TenTay, tu: number, dai = 0.3): {tayT: Tay; tayP: Tay} => {
   const u0 = n.gt([[tu, 0], [tu + dai, 1]]);
   const k = u0 * u0 * (3 - 2 * u0);
-  const tron = (ben: 1 | -1): Tay => {
-    const [d, c] = [dang(a, ben), dang(b, ben)];
-    const [kd, kc] = [tinhKhuyu(ben, [d.x, d.y], d.khuyu).khuyu, tinhKhuyu(ben, [c.x, c.y], c.khuyu).khuyu];
-    const l = (u: number, v: number) => u + (v - u) * k;
-    return {x: l(d.x, c.x), y: l(d.y, c.y), khuyu: [l(kd[0], kc[0]), l(kd[1], kc[1])], dang: k < 0.5 ? d.dang : c.dang};
-  };
+  const tron = (ben: 1 | -1): Tay => tronTay(dang(a, ben), dang(b, ben), k, ben);
   return {tayT: tron(-1), tayP: tron(1)};
 };
 

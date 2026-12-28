@@ -12,7 +12,7 @@ import {
   SanKhau, useNhip, veHinh, type ChiTiet, type DanCanh, type Hinh, type Nhip, type NhipNay, type NhipProps, type Them,
 } from './nhip';
 import {
-  dangAn, dauCuoiMay, huongChi, mauChuTren, mocGiua, nhinTai, rongChu, tamMay, trongKhoang, tuTheTai, xTai, yChu, type NhipDaXep,
+  dangAn, dauCuoiMay, huongChi, mauChuTren, mocGiua, moTheoCau, nhinTai, rongChu, tamMay, trongKhoang, tuTheTai, xTai, yChu, type NhipDaXep,
 } from './dien';
 import type {MocMay} from './may';
 
@@ -29,10 +29,12 @@ const ve = (n: NhipNay, ten: string): NguoiProps => {
   const {tayT, tayP, ...than} = tuTheTai(canh, ds, k, ten, khung);
   const doCam = veHinh(ct.doCam !== undefined ? ct.doCam : st.doCam, n);
   const tayCam = (ct.tayCam ?? st.tayCam) === 'T' ? tayT : tayP;
+  const mieng = ct.mieng && n.gt(ct.mieng);
+  const dangNoi = n.noi(ct.noi ?? st.noi);
   return {
     vai: st.vai, x: xTai(canh, d, ten, khung), y: st.y ?? d.dan.y, s: coCua(d.dan, ten), t: n.tCanh,
     nhin: nhinTai(canh, d, ten, khung), ...than, tayT, tayP, chiHuong: huongChi(canh, d, ten),
-    noi: n.noi(ct.noi ?? st.noi), cuoi: trongKhoang(canh, d, ct.cuoi ?? st.cuoi, khung), may: ct.may ?? st.may,
+    noi: mieng !== undefined ? mieng > 0.02 : dangNoi, mo: mieng ?? (dangNoi ? moTheoCau(canh.cau, (canh.tu + d.tu + khung) / canh.fps) : undefined), cuoi: trongKhoang(canh, d, ct.cuoi ?? st.cuoi, khung), may: ct.may ?? st.may,
     nuaNguoi: st.nuaNguoi, ao: st.ao,
     doCam: doCam ? <Nhom x={tayCam.x} y={tayCam.y}>{doCam}</Nhom> : undefined,
   };
@@ -104,7 +106,7 @@ const diemNhin = (canh: NhipNay['canh'], d: NhipDaXep, khung: number, s: number)
 };
 
 // Độ phóng cận mặt cho người cỡ CO_NGUOI: đầu kể cả tóc cao chừng 40% khung. Người cỡ khác thì đổi theo để mặt vẫn to bằng ấy.
-const CAN_MAT: [number, number] = [2.6, 2.75];
+const CAN_MAT: [number, number] = [2.6, 2.6];   // đứng máy; muốn đẩy vào thì khai phong
 const DUOI_MAT = 30;    // nhắm thấp hơn tâm đầu chừng này (hệ người) để thấy vai
 const CAO_THAN = 241;   // từ tâm đầu tới trục nghiêng ở hông, như Nguoi
 
@@ -176,9 +178,10 @@ const NenTron: FC<Pick<NhipProps, 'nhip' | 'mo'> & {mau: string; children: React
 type Khai = Omit<Nhip, 'may' | 'C' | 'vang'>;
 type KhaiVat = Omit<Khai, 'nguoi'>;
 
-// Người đứng trong khung rộng. Không khai phong, tam thì máy nối tiếp khung của nhịp trước và trôi chậm 0,06; nhịp mở đầu 1 → 1,06.
-export const dungNoi = ({phong, tam, ...o}: Khai & {phong?: [number, number]; tam?: [number, number]}): Nhip =>
-  ({...o, may: {phong, tam}, C: CoNguoi});
+// Người đứng trong khung rộng. Không khai phong, tam thì máy giữ nguyên khung của nhịp trước và đứng yên; nhịp mở đầu là toàn cảnh.
+// tamDen: chỗ nhắm ở cuối nhịp, để máy lướt ngang hoặc dọc từ tam tới đó (cần phong lớn hơn 1 mới có chỗ lướt).
+export const dungNoi = ({phong, tam, tamDen, ...o}: Khai & {phong?: [number, number]; tam?: [number, number]; tamDen?: [number, number]}): Nhip =>
+  ({...o, may: {phong, tam, tamDen}, C: CoNguoi});
 
 // Cận mặt người `ai`, cùng bối cảnh; máy bám theo khi người đó đi.
 export const canMat = ({ai, phong, ...o}: Khai & {ai: string; phong?: [number, number]}): Nhip =>
@@ -188,10 +191,10 @@ const VatNay: FC<{vat: Hinh}> = ({vat}) => veHinh(vat, useNhip());
 
 // Một món đồ trên nền một màu. nen: mã màu.
 export const canVat = (
-  {vat, nen = MAU.kem, phong = [1, 1.08], tam = [960, 540], ...o}:
-  KhaiVat & {vat: Hinh; nen?: string; phong?: [number, number]; tam?: [number, number]},
+  {vat, nen = MAU.kem, phong = [1, 1], tam = [960, 540], tamDen, ...o}:
+  KhaiVat & {vat: Hinh; nen?: string; phong?: [number, number]; tam?: [number, number]; tamDen?: [number, number]},
 ): Nhip => ({
-  ...o, vang: true, may: {phong, tam},
+  ...o, vang: true, may: {phong, tam, tamDen},
   C: ({nhip, mo}) => <NenTron nhip={nhip} mo={mo} mau={nen}><VatNay vat={vat} /></NenTron>,
 });
 

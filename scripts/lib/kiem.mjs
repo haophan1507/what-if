@@ -1,7 +1,7 @@
 // Kiểm bố cục và mã cảnh mà không cần xuất video: thay cho lượt soát bằng mắt ở những lỗi máy bắt được. Mọi hàm đều thuần.
 import {DAU_CHUA_DIEN, soVoiMa} from './khung-canh.mjs';
 
-const TROI = 0.06;          // như TROI của src/hoat-hinh/dien.ts
+const TROI = 0;          // như TROI của src/hoat-hinh/dien.ts
 const GAN_S = 0.15, GAN_TAM = 150, CUNG_KHUNG = 0.1;
 const so = (x) => x.toFixed(2).replace('.', ',');
 const laRong = (n) => !n.vang && !n.may.mat && !n.may.coDinh;

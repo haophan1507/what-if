@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  chuHien, DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, mauChuTren, mocGiua, nhinTai, rongChu, tamMay, tuTheTai, xepNhip, xTai, yChu,
+  chuHien, DANG_TAY, dangNoi, dauCuoiMay, dienTay, khungTai, mauChuTren, mocGiua, moTheoCau, nhinTai, rongChu, tamMay, tronTay, tuTheTai, xepNhip, xTai, yChu,
 } from '../../src/hoat-hinh/dien.ts';
 import {kiemMay, mayTai} from '../../src/hoat-hinh/may.ts';
 
@@ -17,6 +17,33 @@ test('hai điểm: giữa chừng nằm giữa, sau điểm cuối giữ điểm
   assert.ok(g.x > 0 && g.x < 100 && g.y > 100 && g.y < 200);
   assert.deepEqual(dienTay(d, 30, at), {x: 100, y: 200});
   assert.deepEqual(dienTay(d, 500, at), {x: 100, y: 200});
+});
+test('có ben: tay đi giữa hai mốc mà hai đốt giữ độ dài, hai đầu đúng mốc', () => {
+  const dai = (t, ben) => [Math.hypot(t.khuyu[0] - 51 * ben, t.khuyu[1] - 105), Math.hypot(t.x - t.khuyu[0], t.y - t.khuyu[1])];
+  for (const ben of [1, -1]) {
+    const a = {x: 78 * ben, y: 274, khuyu: [90 * ben, 188]}, b = {x: 68 * ben, y: -28, khuyu: [126 * ben, 56]};
+    const [a1, a2] = dai(a, ben), [b1, b2] = dai(b, ben);
+    for (let k = 0; k <= 1.001; k += 0.1) {
+      const [d1, d2] = dai(tronTay(a, b, k, ben), ben);
+      assert.ok(d1 >= Math.min(a1, b1) - 1e-6 && d1 <= Math.max(a1, b1) + 1e-6, `đốt trên ${d1}`);
+      assert.ok(d2 >= Math.min(a2, b2) - 1e-6 && d2 <= Math.max(a2, b2) + 1e-6, `đốt dưới ${d2}`);
+    }
+    const g = tronTay(a, b, 0.5, ben);
+    assert.ok(Math.abs(g.x) > 78, 'giữa đường tay vung ra ngoài thân chứ không đi xuyên qua ngực');
+  }
+  const d = [[0, 78, 274], [1, 68, -28]];
+  gan(dienTay(d, 0, at, 1).x, 78); gan(dienTay(d, 30, at, 1).y, -28);
+});
+test('moTheoCau: mỗi tiếng một lần mở, ngậm ở dấu phẩy và ngoài câu', () => {
+  const cau = [{ch: 1, i: 0, text: 'Ba, mẹ đi.', start: 1, end: 4.7}];
+  assert.equal(moTheoCau(cau, 0.5), 0);
+  assert.equal(moTheoCau(cau, 5), 0);
+  assert.ok(moTheoCau(cau, 1.5) > 0.9);            // giữa tiếng "Ba,"
+  gan(moTheoCau(cau, 2.35), 0);                    // quãng ngậm sau dấu phẩy
+  assert.ok(moTheoCau(cau, 3.2) > 0.9);            // giữa tiếng "mẹ"
+  const di = moTheoCau(cau, 4.2);                  // "đi": tiếng hẹp, mở ít hơn
+  assert.ok(di > 0.4 && di < 0.6);
+  for (let t = 0; t < 6; t += 0.01) { const m = moTheoCau(cau, t); assert.ok(m >= 0 && m <= 1); }
 });
 test('điểm có khuỷu thì kết quả có khuỷu', () => {
   assert.deepEqual(dienTay([[0, 38, 224, -19, 178]], 10, at).khuyu, [-19, 178]);
@@ -151,32 +178,36 @@ test('nhịp đầu phải mở ở câu mở cảnh và không có lech', () =>
   assert.throws(() => xepNhip(C, DAN, [N('Câu hai')]), /Cảnh 4, nhịp "nhip Câu hai".*câu mở cảnh/);
   assert.throws(() => xepNhip(C, DAN, [N('Câu một', {lech: 0.5})]), /Cảnh 4.*lech/);
 });
-test('máy mặc định nối liền qua chỗ cắt và đổi chiều; khai phong hoặc tam thì cắt', () => {
+test('máy mặc định đứng yên và nối liền qua chỗ cắt; khai phong hoặc tam thì cắt', () => {
   const md = {may: {}};
   const giua = () => [700, 600];
   const ds = xepNhip(C, DAN, [N('Câu một', md), N('Câu hai', md), N('Câu ba', md)]);
   const m = [0, 1, 2].map((k) => dauCuoiMay(ds, k, giua));
-  assert.deepEqual(m.map(([a, b]) => [a.s, b.s]), [[1, 1.06], [1.06, 1], [1, 1.06]]);
+  assert.deepEqual(m.map(([a, b]) => [a.s, b.s]), [[1, 1], [1, 1], [1, 1]]);
   assert.deepEqual([m[1][0], m[2][0]], [m[0][1], m[1][1]]);
   const cat = xepNhip(C, DAN, [N('Câu một', md), N('Câu hai', {may: {phong: [1.2, 1.3]}}), N('Câu ba', {vang: true}), N('Câu ba', {lech: 1, ...md})]);
   assert.equal(dauCuoiMay(cat, 1, giua)[0].s, 1.2);
   assert.equal(dauCuoiMay(cat, 3, giua)[0].s, 1);   // sau nhịp không người thì mở khung mới
 });
 
-test('nhịp mặc định sau khung chặt: giữ độ phóng và chỗ nhắm, chỉ trôi 0,06', () => {
+test('nhịp mặc định sau khung chặt: giữ nguyên độ phóng và chỗ nhắm, đứng máy', () => {
   const giua = () => [700, 600];
   const sau = (may) => dauCuoiMay(xepNhip(C, DAN, [N('Câu một', {may}), N('Câu hai', {may: {}})]), 1, giua);
   for (const [may, s] of [[{phong: [1, 1.4]}, 1.4], [{phong: [1.4, 1.4]}, 1.4], [{phong: [2, 2.2], tam: [1200, 400]}, 2.2]]) {
     const [a, b] = sau(may);
-    gan(a.s, s); gan(b.s, s - 0.06); gan(b.x, a.x); gan(b.y, a.y);
+    gan(a.s, s); gan(b.s, s); gan(b.x, a.x); gan(b.y, a.y);
   }
-  gan(sau({phong: [1, 1.03]})[1].s, 1.09);
-  gan(sau({phong: [1, 1.06]})[1].s, 1);
 });
-test('trôi về phóng nhỏ hơn mà chỗ nhắm vượt giới hạn thì kẹp', () => {
+test('tamDen: máy lướt từ tam tới tamDen, giữ độ phóng', () => {
+  const ds = xepNhip(C, DAN, [N('Câu một', {may: {phong: [1.4, 1.4], tam: [700, 540], tamDen: [1200, 540]}})]);
+  const [a, b] = dauCuoiMay(ds, 0, () => [960, 540]);
+  gan(a.s, 1.4); gan(b.s, 1.4); gan(a.x, -260); gan(b.x, 240);
+  for (let p = 0; p <= 1; p += 0.05) kiemMay([mocGiua(a, b, p)], [0.75, 0.9, 1, 1.25]);
+});
+test('nhịp mặc định sau khung nhắm sát mép: vẫn trong giới hạn bối cảnh', () => {
   const ds = xepNhip(C, DAN, [N('Câu một', {may: {phong: [1.1, 1.1], tam: [0, 0]}}), N('Câu hai', {may: {}})]);
   const [a, b] = dauCuoiMay(ds, 1, () => [960, 540]);
-  assert.ok(Math.abs(b.x) < Math.abs(a.x));
+  gan(b.x, a.x); gan(b.s, a.s);
   for (let p = 0; p <= 1; p += 0.05) kiemMay([mocGiua(a, b, p)], [0.75, 0.9, 1, 1.25]);
 });
 test('chữ không chạm mép trên, dưới; ở giữa thì giữ nguyên', () => {

@@ -148,10 +148,11 @@ function MatKinh({den}: {den: boolean}) {
   );
 }
 
-function Mieng({mo, cuoi, buon}: {mo: number; cuoi: boolean; buon: boolean}) {
-  if (mo > 0.09 || cuoi) {
+// noi: đang nói thì luôn vẽ miệng mở, khép dần về một khe mỏng, để miệng không nhảy qua lại giữa nét cong và hình mở.
+function Mieng({mo, noi, cuoi, buon}: {mo: number; noi: boolean; cuoi: boolean; buon: boolean}) {
+  if (noi || cuoi) {
     return (
-      <g transform={`translate(13 34) scale(1 ${0.6 + mo})`}>
+      <g transform={`translate(13 34) scale(${noi && !cuoi ? 0.8 + 0.2 * mo : 1} ${noi ? Math.max(cuoi ? 0.6 : 0.16, 0.16 + 0.95 * mo) : 0.6})`}>
         <Duong d="M-16 -5H16Q15 11 0 11Q-13 10 -16 -5Z" mau="#541F32" />
         <Duong d="M-14 -5H14L12 1H-11Z" mau={MAU.trang} />
         {mo > 0.4 && <Oval x={1} y={7} rx={7} ry={3} mau="#F5756F" />}
@@ -163,16 +164,16 @@ function Mieng({mo, cuoi, buon}: {mo: number; cuoi: boolean; buon: boolean}) {
 
 const LONG_MAY: Record<May, number> = {thuong: 0, lo: 1, gian: -0.93};
 
-export function Mat({vai, t, nhin, quay, ngaDau, noi, cuoi, may}: {
-  vai: Vai; t: number; nhin: -1 | 1; quay: number; ngaDau: number; noi: boolean; cuoi: boolean; may: May;
+export function Mat({vai, t, nhin, quay, ngaDau, noi, mo: moKhai, cuoi, may}: {
+  vai: Vai; t: number; nhin: -1 | 1; quay: number; ngaDau: number; noi: boolean; mo?: number; cuoi: boolean; may: May;
 }) {
-  const mo = noi ? moMieng(t, vai.pha) : 0;
+  const mo = noi ? moKhai ?? moMieng(t, vai.pha) : 0;
   const mayLech = LONG_MAY[may];
   const mauMay = vai.kieuToc === 'tocBac' || vai.kieuToc === 'buiBac' ? '#A39C92' : vai.toc;   // mày bạc cùng màu tóc thì chìm vào da
   const mat = 4.6 * chopMat(t, vai.pha);
   return (
     <Nhom x={0} y={1 + 1.8 * Math.sin(t * 3 + vai.pha)}
-      xoay={ngaDau + 0.018 * Math.sin(t * 3 + vai.pha) + mo * 0.04}>
+      xoay={ngaDau + 0.018 * Math.sin(t * 3 + vai.pha) + mo * 0.02}>
       <g transform={`scale(${nhin * (vai.nu ? 0.87 : 0.82)} 1)`}>
         <TocNen vai={vai} />
         <Oval x={51} y={8} rx={12} ry={14} mau={vai.da} />
@@ -193,7 +194,7 @@ export function Mat({vai, t, nhin, quay, ngaDau, noi, cuoi, may}: {
         <g transform={`translate(${11 * (quay - 1)} 0)`}>
           {[-9, 34].map((x) => {
             const ben = x < 0 ? -1 : 1;
-            const nhac = mayLech * ben * 6 + Math.sin(t * 4 + vai.pha);
+            const nhac = mayLech * ben * 6;   // lông mày đứng yên theo nét mặt, chỉ nhướn nhẹ khi mở miệng
             return (
               <Fragment key={x}>
                 <Duong d={`M${x - 11} ${-10 - nhac}Q${x} ${-14 - 2 * mo} ${x + 9} ${-10 + nhac}`} mau={mauMay} day={4.4} />
@@ -204,7 +205,7 @@ export function Mat({vai, t, nhin, quay, ngaDau, noi, cuoi, may}: {
           })}
           <Duong d={`M13 3l${7 * quay} 12l${-8 * quay} 1`} mau={vai.ma} day={2.6} />
           {(vai.phuKien === 'kinh' || vai.phuKien === 'kinhDen') && <MatKinh den={vai.phuKien === 'kinhDen'} />}
-          <Mieng mo={mo} cuoi={cuoi} buon={mayLech !== 0} />
+          <Mieng mo={mo} noi={noi} cuoi={cuoi} buon={mayLech !== 0} />
           {vai.phuKien === 'rau' && <Duong d="M-7 29Q-4 20 12 22Q26 19 33 29Z" mau={vai.toc} />}
         </g>
       </g>

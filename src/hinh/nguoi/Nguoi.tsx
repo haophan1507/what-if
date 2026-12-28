@@ -18,7 +18,8 @@ export type NguoiProps = {
   ngaDau?: number; nghieng?: number; goi?: number;
   tayT?: Tay; tayP?: Tay; banTay?: number;
   chiHuong?: 1 | -1;                                          // ngón của tay dáng 'chi' trỏ sang phải (1) hay sang trái (-1) màn hình
-  noi?: boolean; cuoi?: boolean; may?: May; nuaNguoi?: boolean;
+  noi?: boolean; mo?: number;                                 // mo: độ mở miệng 0..1 khi nói; bỏ trống thì miệng tự mấp máy
+  cuoi?: boolean; may?: May; nuaNguoi?: boolean;
   ao?: KieuAo;                                                // đè kiểu áo của vai
   doCam?: ReactNode;                                          // vẽ giữa lớp tay áo và lớp bàn tay
 };
@@ -26,7 +27,7 @@ export type NguoiProps = {
 export const Nguoi: FC<NguoiProps> = ({
   vai: ten, x, y, s = 1, t, nhin = 1, quay = 1, ngaDau = 0, nghieng = 0, goi = 0,
   tayT = {x: -71, y: 257}, tayP = {x: 71, y: 257}, banTay = 32, chiHuong = 1,
-  noi = false, cuoi = false, may = 'thuong', nuaNguoi = false, ao, doCam,
+  noi = false, mo, cuoi = false, may = 'thuong', nuaNguoi = false, ao, doCam,
 }) => {
   const vai: Vai = DOAN[ten];
   const kieuAo = ao ?? vai.kieuAo;
@@ -37,7 +38,7 @@ export const Nguoi: FC<NguoiProps> = ({
       <Nhom x={241 * Math.sin(nghieng)} y={tho + 241 * (1 - Math.cos(nghieng))} xoay={nghieng}>
         <TocSau vai={vai} />
         <Ao vai={vai} kieuAo={kieuAo} />
-        <Mat vai={vai} t={t} nhin={nhin} quay={quay} ngaDau={ngaDau} noi={noi} cuoi={cuoi} may={may} />
+        <Mat vai={vai} t={t} nhin={nhin} quay={quay} ngaDau={ngaDau} noi={noi} mo={mo} cuoi={cuoi} may={may} />
         <TayAo vai={vai} kieuAo={kieuAo} ben={-1} tay={tayT} />
         <TayAo vai={vai} kieuAo={kieuAo} ben={1} tay={tayP} />
         {doCam}
