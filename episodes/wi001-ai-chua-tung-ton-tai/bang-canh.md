@@ -7,14 +7,14 @@ Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong 
 
 ## Chương 1
 
-### Cảnh 1: Lời chào
+### Cảnh 1: Câu hỏi mở và lời chào
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 1 | dungNoi | phong-ngu ngay | ban | - | NGỦ MƠ | Bạn mặc đồ ngủ, vẫy tay chào người xem |
-| 2 | canVat | - | - | - | CHƯA TỪNG CÓ AI? | hình thật: toàn khung, clip phố đông người buổi sáng, ai cũng cầm điện thoại; chữ đè lên |
-| 3–4 | canVat | - | - | bien-cam | - | Ba biển cấm hiện lần lượt, mỗi biển gạch một việc: viết, vẽ, nghĩ |
-| 5 | canMat | phong-ngu ngay | ban | - | - | Bạn dụi mắt, mở to mắt nhìn quanh |
+| 1 | canVat | - | - | - | CHƯA TỪNG CÓ AI? | hình thật: toàn khung, clip phố đông người buổi sáng, ai cũng cầm điện thoại; chữ đè lên |
+| 2–3 | canVat | - | - | bien-cam | - | Ba biển cấm hiện lần lượt, mỗi biển gạch một việc: viết, vẽ, nghĩ |
+| 4 | canMat | phong-ngu ngay | ban | - | - | Bạn dụi mắt, mở to mắt nhìn quanh |
+| 5 | dungNoi | phong-ngu ngay | ban | - | NGỦ MƠ | Cắt thẳng sang sáng sủa: bạn mặc đồ ngủ, vẫy tay chào người xem, tên kênh bật ra |
 
 ### Cảnh 2: Buổi sáng trong phòng ngủ
 

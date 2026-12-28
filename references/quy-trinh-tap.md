@@ -22,8 +22,9 @@ Danh mục có hai lớp: chọn nơi diễn ra cảnh trong "Gói địa điể
 
 1. Viết lời vào `episodes/<tập>/script/chNN.tts.txt`: số viết bằng chữ, mỗi đoạn cách nhau một dòng trống. Câu có con số phải có
    nguồn trong `nguon.md` và số `[n]` trong `nhap-chNN.md`.
-   Câu mở của kênh: chương 1 của mọi tập bắt đầu bằng "Chào các bạn. Sẽ thế nào, nếu mai bạn thức dậy, …" (phần "…" là tiền đề
-   của tập, một đến ba câu), và đoạn mở kết bằng "Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không."
+   Câu mở của kênh: chương 1 của mọi tập vào thẳng câu hỏi, chưa chào: "Sẽ thế nào, nếu mai bạn thức dậy, …" (phần "…" là tiền đề
+   của tập, một đến ba câu), rồi "Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không." Ngay sau đó mới là lời chào, đứng
+   riêng một đoạn để tạo tương phản: "Chào mừng bạn đến với kênh Ngủ Mơ."
    Giọng văn: kể như nói với bạn bè, xưng "bạn", hơi hài một chút; chỗ cười đến từ tình huống và ví von, không nhằm vào một người hay một nghề.
 2. Viết `bang-canh.md`: mỗi dòng một nhịp hình, khoảng 3 đến 5 giây một nhịp; câu dài hai ý thì hai dòng cùng số câu.
    Chỉ dùng tên có trong danh mục. Thứ thật sự cần mà chưa có thì viết `+tên`; mỗi chương tối đa ba thứ như vậy, vì mỗi món vẽ mới

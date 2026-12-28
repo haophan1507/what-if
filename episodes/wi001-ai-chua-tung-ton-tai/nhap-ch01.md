@@ -6,11 +6,11 @@ Câu mở của kênh; bạn phát hiện AI chưa từng tồn tại; là dân 
 
 ## Lời kể
 
-1. Chào các bạn.
-2. Sẽ thế nào, nếu mai bạn thức dậy, và trên đời này chưa từng có thứ gì gọi là AI?
-3. Không trợ lý ảo.
-4. Không ai viết hộ, vẽ hộ, hay nghĩ hộ bạn.
-5. Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không.
+1. Sẽ thế nào, nếu mai bạn thức dậy, và trên đời này chưa từng có thứ gì gọi là AI?
+2. Không trợ lý ảo.
+3. Không ai viết hộ, vẽ hộ, hay nghĩ hộ bạn.
+4. Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không.
+5. Chào mừng bạn đến với kênh Ngủ Mơ.
 6. Sáng hôm đó, mọi thứ trông vẫn bình thường.
 7. Đồng hồ vẫn reo.
 8. Bạn vẫn bấm tắt, rồi ngủ nướng thêm một chút như mọi ngày.

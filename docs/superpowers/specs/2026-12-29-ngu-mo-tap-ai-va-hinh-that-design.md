@@ -7,7 +7,7 @@ Ngày viết: 2026-12-29. Nối tiếp bản thiết kế kênh (`research/docs/
 Người dùng đã chốt ba điều (2026-12-28 và 2026-12-29):
 
 1. Kênh tên là **Ngủ Mơ**. Mỗi tập mở bằng cùng một khuôn câu:
-   "Chào các bạn. Sẽ thế nào, nếu mai bạn thức dậy, … Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không."
+   "Sẽ thế nào, nếu mai bạn thức dậy, … Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không." rồi mới chào: "Chào mừng bạn đến với kênh Ngủ Mơ." (người dùng sửa ngày 2026-12-29: vào thẳng câu hỏi, lời chào đến sau để tạo tương phản).
 2. Tập đầu nói về AI: bạn thức dậy trong một thế giới **chưa từng có AI**, chỉ mình bạn còn nhớ.
 3. Ngoài hình phẳng, video có thêm **footage và ảnh thật** cho sinh động.
 
@@ -54,7 +54,7 @@ Vì sao: câu mở cố định cho kênh một dấu nhận ra ngay từ ba gi�
 ### 5.1 Tên kênh và câu mở
 
 - Đổi "what-if" thành "Ngủ Mơ" ở những chỗ nói về **tên kênh** trong `CLAUDE.md`, `README.md` và skill `lam-tap`. Tên thư mục, tên gói trong `package.json`, tên kho GitHub giữ nguyên.
-- Ghi khuôn câu mở vào tài liệu bước 1 của quy trình (`references/quy-trinh-tap.md`): câu đầu của chương 1 mọi tập là "Chào các bạn. Sẽ thế nào, nếu mai bạn thức dậy, …"; đoạn mở kết bằng "Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không." Phần "…" là tiền đề của tập, một đến ba câu.
+- Ghi khuôn câu mở vào tài liệu bước 1 của quy trình (`references/quy-trinh-tap.md`): chương 1 mọi tập vào thẳng "Sẽ thế nào, nếu mai bạn thức dậy, …", tới "Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không.", rồi lời chào "Chào mừng bạn đến với kênh Ngủ Mơ." đứng riêng một đoạn. Phần "…" là tiền đề của tập, một đến ba câu.
 - Đây là luật viết, không phải mã: không thêm lệnh kiểm tự động cho nó (quyết định của người viết thiết kế).
 
 ### 5.2 Tập đầu: nội dung
