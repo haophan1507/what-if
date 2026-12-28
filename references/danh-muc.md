@@ -18,7 +18,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 
 - Bối cảnh `tron` (ngay). Chân: tùy cảnh. Nền một màu theo mau (khai thêm mau), không đổi theo giờ: muốn tối thì khai màu tối.
 - Tiếng: `bup`, `dung`, `keng`, `pop`, `sai`, `tich-tac`, `ting`, `whoosh`. Trong lời kể viết `[tên]` hoặc `[tên giây]`.
-- ky-hieu (`danh-muc/ky-hieu.md`): `bien-cam`, `mui-ten`, `dau-hoi`, `dau-tich`.
+- ky-hieu (`danh-muc/ky-hieu.md`): `bien-cam`, `mui-ten`, `dau-hoi`, `dau-tich`, `vuong-mien`.
 - so-lieu (`danh-muc/so-lieu.md`): `to-lich`, `so-ky-luc`, `ban-do`, `kim-do`, `bieu-do`, `thanh-tien-do`.
 - thoi-gian (`danh-muc/thoi-gian.md`): `dong-ho-bao-thuc`, `dong-ho-treo`, `dong-ho-cat`, `dong-ho-bam-gio`.
 - co-the (`danh-muc/co-the.md`): `nao`, `ban-tay-lon`, `dau-cat`, `luoi-that-nut`.
@@ -41,7 +41,7 @@ Chi tiết: `danh-muc/van-phong.md`.
 
 - Địa điểm: `van-phong` (3 giờ, có rong).
 - Mảnh che: `BanLam`.
-- Đạo cụ: `may-tinh`, `tap-ho-so`.
+- Đạo cụ: `may-tinh`, `dien-thoai`, `may-in`, `tap-ho-so`.
 - Tiếng nền: chưa có.
 
 ### truong-hoc (hien-dai)

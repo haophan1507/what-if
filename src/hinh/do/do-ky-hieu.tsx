@@ -90,3 +90,25 @@ export const DauTich: React.FC<DoProps & {kieu?: 'tich' | 'cheo'; ve?: number}> 
     </Nhom>
   );
 };
+
+// Gốc: giữa đáy vương miện (đặt lên đỉnh đầu, hoặc trên mặt đặt). Rộng 240, cao 170.
+// nay: 0 (chưa hiện) đến 1 (hiện hẳn); giữa chừng vương miện phóng to rồi lún nhẹ xuống.
+export const VuongMien: React.FC<DoProps & {nay?: number}> = ({x, y, s = 1, xoay, nay = 1}) => {
+  const k = clamp(nay, 0, 1);
+  if (k <= 0) return null;
+  const co = k < 0.7 ? (k / 0.7) * 1.15 : 1.15 - ((k - 0.7) / 0.3) * 0.15;
+  return (
+    <Nhom x={x} y={y} s={s * co} xoay={xoay}>
+      <Duong d="M-120 0L-120 -112L-66 -62L0 -170L66 -62L120 -112L120 0Z" mau={MAU.vang} />
+      <Duong d="M0 -170L66 -62L120 -112L120 0H0Z" mau={BONG} />
+      <Hop x={-120} y={-34} w={240} h={34} mau={MAU.vangDat} r={8} />
+      <Oval x={-120} y={-116} rx={15} ry={15} mau={MAU.vang} />
+      <Oval x={120} y={-116} rx={15} ry={15} mau={MAU.vang} />
+      <Oval x={0} y={-174} rx={17} ry={17} mau={MAU.vang} />
+      <Oval x={0} y={-17} rx={14} ry={11} mau={MAU.doTuoi} />
+      <Oval x={-70} y={-17} rx={11} ry={9} mau={MAU.ngoc} />
+      <Oval x={70} y={-17} rx={11} ry={9} mau={MAU.ngoc} />
+      <Duong d="M-104 -30H-60L-84 -96L-108 -72Z" mau={SANG} />
+    </Nhom>
+  );
+};

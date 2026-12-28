@@ -1,4 +1,5 @@
-// Gói van-phong: máy tính xách tay, chồng tập hồ sơ.
+// Gói van-phong: máy tính xách tay, chồng tập hồ sơ, điện thoại, máy in.
+import {useId} from 'react';
 import {interpolateColors} from 'remotion';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
 import {clamp} from '../dong';
@@ -48,6 +49,67 @@ export const TapHoSo: React.FC<DoProps & {cao?: number}> = ({x, y, s, xoay, cao 
           <Hop x={84 - (i % 3) * 60} y={-10} w={46} h={14} mau={BIA[i]!} r={5} />
         </Nhom>
       ))}
+    </Nhom>
+  );
+};
+
+const O_MAU = [MAU.ngoc, MAU.vang, MAU.doTuoi, MAU.troi, '#E98B5C', MAU.co, MAU.xanhReu, MAU.vangDat];
+
+// Gốc: tâm máy. Điện thoại dựng đứng, rộng 240, cao 480; màn hình 208×432.
+// o: số ô ứng dụng trên màn hình (0 đến 12, ba cột). trong: thứ tự của một ô để trống (từ 0), -1 là không có.
+// truot: -1 đến 1, lưới ô trượt ngang sang trang bên. rung: 0 đến 1, máy rung theo t. bat: 0 (tắt) đến 1 (sáng).
+// man: hình thật phủ kín màn hình thay cho lưới ô.
+export const DienThoai: React.FC<DoProps & {o?: number; trong?: number; truot?: number; rung?: number; bat?: number; man?: ManHinh}> = ({
+  x, y, s, xoay = 0, t = 0, o = 12, trong = -1, truot = 0, rung = 0, bat: batVao = 1, man,
+}) => {
+  const id = useId();
+  const bat = clamp(batVao, 0, 1), r = clamp(rung, 0, 1);
+  const lac = Math.sin(t * 62) * r;
+  const luoi = (lech: number, bo: number) => Array.from({length: Math.round(clamp(o, 0, 12))}, (_, i) => (i === bo ? null : (
+    <Hop key={`${lech}-${i}`} x={-82 + (i % 3) * 58 + lech} y={-178 + Math.floor(i / 3) * 74} w={48} h={48} mau={O_MAU[(i * 3 + (lech ? 5 : 0)) % O_MAU.length]!} r={13} />
+  )));
+  const dx = clamp(truot, -1, 1) * 208;
+  return (
+    <Nhom x={x + lac * 7} y={y} s={s} xoay={xoay + lac * 0.03}>
+      <clipPath id={id}><rect x={-104} y={-216} width={208} height={432} rx={20} /></clipPath>
+      <Hop x={-120} y={-240} w={240} h={480} mau={MAU.thanToi} r={36} />
+      <Hop x={-104} y={-216} w={208} h={432} mau={interpolateColors(bat, [0, 1], ['#1B1A2E', '#EAF4F5'])} r={20} />
+      <g clipPath={`url(#${id})`} opacity={bat}>
+        {man ? <HinhThat tep={man.tep} giay={man.giay} x={-104} y={-216} w={208} h={432} /> : (
+          <>
+            <g transform={`translate(${-dx} 0)`}>{luoi(0, trong)}</g>
+            {dx ? <g transform={`translate(${Math.sign(dx) * 208 - dx} 0)`}>{luoi(1, -1)}</g> : null}
+            <Hop x={-78} y={150} w={156} h={44} mau={BONG} r={22} />
+          </>
+        )}
+        <Duong d="M-30 -216H60L-50 216H-104V-60Z" mau={SANG} />
+      </g>
+      <Hop x={-26} y={-232} w={52} h={8} mau="#1B1A2E" r={4} />
+    </Nhom>
+  );
+};
+
+// Gốc: giữa đáy máy, trên mặt đặt. Máy in để bàn: rộng 320, cao 190, khay giấy phía sau cao tới 270.
+// loi: 0 đến 1, đèn báo đỏ nhấp nháy theo t. giay: 0 đến 1, tờ giấy chạy ra khay trước.
+export const MayIn: React.FC<DoProps & {loi?: number; giay?: number}> = ({x, y, s, xoay, t = 0, loi = 0, giay = 0}) => {
+  const nhay = clamp(loi, 0, 1) * (0.55 + 0.45 * Math.sin(t * 9));
+  const ra = clamp(giay, 0, 1);
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={0} y={2} rx={178} ry={12} mau={BONG} />
+      <Hop x={-96} y={-270} w={192} h={110} mau={MAU.trang} r={6} />
+      <Hop x={-96} y={-270} w={192} h={110} mau={BONG} r={6} />
+      <Hop x={-160} y={-190} w={320} h={150} mau="#DCDDE6" r={26} />
+      <Hop x={-160} y={-112} w={320} h={112} mau="#B9BBCB" r={22} />
+      <Hop x={-118} y={-92} w={236} h={18} mau={MAU.thanToi} r={9} />
+      {ra > 0 ? <Hop x={-104} y={-84} w={208} h={10 + 74 * ra} mau={MAU.trang} r={4} /> : null}
+      {ra > 0.4 ? [0, 1, 2].map((i) => <Hop key={i} x={-84} y={-58 + i * 16} w={150 - i * 30} h={7} mau="#B9BBCB" r={3} />).slice(0, Math.round((ra - 0.4) * 5)) : null}
+      <Hop x={-136} y={-170} w={84} h={26} mau={MAU.thanToi} r={8} />
+      <Oval x={104} y={-156} rx={13} ry={13} mau={MAU.ngoc} />
+      <Oval x={104} y={-156} rx={13} ry={13} mau={interpolateColors(clamp(loi, 0, 1), [0, 1], ['#2DC9B300', MAU.doTuoi])} />
+      <Oval x={104} y={-156} rx={26} ry={26} mau={`rgba(237, 52, 80, ${(0.35 * nhay).toFixed(3)})`} />
+      <Oval x={64} y={-156} rx={9} ry={9} mau={MAU.thep} />
+      <Duong d="M-150 -186Q-150 -178 -132 -178H40L-20 -120H-160V-170Q-160 -186 -150 -186Z" mau={SANG} />
     </Nhom>
   );
 };
