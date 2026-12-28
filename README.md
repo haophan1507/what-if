@@ -1,6 +1,6 @@
 # what-if
 
-Kho dựng video kênh What If: video giải thích bằng hình phẳng, vẽ bằng mã SVG và dựng bằng Remotion (1920×1080, 30 khung mỗi giây).
+Kho dựng video kênh Ngủ Mơ: video giải thích bằng hình phẳng, vẽ bằng mã SVG và dựng bằng Remotion (1920×1080, 30 khung mỗi giây).
 
 Kho gồm hai phần dùng chung cho mọi tập, và chưa chứa tập nào:
 

@@ -1,9 +1,9 @@
 ---
 name: lam-tap
-description: Dùng khi người dùng muốn làm một tập hoặc một chương mới của kênh what-if, hoặc làm tiếp một tập đang dở (viết kịch bản, dựng cảnh, ghép giọng, xuất video).
+description: Dùng khi người dùng muốn làm một tập hoặc một chương mới của kênh Ngủ Mơ (kho what-if), hoặc làm tiếp một tập đang dở (viết kịch bản, dựng cảnh, ghép giọng, xuất video).
 ---
 
-# Làm một tập what-if
+# Làm một tập của kênh Ngủ Mơ
 
 1. Chạy `node scripts/status.mjs <mã>` (không có mã thì `node scripts/status.mjs` để thấy mọi tập). Dòng "Bước tiếp theo" cho biết đang ở đâu.
 2. Đọc `references/quy-trinh-tap.md` và làm đúng bước đó. Mỗi bước nêu rõ được đọc tệp nào; đừng đọc thêm.

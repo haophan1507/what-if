@@ -1,8 +1,8 @@
 # what-if
 
-Kho video kênh What If: hình phẳng vẽ bằng mã SVG, dựng bằng Remotion (1920×1080, 30 khung mỗi giây).
+Kho video kênh Ngủ Mơ (tên cũ: What If): hình phẳng vẽ bằng mã SVG, dựng bằng Remotion (1920×1080, 30 khung mỗi giây).
 
-- Bản thiết kế: `/Users/haopv/Documents/research/docs/superpowers/specs/2026-12-25-kenh-what-if-design.md`
+- Bản thiết kế: `/Users/haopv/Documents/research/docs/superpowers/specs/2026-12-25-kenh-what-if-design.md`; tên kênh, câu mở và hình thật: `docs/superpowers/specs/2026-12-29-ngu-mo-tap-ai-va-hinh-that-design.md`
 - Quy trình làm một tập: `references/quy-trinh-tap.md` (bốn bước; `node scripts/status.mjs` cho biết đang ở bước nào)
 
 Lệnh: `npm run studio`, `npm run typecheck`, `npm test`.
