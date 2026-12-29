@@ -233,7 +233,7 @@ const NHIP16: Nhip[] = [
     nguoi: {ban: {tay: 'khoanh', may: 'lo'}, nguoiNha: {an: false, may: 'lo'}},
     them: [Bang('= ?')]}),
   canMat({neo: 'Bạn không giận ai', ten: 'không giận ai', ai: 'ban', nguoi: {ban: {may: 'gian'}}}),
-  conSo({neo: 'Bạn đang giận một', lech: 0.5, ten: 'dấu bằng', so: '=', nhan: 'ĐANG GIẬN CÁI NÀY', mau: MAU.do}),
+  conSo({neo: 'Bạn đang giận một', lech: 0.25, ten: 'dấu bằng', so: '=', nhan: 'ĐANG GIẬN CÁI NÀY', mau: MAU.do}),
 ];
 export const Canh16: React.FC = () => <CanhNhip dan={DAN16} nhip={NHIP16} />;
 
