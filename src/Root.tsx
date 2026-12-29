@@ -6,6 +6,7 @@ import {DangKyBangCanh} from './bang/dang-ky-bang-canh';
 import {DangKyBangDo} from './bang/dang-ky-bang-do';
 import {DangKyChu} from './bang/dang-ky-chu';
 import {DangKyCanh} from './hinh/canh/dang-ky-canh';
+import {NHAN_DIEN, NhanDienThu} from './hoat-hinh/NhanDien';
 import {HoatHinh, tinhHoatHinh, type HoatHinhProps} from './hoat-hinh/HoatHinh';
 import {ThuCanh} from './hoat-hinh/ThuCanh';
 import {TAP} from './tap';
@@ -33,6 +34,7 @@ export const Root = () => (
     <DangKyBangCanh />
     <DangKyBangDo />
     <Composition id="ThuCanh" component={ThuCanh} {...YOUTUBE} fps={FPS} durationInFrames={90} />
+    <Composition id="NhanDien" component={NhanDienThu} {...YOUTUBE} fps={FPS} durationInFrames={NHAN_DIEN.dai * FPS} />
     {MA ? (
       <Composition id="HoatHinh" component={HoatHinh} {...YOUTUBE} fps={FPS} durationInFrames={1}
         defaultProps={hoatHinh(MA)} calculateMetadata={tinhHoatHinh} />
