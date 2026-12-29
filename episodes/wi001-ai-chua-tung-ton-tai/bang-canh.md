@@ -156,7 +156,7 @@ Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong 
 |---|---|---|---|---|---|---|
 | 22 | dungNoi | van-phong hoang-hon | ban | may-ghi-am | - | Bạn ngồi sau bàn, máy ghi âm trước mặt, nghiêng tai nghe, tay gõ chép lại |
 | 22 | canVat | - | - | - | - | hình thật: toàn khung, clip cận cảnh cuộn băng cát-xét đang quay |
-| 23 | canMat | van-phong hoang-hon | ban | - | HẾT MỘT BÊN TAI | Bạn nhăn mặt, một tay ôm tai |
+| 23 | canMat | van-phong hoang-hon | ban | - | Ù LUÔN MỘT BÊN TAI | Bạn nhăn mặt, một tay ôm tai |
 | 24–25 | canVat | - | - | may-tinh | - | Dòng chữ gõ ra trên màn hình rồi bị xóa lùi, lặp lại hai lần |
 | 26 | canVat | - | - | bien-cam | CÂU MỞ BÀI | Các thẻ câu mở bài xếp chồng, bị gạch lần lượt, còn lại một thẻ |
 
