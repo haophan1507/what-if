@@ -1,8 +1,8 @@
 # Soát trước giọng: wi001
 
 - Ngày soát: 2026-12-29
-- Vân tay kịch bản: b0e36fc3f9809617
-- Lớp đọc: chương 1, đọc ngay trong phiên dựng (không giao trợ lý khác); không có mục nào
+- Vân tay kịch bản: e720edef04bdd757
+- Lớp đọc: chương 1 đọc trong phiên dựng; chương 2 do trợ lý con đọc soát cả kịch bản ngày 2026-12-29 (chương 1 và 2 không có mục nào; sáu câu lớp máy nêu đều là tình huống minh họa)
 
 ## Phát hiện
 
