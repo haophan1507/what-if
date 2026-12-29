@@ -24,7 +24,7 @@
 16. Kể cả những người giỏi nhất sàn cũng không thoát. [4]
 17. Người mới ra trường thì gặp một kiểu khó khác.
 18. Ở Mỹ, có nhóm nghiên cứu lật lại bảng lương của hàng triệu người. [5]
-19. Họ thấy trong những nghề máy làm được nhiều, người hai mươi mấy tuổi có việc cứ ít dần đi. [5]
+19. Họ thấy với nghề làm việc với máy móc nhiều, công việc của những người trẻ tuổi cứ ít dần đi. [5]
 20. Người lâu năm thì gần như không sao. [5]
 21. Không ai đuổi bạn cả.
 22. Chỉ là cánh cửa bạn định bước vào, người ta không mở nữa.
