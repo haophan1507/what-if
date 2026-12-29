@@ -17,21 +17,31 @@ Không tìm thấy dòng nào.
 
 ### Câu có con số chưa đủ nguồn
 
-1 câu có con số, 0 câu đủ nguồn, 1 câu cần xem.
+6 câu có con số, 0 câu đủ nguồn, 6 câu cần xem.
 
 | Chỗ | Cụm số | Vấn đề | Câu |
 | --- | --- | --- | --- |
 | ch01:27 | một người | chưa có [n] trong nhap-ch01.md | Có đúng một người từng gặp lỗi y hệt, từ rất nhiều năm trước. |
+| ch02:3 | một năm | không khớp câu nào trong nhap-ch02.md | {casual} Bạn vừa dịch xong một cuốn tiểu thuyết sau gần một năm trời. |
+| ch02:3 | Một năm | chưa có [n] trong nhap-ch02.md | Một năm, vì có những chữ làm bạn mất ngủ. |
+| ch02:11 | mấy tháng | không khớp câu nào trong nhap-ch02.md | {serious} Bạn theo một câu chuyện đã mấy tháng. |
+| ch02:15 | một người | chưa có [n] trong nhap-ch02.md | Người ta đọc chậm, đọc kỹ, vì người ta biết để có một bài như thế, phải có một người đã đi, đã hỏi, và đã nghĩ rất lâu. |
+| ch02:23 | một đêm | không khớp câu nào trong nhap-ch02.md | {serious} Rồi tới một đêm, mọi thứ khớp vào nhau. |
 
 ### Con số
 
 | Đơn vị | Cụm số | Chỗ | Câu |
 | --- | --- | --- | --- |
+| đêm | một đêm | ch02:23 | {serious} Rồi tới một đêm, mọi thứ khớp vào nhau. |
+| tháng | mấy tháng | ch02:11 | {serious} Bạn theo một câu chuyện đã mấy tháng. |
+| năm | một năm | ch02:3 | {casual} Bạn vừa dịch xong một cuốn tiểu thuyết sau gần một năm trời. |
+| năm | Một năm | ch02:3 | Một năm, vì có những chữ làm bạn mất ngủ. |
 | người | một người | ch01:27 | Có đúng một người từng gặp lỗi y hệt, từ rất nhiều năm trước. |
+| người | một người | ch02:15 | Người ta đọc chậm, đọc kỹ, vì người ta biết để có một bài như thế, phải có một người đã đi, đã hỏi, và đã nghĩ rất lâu. |
 
 ### Từ rủi ro
 
-Số lần theo file: ch01: 0.
+Số lần theo file: ch01: 0, ch02: 0.
 
 Không tìm thấy dòng nào.
 

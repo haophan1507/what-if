@@ -106,3 +106,102 @@ Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong 
 | 61 | canVat | - | - | - | DỊCH SÁCH, VIẾT BÁO, LÀM TOÁN | hình thật: toàn khung chia ba ô, ba ảnh: chồng sách và từ điển, máy đánh chữ cũ, bảng đen đầy công thức |
 | 62 | canVat | - | - | dau-hoi | HỌ SỐNG THẾ NÀO? | Dấu hỏi lớn trên nền mực, chữ hiện dần |
 
+
+## Chương 2
+
+### Cảnh 10: Đổi vai
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 1 | canVat | - | - | mui-ten | ĐỔI VAI | Hai mũi tên xoay vòng quanh chữ |
+| 2 | dungNoi | phong-ngu ngay | ban | - | DỊCH GIẢ | Bạn ngồi dậy trong chăn, chữ nghề bật ra trên đầu |
+
+### Cảnh 11: Một năm với một cuốn sách
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 3 | dungNoi | van-phong dem | ban | +cuon-sach | - | Bạn ngồi sau bàn, đặt cuốn sách dày xuống, thở ra |
+| 3 | canVat | - | - | to-lich | GẦN MỘT NĂM | Tờ lịch lật liên tục qua các tháng |
+| 4 | canMat | van-phong dem | ban | - | - | Mắt thâm quầng, nhìn lên trần |
+| 5 | canVat | - | - | - | MỘT CHỮ | Một thẻ chữ duy nhất nằm giữa khung |
+| 6 | canVat | - | - | - | ANH, EM, ÔNG, BÀ, MÀY, NGÀI | Thẻ kia tách thành sáu thẻ, bật ra lần lượt theo lời |
+| 7 | canVat | - | - | - | HAI CHÚ CHÁU | hình thật: toàn khung, ảnh một đôi tình nhân nắm tay nhìn từ sau lưng; chữ đóng dấu đè lên |
+
+### Cảnh 12: Máy dịch đời cũ
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 8 | canVat | - | - | may-tinh | MÁY DỊCH ĐỜI CŨ | Máy tính bật lên, màn hình nhấp nháy |
+| 9 | canVat | - | - | may-tinh | - | hình thật: trong màn hình máy tính, ảnh một chiếc xúc xích kẹp bánh mì |
+| 10 | canVat | - | - | may-tinh | CHÓ NÓNG | Chữ bật ra trong màn hình, máy rung một cái |
+| 11 | canVat | - | - | may-tinh | ANH YÊU EM | Chữ gõ dần vào ô nhập, con trỏ nháy |
+| 12 | canVat | - | - | may-tinh | ĐỀ NGHỊ THANH TOÁN TÌNH CẢM ĐÚNG HẠN | Ô kết quả hiện câu dịch cứng đờ, viền đỏ |
+| 13 | canMat | van-phong dem | ban | - | - | Bạn bĩu môi, liếc sang bên |
+| 13–14 | dungNoi | van-phong dem | ban | may-tinh | RẤT CÓ GIÁ | Bạn gập máy, khoanh tay, ngẩng cao đầu |
+| 15 | canVat | - | - | dien-thoai | NHÀ XUẤT BẢN ĐANG GỌI | Điện thoại rung, màn hình sáng |
+| 16 | canVat | - | - | - | ĐỨNG IM | hình thật: toàn khung, ảnh một tủ sách kín các gáy sách; chữ hiện chậm |
+
+### Cảnh 13: Nhà báo đi hỏi chuyện
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 17–18 | canVat | - | - | mui-ten | NHÀ BÁO | Mũi tên xoay vòng, chữ nghề cũ lật thành chữ nghề mới |
+| 19 | canVat | - | - | to-lich | MẤY THÁNG | Tờ lịch lật vài tờ rồi dừng |
+| 20 | canVat | - | - | canh-cua, ban-tay-lon | CỐC CỐC | Bàn tay gõ lên cánh cửa đóng, cửa rung nhẹ |
+| 21 | dungNoi | quan-nuoc ngay | ban, nguoi-la | ly-nuoc | - | Hai người ngồi sau bàn quán; người lạ khoanh tay nhìn đi chỗ khác, bạn nghiêng người chờ |
+
+### Cảnh 14: Gỡ băng và viết
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 22 | dungNoi | van-phong hoang-hon | ban | +may-ghi-am | - | Bạn ngồi sau bàn, máy ghi âm trước mặt, nghiêng tai nghe |
+| 22 | canVat | - | - | - | - | hình thật: toàn khung, clip cận cảnh cuộn băng cát-xét đang quay |
+| 23 | canMat | van-phong hoang-hon | ban | - | HẾT MỘT BÊN TAI | Bạn nhăn mặt, một tay ôm tai |
+| 24–25 | canVat | - | - | may-tinh | - | Dòng chữ gõ ra trên màn hình rồi bị xóa lùi, lặp lại hai lần |
+| 26 | canVat | - | - | bien-cam | CÂU MỞ BÀI | Các thẻ câu mở bài xếp chồng, bị gạch lần lượt, còn lại một thẻ |
+
+### Cảnh 15: Bài báo lên trang
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 27 | canVat | - | - | +to-bao | BÁO SÁNG NAY | Tờ báo xoay tròn bay tới rồi dừng giữa khung |
+| 27 | dungNoi | pho ngay | co-giao, hoc-sinh-1 | +to-bao | - | Cô giáo đọc xong chuyền tờ báo cho cậu học sinh đứng cạnh |
+| 28 | canVat | - | - | - | ĐỌC CHẬM, ĐỌC KỸ | hình thật: toàn khung, ảnh cận hai bàn tay cầm tờ báo giấy đang đọc |
+| 28 | canVat | - | - | dau-tich | ĐÃ ĐI, ĐÃ HỎI, ĐÃ NGHĨ | Ba dòng hiện lần lượt, mỗi dòng một dấu tích |
+| 29–30 | canVat | - | - | dau-hoi | NGƯỜI VIẾT HAY MÁY VIẾT? | Câu hỏi hiện ra rồi mờ dần tới mất hẳn, dấu hỏi rơi khỏi khung |
+
+### Cảnh 16: Nhà toán học và cái dấu bằng
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 31–32 | canVat | - | - | mui-ten | NHÀ TOÁN HỌC | Mũi tên xoay vòng lần ba, chữ nghề lật |
+| 33 | canVat | - | - | - | TỪ MÙA ĐÔNG | hình thật: toàn khung, ảnh bảng đen đầy công thức (tệp `bang-den.jpg` đã có) |
+| 34 | canVat | - | - | coc-ca-phe | NGUỘI | Khói trên cốc cà phê thưa dần rồi tắt |
+| 35 | dungNoi | phong-khach dem | ban, hoc-sinh-2 | bang-den | - | Bạn ngồi im nhìn bảng; người nhà ló ra từ mép khung, nhìn bạn rồi lùi lại |
+| 36 | canMat | phong-khach dem | ban | - | - | Bạn lắc đầu chậm, mắt không rời bảng |
+| 37 | conSo | - | - | - | = | Dấu bằng khổng lồ, nhãn: ĐANG GIẬN CÁI NÀY |
+
+### Cảnh 17: Đêm mọi thứ khớp vào nhau
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 38 | dungNoi | phong-khach dem | ban | bang-den | TÌM RA RỒI! | Bạn bật dậy giơ một tay, sao quay quanh đầu |
+| 39 | canVat | - | - | tap-ho-so | - | Chồng giấy cao dần lên từng tập |
+| 40 | canVat | - | - | tap-ho-so, bien-cam | ĐẸP, NHƯNG SAI | Nền sáng lên thành buổi sáng, biển cấm đè lên chồng giấy |
+| 41 | canVat | - | - | - | - | hình thật: toàn khung, ảnh cận mảnh ghép cuối cùng đặt vào bức tranh ghép hình |
+| 42 | dungNoi | phong-khach dem | ban | bang-den | - | Bạn quay nhìn hai bên, không có ai, đưa ngón tay lên miệng |
+| 43 | dungNoi | phong-khach dem | ban | bang-den | - | Bạn giơ hai tay, cười hết cỡ, sao quay |
+| 44 | canMat | phong-khach dem | ban | - | KHÔNG AI LÀM HỘ ĐƯỢC | Bạn nhắm mắt cười, chữ hiện dưới cằm |
+
+### Cảnh 18: Thực đơn và hóa đơn
+
+| Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
+|---|---|---|---|---|---|---|
+| 45 | canVat | - | - | - | BA BUỔI SÁNG | hình thật: toàn khung chia ba ô, ba ảnh đã có: chồng sách, máy đánh chữ, bảng đen |
+| 46–47 | canVat | - | - | vuong-mien | HIẾM THÌ QUÝ | Vương miện hạ xuống trên dòng chữ, sao quay |
+| 48–50 | canVat | - | - | dau-tich | SĂN ĐÓN, KÍNH TRỌNG, NHỚ TÊN | Ba dòng hiện lần lượt theo ba câu, mỗi dòng một dấu tích |
+| 51 | canVat | - | - | - | THIÊN ĐƯỜNG? | hình thật: toàn khung, clip mây trắng trôi trong nắng vàng |
+| 52 | dungNoi | phong-ngu ngay | ban | goi | - | Bạn kéo chăn lên, úp gối, định ngủ tiếp |
+| 53 | canMat | phong-ngu ngay | ban | - | KHOAN ĐÃ | Bạn mở một mắt |
+| 54 | canVat | - | - | - | THỰC ĐƠN | Tờ thực đơn mở ra, toàn món ngon, không có giá |
+| 55 | canVat | - | - | dau-hoi | HÓA ĐƠN | Tờ hóa đơn dài cuộn xuống, ô tổng cộng là một dấu hỏi |
