@@ -35,6 +35,9 @@ export const Root = () => (
     <DangKyBangDo />
     <Composition id="ThuCanh" component={ThuCanh} {...YOUTUBE} fps={FPS} durationInFrames={90} />
     <Composition id="NhanDien" component={NhanDienThu} {...YOUTUBE} fps={FPS} durationInFrames={NHAN_DIEN.dai * FPS} />
+    {Object.entries(TAP).flatMap(([ma, tap]) => Object.entries(tap.bia ?? {}).map(([ten, Bia]) => (
+      <Still key={`${ma}-${ten}`} id={`AnhBia-${ma}-${ten}`} component={Bia} {...YOUTUBE} />
+    )))}
     {MA ? (
       <Composition id="HoatHinh" component={HoatHinh} {...YOUTUBE} fps={FPS} durationInFrames={1}
         defaultProps={hoatHinh(MA)} calculateMetadata={tinhHoatHinh} />

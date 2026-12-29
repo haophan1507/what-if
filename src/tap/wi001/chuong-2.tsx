@@ -20,7 +20,7 @@ import {DEM, MiCua, SaoQuay, The, hinhThatKin} from '../../hoat-hinh/phu';
 
 const HT = (ten: string) => `wi001/hinh-that/${ten}`;
 // Hình thật đã tải về. Tệp chưa có trong danh sách này thì nhịp dùng hình phẳng thay thế (tham số `thay`).
-const DA_CO: string[] = ['bang-den.jpg', 'chong-sach.jpg', 'may-danh-chu.jpg'];
+const DA_CO: string[] = ['bang-den.jpg', 'chong-sach.jpg', 'may-danh-chu.jpg', 'doi-tinh-nhan.jpg', 'xuc-xich.jpg', 'tu-sach.jpg', 'may-nang.jpg'];
 const co = (ten: string) => DA_CO.includes(ten);
 const kin = (ten: string, o: {tu?: number; doPhu?: number}, thay: (n: NhipNay) => React.ReactNode = () => null) =>
   co(ten) ? hinhThatKin(HT(ten), o) : thay;
@@ -306,8 +306,7 @@ const NHIP18: Nhip[] = [
         <Hang y={800} chu="ĐƯỢC NHỚ TÊN" hien={bat(n, ['Người giải được bài', 0.2])} />
       </>
     )}),
-  canVat({neo: 'Nghe tới đây, thế', ten: 'thiên đường?', nen: co('may-nang.mp4') ? MAU.muc : MAU.troi,
-    vat: kin('may-nang.mp4', {doPhu: 0.2}),
+  canVat({neo: 'Nghe tới đây, thế', ten: 'thiên đường?', nen: MAU.muc, vat: kin('may-nang.jpg', {doPhu: 0.2}),
     them: [{loai: 'chu', chu: 'THIÊN ĐƯỜNG?', tu: 0.8, x: 960, y: 540, co: 150, mau: MAU.trang}]}),
   dungNoi({neo: 'Bạn gần như muốn', ten: 'muốn ngủ tiếp', phong: [1, 1],
     nguoi: {ban: {cuoi: true, ngaDau: 0.12}},

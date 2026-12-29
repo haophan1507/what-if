@@ -17,3 +17,7 @@ Chỉ lấy từ nguồn cho dùng lại trong video kiếm tiền; lệnh `npm 
 | chong-sach.jpg | https://www.pexels.com/photo/a-stack-of-books-13745480/ | - | Pexels License | 2026-12-29 |
 | may-danh-chu.jpg | https://www.pexels.com/photo/close-up-of-vintage-typewriter-keys-32836045/ | - | Pexels License | 2026-12-29 |
 | bang-den.jpg | https://www.pexels.com/photo/mathematical-equation-written-on-blackboard-6238050/ | - | Pexels License | 2026-12-29 |
+| doi-tinh-nhan.jpg | https://commons.wikimedia.org/wiki/File:Couple_holding_hands_while_walking_along_a_city_sidewalk.jpg | Shixart1985 | CC BY 2.0 | 2026-12-29 |
+| xuc-xich.jpg | https://commons.wikimedia.org/wiki/File:Hot_dog_with_mustard.png | Renee Comet (ảnh gốc), Czar (tách nền) | Phạm vi công cộng | 2026-12-29 |
+| tu-sach.jpg | https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_(Unsplash).jpg | Roman Kraft | CC0 | 2026-12-29 |
+| may-nang.jpg | https://commons.wikimedia.org/wiki/File:Sky_Forest_Clouds.jpg | - | CC0 | 2026-12-29 |
