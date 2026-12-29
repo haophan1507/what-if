@@ -13,7 +13,7 @@ Ba "hóa đơn": việc học của trẻ, việc học của người lớn, vi
 5. Hai bên im lặng khá lâu.
 6. Bạn nhớ là mình từng học cái này, cũng như bạn nhớ là mình từng có một chiếc xe đạp.
 7. Nhớ là có, còn nó ở đâu thì chịu.
-8. Ở thế giới cũ, bạn sẽ lén hỏi máy, rồi quay ra giảng lại như thể mình vẫn nhớ.
+8. Ở thế giới cũ, cái thế giới còn AI, bạn sẽ lén hỏi máy, rồi quay ra giảng lại như thể mình vẫn nhớ.
 9. Ở thế giới này, bạn nói với em một câu mà phụ huynh nào cũng thuộc: con tự nghĩ đi, tự nghĩ mới nhớ lâu.
 10. Đứa em cũng chẳng còn ai để hỏi.
 11. Cô giáo có mấy chục học trò, cô không thể giảng lại lần thứ mười cho riêng một đứa.
@@ -42,7 +42,7 @@ Ba "hóa đơn": việc học của trẻ, việc học của người lớn, vi
 34. Bạn viết thư trả lời khách hàng, lá nào cũng gần giống lá trước, nhưng vẫn phải gõ từ đầu.
 35. Bạn làm báo cáo tuần để tổng hợp những việc bạn chưa kịp làm, vì bạn bận làm báo cáo tuần.
 36. Tới cuối ngày, đầu bạn chỉ còn đủ sức cho một việc: chọn quán ăn tối.
-37. Phần đáng giá nhất của bạn là nghĩ ra cái mới, thì hôm nay chưa được dùng tới phút nào.
+37. Phần đáng giá nhất của bạn, tức là nghĩ ra cái mới, hôm nay chưa được dùng tới phút nào.
 38. Ở thế giới cũ, chuyện này khác.
 39. Bạn nêu ý.
 40. Máy làm bản nháp.

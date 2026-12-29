@@ -16,7 +16,7 @@ Về lại thực tại; phần của con người là nêu ý tưởng và duy�
 8. Bạn đọc hết, gật gù, rồi vẫn đi ăn bánh mì như mọi ngày.
 9. Hóa ra quyền quyết định vẫn chưa đi đâu cả.
 10. Trên đường đi làm, bạn nghĩ về những người mình vừa gặp trong mơ.
-11. Dịch giả giờ có máy dịch thô trước, mình chỉ việc sửa.
+11. Dịch giả giờ có máy dịch thô trước, họ chỉ việc sửa.
 12. Nhưng hai nhân vật gọi nhau là anh với em, hay ông với cháu, thì máy chỉ đoán.
 13. Người quyết vẫn phải là người hiểu hai nhân vật đó đang yêu nhau hay đang giận nhau.
 14. Nhà báo không còn mất cả buổi chiều ngồi nghe lại băng ghi âm để gõ ra từng chữ.
@@ -30,43 +30,42 @@ Về lại thực tại; phần của con người là nêu ý tưởng và duy�
 22. Chị chủ tiệm bánh thì đã có ứng dụng đặt bánh.
 23. Chị tự làm trong ba buổi tối, không viết một dòng mã nào.
 24. Nó không đẹp, nhưng nó nhắc chị đúng lúc sắp hết bột.
-25. Hóa ra người được lợi nhiều nhất chưa chắc là người giỏi máy móc.
-26. Đó là người hiểu việc của mình tới từng hạt bột, mà trước giờ thiếu đôi tay để làm ra công cụ.
-27. Còn nếu bạn muốn tìm một nghề mà AI gần như không đụng tới, thì cái bảng xếp hạng kia cũng có câu trả lời, ở tận cuối bảng.
-28. Thợ hồ. [2]
-29. Thợ lợp mái. [2]
-30. Thợ mát xa. [2]
-31. Người rửa bát. [2]
-32. AI viết được thơ, nhưng chưa trát được một bức tường, và chưa gội đầu được cho ai.
-33. Văn phòng càng nhiều máy, thì đôi tay biết làm lại càng có giá.
-34. Hóa ra bao năm nay, mẹ không sai bạn đi rửa bát.
-35. Mẹ đang hướng nghiệp.
-36. Rồi còn những nghề sống bằng việc hiểu lòng người.
-37. Chuyên viên tâm lý.
-38. Người hòa giải cho những cặp vợ chồng sắp đưa nhau ra tòa.
-39. Máy nghe bạn kể được suốt đêm.
-40. Nhưng ngồi giữa hai người đang giận nhau, và biết lúc nào nên im, thì vẫn cần một người đã từng giận ai đó.
-41. Mà thế giới đổi nhanh thế này, thì số người cần được nghe chỉ có nhiều lên.
-42. Vậy phần của con người nằm ở đâu?
-43. Nó nằm ở hai phần.
-44. Phần này là nêu ý tưởng: mình muốn làm ra cái gì, và vì sao.
-45. Phần kia là duyệt: cái này đã đúng chưa, đã hay chưa, đã dám ký tên mình vào chưa.
-46. Mà đừng tưởng duyệt là việc nhàn.
-47. Muốn biết máy sai ở đâu, bạn phải hiểu việc đó trước đã.
-48. Người chưa từng viết thì khó mà biết một bài viết dở ở chỗ nào.
-49. Người chưa từng tính thì không thấy được con số nào vô lý.
-50. Nên chuyện học vẫn còn nguyên đó.
-51. Chỉ là bây giờ, bạn có một người thầy trả lời được lúc nửa đêm, và không thở dài khi bạn hỏi tới lần thứ mười.
-52. Mình không định nói rằng mọi thứ đều ổn.
-53. Sẽ có những nghề phải đổi rất nhiều.
-54. Sẽ có người vất vả trong lúc chuyển mình, và họ đáng được giúp đỡ chứ không đáng bị cười.
-55. Cái máy cày không tự biết ruộng nào cần cày.
-56. Nhưng người cầm lái thì cũng phải học cách lái.
-57. Còn nếu một sáng nào đó, bạn thức dậy và AI biến mất thật thì sao?
-58. Thì cũng đừng lo quá.
-59. Ít nhất bây giờ bạn đã biết trước vài chuyện.
-60. Sếp sẽ pha cà phê cho bạn.
-61. Họ hàng vẫn nhờ bạn sửa máy in.
-62. Và bài toán lớp sáu thì bạn nên ôn lại từ hôm nay.
-63. Cảm ơn các bạn đã ngủ mơ cùng mình.
-64. Hẹn gặp lại ở giấc mơ sau.
+25. Vậy là người được lợi nhiều nhất chưa chắc là người giỏi máy móc, mà là người hiểu việc của mình tới từng hạt bột, nhưng trước giờ thiếu đôi tay để làm ra công cụ.
+26. Còn nếu bạn muốn tìm một nghề mà AI gần như không đụng tới, thì cái bảng xếp hạng nghề mà mình kể lúc nãy cũng có câu trả lời, ở tận cuối bảng.
+27. Thợ hồ. [2]
+28. Thợ lợp mái. [2]
+29. Thợ mát xa. [2]
+30. Người rửa bát. [2]
+31. AI viết được thơ, nhưng chưa trát được một bức tường, và chưa gội đầu được cho ai.
+32. Văn phòng càng nhiều máy, thì đôi tay biết làm lại càng khó thay.
+33. Hóa ra bao năm nay, mẹ không sai bạn đi rửa bát.
+34. Mẹ đang hướng nghiệp.
+35. Rồi còn những nghề sống bằng việc thấu cảm với con người.
+36. Chuyên viên tâm lý.
+37. Người hòa giải cho những cặp vợ chồng sắp đưa nhau ra tòa.
+38. Máy nghe bạn kể được suốt đêm.
+39. Nhưng ngồi giữa hai người đang giận nhau, và biết lúc nào nên im, thì vẫn cần một người đã từng giận ai đó.
+40. Mà thế giới đổi nhanh thế này, thì số người cần được nghe chỉ có nhiều lên.
+41. Còn khi làm việc cùng máy, phần của con người nằm ở đâu?
+42. Nó gồm hai phần.
+43. Phần đầu là nêu ý tưởng: mình muốn làm ra cái gì, và vì sao.
+44. Phần sau là duyệt: cái này đã đúng chưa, đã hay chưa, đã dám ký tên mình vào chưa.
+45. Mà đừng tưởng duyệt là việc nhàn.
+46. Muốn biết máy sai ở đâu, bạn phải hiểu việc đó trước đã.
+47. Người chưa từng viết thì khó mà biết một bài viết dở ở chỗ nào.
+48. Người chưa từng tính thì không thấy được con số nào vô lý.
+49. Nên chuyện học vẫn còn nguyên đó.
+50. Chỉ là bây giờ, bạn có một người thầy trả lời được lúc nửa đêm, và không thở dài khi bạn hỏi tới lần thứ mười.
+51. Mình không định nói rằng mọi thứ đều ổn.
+52. Sẽ có những nghề phải đổi rất nhiều.
+53. Sẽ có người vất vả trong lúc chuyển mình, và họ đáng được giúp đỡ chứ không đáng bị cười.
+54. Cái máy cày không tự biết ruộng nào cần cày, nên vẫn cần người cầm lái.
+55. Có điều, người cầm lái cũng phải học cách lái.
+56. Còn nếu một sáng nào đó, bạn thức dậy và AI biến mất thật thì sao?
+57. Thì cũng đừng lo quá.
+58. Ít nhất bây giờ bạn đã biết trước vài chuyện.
+59. Sếp sẽ pha cà phê cho bạn.
+60. Họ hàng vẫn nhờ bạn sửa máy in.
+61. Và bài toán lớp sáu thì bạn nên ôn lại từ hôm nay.
+62. Cảm ơn các bạn đã ngủ mơ cùng mình.
+63. Hẹn gặp lại ở giấc mơ sau.

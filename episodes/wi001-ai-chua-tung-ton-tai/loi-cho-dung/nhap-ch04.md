@@ -11,25 +11,25 @@
 3. Có thể là hôm bạn nắn nót viết một đoạn văn cả buổi tối, rồi thấy máy viết xong một đoạn tương tự trong lúc bạn đi rót cốc nước.
 4. Có thể là hôm bạn đọc tin một công ty cắt giảm người.
 5. Và bạn có lý do để ước như thế.
-6. Ba người bạn gặp trong mơ, mình không chọn bừa đâu.
+6. Ba nghề bạn vừa thử trong mơ, mình không chọn bừa đâu.
 7. Đã có người ngồi đọc hàng trăm nghìn cuộc trò chuyện giữa người với AI, để xem nghề nào có nhiều phần việc máy làm được nhất. [2]
 8. Người dịch đứng ngay đầu bảng. [2]
 9. Người viết báo và người làm toán cũng nằm trong tốp đầu. [2]
 10. Chính những người làm ra cái bảng đó dặn rằng, máy làm được nhiều phần việc chưa có nghĩa là nghề đó mất. [2]
 11. Nhưng người trong nghề thì đã thấy ví mình nhẹ đi.
 12. Ở Anh, một hội của giới viết lách đi hỏi các hội viên.
-13. Hơn một phần ba số dịch giả nói mình đã mất việc vì AI. [3]
+13. Hơn một phần ba số dịch giả nói mình đã mất bớt việc vào tay AI. [3]
 14. Hơn bốn phần mười nói thu nhập đã giảm. [3]
-15. Trên một sàn việc tự do lớn, sau khi công cụ trò chuyện với máy ra mắt, những người viết thuê nhận được ít việc hơn, và kiếm được ít tiền hơn. [4]
+15. Trên một sàn việc tự do lớn, sau khi các trợ lý AI biết trò chuyện ra mắt, những người viết thuê nhận được ít việc hơn, và kiếm được ít tiền hơn. [4]
 16. Kể cả những người giỏi nhất sàn cũng không thoát. [4]
 17. Người mới ra trường thì gặp một kiểu khó khác.
 18. Ở Mỹ, có nhóm nghiên cứu lật lại bảng lương của hàng triệu người. [5]
-19. Họ thấy với nghề làm việc với máy móc nhiều, công việc của những người trẻ tuổi cứ ít dần đi. [5]
+19. Họ thấy ở những nghề mà AI làm thay được nhiều phần việc, chỗ làm cho người trẻ cứ ít dần đi. [5]
 20. Người lâu năm thì gần như không sao. [5]
 21. Không ai đuổi bạn cả.
 22. Chỉ là cánh cửa bạn định bước vào, người ta không mở nữa.
-23. Còn người ở lại thì phải chạy nhanh hơn.
-24. Khi một người có máy làm được phần việc của ba người, hai người kia phải đi tìm chỗ mới, và họ cùng nộp đơn vào một chỗ.
+23. Còn người đang trong nghề thì phải chen nhau hơn.
+24. Khi một người, nhờ có máy, làm được phần việc của ba người, thì hai người kia phải đi tìm chỗ mới, và họ cùng nộp đơn vào một chỗ.
 25. Nên nếu bạn từng ước như thế, thì không ai trách bạn cả.
 26. Nhưng có một phép so sánh, tuy hơi khập khiễng, mà mình vẫn muốn kể.
 27. Bạn ước AI chưa từng xuất hiện, cũng giống như con trâu ước cái máy cày đừng xuất hiện.
@@ -52,7 +52,7 @@
 44. Có người đi thắp từng ngọn đèn đường mỗi tối.
 45. Mỗi lần một cái máy mới ra đời, có những nghề lùi lại phía sau.
 46. Nhưng cũng mỗi lần như thế, lại có những nghề mới mà trước đó không ai tưởng tượng nổi.
-47. Bạn thử giải thích cho ông cố của mình rằng thời nay có người kiếm sống bằng cách quay cảnh mình ăn rồi đưa lên mạng xem.
+47. Bạn thử giải thích cho ông cố của mình rằng thời nay có người kiếm sống bằng cách quay cảnh mình ăn rồi đưa lên mạng cho người khác xem.
 48. Ông sẽ nghĩ bạn đang ngủ mơ.
 49. Nói tới đây, mình chợt nhớ đoạn mở đầu của bộ phim Thượng đế cũng phải cười.
 50. Phim kể về một bộ lạc sống giữa sa mạc.
