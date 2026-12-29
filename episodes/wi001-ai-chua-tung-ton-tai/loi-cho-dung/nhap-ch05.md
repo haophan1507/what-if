@@ -48,9 +48,9 @@ Về lại thực tại; phần của con người là nêu ý tưởng và duy�
 40. Nhưng ngồi giữa hai người đang giận nhau, và biết lúc nào nên im, thì vẫn cần một người đã từng giận ai đó.
 41. Mà thế giới đổi nhanh thế này, thì số người cần được nghe chỉ có nhiều lên.
 42. Vậy phần của con người nằm ở đâu?
-43. Nó nằm ở hai đầu.
-44. Đầu này là nêu ý tưởng: mình muốn làm ra cái gì, và vì sao.
-45. Đầu kia là duyệt: cái này đã đúng chưa, đã hay chưa, đã dám ký tên mình vào chưa.
+43. Nó nằm ở hai phần.
+44. Phần này là nêu ý tưởng: mình muốn làm ra cái gì, và vì sao.
+45. Phần kia là duyệt: cái này đã đúng chưa, đã hay chưa, đã dám ký tên mình vào chưa.
 46. Mà đừng tưởng duyệt là việc nhàn.
 47. Muốn biết máy sai ở đâu, bạn phải hiểu việc đó trước đã.
 48. Người chưa từng viết thì khó mà biết một bài viết dở ở chỗ nào.

@@ -12,7 +12,7 @@ Số `[n]` sau mỗi câu nằm trong `nhap-chNN.md`, mục "Lời kể".
 
 ## Điểm còn bỏ ngỏ
 
-- Nguồn 2 đến 5 là số liệu của Mỹ và Anh, không phải Việt Nam; lời kể có nói nơi của từng số liệu, trừ nguồn 2 (chỉ nói "của Microsoft").
+- Nguồn 2 đến 5 là số liệu của Mỹ và Anh, không phải Việt Nam; lời kể có nói nơi của số liệu ở nguồn 3 và 5. Theo góp ý của người dùng, lời kể không nêu tên nghiên cứu ở nguồn 2 và 5, và không nêu thứ hạng chính xác (chỉ nói "đầu bảng", "tốp đầu").
 - Chương 4, câu "một người có máy làm được phần việc của ba người" là tình huống minh họa cho ý cạnh tranh, không phải số đo.
 - Chương 5: nhóm làm đẹp và nhóm tư vấn tâm lý không nằm ở cuối bảng của nguồn 2 (nhóm tư vấn và công tác xã hội có điểm 0,25, mức giữa bảng). Hai đoạn đó là nhận định của người kể, không dựa trên số liệu.
 
