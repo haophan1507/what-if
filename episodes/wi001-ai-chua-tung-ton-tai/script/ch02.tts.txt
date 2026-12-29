@@ -8,7 +8,7 @@
 
 {casual} Đổi vai lần nữa. Bây giờ bạn là nhà báo.
 
-{serious} Bạn theo một câu chuyện đã mấy tháng. Bạn gõ cửa từng nhà. Bạn ngồi uống trà với những người chưa chắc đã muốn nói. {casual} Bạn ghi âm, rồi về ngồi nghe đi nghe lại từng câu, chép ra từng chữ. Chép xong một cuộn băng là hết một buổi chiều, và hết luôn một bên tai.
+{serious} Bạn theo một câu chuyện đã mấy tháng. Bạn gõ cửa từng nhà. Bạn ngồi uống trà với những người chưa chắc đã muốn nói. {casual} Bạn ghi âm, rồi về ngồi nghe đi nghe lại từng câu, chép ra từng chữ. Chép xong một cuộn băng là hết một buổi chiều, và ù luôn một bên tai.
 
 {casual} Rồi bạn viết. Viết xong lại xóa. Câu mở bài, bạn sửa nhiều tới mức thuộc lòng cả những bản đã bỏ.
 
@@ -22,7 +22,7 @@
 
 {serious} Rồi tới một đêm, mọi thứ khớp vào nhau. {whispers} Không có ai để khoe, vì cả nhà đang ngủ. {casual} Bạn đứng một mình giữa phòng, cười như vừa trúng số. {serious} Niềm vui đó không ai làm hộ được, và cũng không ai lấy đi được.
 
-{serious} Đó là ba buổi sáng ở thế giới không có AI. Ở đó, tay nghề là thứ hiếm. Mà thứ gì hiếm thì cũng được quý. Người dịch hay được săn đón. Người viết kỹ được kính trọng. Người giải được bài khó được nhớ tên.
+{serious} Đó là ba buổi sáng ở thế giới không có AI. Ở đó, tay nghề là thứ hiếm. Mà thứ gì hiếm thì cũng được quý. Người dịch hay được săn đón. Người viết kỹ được kính trọng. Người giải được bài khó thì được nhớ tên.
 
 {casual} Nghe tới đây, thế giới này bắt đầu giống thiên đường. Bạn gần như muốn ngủ tiếp để khỏi phải tỉnh.
 

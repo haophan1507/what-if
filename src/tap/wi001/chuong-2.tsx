@@ -156,11 +156,11 @@ const NHIP14: Nhip[] = [
     them: [{loai: 'vat', lop: 'truoc', C: (n) => <MayGhiAm x={1520} y={680} s={0.85} t={n.tCanh} quay={1} />}]}),
   canVat({neo: 'Bạn ghi âm, rồi', lech: 1.8, ten: 'cuộn băng quay', nen: co('bang-cat-xet.mp4') ? MAU.muc : MAU.vangDat,
     vat: kin('bang-cat-xet.mp4', {doPhu: 0.2}, (n) => <MayGhiAm x={960} y={850} s={3.6} t={n.tCanh} quay={1} />)}),
-  canMat({neo: 'Chép xong một cuộn', ten: 'hết một bên tai', ai: 'ban',
+  canMat({neo: 'Chép xong một cuộn', ten: 'ù một bên tai', ai: 'ban',
     nguoi: {ban: {may: 'lo', tay: 'om-dau'}},
     them: [
-      {loai: 'chu', chu: 'HẾT MỘT', tu: ['Chép xong một cuộn', 2.0], x: 1600, y: 170, co: 84},
-      {loai: 'chu', chu: 'BÊN TAI', tu: ['Chép xong một cuộn', 2.2], x: 1600, y: 280, co: 84, mau: MAU.do},
+      {loai: 'chu', chu: 'Ù LUÔN', tu: ['Chép xong một cuộn', 2.0], x: 1600, y: 170, co: 84},
+      {loai: 'chu', chu: 'MỘT BÊN TAI', tu: ['Chép xong một cuộn', 2.2], x: 1600, y: 280, co: 84, mau: MAU.do},
     ]}),
   canVat({neo: 'Rồi bạn viết.', ten: 'viết rồi xóa', nen: MAU.troi,
     vat: (n) => {

@@ -28,7 +28,7 @@ Ba lần đổi vai: dịch giả, nhà báo, nhà toán học. Tay nghề hiế
 20. Bạn gõ cửa từng nhà.
 21. Bạn ngồi uống trà với những người chưa chắc đã muốn nói.
 22. Bạn ghi âm, rồi về ngồi nghe đi nghe lại từng câu, chép ra từng chữ.
-23. Chép xong một cuộn băng là hết một buổi chiều, và hết luôn một bên tai.
+23. Chép xong một cuộn băng là hết một buổi chiều, và ù luôn một bên tai.
 24. Rồi bạn viết.
 25. Viết xong lại xóa.
 26. Câu mở bài, bạn sửa nhiều tới mức thuộc lòng cả những bản đã bỏ.
@@ -55,7 +55,7 @@ Ba lần đổi vai: dịch giả, nhà báo, nhà toán học. Tay nghề hiế
 47. Mà thứ gì hiếm thì cũng được quý.
 48. Người dịch hay được săn đón.
 49. Người viết kỹ được kính trọng.
-50. Người giải được bài khó được nhớ tên.
+50. Người giải được bài khó thì được nhớ tên.
 51. Nghe tới đây, thế giới này bắt đầu giống thiên đường.
 52. Bạn gần như muốn ngủ tiếp để khỏi phải tỉnh.
 53. Nhưng khoan đã.
