@@ -4,8 +4,8 @@ const API = "https://api.genmax.io";
 const POLL_EVERY_MS = 4000;
 const POLL_TIMEOUT_MS = 15 * 60 * 1000; // một chương quá lâu thì dừng, tránh treo vô hạn
 
-/** settings: {key, provider, model, voice, speed, lang}. Trả {genOne(text) -> {url, credits}, download(url) -> Buffer}. */
-export const taoGenmax = ({key, provider, model, voice, speed, lang}) => {
+/** settings: {key, provider, model, voice, speed, lang, stability?} (stability chỉ của ElevenLabs). Trả {genOne(text) -> {url, credits}, download(url) -> Buffer}. */
+export const taoGenmax = ({key, provider, model, voice, speed, lang, stability}) => {
   const headers = {"xi-api-key": key, "Content-Type": "application/json"};
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -33,7 +33,7 @@ export const taoGenmax = ({key, provider, model, voice, speed, lang}) => {
   const safeToRepost = (e) => (e instanceof HttpError ? e.status === 429 || e.status === 503 : e instanceof TypeError);
 
   async function genOne(text) {
-    const body = {text, provider, language_code: lang, voice_settings: {speed}};
+    const body = {text, provider, language_code: lang, voice_settings: {speed, ...(stability != null && {stability})}};
     if (model) body.model_id = model;
     const {id} = await retry("POST", async () => okJson(
       await fetch(`${API}/v1/text-to-speech/${encodeURIComponent(voice)}`, {method: "POST", headers, body: JSON.stringify(body)}), "POST"), safeToRepost);

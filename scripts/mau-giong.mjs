@@ -1,4 +1,4 @@
-// node scripts/mau-giong.mjs <mã> <mã giọng 1> [<mã giọng 2> ...] [--dry-run] [--da-duoc-dong-y] [--provider minimax] [--model …] [--speed 1.0]
+// node scripts/mau-giong.mjs <mã> <mã giọng 1> [<mã giọng 2> ...] [--dry-run] [--da-duoc-dong-y] [--provider minimax] [--model …] [--speed 1.0] [--stability 0.5]
 // Nghe thử giọng: đọc ba câu đầu của chương 1 bằng từng giọng, ghi out/mau-giong/<mã giọng>.mp3.
 // TỐN CREDIT GenMax: không có --dry-run thì bắt buộc có --da-duoc-dong-y, và cờ đó chỉ được thêm sau khi người dùng
 // đã thấy kế hoạch của --dry-run và đồng ý cho đúng lượt này. Mã giọng lấy từ thư viện giọng trên trang GenMax.
@@ -6,12 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {taoGenmax} from './lib/genmax.mjs';
 import {keHoachMau, mauCau} from './lib/mau-giong.mjs';
+import {caiDatGiong, loiCaiDat} from './lib/voice.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
 const args = process.argv.slice(2);
 const co = (t) => args.includes(`--${t}`);
 const opt = (t) => { const i = args.indexOf(`--${t}`); return i >= 0 ? args[i + 1] : undefined; };
-const coGiaTri = ['provider', 'model', 'speed', 'lang'];
+const coGiaTri = ['provider', 'model', 'speed', 'lang', 'stability'];
 const tu = args.filter((a, i) => !a.startsWith('--') && !coGiaTri.includes(args[i - 1]?.slice(2)));
 const [ma, ...ungVien] = tu;
 try {
@@ -22,10 +23,12 @@ try {
   const gia = fs.existsSync(tepGia) ? JSON.parse(fs.readFileSync(tepGia, 'utf8')) : {};
   const mau = mauCau(fs.readFileSync(E.script(1), 'utf8'));
   const kh = keHoachMau(ungVien, mau, gia.creditMoiKyTu ?? null);
-  const hang = opt('provider') ?? ep.provider ?? 'minimax';
-  const cai = {provider: hang === 'genmax' ? 'minimax' : hang, model: opt('model') ?? ep.model ?? 'speech-2.8-hd', speed: Number(opt('speed') ?? ep.speed ?? 1), lang: opt('lang') ?? ep.language ?? 'Vietnamese'};
+  // Cùng luật với gen-voice (tập đã có giọng > kênh); mã giọng thì lấy từ danh sách ứng viên.
+  const {voice: _, ...cai} = caiDatGiong({dong: Object.fromEntries(coGiaTri.map((k) => [k, opt(k)]).filter(([, v]) => v !== undefined)), tap: ep, kenh: gia, envVoice: 'ung-vien'});
+  const loi = loiCaiDat({...cai, voice: 'ung-vien'});
+  if (loi) throw new Error(loi);
   console.log(`Mẫu (${kh.kyTu} ký tự): ${mau}`);
-  console.log(`Giọng thử: ${kh.ungVien.join(', ')} · ${cai.provider} / ${cai.model} / tốc độ ${cai.speed}`);
+  console.log(`Giọng thử: ${kh.ungVien.join(', ')} · ${cai.provider} / ${cai.model} / tốc độ ${cai.speed}${cai.stability != null ? ` / stability ${cai.stability}` : ''}`);
   console.log(kh.tong == null
     ? `Chưa biết đơn giá: tổng ${kh.kyTu * kh.ungVien.length} ký tự cho ${kh.ungVien.length} giọng. GenMax báo số credit đã trừ sau mỗi lượt; lượt đầu sẽ ghi đơn giá vào channel/giong.json.`
     : `Ước tính: ${kh.moiGiong} credit mỗi giọng, ${kh.tong} credit cho ${kh.ungVien.length} giọng.`);

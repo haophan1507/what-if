@@ -26,6 +26,16 @@ Danh mục có hai lớp: chọn nơi diễn ra cảnh trong "Gói địa điể
    của tập, một đến ba câu), rồi "Bạn dụi mắt một cái, không biết mình có đang ngủ mơ không." Ngay sau đó mới là lời chào, đứng
    riêng một đoạn để tạo tương phản: "Chào mừng bạn đến với kênh Ngủ Mơ."
    Giọng văn: kể như nói với bạn bè, xưng "bạn", hơi hài một chút; chỗ cười đến từ tình huống và ví von, không nhằm vào một người hay một nghề.
+   Phát âm: chữ mà giọng đọc sai khai ở `channel/phat-am.json`, so đúng hoa thường và trọn từ; lời kể vẫn viết như bình thường.
+   Ba dạng: `"TP": "thành phố"` (đọc bằng chữ khác); `"X": {"lang": "en"}` (gen riêng chữ đó bằng ngôn ngữ khác rồi ghép vào);
+   `"AI": {"tep": "channel/am/ay-ai.mp3", "tocDo": 1.2}` (ghép một tệp âm thu sẵn, phát nhanh `tocDo` lần, không tốn credit cho chữ đó).
+   Kênh đã chốt chữ AI theo dạng thứ nhất, `"AI": "ây ai"`: gen liền trong câu để cùng nhịp với lời. Hai dạng ghép đã thử và bỏ
+   (đổi sang tiếng Anh thì chất giọng lệch, ghép tệp rời thì không liền nhịp). Đổi bảng thì chương có chữ đó phải gen lại.
+   Thẻ giọng: giọng của kênh (`channel/giong.json`, model `eleven_v3`) đọc theo thẻ `{tên}` đặt ngay trước câu, tên bằng tiếng Anh
+   chữ thường. Đặt ở chỗ đổi sắc thái (câu hỏi mở, chỗ gây cười, chỗ hạ giọng), khoảng một thẻ cho một đến ba câu; thiếu thẻ thì
+   giọng dễ lên xuống quá tay. Năm thẻ đã nghe thử: `{curious}`, `{casual}`, `{serious}`, `{excited}`, `{whispers}`; thẻ khác thì
+   nghe thử trước khi dùng cả chương. Thẻ viết ngoặc nhọn để không lẫn với mốc hiệu ứng `[tên giây]`; thẻ không tính vào số câu,
+   số chữ hay bước soát, nhưng mỗi ký tự của thẻ vẫn tính tiền giọng.
 2. Viết `bang-canh.md`: mỗi dòng một nhịp hình, khoảng 3 đến 5 giây một nhịp; câu dài hai ý thì hai dòng cùng số câu.
    Chỉ dùng tên có trong danh mục. Thứ thật sự cần mà chưa có thì viết `+tên`; mỗi chương tối đa ba thứ như vậy, vì mỗi món vẽ mới
    là khoản tốn nhất của cả quy trình. Mỗi người trong truyện một vai riêng.
@@ -68,6 +78,9 @@ node scripts/gen-voice.mjs <mã> --only <chương> --da-duoc-dong-y   # TỐN TI
 ```
 
 Chưa chọn giọng của kênh (`channel/giong.json` chưa có `voiceId`) thì dừng và hỏi người dùng; lệnh nghe thử là `scripts/mau-giong.mjs`.
+Tập chưa có `voice.voiceId` trong `episode.json` thì lấy trọn bộ của kênh (hãng, model, giọng, ngôn ngữ, tốc độ, `stability`); dòng
+"Giọng: …" mà `--dry-run` in ra là bộ sẽ dùng, đọc nó trước khi xin tiền. `eleven_v3` chỉ nhận `stability` 0, 0.5 hoặc 1. Chương dài
+hơn giới hạn của model được gen từng mảnh rồi nối lại (cần `ffmpeg`); lỗi giữa chừng thì chạy lại, mảnh đã gen không tính tiền lần nữa.
 Muốn xem hình trước khi có giọng thật: bỏ bước này, chạy bước 4 với `--giong-tam`.
 
 ## Bước 4: xuất video

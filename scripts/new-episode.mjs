@@ -21,12 +21,17 @@ if (daCo) dung(`Đã có episodes/${daCo}, không ghi đè.`);
 
 // Giọng mặc định của kênh, nếu đã chọn (channel/giong.json).
 const tepGiong = path.join(ROOT, 'channel/giong.json');
-const giongKenh = fs.existsSync(tepGiong) ? JSON.parse(fs.readFileSync(tepGiong, 'utf8')).voiceId ?? null : null;
+const kenh = fs.existsSync(tepGiong) ? JSON.parse(fs.readFileSync(tepGiong, 'utf8')) : {};
+// Trọn bộ của kênh: mã giọng chỉ chạy với đúng hãng và model của nó. tempo là của riêng tập (moc-cau).
+const voice = {
+  provider: kenh.provider ?? 'genmax', model: kenh.model ?? 'speech-2.8-hd', voiceId: kenh.voiceId ?? null,
+  language: kenh.language ?? 'Vietnamese', speed: kenh.speed ?? 1.0, ...(kenh.stability != null && {stability: kenh.stability}), tempo: 1.0,
+};
 
 const episode = {
   ma,
   ten: ten.trim(),
-  voice: {provider: 'genmax', model: 'speech-2.8-hd', voiceId: giongKenh, language: 'Vietnamese', speed: 1.0, tempo: 1.0},
+  voice,
   chapters: [{n: 1, ten: ''}],
 };
 const tep = {

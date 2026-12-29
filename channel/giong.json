@@ -1,0 +1,10 @@
+{
+  "voiceId": "dav7nvaxqXX8sgyuguxt",
+  "ten": "Minh Khoi - Natural Storyteller",
+  "provider": "elevenlabs",
+  "model": "eleven_v3",
+  "language": "vi",
+  "speed": 1,
+  "stability": 0.5,
+  "creditMoiKyTu": 1
+}

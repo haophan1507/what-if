@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {duongTap, ID_RE} from './lib/paths.mjs';
-import {MOC_RE, boMoc} from './lib/moc-am.mjs';
+import {MOC_RE, THE_RE, boMoc} from './lib/moc-am.mjs';
 
 // ---- Cấu hình: chỉnh theo giọng đọc của kênh ----
 const LE = 'lẻ';        // 105 = "một trăm lẻ năm"; giọng Bắc hay dùng "linh"
@@ -110,9 +110,9 @@ const keepCase = (orig, rep) => (/^\p{Lu}\p{Ll}/u.test(orig) ? rep[0].toUpperCas
 const month = (m) => (m === 4 ? 'tư' : readInt(m));
 
 export const normalize = (text) => {
-  // Mốc hiệu ứng [tên giây] giữ nguyên: thay bằng ký tự riêng (không chữ số) rồi trả lại ở cuối
+  // Mốc hiệu ứng [tên giây] và thẻ giọng {tên} giữ nguyên: thay bằng ký tự riêng (không chữ số) rồi trả lại ở cuối
   const moc = [];
-  let s = text.replace(/\r\n?/g, '\n').replace(MOC_RE, (m) => `\uE000${String.fromCharCode(0xE100 + moc.push(m) - 1)}`);
+  let s = text.replace(/\r\n?/g, '\n').replace(new RegExp(`${MOC_RE.source}|${THE_RE.source}`, 'g'), (m) => `\uE000${String.fromCharCode(0xE100 + moc.push(m) - 1)}`);
 
   // Markdown, emoji, ký hiệu
   s = s.replace(/^\s*#{1,6}\s*/gm, '')

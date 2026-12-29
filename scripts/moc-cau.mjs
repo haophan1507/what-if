@@ -8,16 +8,17 @@
 //                Giọng thu từ bản kịch bản khác (theo voice-meta.json của gen-voice) thì dừng.
 // File giọng đã đo ghi vào public/<mã>/giong.json (lib/giong.mjs) để tron-am và render-canh dùng đúng file đó.
 // Mốc hiệu ứng [tên giây] trong kịch bản (scripts/lib/moc-am.mjs) thành một câu "[tên]" dài chừng ấy giây, giọng im lặng ở đó.
+// Thẻ giọng {tên} không thành câu và không nằm trong chữ của câu.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {WORDS_PER_MIN} from './normalize-vi.mjs';
-import {boMoc, tachMoc} from './lib/moc-am.mjs';
+import {tachMoc} from './lib/moc-am.mjs';
 import {ghiGiong} from './lib/giong.mjs';
 import {GIONG_TAM, soatGiongMay} from './lib/giong-may.mjs';
-import {loiGiongCu, readVoiceMeta} from './lib/voice.mjs';
+import {chuDoc, loiGiongCu, readVoiceMeta} from './lib/voice.mjs';
 import {duongTap, ROOT} from './lib/paths.mjs';
 
 const run = promisify(execFile);
@@ -35,7 +36,7 @@ if (opt.chuong) { const [a, b = a] = opt.chuong.split('-').map(Number); chuong =
 try {
   const coMp3 = 'giong-that' in opt ? chuong.filter((ch) => fs.existsSync(E.audio(ch))) : [];
   const meta = readVoiceMeta(path.dirname(E.audio(1)));
-  const cu = coMp3.map((ch) => loiGiongCu(meta, path.basename(E.audio(ch)), boMoc(fs.readFileSync(E.script(ch), 'utf8')))).filter(Boolean);
+  const cu = coMp3.map((ch) => loiGiongCu(meta, path.basename(E.audio(ch)), chuDoc(fs.readFileSync(E.script(ch), 'utf8'), meta[path.basename(E.audio(ch))]?.model))).filter(Boolean);
   if (cu.length) throw new Error(cu.join('\n'));
   if ('giong-tam' in opt || ('giong-that' in opt && coMp3.length < chuong.length)) soatGiongMay();
 } catch (e) { console.error(e.message); process.exit(1); }

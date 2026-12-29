@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {WORDS_PER_MIN} from './normalize-vi.mjs';
 import {canHinhThat} from './lib/hinh-that.mjs';
+import {tepSoat} from './lib/cho-gen.mjs';
 import {ROOT} from './lib/paths.mjs';
+import {caiDatGiong, chuDoc, kyTuGui} from './lib/voice.mjs';
 import {soatTap} from './soat-bang-canh.mjs';
 
 const ma = process.argv[2];
@@ -14,9 +16,12 @@ try { kq = soatTap(ma); } catch (e) { console.error(e.message); process.exit(1);
 const {E, ep, cau, bang} = kq;
 const tu = (s) => s.split(/\s+/).filter(Boolean).length;
 const tatCa = Object.values(cau).flat();
-const soTu = tatCa.reduce((a, c) => a + tu(c), 0), soKyTu = tatCa.join(' ').length;
+const soTu = tatCa.reduce((a, c) => a + tu(c), 0);
 const tepGia = path.join(ROOT, 'channel/giong.json');
 const gia = fs.existsSync(tepGia) ? JSON.parse(fs.readFileSync(tepGia, 'utf8')) : null;
+// Tính tiền theo đúng chữ gen-voice sẽ gửi: thẻ giọng {tên} cũng bị tính khi model hiểu thẻ.
+const {model} = caiDatGiong({tap: ep.voice ?? {}, kenh: gia ?? {}});
+const soKyTu = tepSoat(path.dirname(E.script(1))).reduce((a, {text}) => a + kyTuGui(chuDoc(text, model)), 0);
 const tien = gia?.creditMoiKyTu ? `khoảng ${Math.round(soKyTu * gia.creditMoiKyTu)} credit GenMax (${soKyTu} ký tự, giọng ${gia.voiceId ?? 'chưa chọn'})` : `chưa có đơn giá (${soKyTu} ký tự); xem channel/giong.json`;
 const soat = spawnSync('node', [path.join(ROOT, 'scripts/soat-kich-ban.mjs'), ma], {encoding: 'utf8'});
 const o = (s) => s.replaceAll('|', '\\|');
