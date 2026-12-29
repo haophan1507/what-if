@@ -254,3 +254,70 @@ export const NuiLua: React.FC<DoProps & {phun?: number}> = ({x, y, s, xoay, t = 
     )) : null}
   </Nhom>
 );
+
+const TRAU = '#5B5870', TRAU_TOI = '#474459', SUNG = '#E9DFC2';
+// Gốc: giữa bốn chân, trên mặt đất. Con trâu nhìn ngang, đầu quay sang phải: dài 560, cao 380 kể cả sừng.
+// buon: 0 (ngẩng đầu) đến 1 (cúi đầu, tai cụp, mí sụp).
+export const ConTrau: React.FC<DoProps & {buon?: number}> = ({x, y, s, xoay, buon = 0}) => {
+  const b = clamp(buon);
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={0} y={4} rx={240} ry={18} mau={BONG} />
+      <Duong d="M-214 -262Q-262 -220 -248 -120" mau={TRAU_TOI} day={14} />
+      <Oval x={-248} y={-112} rx={14} ry={22} mau={TRAU_TOI} />
+      {[-176, 96].map((cx) => <Hop key={cx} x={cx} y={-140} w={46} h={140} mau={TRAU_TOI} r={10} />)}
+      <Hop x={-220} y={-300} w={410} h={196} mau={TRAU} r={92} />
+      <Oval x={-60} y={-270} rx={130} ry={22} mau={SANG} />
+      {[-116, 150].map((cx) => (
+        <Fragment key={cx}>
+          <Hop x={cx} y={-150} w={48} h={150} mau={TRAU} r={10} />
+          <Hop x={cx} y={-22} w={48} h={22} mau={MAU.muc} r={6} />
+        </Fragment>
+      ))}
+      <Nhom x={176} y={-268 + b * 56} xoay={b * 0.38}>
+        <Duong d="M34 -34Q-10 -120 70 -142" mau={SUNG} day={22} />
+        <Oval x={-4} y={-6 + b * 16} rx={34} ry={17} mau={TRAU_TOI} />
+        <Hop x={-10} y={-56} w={150} h={116} mau={TRAU} r={54} />
+        <Duong d="M78 -40Q126 -112 176 -84" mau={SUNG} day={22} />
+        <Oval x={132} y={22} rx={44} ry={38} mau="#8A8799" />
+        <Oval x={146} y={16} rx={6} ry={8} mau={MAU.muc} />
+        <Oval x={78} y={-10} rx={10} ry={11} mau={MAU.muc} />
+        {b > 0.05 ? <Hop x={64} y={-24} w={28} h={14 * b + 2} mau={TRAU} r={4} /> : null}
+      </Nhom>
+    </Nhom>
+  );
+};
+
+// Gốc: giữa hai bánh, trên mặt đất. Máy cày (máy kéo) nhìn ngang, đầu quay sang phải: dài 560, cao 420.
+// quang: quãng máy đã đi (đơn vị hình), chỉ để quay bánh. khoi: 0 đến 1, khói ống xả bốc theo t. mau: màu thân máy.
+export const MayCay: React.FC<DoProps & {quang?: number; khoi?: number; mau?: string}> = ({x, y, s, xoay, t = 0, quang = 0, khoi = 0, mau = MAU.do}) => {
+  const banh = (cx: number, r: number) => (
+    <>
+      <Oval x={cx} y={-r} rx={r} ry={r} mau={MAU.thanToi} />
+      <Oval x={cx} y={-r} rx={r * 0.46} ry={r * 0.46} mau={MAU.vang} />
+      {[0, 1, 2, 3].map((i) => {
+        const a = quang / r + (i * TAU) / 4;
+        return <Oval key={i} x={cx + Math.cos(a) * r * 0.74} y={-r + Math.sin(a) * r * 0.74} rx={r * 0.1} ry={r * 0.1} mau={MAU.thep} />;
+      })}
+    </>
+  );
+  return (
+    <Nhom x={x} y={y} s={s} xoay={xoay}>
+      <Oval x={0} y={4} rx={270} ry={18} mau={BONG} />
+      {clamp(khoi) > 0 ? [0, 1, 2].map((i) => {
+        const u = (t * 0.7 + i / 3) % 1;
+        return <Oval key={i} x={150 - u * 70} y={-420 - u * 110} rx={(18 + u * 26) * clamp(khoi)} ry={(16 + u * 22) * clamp(khoi)} mau="#FFFFFF66" />;
+      }) : null}
+      <Hop x={138} y={-410} w={24} h={130} mau={MAU.thep} r={8} />
+      <Hop x={-250} y={-96} w={110} h={16} mau={MAU.thep} r={8} />
+      <Duong d="M-262 -92L-292 0H-236Z" mau={MAU.thep} />
+      <Hop x={-200} y={-420} w={200} h={220} mau={mau} r={22} />
+      <Hop x={-174} y={-394} w={148} h={108} mau="#CFE9EA" r={12} />
+      <Hop x={-40} y={-280} w={290} h={150} mau={mau} r={24} />
+      <Hop x={-40} y={-280} w={290} h={34} mau={SANG} r={17} />
+      <Hop x={206} y={-240} w={44} h={50} mau={MAU.vang} r={10} />
+      {banh(-110, 124)}
+      {banh(180, 76)}
+    </Nhom>
+  );
+};

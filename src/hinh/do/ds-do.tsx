@@ -17,7 +17,7 @@ import * as tepVanPhong from './do-van-phong';
 import {BanTayLon, DauCat, LuoiThatNut, Nao} from './do-co-the';
 import {BienCam, DauHoi, DauTich, MuiTen, VuongMien} from './do-ky-hieu';
 import {Cay, GheDa} from './do-cong-vien';
-import {AnhKhoChiu, AoChoang, BongLa, CanhCua, DenRoi, MatTroi, NuiLua, SongDang} from './do-minh-hoa';
+import {AnhKhoChiu, AoChoang, BongLa, CanhCua, ConTrau, DenRoi, MatTroi, MayCay, NuiLua, SongDang} from './do-minh-hoa';
 import {BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-nha';
 import {LoThuoc, OngNghe} from './do-phong-kham';
 import {BienBao, DenGiaoThong, ToBao, XeHoi} from './do-pho';
@@ -79,6 +79,8 @@ const DS = {
   'canh-cua': CanhCua,
   'anh-kho-chiu': AnhKhoChiu,
   'bong-la': BongLa,
+  'con-trau': ConTrau,
+  'may-cay': MayCay,
   'dau-cat': DauCat,
   'dong-ho-bam-gio': DongHoBamGio,
   'luoi-that-nut': LuoiThatNut,

@@ -22,7 +22,7 @@ Kiểu áo (`ao`): `vest`, `aoThun`, `doNgu`, `blouse`, `soMi`, `tapDe`. Mỗi n
 - so-lieu (`danh-muc/so-lieu.md`): `to-lich`, `so-ky-luc`, `ban-do`, `kim-do`, `bieu-do`, `thanh-tien-do`.
 - thoi-gian (`danh-muc/thoi-gian.md`): `dong-ho-bao-thuc`, `dong-ho-treo`, `dong-ho-cat`, `dong-ho-bam-gio`.
 - co-the (`danh-muc/co-the.md`): `nao`, `ban-tay-lon`, `dau-cat`, `luoi-that-nut`.
-- minh-hoa (`danh-muc/minh-hoa.md`): `nui-lua`, `den-roi`, `ao-choang`, `song-dang`, `mat-troi`, `canh-cua`, `anh-kho-chiu`, `bong-la`.
+- minh-hoa (`danh-muc/minh-hoa.md`): `nui-lua`, `den-roi`, `ao-choang`, `song-dang`, `mat-troi`, `canh-cua`, `anh-kho-chiu`, `bong-la`, `con-trau`, `may-cay`.
 
 ## Gói địa điểm
 

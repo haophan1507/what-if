@@ -40,6 +40,8 @@ export const MAU_DO: Record<string, MauDo> = {
   'canh-cua': {ten: 'Cánh cửa', s: 0.42, mon: [{x: -88, y: 132, mo: 0}, {x: 88, y: 132, mo: 0.7}]},
   'anh-kho-chiu': {ten: 'Ảnh khó chịu', s: 0.46, mon: [{x: 0, y: -70, xoe: 1}, {x: 0, y: 74, xoe: 0}]},
   'bong-la': {ten: 'Bóng lạ', s: 0.48, mon: [{x: 0, y: 134}]},
+  'con-trau': {ten: 'Con trâu', s: 0.36, mon: [{x: -100, y: 80}, {x: 110, y: 80, buon: 1}]},
+  'may-cay': {ten: 'Máy cày', s: 0.42, mon: [{x: 0, y: 100, khoi: 1}]},
   'dau-cat': {ten: 'Đầu cắt lớp', s: 0.28, mon: [{x: -84, y: 110, mi: 0}, {x: 92, y: 110, mi: 0.7}]},
   'dong-ho-bam-gio': {ten: 'Đồng hồ bấm giờ', s: 0.52, mon: [{x: -90, y: 14, gio: 0, bam: 1}, {x: 90, y: 14, gio: 17}]},
   'luoi-that-nut': {ten: 'Lưỡi thắt nút', s: 0.68, mon: [{x: -140, y: 128}]},
