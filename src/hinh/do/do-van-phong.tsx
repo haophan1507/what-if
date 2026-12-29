@@ -2,7 +2,7 @@
 import {useId} from 'react';
 import {interpolateColors} from 'remotion';
 import {Duong, Hop, Nhom, Oval} from '../co-so';
-import {clamp} from '../dong';
+import {clamp, TAU} from '../dong';
 import {HinhThat, type ManHinh} from '../hinh-that';
 import {BONG, MAU, SANG} from '../mau';
 import type {DoProps} from './chung';
@@ -113,3 +113,23 @@ export const MayIn: React.FC<DoProps & {loi?: number; giay?: number}> = ({x, y, 
     </Nhom>
   );
 };
+
+// Gốc: giữa đáy máy, trên mặt bàn. Máy ghi âm băng cát-xét để bàn: rộng 300, cao 170.
+// quay: 0 (đứng) đến 1 (hai lõi băng quay theo t, đèn đỏ sáng).
+export const MayGhiAm: React.FC<DoProps & {quay?: number}> = ({x, y, s, xoay, t = 0, quay = 0}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Oval x={0} y={2} rx={166} ry={12} mau={BONG} />
+    <Hop x={-150} y={-170} w={300} h={170} mau={MAU.thanToi} r={16} />
+    <Hop x={-150} y={-170} w={300} h={16} mau={SANG} r={8} />
+    <Hop x={-122} y={-142} w={244} h={88} mau={MAU.da} r={10} />
+    <Hop x={-96} y={-128} w={192} h={60} mau={MAU.thep} r={30} />
+    {[-58, 58].map((cx, i) => (
+      <Nhom key={cx} x={cx} y={-98} xoay={quay * t * 3 + i}>
+        <Oval x={0} y={0} rx={24} ry={24} mau={MAU.trang} />
+        {[0, 1, 2].map((k) => <Hop key={k} x={-3 + 13 * Math.cos((k * TAU) / 3)} y={-3 + 13 * Math.sin((k * TAU) / 3)} w={6} h={6} mau={MAU.thanToi} r={3} />)}
+      </Nhom>
+    ))}
+    {[-108, -64, -20, 24].map((bx, i) => <Hop key={bx} x={bx} y={-40} w={36} h={24} mau={i === 0 ? MAU.doTuoi : MAU.thep} r={5} />)}
+    <Oval x={112} y={-28} rx={9} ry={9} mau={quay > 0.5 ? MAU.doTuoi : MAU.thep} />
+  </Nhom>
+);

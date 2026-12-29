@@ -120,7 +120,7 @@ Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong 
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 3 | dungNoi | van-phong dem | ban | +cuon-sach | - | Bạn ngồi sau bàn, đặt cuốn sách dày xuống, thở ra |
+| 3 | dungNoi | van-phong dem | ban | cuon-sach | - | Bạn ngồi sau bàn, đặt cuốn sách dày xuống, thở ra |
 | 3 | canVat | - | - | to-lich | GẦN MỘT NĂM | Tờ lịch lật liên tục qua các tháng |
 | 4 | canMat | van-phong dem | ban | - | - | Mắt thâm quầng, nhìn lên trần |
 | 5 | canVat | - | - | - | MỘT CHỮ | Một thẻ chữ duy nhất nằm giữa khung |
@@ -154,7 +154,7 @@ Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong 
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 22 | dungNoi | van-phong hoang-hon | ban | +may-ghi-am | - | Bạn ngồi sau bàn, máy ghi âm trước mặt, nghiêng tai nghe, tay gõ chép lại |
+| 22 | dungNoi | van-phong hoang-hon | ban | may-ghi-am | - | Bạn ngồi sau bàn, máy ghi âm trước mặt, nghiêng tai nghe, tay gõ chép lại |
 | 22 | canVat | - | - | - | - | hình thật: toàn khung, clip cận cảnh cuộn băng cát-xét đang quay |
 | 23 | canMat | van-phong hoang-hon | ban | - | HẾT MỘT BÊN TAI | Bạn nhăn mặt, một tay ôm tai |
 | 24–25 | canVat | - | - | may-tinh | - | Dòng chữ gõ ra trên màn hình rồi bị xóa lùi, lặp lại hai lần |
@@ -164,8 +164,8 @@ Một cảnh chỉ một bối cảnh, giờ và bố cục: đổi một trong 
 
 | Câu | Khung | Bối cảnh | Vai | Đạo cụ | Chữ trên hình | Diễn tả |
 |---|---|---|---|---|---|---|
-| 27 | canVat | - | - | +to-bao | BÁO SÁNG NAY | Tờ báo xoay tròn bay tới rồi dừng giữa khung |
-| 27 | dungNoi | pho ngay | co-giao, hoc-sinh-1 | +to-bao | - | Cô giáo đọc xong chuyền tờ báo cho cậu học sinh đứng cạnh |
+| 27 | canVat | - | - | to-bao | BÁO SÁNG NAY | Tờ báo xoay tròn bay tới rồi dừng giữa khung |
+| 27 | dungNoi | pho ngay | co-giao, hoc-sinh-1 | to-bao | - | Cô giáo đọc xong chuyền tờ báo cho cậu học sinh đứng cạnh |
 | 28 | canVat | - | - | - | ĐỌC CHẬM, ĐỌC KỸ | hình thật: toàn khung, ảnh cận hai bàn tay cầm tờ báo giấy đang đọc |
 | 28 | canVat | - | - | dau-tich | ĐÃ ĐI, ĐÃ HỎI, ĐÃ NGHĨ | Ba dòng hiện lần lượt, mỗi dòng một dấu tích |
 | 29–30 | canVat | - | - | dau-hoi | NGƯỜI VIẾT HAY MÁY VIẾT? | Câu hỏi hiện ra rồi mờ dần tới mất hẳn, dấu hỏi rơi khỏi khung |

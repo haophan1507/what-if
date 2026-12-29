@@ -41,7 +41,7 @@ Chi tiết: `danh-muc/van-phong.md`.
 
 - Địa điểm: `van-phong` (3 giờ, có rong).
 - Mảnh che: `BanLam`.
-- Đạo cụ: `may-tinh`, `dien-thoai`, `may-in`, `tap-ho-so`.
+- Đạo cụ: `may-ghi-am`, `may-tinh`, `dien-thoai`, `may-in`, `tap-ho-so`.
 - Tiếng nền: chưa có.
 
 ### truong-hoc (hien-dai)
@@ -49,7 +49,7 @@ Chi tiết: `danh-muc/van-phong.md`.
 Chi tiết: `danh-muc/truong-hoc.md`.
 
 - Địa điểm: `lop-hoc` (3 giờ, có rong).
-- Đạo cụ: `bang-den`, `ban-hoc`.
+- Đạo cụ: `bang-den`, `ban-hoc`, `cuon-sach`.
 - Tiếng nền: chưa có.
 
 ### phong-kham (hien-dai)
@@ -66,7 +66,7 @@ Chi tiết: `danh-muc/phong-kham.md`.
 Chi tiết: `danh-muc/pho.md`.
 
 - Địa điểm: `pho` (3 giờ, có rong).
-- Đạo cụ: `bien-bao`, `xe-hoi`, `den-giao-thong`.
+- Đạo cụ: `bien-bao`, `xe-hoi`, `to-bao`, `den-giao-thong`.
 - Tiếng nền: chưa có.
 
 ### cong-vien (hien-dai)

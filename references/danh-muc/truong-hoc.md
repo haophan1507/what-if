@@ -15,3 +15,4 @@ Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng
 |---|---|---|---|---|
 | `bang-den` | `BangDen` | `chu` | Gốc: tâm mặt bảng. Rộng 800, cao 460 kể cả khung gỗ; máng phấn thò xuống dưới thêm 24. chu: chữ viết phấn giữa bảng, tự thu cỡ cho vừa bề ngang; bỏ trống thì bảng trơn. | `do-truong-hoc.tsx` |
 | `ban-hoc` | `BanHoc` | (không) | Gốc: giữa bốn chân bàn, trên mặt sàn. Bàn học sinh nhìn ngang: rộng 330, mặt bàn ở y = -226, cao tới thắt lưng người lớn. Trên bàn có một cuốn vở và một cây bút; hộc bàn dưới mặt bàn. | `do-truong-hoc.tsx` |
+| `cuon-sach` | `CuonSach` | `mau`, `chu` | Gốc: giữa đáy sách, trên mặt đặt. Cuốn sách dày nằm ngang, gáy quay về người xem: rộng 300, dày 92. mau: màu bìa. chu: chữ trên gáy, bỏ trống thì gáy chỉ có hai vạch. | `do-truong-hoc.tsx` |

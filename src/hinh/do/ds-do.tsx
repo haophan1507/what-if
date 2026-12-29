@@ -20,11 +20,11 @@ import {Cay, GheDa} from './do-cong-vien';
 import {AnhKhoChiu, AoChoang, BongLa, CanhCua, DenRoi, MatTroi, NuiLua, SongDang} from './do-minh-hoa';
 import {BongBauDuc, ChauCay, CongTac, Ghe, Goi, Tivi, TuLanh} from './do-nha';
 import {LoThuoc, OngNghe} from './do-phong-kham';
-import {BienBao, DenGiaoThong, XeHoi} from './do-pho';
+import {BienBao, DenGiaoThong, ToBao, XeHoi} from './do-pho';
 import {Chuong, CocCaPhe, Khoai, LyNuoc} from './do-quan-nuoc';
 import {BanDo, BieuDo, KimDo, SoKyLuc, ThanhTienDo, ToLich} from './do-so-lieu';
-import {BanHoc, BangDen} from './do-truong-hoc';
-import {DienThoai, MayIn, MayTinh, TapHoSo} from './do-van-phong';
+import {BanHoc, BangDen, CuonSach} from './do-truong-hoc';
+import {DienThoai, MayGhiAm, MayIn, MayTinh, TapHoSo} from './do-van-phong';
 import {DongHoBamGio, DongHoBaoThuc, DongHoCat, DongHoTreo} from './do-thoi-gian';
 
 const DS = {
@@ -50,6 +50,9 @@ const DS = {
   'xe-hoi': XeHoi,
   'bang-den': BangDen,
   'ban-hoc': BanHoc,
+  'cuon-sach': CuonSach,
+  'may-ghi-am': MayGhiAm,
+  'to-bao': ToBao,
   'ghe-da': GheDa,
   'cay': Cay,
   'mui-ten': MuiTen,

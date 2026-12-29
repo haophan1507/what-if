@@ -46,3 +46,19 @@ export const BanHoc: React.FC<DoProps> = ({x, y, s, xoay}) => (
     <Duong d="M126 -234L140 -230L126 -226Z" mau={MAU.thanToi} />
   </Nhom>
 );
+
+// Gốc: giữa đáy sách, trên mặt đặt. Cuốn sách dày nằm ngang, gáy quay về người xem: rộng 300, dày 92.
+// mau: màu bìa. chu: chữ trên gáy, bỏ trống thì gáy chỉ có hai vạch.
+export const CuonSach: React.FC<DoProps & {mau?: string; chu?: string}> = ({x, y, s, xoay, mau = MAU.do, chu = ''}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Oval x={0} y={2} rx={166} ry={12} mau={BONG} />
+    <Hop x={-150} y={-92} w={300} h={92} mau={mau} r={10} />
+    <Hop x={-138} y={-80} w={288} h={68} mau={MAU.da} r={4} />
+    {[-66, -52, -38, -24].map((yy) => <Hop key={yy} x={60} y={yy} w={90} h={4} mau={BONG} />)}
+    <Hop x={-150} y={-92} w={196} h={92} mau={mau} r={10} />
+    <Hop x={-150} y={-92} w={196} h={14} mau={SANG} r={7} />
+    <Hop x={-128} y={-70} w={10} h={48} mau={MAU.vang} r={3} />
+    <Hop x={14} y={-70} w={10} h={48} mau={MAU.vang} r={3} />
+    {chu ? <Chu chu={chu} x={-52} y={-46} co={34} net={900} mau={MAU.kem} can="middle" rongToiDa={110} giua /> : null}
+  </Nhom>
+);

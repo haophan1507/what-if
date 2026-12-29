@@ -17,4 +17,5 @@ Mọi đạo cụ nhận `x, y, s, xoay, t`; cột "Tham số" là phần riêng
 |---|---|---|---|---|
 | `bien-bao` | `BienBao` | `bongNguoi`, `chu` | Gốc: chân cột, trên mặt đất. Cao 470, rộng 164, dáng gần bằng một người. bongNguoi: 0 đến 1, bóng đổ trên đất (dài khoảng 400 về bên trái) đổi từ hình biển sang hình người đang vẫy tay. | `do-pho.tsx` |
 | `xe-hoi` | `XeHoi` | `quang`, `thuoc`, `chu`, `mau` | Gốc: giữa hai bánh, trên mặt đường. Dài 630, cao 258, đầu xe quay sang phải. quang: quãng xe đã đi (đơn vị hình), chỉ để quay bánh. thuoc: chiều dài thước dây kéo ra sau đuôi xe (đơn vị hình), từ 240 trở lên thì hiện chu (số đo ghi trên thước), nếu có. | `do-pho.tsx` |
+| `to-bao` | `ToBao` | `chu` | Gốc: tâm tờ báo. Tờ báo giấy mở một mặt: rộng 420, cao 560. chu: dòng tên báo ở đầu trang, tự thu cỡ; bỏ trống thì là một dải xám. Thân bài là các vạch, không có chữ. | `do-pho.tsx` |
 | `den-giao-thong` | `DenGiaoThong` | `den` | Gốc: chân cột, trên mặt đất. Cao 480, hộp đèn rộng 116. den: bóng đang sáng ('do', 'vang' hoặc 'xanh'); hai bóng kia tối. | `do-pho.tsx` |

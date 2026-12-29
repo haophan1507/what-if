@@ -122,3 +122,20 @@ export const DenGiaoThong: React.FC<DoProps & {den?: 'do' | 'vang' | 'xanh'}> = 
     ))}
   </Nhom>
 );
+
+// Gốc: tâm tờ báo. Tờ báo giấy mở một mặt: rộng 420, cao 560.
+// chu: dòng tên báo ở đầu trang, tự thu cỡ; bỏ trống thì là một dải xám. Thân bài là các vạch, không có chữ.
+export const ToBao: React.FC<DoProps & {chu?: string}> = ({x, y, s, xoay, chu = ''}) => (
+  <Nhom x={x} y={y} s={s} xoay={xoay}>
+    <Hop x={-202} y={-270} w={420} h={560} mau={BONG} r={6} />
+    <Hop x={-210} y={-280} w={420} h={560} mau={MAU.da} r={6} />
+    {chu ? <Chu chu={chu} x={0} y={-226} co={58} net={900} mau={MAU.muc} can="middle" rongToiDa={360} giua /> : <Hop x={-150} y={-248} w={300} h={44} mau={MAU.thanToi} r={6} />}
+    <Hop x={-186} y={-184} w={372} h={6} mau={MAU.muc} />
+    <Hop x={-186} y={-158} w={372} h={34} mau={MAU.thanToi} r={4} />
+    <Hop x={-186} y={-104} w={176} h={150} mau={MAU.xanhReu} r={4} />
+    <Duong d="M-186 46L-130 -30L-80 20L-50 -10L-10 46Z" mau={SANG} />
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <Hop key={`a${i}`} x={14} y={-100 + i * 22} w={i === 6 ? 110 : 172} h={8} mau="#B9B7AC" r={4} />)}
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Hop key={`b${i}`} x={-186} y={70 + i * 24} w={i === 7 ? 96 : 176} h={8} mau="#B9B7AC" r={4} />)}
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Hop key={`c${i}`} x={14} y={70 + i * 24} w={i === 7 ? 130 : 172} h={8} mau="#B9B7AC" r={4} />)}
+  </Nhom>
+);
