@@ -27,7 +27,7 @@ Ba lần đổi vai: dịch giả, nhà báo, nhà toán học. Tay nghề hiế
 19. Bạn theo một câu chuyện đã mấy tháng.
 20. Bạn gõ cửa từng nhà.
 21. Bạn ngồi uống trà với những người chưa chắc đã muốn nói.
-22. Bạn ghi âm, rồi về ngồi gỡ băng, nghe đi nghe lại từng câu, gõ lại từng chữ.
+22. Bạn ghi âm, rồi về ngồi gỡ băng, tức là nghe đi nghe lại từng câu và gõ lại thành chữ.
 23. Gỡ xong một cuộn băng là hết một buổi chiều, và hết luôn một bên tai.
 24. Rồi bạn viết.
 25. Viết xong lại xóa.

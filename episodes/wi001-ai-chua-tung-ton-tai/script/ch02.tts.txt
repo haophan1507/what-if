@@ -8,7 +8,7 @@
 
 {casual} Đổi vai lần nữa. Bây giờ bạn là nhà báo.
 
-{serious} Bạn theo một câu chuyện đã mấy tháng. Bạn gõ cửa từng nhà. Bạn ngồi uống trà với những người chưa chắc đã muốn nói. {casual} Bạn ghi âm, rồi về ngồi gỡ băng, nghe đi nghe lại từng câu, gõ lại từng chữ. Gỡ xong một cuộn băng là hết một buổi chiều, và hết luôn một bên tai.
+{serious} Bạn theo một câu chuyện đã mấy tháng. Bạn gõ cửa từng nhà. Bạn ngồi uống trà với những người chưa chắc đã muốn nói. {casual} Bạn ghi âm, rồi về ngồi gỡ băng, tức là nghe đi nghe lại từng câu và gõ lại thành chữ. Gỡ xong một cuộn băng là hết một buổi chiều, và hết luôn một bên tai.
 
 {casual} Rồi bạn viết. Viết xong lại xóa. Câu mở bài, bạn sửa nhiều tới mức thuộc lòng cả những bản đã bỏ.
 

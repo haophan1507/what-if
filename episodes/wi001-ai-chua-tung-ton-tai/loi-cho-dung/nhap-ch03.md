@@ -53,9 +53,9 @@ Ba "hóa đơn": việc học của trẻ, việc học của người lớn, vi
 45. Nhưng đọc kỹ thì vẫn nhẹ hơn gõ hết từ đầu.
 46. Và cuốn sách bạn muốn đọc thì sao?
 47. Nó chưa có bản tiếng Việt.
-48. Dịch giả giỏi thì hiếm, mà hiếm thì phải xếp hàng.
-49. Trong lúc chờ, bạn chỉ có tờ hướng dẫn dùng nồi cơm điện để đọc.
-50. Tờ đó do máy dịch đời cũ dịch, và nó dặn bạn: xin đừng cho nồi ăn khi nồi đang giận.
+48. Dịch giả giỏi thì hiếm, mà hiếm thì phải xếp hàng, và cuốn của bạn đứng sau rất nhiều cuốn khác.
+49. Trong lúc chờ, bạn thử lại cái máy dịch đời cũ.
+50. Nó vẫn gọi xúc xích là chó nóng.
 51. Hóa ra, thế giới nơi tay nghề được quý cũng là thế giới nơi rất nhiều người không với tới tay nghề.
 52. Người giỏi thì sướng hơn.
 53. Còn người đang muốn giỏi lên thì khổ hơn nhiều.
