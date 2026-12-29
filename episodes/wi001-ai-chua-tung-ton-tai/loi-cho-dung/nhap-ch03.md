@@ -51,12 +51,24 @@ Ba "hóa đơn": việc học của trẻ, việc học của người lớn, vi
 43. Nhân viên này có một tật, là thỉnh thoảng bịa chuyện với vẻ mặt rất tự tin.
 44. Nên bạn vẫn phải đọc kỹ.
 45. Nhưng đọc kỹ thì vẫn nhẹ hơn gõ hết từ đầu.
-46. Và cuốn sách bạn muốn đọc thì sao?
-47. Nó chưa có bản tiếng Việt.
-48. Dịch giả giỏi thì hiếm, mà hiếm thì phải xếp hàng, và cuốn của bạn đứng sau rất nhiều cuốn khác.
-49. Trong lúc chờ, bạn thử lại cái máy dịch đời cũ.
-50. Nó vẫn gọi xúc xích là chó nóng.
-51. Hóa ra, thế giới nơi tay nghề được quý cũng là thế giới nơi rất nhiều người không với tới tay nghề.
-52. Người giỏi thì sướng hơn.
-53. Còn người đang muốn giỏi lên thì khổ hơn nhiều.
-54. Vậy rốt cuộc, mình nên ước điều gì?
+46. Hóa đơn thứ tư dành cho người có ý tưởng.
+47. Chị chủ tiệm bánh đầu ngõ muốn có một ứng dụng đặt bánh.
+48. Chị biết rất rõ khách của mình cần gì: đặt trước giờ tan tầm, và có cái gì đó nhắc chị khi sắp hết bột.
+49. Chỉ có điều, chị không biết viết mã, cũng không biết vẽ giao diện.
+50. Vậy là chị phải thuê.
+51. Mà người chị tìm tới, chính là bạn của sáng hôm qua, vị vua được sếp pha cà phê.
+52. Bạn báo giá.
+53. Chị nhẩm xem phải bán bao nhiêu ổ bánh mới đủ.
+54. Chị cảm ơn, rồi quay về với cuốn sổ và cây bút bi.
+55. Ở thế giới cũ, chị chỉ cần tả điều mình muốn bằng lời, và ngay tối hôm đó đã có một bản chạy thử.
+56. Xấu, nhưng chạy.
+57. Người hiểu việc của mình nhất, lần đầu tiên tự làm được công cụ cho mình.
+58. Và cuốn sách bạn muốn đọc thì sao?
+59. Nó chưa có bản tiếng Việt.
+60. Dịch giả giỏi thì hiếm, mà hiếm thì phải xếp hàng, và cuốn của bạn đứng sau rất nhiều cuốn khác.
+61. Trong lúc chờ, bạn thử lại cái máy dịch đời cũ.
+62. Nó vẫn gọi xúc xích là chó nóng.
+63. Hóa ra, thế giới nơi tay nghề được quý cũng là thế giới nơi rất nhiều người không với tới tay nghề.
+64. Người giỏi thì sướng hơn.
+65. Còn người đang muốn giỏi lên, và người có ý tưởng mà thiếu đôi tay, thì khổ hơn nhiều.
+66. Vậy rốt cuộc, mình nên ước điều gì?
