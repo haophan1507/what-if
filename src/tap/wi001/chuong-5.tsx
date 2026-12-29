@@ -21,7 +21,7 @@ import {DEM, Dv, MiCua, The, hinhThatKin} from '../../hoat-hinh/phu';
 import {HT, Hang, Ruong, bat} from './chung';
 
 // Hình thật đã tải về. Tệp chưa có trong danh sách này thì nhịp dùng hình phẳng thay thế.
-const DA_CO: string[] = [];
+const DA_CO: string[] = ['trat-tuong.jpg', 'bat-dia.jpg'];
 const kin = (ten: string, o: {doPhu?: number}, thay: (n: NhipNay) => React.ReactNode) => (DA_CO.includes(ten) ? hinhThatKin(HT(ten), o) : thay);
 
 // @@canh 30
@@ -194,10 +194,10 @@ const NHIP32: Nhip[] = [
         ))}
       </>
     )}),
-  canVat({neo: 'AI viết được thơ,', ten: 'chưa trát được tường', nen: '#BD6C4F', vat: kin('trat-tuong.jpg', {doPhu: 0.35}, (n) => <Tuong n={n} />),
+  canVat({neo: 'AI viết được thơ,', ten: 'chưa trát được tường', nen: '#BD6C4F', vat: kin('trat-tuong.jpg', {doPhu: 0.4}, (n) => <Tuong n={n} />),
     them: [
-      {loai: 'chu', chu: 'AI CHƯA TRÁT', tu: 2.1, x: 630, y: 470, co: 100, mau: MAU.muc},
-      {loai: 'chu', chu: 'ĐƯỢC TƯỜNG', tu: 2.4, x: 630, y: 610, co: 100, mau: MAU.do},
+      {loai: 'chu', chu: 'AI CHƯA TRÁT', tu: 2.1, x: 1180, y: 860, co: 100, mau: MAU.trang},
+      {loai: 'chu', chu: 'ĐƯỢC TƯỜNG', tu: 2.4, x: 1180, y: 990, co: 100, mau: MAU.vang},
     ]}),
   canVat({neo: 'Văn phòng càng nhiều', ten: 'đôi tay biết làm', nen: MAU.vangDat,
     vat: (n) => <BanTayLon x={960} y={n.gt([[0, 300], [0.8, 560]])} mo={1} />,
@@ -206,7 +206,7 @@ const NHIP32: Nhip[] = [
       {loai: 'chu', chu: 'CÀNG KHÓ THAY', tu: 1.7, x: 960, y: 940, co: 96, mau: MAU.do},
     ]}),
   canVat({neo: 'Hóa ra bao năm', ten: 'mẹ đang hướng nghiệp', nen: MAU.troi, vat: kin('bat-dia.jpg', {doPhu: 0.4}, (n) => <BatDia n={n} />),
-    them: [{loai: 'chu', chu: 'MẸ ĐANG HƯỚNG NGHIỆP', tu: 'Mẹ đang hướng nghiệp.', x: 960, y: 190, co: 100}]}),
+    them: [{loai: 'chu', chu: 'MẸ ĐANG HƯỚNG NGHIỆP', tu: 'Mẹ đang hướng nghiệp.', x: 960, y: 190, co: 100, mau: MAU.trang}]}),
 ];
 export const Canh32: React.FC = () => <CanhNhip dan={DAN32} nhip={NHIP32} />;
 
@@ -263,9 +263,9 @@ const NHIP34: Nhip[] = [
     vat: (n) => <The x={520} y={560} w={680} h={280} chu="DUYỆT" co={160} nen={MAU.vang} s={bat(n, 0.4)} />,
     them: [
       {loai: 'chu', chu: 'PHẦN SAU', tu: 0.1, x: 520, y: 260, co: 80, mau: MAU.trang},
-      {loai: 'chu', chu: 'ĐÚNG CHƯA?', tu: 1.3, x: 1380, y: 380, co: 84, mau: MAU.trang},
-      {loai: 'chu', chu: 'HAY CHƯA?', tu: 2.3, x: 1380, y: 560, co: 84, mau: MAU.trang},
-      {loai: 'chu', chu: 'DÁM KÝ TÊN CHƯA?', tu: 3.1, x: 1380, y: 740, co: 72, mau: MAU.vang},
+      {loai: 'chu', chu: 'ĐÚNG CHƯA?', tu: 0.9, x: 1380, y: 380, co: 84, mau: MAU.trang},
+      {loai: 'chu', chu: 'HAY CHƯA?', tu: 1.6, x: 1380, y: 560, co: 84, mau: MAU.trang},
+      {loai: 'chu', chu: 'DÁM KÝ TÊN CHƯA?', tu: 2.2, x: 1380, y: 740, co: 72, mau: MAU.vang},
     ]}),
   dungNoi({neo: 'Mà đừng tưởng duyệt', ten: 'duyệt không nhàn', phong: [1, 1],
     nguoi: {ban: {may: 'lo'}},
@@ -323,7 +323,7 @@ const NHIP35: Nhip[] = [
   dungNoi({neo: 'Còn nếu một sáng', ten: 'đừng lo quá', phong: [1, 1],
     nguoi: {ban: {may: 'lo', cuoi: [['Thì cũng đừng lo', 9]]}},
     them: [
-      {loai: 'chu', chu: 'AI BIẾN MẤT THẬT?', tu: 1.8, den: 'Thì cũng đừng lo', x: 330, y: 300, co: 62, mau: MAU.trang},
+      {loai: 'chu', chu: 'AI BIẾN MẤT THẬT?', tu: 1.0, den: 'Thì cũng đừng lo', x: 330, y: 300, co: 62, mau: MAU.trang},
       {loai: 'chu', chu: 'ĐỪNG LO QUÁ', tu: ['Thì cũng đừng lo', 0.1], x: 330, y: 300, co: 84, mau: MAU.vang},
     ]}),
   canVat({neo: 'Ít nhất bây giờ', ten: 'ba chuyện biết trước', nen: MAU.kem,

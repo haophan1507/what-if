@@ -21,3 +21,7 @@ Chỉ lấy từ nguồn cho dùng lại trong video kiếm tiền; lệnh `npm 
 | xuc-xich.jpg | https://commons.wikimedia.org/wiki/File:Hot_dog_with_mustard.png | Renee Comet (ảnh gốc), Czar (tách nền) | Phạm vi công cộng | 2026-12-29 |
 | tu-sach.jpg | https://commons.wikimedia.org/wiki/File:Old_books_on_a_shelf_(Unsplash).jpg | Roman Kraft | CC0 | 2026-12-29 |
 | may-nang.jpg | https://commons.wikimedia.org/wiki/File:Sky_Forest_Clouds.jpg | - | CC0 | 2026-12-29 |
+| tong-dai.jpg | https://commons.wikimedia.org/wiki/File:Photograph_of_Women_Working_at_a_Bell_System_Telephone_Switchboard_(3660047829).jpg | The U.S. National Archives | Không hạn chế bản quyền | 2026-12-30 |
+| thap-den.jpg | https://commons.wikimedia.org/wiki/File:Lantaarnopsteker,_RP-P-OB-31.713.jpg | Rijksmuseum (đã cắt lề giấy) | CC0 | 2026-12-30 |
+| trat-tuong.jpg | https://commons.wikimedia.org/wiki/File:Wall_Plastering_1.jpg | Abdul Aziz Issah | CC0 | 2026-12-30 |
+| bat-dia.jpg | https://commons.wikimedia.org/wiki/File:Dirty_dishes.jpg | Mysid | Phạm vi công cộng | 2026-12-30 |

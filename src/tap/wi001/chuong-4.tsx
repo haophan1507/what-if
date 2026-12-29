@@ -19,7 +19,7 @@ import {DEM, Dv, The, hinhThatKin} from '../../hoat-hinh/phu';
 import {HT, Hang, Ruong, bat} from './chung';
 
 // Hình thật đã tải về. Tệp chưa có trong danh sách này thì nhịp dùng hình phẳng thay thế.
-const DA_CO: string[] = [];
+const DA_CO: string[] = ['tong-dai.jpg', 'thap-den.jpg'];
 const kin = (ten: string, o: {doPhu?: number}, thay: (n: NhipNay) => React.ReactNode) => (DA_CO.includes(ten) ? hinhThatKin(HT(ten), o) : thay);
 // Một hàng "làm ra cái gì thì phải học cái đó".
 const LamRoiHoc = ({y, lam, hoc, hien}: {y: number; lam: string; hoc: string; hien: number}) => (
