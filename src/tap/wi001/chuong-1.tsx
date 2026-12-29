@@ -301,7 +301,7 @@ export const Canh8: React.FC = () => <CanhNhip dan={DAN8} nhip={NHIP8} />;
 
 // @@canh 9
 const DAN9: DanCanh = {nen: 'van-phong', gio: 'dem', y: 1010, nguoi: {ban: {vai: 'ban', x: 1300, nhin: -1}}};
-const BA_NGHE = [['chong-sach.jpg', 'DỊCH SÁCH', 0.1], ['may-danh-chu.jpg', 'VIẾT BÁO', 0.9], ['bang-den.jpg', 'LÀM TOÁN', 1.6]] as const;
+const BA_NGHE = [['chong-sach.jpg', 'DỊCH SÁCH', 0.05], ['may-danh-chu.jpg', 'VIẾT BÁO', 0.6], ['bang-den.jpg', 'LÀM TOÁN', 1.1]] as const;
 const NHIP9: Nhip[] = [
   canMat({neo: 'Còn những người khác', ten: 'nghĩ tới người khác', ai: 'ban', nguoi: {ban: {ngaDau: -0.12, may: 'lo'}}}),
   canVat({neo: 'Người dịch sách, người', ten: 'ba nghề, ba ảnh thật', nen: MAU.muc,
