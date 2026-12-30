@@ -7,7 +7,7 @@
 ## Lời kể
 
 1. Thú thật đi.
-2. Đã có lúc bạn ước AI đừng xuất hiện.
+2. Đã có lúc bạn ước gì AI đừng xuất hiện.
 3. Có thể là hôm bạn nắn nót viết một đoạn văn cả buổi tối, rồi thấy máy viết xong một đoạn tương tự trong lúc bạn đi rót cốc nước.
 4. Có thể là hôm bạn đọc tin một công ty cắt giảm người.
 5. Và bạn có lý do để ước như thế.
@@ -32,7 +32,7 @@
 24. Khi một người, nhờ có máy, làm được phần việc của ba người, thì hai người kia phải đi tìm chỗ mới, và họ cùng nộp đơn vào một chỗ.
 25. Nên nếu bạn từng ước như thế, thì không ai trách bạn cả.
 26. Nhưng có một phép so sánh, tuy hơi khập khiễng, mà mình vẫn muốn kể.
-27. Bạn ước AI chưa từng xuất hiện, cũng giống như con trâu ước cái máy cày đừng xuất hiện.
+27. Bạn ước gì AI chưa từng xuất hiện, thì cũng giống như con trâu ước cái máy cày đừng xuất hiện.
 28. Con trâu có lý của con trâu.
 29. Bao đời nay nó là đầu cơ nghiệp.
 30. Cả nhà trông vào nó.
@@ -67,7 +67,7 @@
 59. Nghe thì buồn cười, mà ngẫm lại thấy đúng.
 60. Chúng ta làm ra chữ viết, rồi phải học chữ.
 61. Làm ra xe cộ, rồi phải học luật giao thông.
-62. Làm ra máy tính, rồi phải đi học tin học văn phòng.
+62. Làm ra máy tính, rồi phải đi học thêm lớp tin học văn phòng.
 63. Và bây giờ, chúng ta làm ra AI.
 64. Thế là cả loài người lại lục tục cắp sách đi học tiếp.
 65. Xã hội chưa bao giờ đứng yên để chờ ai.

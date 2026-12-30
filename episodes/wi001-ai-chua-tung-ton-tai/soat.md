@@ -1,7 +1,7 @@
 # Soát trước giọng: wi001
 
 - Ngày soát: 2026-12-30
-- Vân tay kịch bản: 193b07e641445987
+- Vân tay kịch bản: 0071fdfe776adeaf
 - Lớp đọc: chương 1 đọc trong phiên dựng; cả năm chương do trợ lý con đọc soát ngày 2026-12-29, mười lăm mục của chương 3 đến 5 đã sửa vào lời; các câu lớp máy nêu ở chương 3 đến 5 đều là tình huống minh họa, ba con số thật của chương 4 có nguồn 3 và 5 trong nguon.md
 
 ## Phát hiện

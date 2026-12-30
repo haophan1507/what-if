@@ -167,19 +167,19 @@ const NHIP32: Nhip[] = [
         ))}
       </>
     )}),
-  canVat({neo: 'AI viết được thơ,', ten: 'chưa trát được tường', nen: '#BD6C4F', vat: hinhThatKin(HT('trat-tuong.jpg'), {doPhu: 0.4}),
+  canVat({neo: 'Máy viết được thơ,', ten: 'chưa trát được tường', nen: '#BD6C4F', vat: hinhThatKin(HT('trat-tuong.jpg'), {doPhu: 0.4}),
     them: [
-      {loai: 'chu', chu: 'AI CHƯA TRÁT', tu: 2.1, x: 1180, y: 860, co: 100, mau: MAU.trang},
+      {loai: 'chu', chu: 'MÁY CHƯA TRÁT', tu: 2.1, x: 1180, y: 860, co: 100, mau: MAU.trang},
       {loai: 'chu', chu: 'ĐƯỢC TƯỜNG', tu: 2.4, x: 1180, y: 990, co: 100, mau: MAU.vang},
     ]}),
-  canVat({neo: 'Văn phòng càng nhiều', ten: 'đôi tay biết làm', nen: MAU.vangDat,
+  canVat({neo: 'Máy càng giỏi việc', ten: 'đôi tay biết làm', nen: MAU.vangDat,
     vat: (n) => <BanTayLon x={960} y={n.gt([[0, 300], [0.8, 560]])} mo={1} />,
     them: [
-      {loai: 'chu', chu: 'ĐÔI TAY BIẾT LÀM', tu: 0.6, x: 960, y: 790, co: 104, mau: MAU.muc},
-      {loai: 'chu', chu: 'CÀNG KHÓ THAY', tu: 1.7, x: 960, y: 940, co: 96, mau: MAU.do},
+      {loai: 'chu', chu: 'VIỆC ĐỘNG TAY ĐỘNG CHÂN', tu: 1.6, x: 960, y: 790, co: 92, mau: MAU.muc},
+      {loai: 'chu', chu: 'CÀNG CÓ GIÁ', tu: 3.2, x: 960, y: 940, co: 96, mau: MAU.do},
     ]}),
   canVat({neo: 'Hóa ra bao năm', ten: 'mẹ đang hướng nghiệp', nen: MAU.troi, vat: hinhThatKin(HT('bat-dia.jpg'), {doPhu: 0.4}),
-    them: [{loai: 'chu', chu: 'MẸ ĐANG HƯỚNG NGHIỆP', tu: 'Mẹ đang hướng nghiệp.', x: 960, y: 190, co: 100, mau: MAU.trang}]}),
+    them: [{loai: 'chu', chu: 'MẸ ĐANG HƯỚNG NGHIỆP', tu: 'Mẹ đang hướng nghiệp', x: 960, y: 190, co: 100, mau: MAU.trang}]}),
 ];
 export const Canh32: React.FC = () => <CanhNhip dan={DAN32} nhip={NHIP32} />;
 
@@ -232,7 +232,8 @@ const NHIP34: Nhip[] = [
       {loai: 'chu', chu: 'PHẦN ĐẦU', tu: 0.1, x: 960, y: 180, co: 80, mau: MAU.muc},
       {loai: 'chu', chu: 'LÀM RA CÁI GÌ, VÀ VÌ SAO', tu: 1.7, x: 960, y: 800, co: 80, mau: MAU.muc},
     ]}),
-  canVat({neo: 'Phần sau là duyệt:', ten: 'phần sau: duyệt', nen: MAU.xanhReu,
+  // Mốc câu này bị dò trễ gần một giây (ranh giới rơi vào quãng nghỉ sau chữ "duyệt:"), nên kéo nhịp về sớm cho khớp tiếng.
+  canVat({neo: 'Phần sau là duyệt:', lech: -0.88, ten: 'phần sau: duyệt', nen: MAU.xanhReu,
     vat: (n) => <The x={520} y={560} w={680} h={280} chu="DUYỆT" co={160} nen={MAU.vang} s={bat(n, 0.4)} />,
     them: [
       {loai: 'chu', chu: 'PHẦN SAU', tu: 0.1, x: 520, y: 260, co: 80, mau: MAU.trang},

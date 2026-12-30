@@ -1,4 +1,4 @@
-{casual} Thú thật đi. {serious} Đã có lúc bạn ước AI đừng xuất hiện.
+{casual} Thú thật đi. {serious} Đã có lúc bạn ước gì AI đừng xuất hiện.
 
 {casual} Có thể là hôm bạn nắn nót viết một đoạn văn cả buổi tối, rồi thấy máy viết xong một đoạn tương tự trong lúc bạn đi rót cốc nước. Có thể là hôm bạn đọc tin một công ty cắt giảm người.
 
@@ -14,7 +14,7 @@
 
 {serious} Nên nếu bạn từng ước như thế, thì không ai trách bạn cả.
 
-{casual} Nhưng có một phép so sánh, tuy hơi khập khiễng, mà mình vẫn muốn kể. {serious} Bạn ước AI chưa từng xuất hiện, cũng giống như con trâu ước cái máy cày đừng xuất hiện.
+{casual} Nhưng có một phép so sánh, tuy hơi khập khiễng, mà mình vẫn muốn kể. {serious} Bạn ước gì AI chưa từng xuất hiện, thì cũng giống như con trâu ước cái máy cày đừng xuất hiện.
 
 {casual} Con trâu có lý của con trâu. Bao đời nay nó là đầu cơ nghiệp. Cả nhà trông vào nó. Thế rồi một hôm, có cái máy kêu xình xịch chạy ngang ruộng, cày một buổi bằng nó cày cả tuần. {serious} Đứng ở chỗ con trâu, đó là một ngày rất buồn.
 
@@ -34,7 +34,7 @@
 
 {serious} Nhưng càng xây, mọi thứ lại càng rắc rối. Rắc rối tới mức con cái họ phải mất rất nhiều năm ngồi trên ghế nhà trường, chỉ để học cách sống trong cái thế giới do chính cha mẹ mình dựng nên.
 
-{casual} Nghe thì buồn cười, mà ngẫm lại thấy đúng. Chúng ta làm ra chữ viết, rồi phải học chữ. Làm ra xe cộ, rồi phải học luật giao thông. Làm ra máy tính, rồi phải đi học tin học văn phòng.
+{casual} Nghe thì buồn cười, mà ngẫm lại thấy đúng. Chúng ta làm ra chữ viết, rồi phải học chữ. Làm ra xe cộ, rồi phải học luật giao thông. Làm ra máy tính, rồi phải đi học thêm lớp tin học văn phòng.
 
 {serious} Và bây giờ, chúng ta làm ra AI. {casual} Thế là cả loài người lại lục tục cắp sách đi học tiếp. {serious} Xã hội chưa bao giờ đứng yên để chờ ai. Nó cứ đổi, và mình thì cứ phải lớn lên theo nó.
 

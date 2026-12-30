@@ -148,7 +148,7 @@ const NHIP27: Nhip[] = [
   canVat({neo: 'Nhưng có một phép', ten: 'phép so sánh khập khiễng', nen: MAU.kem,
     vat: (n) => <The x={960} y={430} w={1100} h={240} chu="PHÉP SO SÁNH" co={120} xoay={-0.04} s={bat(n, 0.1)} />,
     them: [{loai: 'chu', chu: 'HƠI KHẬP KHIỄNG', tu: 1.3, x: 960, y: 740, co: 84, mau: MAU.do}]}),
-  canVat({neo: 'Bạn ước AI chưa', ten: 'con trâu ước', nen: MAU.troi,
+  canVat({neo: 'Bạn ước gì AI', ten: 'con trâu ước', nen: MAU.troi,
     vat: (n) => (
       <>
         <Ruong />

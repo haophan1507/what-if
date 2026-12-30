@@ -16,7 +16,7 @@
 
 {serious} Hóa đơn thứ ba nằm ở văn phòng. Và lần này không ai mang cà phê cho bạn cả.
 
-{casual} Bạn chép con số từ bảng này sang bảng kia. Bạn ngồi họp, rồi ngồi gõ lại biên bản cuộc họp. Bạn viết thư trả lời khách hàng, lá nào cũng gần giống lá trước, nhưng vẫn phải gõ từ đầu. Bạn làm báo cáo tuần để tổng hợp những việc bạn chưa kịp làm, vì bạn bận làm báo cáo tuần.
+{casual} Bạn chép con số từ bảng này sang bảng kia. Bạn ngồi họp, rồi ngồi gõ lại biên bản cuộc họp. Bạn viết thư trả lời khách hàng, lá nào cũng gần giống lá trước, nhưng vẫn phải gõ từ đầu. Bạn làm báo cáo tuần để tổng hợp những việc chưa kịp làm, vì còn bận viết chính cái báo cáo ấy.
 
 {serious} Tới cuối ngày, đầu bạn chỉ còn đủ sức cho một việc: chọn quán ăn tối. Phần đáng giá nhất của bạn, tức là nghĩ ra cái mới, hôm nay chưa được dùng tới phút nào.
 

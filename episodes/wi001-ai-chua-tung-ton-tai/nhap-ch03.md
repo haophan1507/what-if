@@ -40,7 +40,7 @@ Ba "hóa đơn": việc học của trẻ, việc học của người lớn, vi
 32. Bạn chép con số từ bảng này sang bảng kia.
 33. Bạn ngồi họp, rồi ngồi gõ lại biên bản cuộc họp.
 34. Bạn viết thư trả lời khách hàng, lá nào cũng gần giống lá trước, nhưng vẫn phải gõ từ đầu.
-35. Bạn làm báo cáo tuần để tổng hợp những việc bạn chưa kịp làm, vì bạn bận làm báo cáo tuần.
+35. Bạn làm báo cáo tuần để tổng hợp những việc chưa kịp làm, vì còn bận viết chính cái báo cáo ấy.
 36. Tới cuối ngày, đầu bạn chỉ còn đủ sức cho một việc: chọn quán ăn tối.
 37. Phần đáng giá nhất của bạn, tức là nghĩ ra cái mới, hôm nay chưa được dùng tới phút nào.
 38. Ở thế giới cũ, chuyện này khác.

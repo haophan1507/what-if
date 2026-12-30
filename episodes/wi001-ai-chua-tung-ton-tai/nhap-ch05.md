@@ -36,10 +36,10 @@ Về lại thực tại; phần của con người là nêu ý tưởng và duy�
 28. Thợ lợp mái. [2]
 29. Thợ mát xa. [2]
 30. Người rửa bát. [2]
-31. AI viết được thơ, nhưng chưa trát được một bức tường, và chưa gội đầu được cho ai.
-32. Văn phòng càng nhiều máy, thì đôi tay biết làm lại càng khó thay.
-33. Hóa ra bao năm nay, mẹ không sai bạn đi rửa bát.
-34. Mẹ đang hướng nghiệp.
+31. Máy viết được thơ, nhưng chưa trát được một bức tường, và chưa gội đầu được cho ai.
+32. Máy càng giỏi việc bàn giấy, thì những việc phải động tay động chân lại càng có giá.
+33. Hóa ra bao năm nay, mẹ bảo bạn đi rửa bát đâu phải để sai vặt.
+34. Mẹ đang hướng nghiệp cho bạn đấy.
 35. Rồi còn những nghề sống bằng việc thấu cảm với con người.
 36. Chuyên viên tâm lý.
 37. Người hòa giải cho những cặp vợ chồng sắp đưa nhau ra tòa.

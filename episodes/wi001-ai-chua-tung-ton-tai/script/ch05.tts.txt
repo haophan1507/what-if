@@ -16,7 +16,7 @@
 
 {casual} Chị chủ tiệm bánh thì đã có ứng dụng đặt bánh. Chị tự làm trong ba buổi tối, không viết một dòng mã nào. Nó không đẹp, nhưng nó nhắc chị đúng lúc sắp hết bột. {serious} Vậy là người được lợi nhiều nhất chưa chắc là người giỏi máy móc, mà là người hiểu việc của mình tới từng hạt bột, nhưng trước giờ thiếu đôi tay để làm ra công cụ.
 
-{curious} Còn nếu bạn muốn tìm một nghề mà AI gần như không đụng tới, thì cái bảng xếp hạng nghề mà mình kể lúc nãy cũng có câu trả lời, ở tận cuối bảng. {casual} Thợ hồ. Thợ lợp mái. Thợ mát xa. Người rửa bát. {serious} AI viết được thơ, nhưng chưa trát được một bức tường, và chưa gội đầu được cho ai. Văn phòng càng nhiều máy, thì đôi tay biết làm lại càng khó thay. {casual} Hóa ra bao năm nay, mẹ không sai bạn đi rửa bát. {whispers} Mẹ đang hướng nghiệp.
+{curious} Còn nếu bạn muốn tìm một nghề mà AI gần như không đụng tới, thì cái bảng xếp hạng nghề mà mình kể lúc nãy cũng có câu trả lời, ở tận cuối bảng. {casual} Thợ hồ. Thợ lợp mái. Thợ mát xa. Người rửa bát. {serious} Máy viết được thơ, nhưng chưa trát được một bức tường, và chưa gội đầu được cho ai. Máy càng giỏi việc bàn giấy, thì những việc phải động tay động chân lại càng có giá. {casual} Hóa ra bao năm nay, mẹ bảo bạn đi rửa bát đâu phải để sai vặt. {whispers} Mẹ đang hướng nghiệp cho bạn đấy.
 
 {serious} Rồi còn những nghề sống bằng việc thấu cảm với con người. Chuyên viên tâm lý. Người hòa giải cho những cặp vợ chồng sắp đưa nhau ra tòa. {casual} Máy nghe bạn kể được suốt đêm. Nhưng ngồi giữa hai người đang giận nhau, và biết lúc nào nên im, thì vẫn cần một người đã từng giận ai đó. {serious} Mà thế giới đổi nhanh thế này, thì số người cần được nghe chỉ có nhiều lên.
 
