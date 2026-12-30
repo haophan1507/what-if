@@ -10,6 +10,7 @@ import {DongHoBaoThuc, DongHoTreo} from '../../hinh/do/do-thoi-gian';
 import {DienThoai, MayIn, MayTinh} from '../../hinh/do/do-van-phong';
 import {HinhThat} from '../../hinh/hinh-that';
 import {MAU} from '../../hinh/mau';
+import {NAM, NGOI} from './chung';
 import type {DinhNghiaCanh} from '../../hoat-hinh/cau';
 import {canMat, canVat, conSo, dungNoi} from '../../hoat-hinh/khuon';
 import {CanhNhip, type DanCanh, type Nhip, type NhipNay} from '../../hoat-hinh/nhip';
@@ -56,7 +57,7 @@ const NHIP1: Nhip[] = [
 export const Canh1: React.FC = () => <CanhNhip dan={DAN1} nhip={NHIP1} />;
 
 // @@canh 2
-const DAN2: DanCanh = {nen: 'phong-ngu', y: 1010, ...GIUONG_NGAY, nguoi: {ban: BAN_NGU}};
+const DAN2: DanCanh = {nen: 'phong-ngu', y: 1010, ...GIUONG_NGAY, nguoi: {ban: {...BAN_NGU, ...NAM}}};
 const NHIP2: Nhip[] = [
   dungNoi({neo: 'Sáng hôm đó, mọi', ten: 'phòng ngủ buổi sáng', phong: [1.4, 1.4], tam: [GIUONG.x + 420, 540], tamDen: [GIUONG.x - 60, 560],   // lướt ngang từ cửa sổ về giường
     nguoi: {ban: {nhin: -1}},
@@ -72,6 +73,7 @@ const NHIP2: Nhip[] = [
       {loai: 'chu', chu: 'Z', tu: 2.2, x: 290, y: 160, co: 170},
     ]}),
   canMat({neo: 'Theo thói quen, bạn', ten: 'ngáp, nghĩ chuyện ăn sáng', ai: 'ban',
+    doi: {ban: NGOI},
     nguoi: {ban: {mieng: [[0.1, 0], [0.5, 1], [1.3, 1], [1.7, 0]], ngaDau: 0.08}},
     them: [
       {loai: 'vat', C: (n) => MiCua(n, 'ban', n.gt([[0, 0.8], [1.6, 0.8], [2.2, 0.25]]), false)},
@@ -283,7 +285,7 @@ const NHIP8: Nhip[] = [
     nguoi: {ban: {may: 'lo', tayT: 'chi'}},
     them: [{loai: 'vat', lop: 'sau', C: MAY_DEM(1)}, {loai: 'chu', chu: 'ĐÊM', tu: 0.2, x: 300, y: 200, co: 150}]}),
   dungNoi({neo: 'Sếp vẫn mang cà', ten: 'sếp đứng sau lưng', phong: [1.45, 1.45], tam: [1440, 500],
-    nguoi: {ban: {may: 'lo'}, sep: {an: false, tayT: 'gio', dangTay: 'nam', tayCam: 'T', doCam: (n) => <CocCaPhe x={0} y={0} ben={-1} hoi={1} t={n.tCanh} />}},
+    nguoi: {ban: {may: 'lo'}, sep: {an: false, tayP: 'gio', dangTay: 'nam', tayCam: 'P', doCam: (n) => <CocCaPhe x={0} y={0} ben={1} hoi={1} t={n.tCanh} />}},
     them: [{loai: 'vat', lop: 'sau', C: MAY_DEM(1)}]}),
   canMat({neo: 'Gần sáng thì bạn', ten: 'mắt sáng lên', ai: 'ban',
     nguoi: {ban: {cuoi: [[1.0, 9]]}},
@@ -293,7 +295,7 @@ const NHIP8: Nhip[] = [
     nguoi: {ban: {nghieng: 0.07, ngaDau: 0.1, tay: 'buong'}, sep: {an: true}},
     them: [
       {loai: 'vat', lop: 'sau', C: MAY_DEM(1)},
-      {loai: 'vat', C: <VuongMien x={1345} y={322} s={0.72} xoay={0.42} />},
+      {loai: 'vat', C: <VuongMien x={1326} y={270} s={0.62} xoay={0.14} />},
       {loai: 'chu', chu: 'LÀM VUA CŨNG MỆT', tu: 0.7, x: 520, y: 220, co: 84},
     ]}),
 ];

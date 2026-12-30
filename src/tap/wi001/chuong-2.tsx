@@ -13,6 +13,7 @@ import {BangDen, CuonSach} from '../../hinh/do/do-truong-hoc';
 import {DienThoai, MayGhiAm, MayTinh, TapHoSo} from '../../hinh/do/do-van-phong';
 import {HinhThat} from '../../hinh/hinh-that';
 import {MAU} from '../../hinh/mau';
+import {NAM} from './chung';
 import type {DinhNghiaCanh} from '../../hoat-hinh/cau';
 import {canMat, canVat, conSo, dungNoi} from '../../hoat-hinh/khuon';
 import {CanhNhip, type DanCanh, type Nhip, type NhipNay, type Tg} from '../../hoat-hinh/nhip';
@@ -254,7 +255,7 @@ const NHIP17: Nhip[] = [
       </>
     ),
     them: [{loai: 'chu', chu: 'ĐẸP, NHƯNG SAI', tu: ['Sáng hôm sau đọc', 2.3], x: 960, y: 150, co: 110, mau: MAU.do}]}),
-  canVat({neo: 'Rồi tới một đêm,', ten: 'mảnh ghép cuối', nen: co('manh-ghep.jpg') ? MAU.muc : MAU.ngoc,
+  canVat({neo: 'Rồi tới một đêm,', ten: 'mảnh ghép cuối', nen: co('manh-ghep.jpg') ? MAU.muc : DEM,
     vat: kin('manh-ghep.jpg', {doPhu: 0.3}, (n) => <DauTich x={960} y={520} s={2.4} ve={bat(n, 0.3)} />),
     them: [{loai: 'chu', chu: 'KHỚP!', tu: 0.9, x: 960, y: 930, co: 130, mau: MAU.trang}]}),
   dungNoi({neo: 'Không có ai để', ten: 'không có ai để khoe', phong: [1, 1],
@@ -274,7 +275,7 @@ const NHIP17: Nhip[] = [
 export const Canh17: React.FC = () => <CanhNhip dan={DAN17} nhip={NHIP17} />;
 
 // @@canh 18
-const DAN18: DanCanh = {nen: 'phong-ngu', y: 1010, ...GIUONG_NGAY, nguoi: {ban: BAN_NGU}};
+const DAN18: DanCanh = {nen: 'phong-ngu', y: 1010, ...GIUONG_NGAY, nguoi: {ban: {...BAN_NGU, ...NAM}}};
 const BA_ANH: [string, string][] = [['chong-sach.jpg', 'DỊCH GIẢ'], ['may-danh-chu.jpg', 'NHÀ BÁO'], ['bang-den.jpg', 'NHÀ TOÁN HỌC']];
 const NHIP18: Nhip[] = [
   canVat({neo: 'Đó là ba buổi', ten: 'ba nghề', nen: MAU.muc,

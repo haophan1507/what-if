@@ -90,9 +90,9 @@ export const Canh25: React.FC = () => <CanhNhip dan={DAN25} nhip={NHIP25} />;
 const XUONG: [number, number][] = [[0, 0.85], [0.3, 0.78], [0.55, 0.55], [0.8, 0.3], [1, 0.18]];
 const DAN26: DanCanh = {nen: 'pho', gio: 'hoang-hon', y: 866, s: 1.2, nguoi: {ban: {vai: 'ban', x: 300, nhin: 1}}};
 const NHIP26: Nhip[] = [
-  canVat({neo: 'Nhưng người trong nghề', ten: 'ví nhẹ đi', nen: DEM,
+  canVat({neo: 'Nhưng người trong nghề', ten: 'ví nhẹ đi', nen: MAU.kem,
     vat: (n) => <BieuDo x={960} y={900} s={1.4} muc={n.gt([[0.3, 0], [2.4, 1]])} diem={XUONG} nhan="THU NHẬP" co={false} />,
-    them: [{loai: 'chu', chu: 'Ở ANH', tu: ['Ở Anh, một hội', 0.2], x: 1500, y: 330, co: 120, mau: MAU.vang}]}),
+    them: [{loai: 'chu', chu: 'Ở ANH', tu: ['Ở Anh, một hội', 0.2], x: 1500, y: 330, co: 120, mau: MAU.do}]}),
   conSo({neo: 'Hơn một phần ba', ten: 'hơn một phần ba', so: 'HƠN 1/3', nhan: 'DỊCH GIẢ ĐÃ MẤT BỚT VIỆC', mau: MAU.do}),
   conSo({neo: 'Hơn bốn phần mười', ten: 'hơn bốn phần mười', so: 'HƠN 4/10', nhan: 'NÓI THU NHẬP ĐÃ GIẢM', mau: '#2B3163'}),
   canVat({neo: 'Trên một sàn việc', ten: 'việc viết thuê ít dần', nen: MAU.kem,

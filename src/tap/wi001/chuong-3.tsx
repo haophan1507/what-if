@@ -282,7 +282,7 @@ const NHIP23: Nhip[] = [
       <>
         <Phang tuong={MAU.vangDat} san="#B98C32" />
         <Dv vai="ban" x={700} y={1010} t={n.tCanh} nhin={1} trai="khoanh" phai="khoanh" cuoi />
-        <VuongMien x={700} y={330} nay={bat(n, ['Mà người chị tìm', 2.4])} />
+        <VuongMien x={700} y={262} s={0.9} nay={bat(n, ['Mà người chị tìm', 2.4])} />
       </>
     ),
     them: [

@@ -1,4 +1,5 @@
-// wi001: đồ phụ dùng chung cho chương 3, 4, 5.
+// wi001: đồ phụ dùng chung cho các chương.
+import {GIUONG} from '../../hinh/canh/PhongNgu';
 import {Chu} from '../../hinh/chu';
 import {Hop, Nhom} from '../../hinh/co-so';
 import {DauTich} from '../../hinh/do/do-ky-hieu';
@@ -55,3 +56,7 @@ export const Ruong = () => (
     {[0, 1, 2, 3, 4, 5, 6].map((i) => <Hop key={i} x={40 + i * 280} y={930 + (i % 2) * 50} w={200} h={14} mau="#9C7440" r={7} />)}
   </>
 );
+
+// Dáng trên giường phòng ngủ. NAM: đầu trên gối trái, chăn kéo tới ngực. NGOI: ngồi dậy giữa giường.
+export const NAM = {x: GIUONG.x - 180, y: 1150, nuaNguoi: true} as const;
+export const NGOI = {x: GIUONG.x, y: 1000, nuaNguoi: false} as const;

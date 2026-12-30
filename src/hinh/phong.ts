@@ -17,15 +17,18 @@ let dangNap: Promise<void> | undefined;
 // Nạp đủ các nét một lần; gọi lại thì trả về cùng một lời hứa. Ngoài trình duyệt thì coi như xong.
 export function napPhong(): Promise<void> {
   if (typeof document === 'undefined' || typeof FontFace === 'undefined') return Promise.resolve();
+  // Nạp xong hết rồi mới thêm vào trang, theo đúng một thứ tự. Vài chữ (Đ, ă, ơ, ư) có ở cả hai tệp vùng mã;
+  // thêm theo thứ tự "tệp nào xong trước" thì mỗi tab dựng hình chọn một tệp khác nhau và chữ lệch nhau một điểm ảnh.
   dangNap ??= Promise.all(
     NET.flatMap((net) =>
-      Object.entries(VUNG).map(async ([vung, khoang]) => {
-        const mat = new FontFace(PHONG, `url(${staticFile(`phong/be-vietnam-pro-${net}-${vung}.woff2`)}) format('woff2')`, {
+      Object.entries(VUNG).map(([vung, khoang]) =>
+        new FontFace(PHONG, `url(${staticFile(`phong/be-vietnam-pro-${net}-${vung}.woff2`)}) format('woff2')`, {
           weight: net, style: 'normal', unicodeRange: khoang,
-        });
-        document.fonts.add(await mat.load());
-      }),
+        }).load(),
+      ),
     ),
-  ).then(() => undefined);
+  ).then((cacMat) => {
+    for (const mat of cacMat) document.fonts.add(mat);
+  });
   return dangNap;
 }
