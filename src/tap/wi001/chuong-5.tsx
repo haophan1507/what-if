@@ -4,7 +4,7 @@ import {CHO_QUAY, Quay} from '../../hinh/canh/PhongKham';
 import {Chan, GIUONG, GiuongSau} from '../../hinh/canh/PhongNgu';
 import {BanQuan, CHO_BAN_QUAN} from '../../hinh/canh/QuanNuoc';
 import {BanLam} from '../../hinh/canh/VanPhong';
-import {Hop, Nhom, Oval} from '../../hinh/co-so';
+import {Hop, Nhom} from '../../hinh/co-so';
 import {BanTayLon} from '../../hinh/do/do-co-the';
 import {DauTich, VuongMien} from '../../hinh/do/do-ky-hieu';
 import {CanhCua, MayCay} from '../../hinh/do/do-minh-hoa';
@@ -16,13 +16,9 @@ import {DienThoai, MayGhiAm, MayTinh} from '../../hinh/do/do-van-phong';
 import {MAU} from '../../hinh/mau';
 import type {DinhNghiaCanh} from '../../hoat-hinh/cau';
 import {canMat, canVat, dungNoi} from '../../hoat-hinh/khuon';
-import {CanhNhip, type DanCanh, type Nhip, type NhipNay} from '../../hoat-hinh/nhip';
+import {CanhNhip, type DanCanh, type Nhip} from '../../hoat-hinh/nhip';
 import {DEM, Dv, MiCua, The, hinhThatKin} from '../../hoat-hinh/phu';
 import {HT, Hang, Ruong, bat} from './chung';
-
-// Hình thật đã tải về. Tệp chưa có trong danh sách này thì nhịp dùng hình phẳng thay thế.
-const DA_CO: string[] = ['trat-tuong.jpg', 'bat-dia.jpg'];
-const kin = (ten: string, o: {doPhu?: number}, thay: (n: NhipNay) => React.ReactNode) => (DA_CO.includes(ten) ? hinhThatKin(HT(ten), o) : thay);
 
 // @@canh 30
 const DAN30: DanCanh = {
@@ -136,29 +132,6 @@ const NHIP31: Nhip[] = [
 export const Canh31: React.FC = () => <CanhNhip dan={DAN31} nhip={NHIP31} />;
 
 // @@canh 32
-const Tuong = ({n}: {n: NhipNay}) => (
-  <>
-    {Array.from({length: 64}, (_, i) => {
-      const hang = Math.floor(i / 8), cot = i % 8;
-      return <Hop key={i} x={-120 + cot * 270 + (hang % 2) * 135} y={-10 + hang * 140} w={258} h={128} mau={hang % 2 ? '#C9785A' : '#BD6C4F'} r={8} />;
-    })}
-    <Hop x={0} y={0} w={1920 * n.gt([[0.2, 0.05], [2.0, 0.66]])} h={1080} mau="#E9E2CC" />
-  </>
-);
-const BatDia = ({n}: {n: NhipNay}) => (
-  <>
-    <Hop x={0} y={820} w={1920} h={260} mau="#B9C9CC" />
-    <Hop x={1180} y={640} w={520} h={200} mau={MAU.thep} r={24} />
-    <Hop x={1400} y={420} w={30} h={230} mau={MAU.thep} r={12} />
-    <Hop x={1300} y={400} w={130} h={30} mau={MAU.thep} r={14} />
-    {Array.from({length: 8}, (_, i) => (
-      <Nhom key={i} x={620} y={800 - i * 34} s={bat(n, 0.2 + i * 0.15)}>
-        <Oval x={0} y={0} rx={230} ry={34} mau={i % 2 ? MAU.trang : '#E7EEF0'} />
-        <Oval x={0} y={-6} rx={150} ry={18} mau="#D5DFE2" />
-      </Nhom>
-    ))}
-  </>
-);
 const NGHE_TAY: [string, string][] = [['THỢ HỒ', 'Thợ hồ.'], ['THỢ LỢP MÁI', 'Thợ lợp mái.'], ['THỢ MÁT XA', 'Thợ mát xa.'], ['NGƯỜI RỬA BÁT', 'Người rửa bát.']];
 const DAN32: DanCanh = {nen: 'quan-nuoc', y: 1010, che: <BanQuan {...CHO_BAN_QUAN} gio="ngay" />, nguoi: {phucVu: {vai: 'phuc-vu', x: CHO_BAN_QUAN.x, y: 1000, nhin: -1}}};
 const NHIP32: Nhip[] = [
@@ -194,7 +167,7 @@ const NHIP32: Nhip[] = [
         ))}
       </>
     )}),
-  canVat({neo: 'AI viết được thơ,', ten: 'chưa trát được tường', nen: '#BD6C4F', vat: kin('trat-tuong.jpg', {doPhu: 0.4}, (n) => <Tuong n={n} />),
+  canVat({neo: 'AI viết được thơ,', ten: 'chưa trát được tường', nen: '#BD6C4F', vat: hinhThatKin(HT('trat-tuong.jpg'), {doPhu: 0.4}),
     them: [
       {loai: 'chu', chu: 'AI CHƯA TRÁT', tu: 2.1, x: 1180, y: 860, co: 100, mau: MAU.trang},
       {loai: 'chu', chu: 'ĐƯỢC TƯỜNG', tu: 2.4, x: 1180, y: 990, co: 100, mau: MAU.vang},
@@ -205,7 +178,7 @@ const NHIP32: Nhip[] = [
       {loai: 'chu', chu: 'ĐÔI TAY BIẾT LÀM', tu: 0.6, x: 960, y: 790, co: 104, mau: MAU.muc},
       {loai: 'chu', chu: 'CÀNG KHÓ THAY', tu: 1.7, x: 960, y: 940, co: 96, mau: MAU.do},
     ]}),
-  canVat({neo: 'Hóa ra bao năm', ten: 'mẹ đang hướng nghiệp', nen: MAU.troi, vat: kin('bat-dia.jpg', {doPhu: 0.4}, (n) => <BatDia n={n} />),
+  canVat({neo: 'Hóa ra bao năm', ten: 'mẹ đang hướng nghiệp', nen: MAU.troi, vat: hinhThatKin(HT('bat-dia.jpg'), {doPhu: 0.4}),
     them: [{loai: 'chu', chu: 'MẸ ĐANG HƯỚNG NGHIỆP', tu: 'Mẹ đang hướng nghiệp.', x: 960, y: 190, co: 100, mau: MAU.trang}]}),
 ];
 export const Canh32: React.FC = () => <CanhNhip dan={DAN32} nhip={NHIP32} />;

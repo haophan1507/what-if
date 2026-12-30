@@ -14,13 +14,9 @@ import {DienThoai, MayIn} from '../../hinh/do/do-van-phong';
 import {MAU} from '../../hinh/mau';
 import type {DinhNghiaCanh} from '../../hoat-hinh/cau';
 import {canMat, canVat, conSo, dungNoi} from '../../hoat-hinh/khuon';
-import {CanhNhip, type DanCanh, type Nhip, type NhipNay} from '../../hoat-hinh/nhip';
+import {CanhNhip, type DanCanh, type Nhip} from '../../hoat-hinh/nhip';
 import {DEM, Dv, The, hinhThatKin} from '../../hoat-hinh/phu';
 import {HT, Hang, Ruong, bat} from './chung';
-
-// Hình thật đã tải về. Tệp chưa có trong danh sách này thì nhịp dùng hình phẳng thay thế.
-const DA_CO: string[] = ['tong-dai.jpg', 'thap-den.jpg'];
-const kin = (ten: string, o: {doPhu?: number}, thay: (n: NhipNay) => React.ReactNode) => (DA_CO.includes(ten) ? hinhThatKin(HT(ten), o) : thay);
 // Một hàng "làm ra cái gì thì phải học cái đó".
 const LamRoiHoc = ({y, lam, hoc, hien}: {y: number; lam: string; hoc: string; hien: number}) => (
   <>
@@ -227,27 +223,6 @@ const NHIP27: Nhip[] = [
 export const Canh27: React.FC = () => <CanhNhip dan={DAN27} nhip={NHIP27} />;
 
 // @@canh 28
-const TongDai = ({n}: {n: NhipNay}) => (
-  <Nhom x={960} y={500}>
-    <Hop x={-520} y={-330} w={1040} h={660} mau={MAU.thanToi} r={28} />
-    {Array.from({length: 24}, (_, i) => (
-      <Oval key={i} x={-420 + (i % 8) * 120} y={-220 + Math.floor(i / 8) * 150} rx={26} ry={26} mau={i % 5 === 1 ? MAU.vang : MAU.thep} />
-    ))}
-    {[[-420, -220, 0.5], [-60, -70, -0.6], [180, -220, 1.0]].map(([cx, cy, goc], i) => (
-      <Nhom key={i} x={cx!} y={cy!} xoay={goc!}><Hop x={0} y={-8} w={330 * bat(n, 0.3 + i * 0.5)} h={16} mau={MAU.do} r={8} /></Nhom>
-    ))}
-  </Nhom>
-);
-const DenDuong = ({n}: {n: NhipNay}) => (
-  <Nhom x={960} y={0}>
-    <Oval x={0} y={330} rx={260 * bat(n, 0.6)} ry={260 * bat(n, 0.6)} mau="#FFCE4433" />
-    <Hop x={-14} y={400} w={28} h={520} mau={MAU.thep} r={10} />
-    <Hop x={-90} y={900} w={180} h={30} mau={MAU.thep} r={12} />
-    <Hop x={-70} y={250} w={140} h={170} mau={MAU.thanToi} r={20} />
-    <Hop x={-50} y={270} w={100} h={130} mau={bat(n, 0.6) > 0.5 ? MAU.vang : '#6B6A80'} r={14} />
-    <Hop x={-84} y={226} w={168} h={30} mau={MAU.thep} r={12} />
-  </Nhom>
-);
 const DAN28: DanCanh = {nen: 'phong-khach', boCuc: 'rong', y: 1010, nguoi: {ban: {vai: 'ban', x: 1560, nhin: -1}}};
 const NGHE_CU = ['ĐÁNH MÁY THUÊ', 'TỔNG ĐÀI NỐI DÂY', 'THẮP ĐÈN ĐƯỜNG'];
 const NHIP28: Nhip[] = [
@@ -256,9 +231,9 @@ const NHIP28: Nhip[] = [
     them: [{loai: 'chu', chu: 'KHÔNG PHẢI LẦN ĐẦU', tu: 0.2, x: 960, y: 940, co: 90, mau: MAU.trang}]}),
   canVat({neo: 'Ngày xưa có cả', ten: 'đánh máy thuê', nen: MAU.muc, vat: hinhThatKin(HT('may-danh-chu.jpg'), {doPhu: 0.3}),
     them: [{loai: 'chu', chu: 'ĐÁNH MÁY THUÊ', tu: 0.3, x: 960, y: 900, co: 110}]}),
-  canVat({neo: 'Có những cô tổng', ten: 'tổng đài nối dây', nen: MAU.xanhReu, vat: kin('tong-dai.jpg', {doPhu: 0.3}, (n) => <TongDai n={n} />),
+  canVat({neo: 'Có những cô tổng', ten: 'tổng đài nối dây', nen: MAU.xanhReu, vat: hinhThatKin(HT('tong-dai.jpg'), {doPhu: 0.3}),
     them: [{loai: 'chu', chu: 'TỔNG ĐÀI NỐI DÂY', tu: 0.3, x: 960, y: 950, co: 96, mau: MAU.trang}]}),
-  canVat({neo: 'Có người đi thắp', ten: 'thắp đèn đường', nen: DEM, vat: kin('thap-den.jpg', {doPhu: 0.3}, (n) => <DenDuong n={n} />),
+  canVat({neo: 'Có người đi thắp', ten: 'thắp đèn đường', nen: DEM, vat: hinhThatKin(HT('thap-den.jpg'), {doPhu: 0.3}),
     them: [{loai: 'chu', chu: 'THẮP ĐÈN ĐƯỜNG', tu: 0.3, x: 960, y: 1000, co: 90, mau: MAU.trang}]}),
   canVat({neo: 'Mỗi lần một cái', ten: 'nghề cũ lùi lại', nen: MAU.xanhReu,
     vat: (n) => {
