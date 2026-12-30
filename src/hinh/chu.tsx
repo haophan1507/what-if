@@ -1,18 +1,18 @@
 // Chữ và các phần thông tin. Mọi component đều là phần tử SVG, đặt trong <svg> 1920×1080.
-import {loadFont} from '@remotion/google-fonts/BeVietnamPro';
 import {useEffect, useState} from 'react';
 import {cancelRender, continueRender, delayRender} from 'remotion';
 import {YOUTUBE} from '../types';
 import {Hop, Nhom} from './co-so';
 import {spring} from './dong';
 import {BONG, MAU} from './mau';
+import {PHONG, napPhong} from './phong';
 
-const {fontFamily, waitUntilDone} = loadFont('normal', {
-  weights: ['700', '800', '900'],
-  subsets: ['vietnamese', 'latin'],
-});
+const fontFamily = PHONG;
+const waitUntilDone = napPhong;
+// Nạp ngay khi tệp được nhập, để phông sẵn trước khung đầu.
+void napPhong().catch(() => undefined);
 
-export const PHONG = fontFamily;
+export {PHONG};
 
 // Nét 700 có trong giao diện của kế hoạch, dù chữ trong hình chỉ dùng 800 hoặc 900.
 type NetChu = 700 | 800 | 900;
