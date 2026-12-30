@@ -32,7 +32,7 @@
 24. Khi một người, nhờ có máy, làm được phần việc của ba người, thì hai người kia phải đi tìm chỗ mới, và họ cùng nộp đơn vào một chỗ.
 25. Nên nếu bạn từng ước như thế, thì không ai trách bạn cả.
 26. Nhưng có một phép so sánh, tuy hơi khập khiễng, mà mình vẫn muốn kể.
-27. Bạn ước gì AI chưa từng xuất hiện, thì cũng giống như con trâu ước cái máy cày đừng xuất hiện.
+27. Bạn ước gì trên đời chưa từng có AI, thì cũng giống như con trâu ước cái máy cày đừng xuất hiện.
 28. Con trâu có lý của con trâu.
 29. Bao đời nay nó là đầu cơ nghiệp.
 30. Cả nhà trông vào nó.
